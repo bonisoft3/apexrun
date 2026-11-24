@@ -19,6 +19,13 @@ _mechaEngines: _ @embed(file="services/database/sql/018_mecha_engines.sql", type
 // The engines since a rule takes XState's one argument; 018 keeps the bytes a
 // database ran.
 _ruleArgumentEngines: _ @embed(file="services/database/sql/019_rule_argument_engines.sql", type=text)
+// The engines over the XState bundle that also exports transition() and
+// raise(); 019 keeps the bytes a database ran.
+_transitionEngines: _ @embed(file="services/database/sql/020_transition_engines.sql", type=text)
+// The machines timed by XState's after, the duel's race a compound state, and
+// their instances moved off the deadlines the ticker followed; 016 and 020
+// keep the bytes a database ran.
+_afterTimers: _ @embed(file="services/database/sql/021_after_timers.sql", type=text)
 
 _milestoneText: {type: "string", maxLength: 64}
 _milestoneInt: {type: "integer", min: -2147483648, max: 2147483647}
@@ -853,6 +860,8 @@ code: pronto.#App & {
 	state: migrations: "017_xstate_engines": {operations: [{sql: {up: _xstateEngines, onComplete: true}}]}
 	state: migrations: "018_mecha_engines": {operations: [{sql: {up: _mechaEngines, onComplete: true}}]}
 	state: migrations: "019_rule_argument_engines": {operations: [{sql: {up: _ruleArgumentEngines, onComplete: true}}]}
+	state: migrations: "020_transition_engines": {operations: [{sql: {up: _transitionEngines, onComplete: true}}]}
+	state: migrations: "021_after_timers": {operations: [{sql: {up: _afterTimers, onComplete: true}}]}
 	state: rawMigrations: [
 		{name: "003_rls.sql", src: "services/database/baseline/003_rls.txt"},
 		// As deployed before atomic RLS DDL (#2444); live directories check its digest.
@@ -1095,7 +1104,7 @@ loop: surface: checks: "online_machine": {
 		"\(pronto.#Harness.rule); deno test \(pronto.#Harness.flags) --unstable-raw-imports --allow-read --allow-env tests/online-machine.test.ts tests/lobby.test.ts",
 		"\((pronto.#Platform & {tree: "mecha"}).rule); deno test --no-config --import-map ($mecha | path join packages mecha-browser cluster.deno.json) --lock ($mecha | path join packages mecha-browser deno.lock) --frozen --allow-read --allow-env tests/retained-edge.test.ts",
 	]
-	note: "the lobby's presence and challenges and the duel machine through their rules: admissions, answers, deadlines, the desync dispute and the result; the lobby's fold over its rows"
+	note: "the lobby's presence and challenges and the duel machine through their rules: admissions, answers, timers, the desync dispute and the result; the lobby's fold over its rows"
 }
 
 loop: surface: checks: "retained_native": {

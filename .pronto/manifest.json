@@ -36,6 +36,8 @@
     "services/database/pgroll/017_xstate_engines.json",
     "services/database/pgroll/018_mecha_engines.json",
     "services/database/pgroll/019_rule_argument_engines.json",
+    "services/database/pgroll/020_transition_engines.json",
+    "services/database/pgroll/021_after_timers.json",
     "shell/boot.js",
     "shell/design.css",
     "shell/handlers/lobby.js",

@@ -20,7 +20,7 @@ dark:
   danger: "#FF4D4D"
   attention: "#2BD9A8"
 shell:
-  nav: "topbar"
+  nav: "none"
 ---
 
 # Apex Out Run — Coast 2 Coast Design System

@@ -7,27 +7,45 @@ ENTRYPOINT ["psql"]
 CMD ["-X", "--set=ON_ERROR_STOP=1", "--single-transaction", "--file=/timer-check.sql"]
 COPY <<'TIMERS' /timer-check.sql
 DO $$ BEGIN
-  IF EXISTS (SELECT FROM hybrid_apexrun_presence.instance i
-    WHERE i.state->>'phase' IN ('visible') AND (i.state->>'until')::bigint > 0
+  IF to_regprocedure('hybrid_apexrun_presence.arm(uuid, bigint, jsonb, bigint)') IS NULL AND EXISTS (SELECT FROM hybrid_apexrun_presence.instance i WHERE i.state->>'phase' = 'visible'
       AND NOT EXISTS (SELECT FROM public.schedule s WHERE s.emits_entity = 'machine_timer_tick'
-        AND s.emits_values @> jsonb_build_object('machine', 'apexrun_presence', 'row', jsonb_build_object('id', i.id::text)))) THEN
-    RAISE EXCEPTION 'machine apexrun_presence has instances waiting on a deadline the ticker was never given';
+        AND s.emits_values @> jsonb_build_object('machine', 'apexrun_presence', 'row', jsonb_build_object('id', i.id::text), 'state', 'visible', 'delay', '30000'))) THEN
+    RAISE EXCEPTION 'machine apexrun_presence has instances in visible whose 30000 timer the ticker was never given';
   END IF;
 END $$;
 DO $$ BEGIN
-  IF EXISTS (SELECT FROM hybrid_apexrun_challenge.instance i
-    WHERE i.state->>'phase' IN ('offered') AND (i.state->>'deadline')::bigint > 0
+  IF to_regprocedure('hybrid_apexrun_challenge.arm(uuid, bigint, jsonb, bigint)') IS NULL AND EXISTS (SELECT FROM hybrid_apexrun_challenge.instance i WHERE i.state->>'phase' = 'offered'
       AND NOT EXISTS (SELECT FROM public.schedule s WHERE s.emits_entity = 'machine_timer_tick'
-        AND s.emits_values @> jsonb_build_object('machine', 'apexrun_challenge', 'row', jsonb_build_object('id', i.id::text)))) THEN
-    RAISE EXCEPTION 'machine apexrun_challenge has instances waiting on a deadline the ticker was never given';
+        AND s.emits_values @> jsonb_build_object('machine', 'apexrun_challenge', 'row', jsonb_build_object('id', i.id::text), 'state', 'offered', 'delay', '30000'))) THEN
+    RAISE EXCEPTION 'machine apexrun_challenge has instances in offered whose 30000 timer the ticker was never given';
   END IF;
 END $$;
 DO $$ BEGIN
-  IF EXISTS (SELECT FROM hybrid_apexrun_duel.instance i
-    WHERE i.state->>'phase' IN ('waiting', 'signalling', 'racing') AND (i.state->>'deadline')::bigint > 0
+  IF to_regprocedure('hybrid_apexrun_duel.arm(uuid, bigint, jsonb, bigint)') IS NULL AND EXISTS (SELECT FROM hybrid_apexrun_duel.instance i WHERE i.state->>'phase' = 'waiting'
       AND NOT EXISTS (SELECT FROM public.schedule s WHERE s.emits_entity = 'machine_timer_tick'
-        AND s.emits_values @> jsonb_build_object('machine', 'apexrun_duel', 'row', jsonb_build_object('id', i.id::text)))) THEN
-    RAISE EXCEPTION 'machine apexrun_duel has instances waiting on a deadline the ticker was never given';
+        AND s.emits_values @> jsonb_build_object('machine', 'apexrun_duel', 'row', jsonb_build_object('id', i.id::text), 'state', 'waiting', 'delay', '600000'))) THEN
+    RAISE EXCEPTION 'machine apexrun_duel has instances in waiting whose 600000 timer the ticker was never given';
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regprocedure('hybrid_apexrun_duel.arm(uuid, bigint, jsonb, bigint)') IS NULL AND EXISTS (SELECT FROM hybrid_apexrun_duel.instance i WHERE i.state->>'phase' = 'signalling'
+      AND NOT EXISTS (SELECT FROM public.schedule s WHERE s.emits_entity = 'machine_timer_tick'
+        AND s.emits_values @> jsonb_build_object('machine', 'apexrun_duel', 'row', jsonb_build_object('id', i.id::text), 'state', 'signalling', 'delay', '30000'))) THEN
+    RAISE EXCEPTION 'machine apexrun_duel has instances in signalling whose 30000 timer the ticker was never given';
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regprocedure('hybrid_apexrun_duel.arm(uuid, bigint, jsonb, bigint)') IS NULL AND EXISTS (SELECT FROM hybrid_apexrun_duel.instance i WHERE starts_with(i.state->>'phase', 'racing.')
+      AND NOT EXISTS (SELECT FROM public.schedule s WHERE s.emits_entity = 'machine_timer_tick'
+        AND s.emits_values @> jsonb_build_object('machine', 'apexrun_duel', 'row', jsonb_build_object('id', i.id::text), 'state', 'racing', 'delay', '150000'))) THEN
+    RAISE EXCEPTION 'machine apexrun_duel has instances in racing whose 150000 timer the ticker was never given';
+  END IF;
+END $$;
+DO $$ BEGIN
+  IF to_regprocedure('hybrid_apexrun_duel.arm(uuid, bigint, jsonb, bigint)') IS NULL AND EXISTS (SELECT FROM hybrid_apexrun_duel.instance i WHERE i.state->>'phase' = 'racing.closing'
+      AND NOT EXISTS (SELECT FROM public.schedule s WHERE s.emits_entity = 'machine_timer_tick'
+        AND s.emits_values @> jsonb_build_object('machine', 'apexrun_duel', 'row', jsonb_build_object('id', i.id::text), 'state', 'racing.closing', 'delay', '15000'))) THEN
+    RAISE EXCEPTION 'machine apexrun_duel has instances in racing.closing whose 15000 timer the ticker was never given';
   END IF;
 END $$;
 TIMERS
@@ -40,6 +58,6 @@ COPY --from=apexrun-database_bayt /monorepo /monorepo
 COPY --from=apexrun-migrate_bayt /monorepo /monorepo
 ARG SOURCE_DATE_EPOCH
 ARG BAYT_CLAMP=1
-RUN if [ "${BAYT_CLAMP:-1}" != 0 ]; then find /monorepo/${BAYT_DIR} -exec touch -hd @${SOURCE_DATE_EPOCH:-0} {} + && { d=$(dirname /monorepo/${BAYT_DIR}); while [ "$d" != / ]; do touch -hd @${SOURCE_DATE_EPOCH:-0} "$d" || exit; d=$(dirname "$d"); done; }; fi
+RUN if [ "${BAYT_CLAMP:-1}" != 0 ]; then { w=$(pwd); mkdir -p /.bayt-clamp && find "$w" -exec getfattr -dh {} + > /.bayt-clamp/x && if [ ! -s /.bayt-clamp/x ]; then cd / && cp -a "$w" /.bayt-clamp/w && rm -rf "$w" && mv /.bayt-clamp/w "$w"; fi && rm -rf /.bayt-clamp; } && find /monorepo/${BAYT_DIR} -exec touch -hd @${SOURCE_DATE_EPOCH:-0} {} + && { d=$(dirname /monorepo/${BAYT_DIR}); while [ "$d" != / ]; do touch -hd @${SOURCE_DATE_EPOCH:-0} "$d" || exit; d=$(dirname "$d"); done; }; fi
 FROM scratch AS timer-check_bayt
 COPY --from=timer-check_bayt_ctxs /monorepo /monorepo

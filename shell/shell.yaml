@@ -37,7 +37,6 @@ auth:
   required: false
   service: /auth
   mode: passkey
-  promote: false
 floors:
   touch: 24
 kinetic:
@@ -216,6 +215,7 @@ local:
   run_milestone: tab
   lobby_tab: tab
   run_signal: tab
+nav: none
 optional:
   lobby_tab:
     - name: me
@@ -840,10 +840,6 @@ schema:
               enumValues:
                 - hidden
                 - visible
-            until:
-              kind: integer
-              intMin: 0
-              intMax: 9007199254740991
         name: view
         type: json
         required: true
@@ -970,10 +966,6 @@ schema:
       - bounds:
           kind: object
           fields:
-            deadline:
-              kind: integer
-              intMin: 0
-              intMax: 9007199254740991
             duel:
               kind: string
               sizeMax: 36
@@ -1160,10 +1152,6 @@ schema:
       - bounds:
           kind: object
           fields:
-            deadline:
-              kind: integer
-              intMin: 0
-              intMax: 9007199254740991
             described:
               kind: boolean
             dispute:
@@ -1211,7 +1199,8 @@ schema:
               enumValues:
                 - waiting
                 - signalling
-                - racing
+                - racing.open
+                - racing.closing
                 - finished
                 - disputed
                 - abandoned

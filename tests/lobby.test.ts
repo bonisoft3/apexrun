@@ -178,7 +178,7 @@ Deno.test("lobby: a challenge link opens a waiting duel on the picked stage, can
 /** The tab racing duel d1 from seat b, at the seat's `revision`. */
 const duelling = (phase: string, revision: number, view: Row = {}) => ({
   id: "d1/b", instance_id: "d1", seat: "b", revision, phase,
-  view: { stage: "alpine-peaks", seed: 4242, peer: "", described: false, lifted: [], winner: "", goal_a: -1, goal_b: -1, dispute: "", silent: [], deadline: 0, phase, ...view },
+  view: { stage: "alpine-peaks", seed: 4242, peer: "", described: false, lifted: [], winner: "", goal_a: -1, goal_b: -1, dispute: "", silent: [], phase, ...view },
 });
 const milestone = (frame: number, kind: string, detail: Row = {}) =>
   ({ id: `4242:${frame}:${kind}`, race: 4242, frame, kind, checksum: `${frame}77`, from: 0, width: 2, inputs: "AAAA", detail_value: { winner: detail.winner === null ? -1 : detail.winner, goal_a: (detail.goal as (number | null)[] | undefined)?.[0] ?? -1, goal_b: (detail.goal as (number | null)[] | undefined)?.[1] ?? -1 } });
@@ -198,7 +198,7 @@ Deno.test("lobby: returning to the title cancels the previous duel without lifti
   const l = lobbyOf({
     apexrun_presence_seat: [seat("visible")],
     run: [{ id: "run", duel: "d1", race: 99, phase: "title" }],
-    apexrun_duel_seat: [duelling("racing", 5, { described: true })],
+    apexrun_duel_seat: [duelling("racing.open", 5, { described: true })],
     run_milestone: [{ ...milestone(1, "grid"), race: 99 }],
   });
   l.raise({ type: "mutation" });
@@ -209,7 +209,7 @@ Deno.test("lobby: returning to the title cancels the previous duel without lifti
   assertEquals(commands().length, 1, "a pending cancel is not duplicated");
   Object.assign(l.store.apexrun_duel_command[0], { outcome: "rejected", reason: "stale_revision" });
   Object.assign(l.store.run[0], { phase: "race", mode: "", race: 100 });
-  l.store.apexrun_duel_seat[0] = duelling("racing", 6, { described: true });
+  l.store.apexrun_duel_seat[0] = duelling("racing.open", 6, { described: true });
   l.raise({ type: "mutation" });
   assertEquals(commands().at(-1), ["d1/6/b/cancel", { kind: "cancel", payload: {} }]);
   l.store.apexrun_duel_seat[0] = duelling("abandoned", 7);
@@ -220,7 +220,7 @@ Deno.test("lobby: returning to the title cancels the previous duel without lifti
 
 Deno.test("lobby: the race's milestones go to its duel oldest first, one a revision, a stale one again at the next", () => {
   const l = lobbyOf({
-    apexrun_presence_seat: [seat("visible")], run: [{ id: "run", duel: "d1", race: 4242, mode: "online" }], apexrun_duel_seat: [duelling("racing", 5, { described: true })],
+    apexrun_presence_seat: [seat("visible")], run: [{ id: "run", duel: "d1", race: 4242, mode: "online" }], apexrun_duel_seat: [duelling("racing.open", 5, { described: true })],
     run_milestone: [milestone(4100, "duel-finish", { winner: 1, goal: [null, 3790] }), milestone(1, "grid"), { ...milestone(9, "start"), race: 99 }],
   });
   l.raise({ type: "mutation" });
@@ -229,10 +229,10 @@ Deno.test("lobby: the race's milestones go to its duel oldest first, one a revis
   assertEquals(sent(), [["d1/5/b/lift", { frame: 1, kind: "grid", checksum: "177", inputs: "AAAA", winner: "", goal_a: -1, goal_b: -1 }]], "another race's milestone is not this duel's");
   // The peer's own lift moved the revision under it.
   Object.assign(l.store.apexrun_duel_command[0], { outcome: "rejected", reason: "stale_revision" });
-  l.store.apexrun_duel_seat[0] = duelling("racing", 6, { described: true, lifted: [{ frame: 1, kind: "grid", by: ["a"] }] });
+  l.store.apexrun_duel_seat[0] = duelling("racing.open", 6, { described: true, lifted: [{ frame: 1, kind: "grid", by: ["a"] }] });
   l.raise({ type: "mutation" });
   assertEquals(sent().at(-1)![0], "d1/6/b/lift");
-  l.store.apexrun_duel_seat[0] = duelling("racing", 7, { described: true, lifted: [{ frame: 1, kind: "grid", by: ["a", "b"] }] });
+  l.store.apexrun_duel_seat[0] = duelling("racing.open", 7, { described: true, lifted: [{ frame: 1, kind: "grid", by: ["a", "b"] }] });
   l.raise({ type: "mutation" });
   assertEquals(sent().at(-1), ["d1/7/b/lift", { frame: 4100, kind: "duel-finish", checksum: "410077", inputs: "AAAA", winner: "b", goal_a: -1, goal_b: 3790 }]);
 });

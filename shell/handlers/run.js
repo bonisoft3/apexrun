@@ -279,7 +279,9 @@
   // seed on its stage; the peer's description reaches it once
   // the machine holds one, and how the machine ended the duel is the card's.
   const seats = rows.apexrun_duel_seat ?? [];
-  const open = seats.find((s) => (s.phase === 'signalling' || s.phase === 'racing') && s.instance_id !== run.duel);
+  // The state a duel's phase stands in at the top: `racing.closing` races.
+  const raced = (phase) => phase === 'signalling' || String(phase).split('.')[0] === 'racing';
+  const open = seats.find((s) => raced(s.phase) && s.instance_id !== run.duel);
   if (open !== undefined) {
     run = { ...run, ...fresh(open.view.seed, 'online'), duel: open.instance_id, seat: open.seat === 'a' ? 0 : 1, duel_stage: open.view.stage };
   }
@@ -287,7 +289,7 @@
   if (duel !== undefined) {
     const { winner } = duel.view;
     const verdict = duel.phase === 'finished' ? (winner === 'draw' ? 'draw' : winner === duel.seat ? 'won' : 'lost')
-      : duel.phase === 'signalling' || duel.phase === 'racing' ? 'pending' : duel.phase;
+      : raced(duel.phase) ? 'pending' : duel.phase;
     run = { ...run, peer: duel.view.peer, verdict };
     // A duel the machine gave up on before its race ended ends the race.
     if (duel.phase === 'abandoned' && (run.phase === 'race' || run.phase === 'ended')) {

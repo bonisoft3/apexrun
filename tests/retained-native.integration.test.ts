@@ -44,6 +44,19 @@ Deno.test({ name: "retained native actors and engine behavior survive the runtim
     await sql(await Deno.readTextFile(new URL("../services/database/sql/019_rule_argument_engines.sql", import.meta.url)));
     assertEquals(await snapshot(), before);
     assertEquals(await step(), oldAnswer);
+    await sql(await Deno.readTextFile(new URL("../services/database/sql/020_transition_engines.sql", import.meta.url)));
+    assertEquals(await snapshot(), before);
+    assertEquals(await step(), oldAnswer);
+    // The timers become XState's after: the instance keeps all but the
+    // deadline the ticker followed, and its timer the instant that named.
+    await sql(await Deno.readTextFile(new URL("../services/database/sql/021_after_timers.sql", import.meta.url)));
+    type Snapshot = { instance: { state: Record<string, unknown> }; schedules: { due_at: string; emits_values: Record<string, unknown> }[] };
+    const kept = JSON.parse(before) as Snapshot, moved = JSON.parse(await snapshot()) as Snapshot;
+    const { until: _, ...rest } = kept.instance.state;
+    assertEquals(moved.instance, { ...kept.instance, state: rest });
+    assertEquals(moved.schedules.map((s) => [s.due_at, s.emits_values]), [[kept.schedules[0].due_at, { machine: "apexrun_presence", row: { id }, state: "visible", delay: "30000" }]]);
+    const hidden = JSON.parse(await sql(`SELECT hybrid_apexrun_presence.engine('${JSON.stringify({ ...input, state: rest })}'::jsonb)::text`));
+    assertEquals([hidden.kind, hidden.state.phase, hidden.actions], ["accepted", "hidden", [{ type: "xstate.cancel", params: { sendId: "xstate.after.30000.visible" } }]]);
   } finally {
     const stopped = await run("docker", ["stop", container]);
     if (!stopped.ok) throw new Error(stopped.err);

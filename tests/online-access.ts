@@ -18,7 +18,7 @@ async function guest(): Promise<string> {
 const lit = (value: unknown) => `'${(typeof value === "string" ? value : JSON.stringify(value)).replaceAll("'", "''")}'`;
 /** `script` in the session PostgREST builds from a guest's token. */
 const as = (id: string, script: string) =>
-  `BEGIN ISOLATION LEVEL READ COMMITTED; SET LOCAL app.scopes='public:,user:${id}'; SET LOCAL request.jwt.claims='{"sub":"${id}","role":"app_user","guest":true}'; SET LOCAL ROLE app_user; ${script}; COMMIT;`;
+  `BEGIN ISOLATION LEVEL READ COMMITTED; SET LOCAL app.scopes='public:,user:${id}'; SET LOCAL request.jwt.claims='{"sub":"${id}","role":"app_user","acr":"0","auth_time":1}'; SET LOCAL ROLE app_user; ${script}; COMMIT;`;
 type Receipt = { kind: string; reason: string };
 /** A row of the surface, absorbed if it is already there, then its stamp. */
 async function insert(actor: string, table: string, row: Record<string, unknown>): Promise<Receipt> {
@@ -46,12 +46,9 @@ async function online(name: string): Promise<string> {
 const listed = async (reader: string, racer: string) => (await query(as(reader, `SELECT count(*) FROM apexrun_presence_public WHERE id = '${racer}'`))) === "1";
 const challenge = (inviter: string, target: string, id = crypto.randomUUID(), stage = "alpine-peaks") =>
   insert(inviter, "apexrun_challenge_open", { id, instance_id: id, kind: "create", input: { target, stage, seed: "424242" } }).then((r) => ({ id, ...r }));
-/** What the ticker does when an instance's schedule falls due, with its deadline already past. */
-async function lapse(schema: string, instance: string, field: string, machine: string, state = `jsonb_set(state, '{${field}}', '1')`) {
-  await query(`BEGIN ISOLATION LEVEL READ COMMITTED;
-    UPDATE ${schema}.instance SET state = ${state} WHERE id = '${instance}';
-    SELECT ${schema}.arm(i) FROM ${schema}.instance i WHERE i.id = '${instance}';
-    COMMIT`);
+/** What the ticker does when an instance's timers fall due, its state first moved on to `state` where one is given. */
+async function lapse(schema: string, instance: string, machine: string, state?: string) {
+  if (state !== undefined) await query(`UPDATE ${schema}.instance SET state = ${state} WHERE id = '${instance}'`);
   await tick(machine, instance);
 }
 /** The tick the ticker inserts when `instance`'s schedule falls due. */
@@ -68,8 +65,8 @@ Deno.test("a racer is listed while visible with a tab open, and the ticker drops
   assertEquals(await listed(bia, ana), false);
   await command(ana, "apexrun_presence", ana, "show", { name: "RACER ANA" });
   // Every lease of hers lapsed at once.
-  await lapse("hybrid_apexrun_presence", ana, "until", "apexrun_presence",
-    `jsonb_set(jsonb_set(state, '{leases}', (SELECT jsonb_agg(l || '{"until": 1}') FROM jsonb_array_elements(state->'leases') l)), '{until}', '1')`);
+  await lapse("hybrid_apexrun_presence", ana, "apexrun_presence",
+    `jsonb_set(state, '{leases}', (SELECT jsonb_agg(l || '{"until": 1}') FROM jsonb_array_elements(state->'leases') l))`);
   assertEquals(await listed(bia, ana), false, "a racer whose tabs went away is unlisted without them");
   assertEquals(await refusal(as(bia, `INSERT INTO apexrun_presence_command (id, instance_id, request) VALUES ('forged', '${ana}', ${lit({ version: 1, expected_revision: "1", event: { kind: "hide", payload: {} } })})`)), INSUFFICIENT_PRIVILEGE);
 });
@@ -92,7 +89,7 @@ Deno.test("a challenge to a racer not in the lobby is refused, and an unanswered
   const [ana, bia] = [await online("RACER ANA"), await online("RACER BIA")];
   assertEquals((await challenge(ana, await guest())).reason, "racer_unavailable");
   const offer = await challenge(ana, bia);
-  await lapse("hybrid_apexrun_challenge", offer.id, "deadline", "apexrun_challenge");
+  await lapse("hybrid_apexrun_challenge", offer.id, "apexrun_challenge");
   assertEquals((await seatOf(bia, "apexrun_challenge", offer.id))!.phase, "expired");
   assertEquals((await command(bia, "apexrun_challenge", offer.id, "accept")).reason, "illegal_event");
 });
@@ -157,7 +154,7 @@ Deno.test("two racers' rows that disagree are the duel's recorded dispute", asyn
 Deno.test("the ticker abandons a duel whose racer fell silent", async () => {
   const { ana, bia, duel } = await raced();
   await lift(ana, duel, lifted(4100, "duel-finish", { winner: "a", goal_a: 3784 }));
-  await lapse("hybrid_apexrun_duel", duel, "deadline", "apexrun_duel");
+  await lapse("hybrid_apexrun_duel", duel, "apexrun_duel");
   const seat = (await seatOf(bia, "apexrun_duel", duel))!;
   assertEquals([seat.phase, seat.view.silent, seat.view.winner], ["abandoned", ["b"], ""]);
 });

@@ -2077,7 +2077,7 @@
           "type": "json",
           "pk": false,
           "required": true,
-          "cel": "type(this) == map && size(this) == 4 && has(this.leases) && type(this.leases) == list && size(this.leases) <= 16 && this.leases.all(e1, type(e1) == map && size(e1) == 2 && has(e1.id) && type(e1.id) == string && e1.id.size() <= 36 && has(e1.until) && e1.until == int(e1.until) && e1.until >= 0 && e1.until <= 9007199254740991) && has(this.name) && type(this.name) == string && this.name.size() <= 16 && has(this.phase) && type(this.phase) == string && this.phase in [\"hidden\", \"visible\"] && has(this.until) && this.until == int(this.until) && this.until >= 0 && this.until <= 9007199254740991"
+          "cel": "type(this) == map && size(this) == 3 && has(this.leases) && type(this.leases) == list && size(this.leases) <= 16 && this.leases.all(e1, type(e1) == map && size(e1) == 2 && has(e1.id) && type(e1.id) == string && e1.id.size() <= 36 && has(e1.until) && e1.until == int(e1.until) && e1.until >= 0 && e1.until <= 9007199254740991) && has(this.name) && type(this.name) == string && this.name.size() <= 16 && has(this.phase) && type(this.phase) == string && this.phase in [\"hidden\", \"visible\"]"
         },
         {
           "name": "name",
@@ -2109,7 +2109,7 @@
           "id": "char_length(id) <= 64",
           "seat": "char_length(seat) <= 16",
           "phase": "char_length(phase) <= 16",
-          "view": "public.portable_shape_valid(view, '{\"kind\":\"object\",\"fields\":{\"leases\":{\"kind\":\"array\",\"maxItems\":16,\"items\":{\"kind\":\"object\",\"fields\":{\"id\":{\"kind\":\"string\",\"sizeMax\":36},\"until\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":9007199254740991}}}},\"name\":{\"kind\":\"string\",\"sizeMax\":16},\"phase\":{\"kind\":\"string\",\"enumValues\":[\"hidden\",\"visible\"]},\"until\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":9007199254740991}}}'::jsonb)",
+          "view": "public.portable_shape_valid(view, '{\"kind\":\"object\",\"fields\":{\"leases\":{\"kind\":\"array\",\"maxItems\":16,\"items\":{\"kind\":\"object\",\"fields\":{\"id\":{\"kind\":\"string\",\"sizeMax\":36},\"until\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":9007199254740991}}}},\"name\":{\"kind\":\"string\",\"sizeMax\":16},\"phase\":{\"kind\":\"string\",\"enumValues\":[\"hidden\",\"visible\"]}}}'::jsonb)",
           "name": "char_length(name) <= 16"
         },
         "enums": {},
@@ -2154,11 +2154,6 @@
                   "hidden",
                   "visible"
                 ]
-              },
-              "until": {
-                "kind": "integer",
-                "intMin": 0,
-                "intMax": 9007199254740991
               }
             }
           },
@@ -2515,7 +2510,7 @@
           "type": "json",
           "pk": false,
           "required": true,
-          "cel": "type(this) == map && size(this) == 9 && has(this.deadline) && this.deadline == int(this.deadline) && this.deadline >= 0 && this.deadline <= 9007199254740991 && has(this.duel) && type(this.duel) == string && this.duel.size() <= 36 && has(this.inviter) && type(this.inviter) == string && this.inviter.size() <= 36 && has(this.inviter_name) && type(this.inviter_name) == string && this.inviter_name.size() <= 16 && has(this.phase) && type(this.phase) == string && this.phase in [\"offered\", \"accepted\", \"declined\", \"cancelled\", \"expired\"] && has(this.seed) && this.seed == int(this.seed) && this.seed >= 0 && this.seed <= 2147483647 && has(this.stage) && type(this.stage) == string && this.stage in [\"coconut-beach\", \"desert-canyons\", \"gateway-pass\", \"alpine-peaks\", \"wilderness-run\", \"tulip-gardens\", \"sunset-highway\", \"ancient-ruins\", \"metropolis-night\", \"coastal-cliffs\"] && has(this.target) && type(this.target) == string && this.target.size() <= 36 && has(this.target_name) && type(this.target_name) == string && this.target_name.size() <= 16"
+          "cel": "type(this) == map && size(this) == 8 && has(this.duel) && type(this.duel) == string && this.duel.size() <= 36 && has(this.inviter) && type(this.inviter) == string && this.inviter.size() <= 36 && has(this.inviter_name) && type(this.inviter_name) == string && this.inviter_name.size() <= 16 && has(this.phase) && type(this.phase) == string && this.phase in [\"offered\", \"accepted\", \"declined\", \"cancelled\", \"expired\"] && has(this.seed) && this.seed == int(this.seed) && this.seed >= 0 && this.seed <= 2147483647 && has(this.stage) && type(this.stage) == string && this.stage in [\"coconut-beach\", \"desert-canyons\", \"gateway-pass\", \"alpine-peaks\", \"wilderness-run\", \"tulip-gardens\", \"sunset-highway\", \"ancient-ruins\", \"metropolis-night\", \"coastal-cliffs\"] && has(this.target) && type(this.target) == string && this.target.size() <= 36 && has(this.target_name) && type(this.target_name) == string && this.target_name.size() <= 16"
         },
         {
           "name": "inviter_name",
@@ -2574,7 +2569,7 @@
           "id": "char_length(id) <= 64",
           "seat": "char_length(seat) <= 16",
           "phase": "char_length(phase) <= 16",
-          "view": "public.portable_shape_valid(view, '{\"kind\":\"object\",\"fields\":{\"deadline\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":9007199254740991},\"duel\":{\"kind\":\"string\",\"sizeMax\":36},\"inviter\":{\"kind\":\"string\",\"sizeMax\":36},\"inviter_name\":{\"kind\":\"string\",\"sizeMax\":16},\"phase\":{\"kind\":\"string\",\"enumValues\":[\"offered\",\"accepted\",\"declined\",\"cancelled\",\"expired\"]},\"seed\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":2147483647},\"stage\":{\"kind\":\"string\",\"enumValues\":[\"coconut-beach\",\"desert-canyons\",\"gateway-pass\",\"alpine-peaks\",\"wilderness-run\",\"tulip-gardens\",\"sunset-highway\",\"ancient-ruins\",\"metropolis-night\",\"coastal-cliffs\"]},\"target\":{\"kind\":\"string\",\"sizeMax\":36},\"target_name\":{\"kind\":\"string\",\"sizeMax\":16}}}'::jsonb)",
+          "view": "public.portable_shape_valid(view, '{\"kind\":\"object\",\"fields\":{\"duel\":{\"kind\":\"string\",\"sizeMax\":36},\"inviter\":{\"kind\":\"string\",\"sizeMax\":36},\"inviter_name\":{\"kind\":\"string\",\"sizeMax\":16},\"phase\":{\"kind\":\"string\",\"enumValues\":[\"offered\",\"accepted\",\"declined\",\"cancelled\",\"expired\"]},\"seed\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":2147483647},\"stage\":{\"kind\":\"string\",\"enumValues\":[\"coconut-beach\",\"desert-canyons\",\"gateway-pass\",\"alpine-peaks\",\"wilderness-run\",\"tulip-gardens\",\"sunset-highway\",\"ancient-ruins\",\"metropolis-night\",\"coastal-cliffs\"]},\"target\":{\"kind\":\"string\",\"sizeMax\":36},\"target_name\":{\"kind\":\"string\",\"sizeMax\":16}}}'::jsonb)",
           "inviter_name": "char_length(inviter_name) <= 16",
           "target_name": "char_length(target_name) <= 16",
           "stage": "char_length(stage) <= 16",
@@ -2594,11 +2589,6 @@
           "view": {
             "kind": "object",
             "fields": {
-              "deadline": {
-                "kind": "integer",
-                "intMin": 0,
-                "intMax": 9007199254740991
-              },
               "duel": {
                 "kind": "string",
                 "sizeMax": 36
@@ -2985,7 +2975,7 @@
           "type": "json",
           "pk": false,
           "required": true,
-          "cel": "type(this) == map && size(this) == 12 && has(this.deadline) && this.deadline == int(this.deadline) && this.deadline >= 0 && this.deadline <= 9007199254740991 && has(this.described) && type(this.described) == bool && has(this.dispute) && type(this.dispute) == string && this.dispute.size() <= 24 && has(this.goal_a) && this.goal_a == int(this.goal_a) && this.goal_a >= -1 && this.goal_a <= 1000000 && has(this.goal_b) && this.goal_b == int(this.goal_b) && this.goal_b >= -1 && this.goal_b <= 1000000 && has(this.lifted) && type(this.lifted) == list && size(this.lifted) <= 8 && this.lifted.all(e1, type(e1) == map && size(e1) == 3 && has(e1.by) && type(e1.by) == list && size(e1.by) <= 2 && e1.by.all(e2, type(e2) == string && e2 in [\"a\", \"b\"]) && has(e1.frame) && e1.frame == int(e1.frame) && e1.frame >= 0 && e1.frame <= 1000000 && has(e1.kind) && type(e1.kind) == string && e1.kind in [\"grid\", \"start\", \"checkpoint\", \"time-over\", \"duel-finish\"]) && has(this.peer) && type(this.peer) == string && this.peer.size() <= 8192 && has(this.phase) && type(this.phase) == string && this.phase in [\"waiting\", \"signalling\", \"racing\", \"finished\", \"disputed\", \"abandoned\"] && has(this.seed) && this.seed == int(this.seed) && this.seed >= 0 && this.seed <= 2147483647 && has(this.silent) && type(this.silent) == list && size(this.silent) <= 2 && this.silent.all(e1, type(e1) == string && e1 in [\"a\", \"b\"]) && has(this.stage) && type(this.stage) == string && this.stage in [\"coconut-beach\", \"desert-canyons\", \"gateway-pass\", \"alpine-peaks\", \"wilderness-run\", \"tulip-gardens\", \"sunset-highway\", \"ancient-ruins\", \"metropolis-night\", \"coastal-cliffs\"] && has(this.winner) && type(this.winner) == string && this.winner in [\"\", \"a\", \"b\", \"draw\"]"
+          "cel": "type(this) == map && size(this) == 11 && has(this.described) && type(this.described) == bool && has(this.dispute) && type(this.dispute) == string && this.dispute.size() <= 24 && has(this.goal_a) && this.goal_a == int(this.goal_a) && this.goal_a >= -1 && this.goal_a <= 1000000 && has(this.goal_b) && this.goal_b == int(this.goal_b) && this.goal_b >= -1 && this.goal_b <= 1000000 && has(this.lifted) && type(this.lifted) == list && size(this.lifted) <= 8 && this.lifted.all(e1, type(e1) == map && size(e1) == 3 && has(e1.by) && type(e1.by) == list && size(e1.by) <= 2 && e1.by.all(e2, type(e2) == string && e2 in [\"a\", \"b\"]) && has(e1.frame) && e1.frame == int(e1.frame) && e1.frame >= 0 && e1.frame <= 1000000 && has(e1.kind) && type(e1.kind) == string && e1.kind in [\"grid\", \"start\", \"checkpoint\", \"time-over\", \"duel-finish\"]) && has(this.peer) && type(this.peer) == string && this.peer.size() <= 8192 && has(this.phase) && type(this.phase) == string && this.phase in [\"waiting\", \"signalling\", \"racing.open\", \"racing.closing\", \"finished\", \"disputed\", \"abandoned\"] && has(this.seed) && this.seed == int(this.seed) && this.seed >= 0 && this.seed <= 2147483647 && has(this.silent) && type(this.silent) == list && size(this.silent) <= 2 && this.silent.all(e1, type(e1) == string && e1 in [\"a\", \"b\"]) && has(this.stage) && type(this.stage) == string && this.stage in [\"coconut-beach\", \"desert-canyons\", \"gateway-pass\", \"alpine-peaks\", \"wilderness-run\", \"tulip-gardens\", \"sunset-highway\", \"ancient-ruins\", \"metropolis-night\", \"coastal-cliffs\"] && has(this.winner) && type(this.winner) == string && this.winner in [\"\", \"a\", \"b\", \"draw\"]"
         },
         {
           "name": "stage",
@@ -3026,7 +3016,7 @@
           "id": "char_length(id) <= 64",
           "seat": "char_length(seat) <= 16",
           "phase": "char_length(phase) <= 16",
-          "view": "public.portable_shape_valid(view, '{\"kind\":\"object\",\"fields\":{\"deadline\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":9007199254740991},\"described\":{\"kind\":\"boolean\"},\"dispute\":{\"kind\":\"string\",\"sizeMax\":24},\"goal_a\":{\"kind\":\"integer\",\"intMin\":-1,\"intMax\":1000000},\"goal_b\":{\"kind\":\"integer\",\"intMin\":-1,\"intMax\":1000000},\"lifted\":{\"kind\":\"array\",\"maxItems\":8,\"items\":{\"kind\":\"object\",\"fields\":{\"by\":{\"kind\":\"array\",\"maxItems\":2,\"items\":{\"kind\":\"string\",\"enumValues\":[\"a\",\"b\"]}},\"frame\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":1000000},\"kind\":{\"kind\":\"string\",\"enumValues\":[\"grid\",\"start\",\"checkpoint\",\"time-over\",\"duel-finish\"]}}}},\"peer\":{\"kind\":\"string\",\"sizeMax\":8192},\"phase\":{\"kind\":\"string\",\"enumValues\":[\"waiting\",\"signalling\",\"racing\",\"finished\",\"disputed\",\"abandoned\"]},\"seed\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":2147483647},\"silent\":{\"kind\":\"array\",\"maxItems\":2,\"items\":{\"kind\":\"string\",\"enumValues\":[\"a\",\"b\"]}},\"stage\":{\"kind\":\"string\",\"enumValues\":[\"coconut-beach\",\"desert-canyons\",\"gateway-pass\",\"alpine-peaks\",\"wilderness-run\",\"tulip-gardens\",\"sunset-highway\",\"ancient-ruins\",\"metropolis-night\",\"coastal-cliffs\"]},\"winner\":{\"kind\":\"string\",\"enumValues\":[\"\",\"a\",\"b\",\"draw\"]}}}'::jsonb)",
+          "view": "public.portable_shape_valid(view, '{\"kind\":\"object\",\"fields\":{\"described\":{\"kind\":\"boolean\"},\"dispute\":{\"kind\":\"string\",\"sizeMax\":24},\"goal_a\":{\"kind\":\"integer\",\"intMin\":-1,\"intMax\":1000000},\"goal_b\":{\"kind\":\"integer\",\"intMin\":-1,\"intMax\":1000000},\"lifted\":{\"kind\":\"array\",\"maxItems\":8,\"items\":{\"kind\":\"object\",\"fields\":{\"by\":{\"kind\":\"array\",\"maxItems\":2,\"items\":{\"kind\":\"string\",\"enumValues\":[\"a\",\"b\"]}},\"frame\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":1000000},\"kind\":{\"kind\":\"string\",\"enumValues\":[\"grid\",\"start\",\"checkpoint\",\"time-over\",\"duel-finish\"]}}}},\"peer\":{\"kind\":\"string\",\"sizeMax\":8192},\"phase\":{\"kind\":\"string\",\"enumValues\":[\"waiting\",\"signalling\",\"racing.open\",\"racing.closing\",\"finished\",\"disputed\",\"abandoned\"]},\"seed\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":2147483647},\"silent\":{\"kind\":\"array\",\"maxItems\":2,\"items\":{\"kind\":\"string\",\"enumValues\":[\"a\",\"b\"]}},\"stage\":{\"kind\":\"string\",\"enumValues\":[\"coconut-beach\",\"desert-canyons\",\"gateway-pass\",\"alpine-peaks\",\"wilderness-run\",\"tulip-gardens\",\"sunset-highway\",\"ancient-ruins\",\"metropolis-night\",\"coastal-cliffs\"]},\"winner\":{\"kind\":\"string\",\"enumValues\":[\"\",\"a\",\"b\",\"draw\"]}}}'::jsonb)",
           "stage": "char_length(stage) <= 16",
           "winner": "char_length(winner) <= 4"
         },
@@ -3044,11 +3034,6 @@
           "view": {
             "kind": "object",
             "fields": {
-              "deadline": {
-                "kind": "integer",
-                "intMin": 0,
-                "intMax": 9007199254740991
-              },
               "described": {
                 "kind": "boolean"
               },
@@ -3110,7 +3095,8 @@
                 "enumValues": [
                   "waiting",
                   "signalling",
-                  "racing",
+                  "racing.open",
+                  "racing.closing",
                   "finished",
                   "disputed",
                   "abandoned"
@@ -3456,13 +3442,6 @@
           "locks": [],
           "checks": []
         },
-        "wake": {
-          "phases": [
-            "visible"
-          ],
-          "deadline": "until",
-          "event": "expire"
-        },
         "lease": {
           "touch": "touch",
           "leave": "leave",
@@ -3477,7 +3456,7 @@
               }
             ],
             "returns": "boolean",
-            "sql": "SELECT EXISTS (SELECT FROM hybrid_apexrun_presence.instance p\n  WHERE p.id = racer AND p.state->>'phase' = 'visible'\n  AND EXISTS (SELECT FROM jsonb_array_elements(p.state->'leases') l\n    WHERE (l->>'until')::bigint > hybrid_apexrun_presence.clock()))\n  AND NOT EXISTS (SELECT FROM hybrid_apexrun_duel.member m JOIN hybrid_apexrun_duel.instance d ON d.id = m.instance_id\n    WHERE m.actor = racer AND d.state->>'phase' IN ('waiting', 'signalling', 'racing'));"
+            "sql": "SELECT EXISTS (SELECT FROM hybrid_apexrun_presence.instance p\n  WHERE p.id = racer AND p.state->>'phase' = 'visible'\n  AND EXISTS (SELECT FROM jsonb_array_elements(p.state->'leases') l\n    WHERE (l->>'until')::bigint > hybrid_apexrun_presence.clock()))\n  AND NOT EXISTS (SELECT FROM hybrid_apexrun_duel.member m JOIN hybrid_apexrun_duel.instance d ON d.id = m.instance_id\n    WHERE m.actor = racer AND d.state->>'phase' IN ('waiting', 'signalling', 'racing.open', 'racing.closing'));"
           }
         }
       },
@@ -3513,11 +3492,6 @@
                 }
               }
             }
-          },
-          "until": {
-            "type": "integer",
-            "min": 0,
-            "max": 9007199254740991
           }
         }
       },
@@ -3553,11 +3527,6 @@
               "hidden",
               "visible"
             ]
-          },
-          "until": {
-            "type": "integer",
-            "min": 0,
-            "max": 9007199254740991
           }
         }
       },
@@ -3585,8 +3554,7 @@
             "session"
           ],
           "writes": [
-            "leases",
-            "until"
+            "leases"
           ]
         },
         "leave": {
@@ -3595,8 +3563,7 @@
             "session"
           ],
           "writes": [
-            "leases",
-            "until"
+            "leases"
           ]
         },
         "expire": {
@@ -3604,8 +3571,7 @@
             "_time"
           ],
           "writes": [
-            "leases",
-            "until"
+            "leases"
           ]
         },
         "named": {
@@ -3671,19 +3637,18 @@
               }
             }
           }
-        },
-        "expire": {
-          "tier": "mecha",
-          "payload": {
-            "type": "object",
-            "fields": {}
-          }
         }
       },
       "states": {
         "hidden": {
           "final": false,
           "on": {
+            "touch": {
+              "guard": [
+                "hasCapacity"
+              ],
+              "reduce": "touch"
+            },
             "show": {
               "target": "visible",
               "guard": [
@@ -3695,23 +3660,29 @@
             "hide": {
               "target": "hidden"
             },
-            "touch": {
-              "guard": [
-                "hasCapacity"
-              ],
-              "reduce": "touch"
-            },
             "leave": {
               "reduce": "leave"
-            },
-            "expire": {
-              "reduce": "expire"
             }
           }
         },
         "visible": {
           "final": false,
+          "after": {
+            "30000": [
+              {
+                "reduce": "expire"
+              }
+            ]
+          },
           "on": {
+            "touch": {
+              "target": "visible",
+              "reenter": true,
+              "guard": [
+                "hasCapacity"
+              ],
+              "reduce": "touch"
+            },
             "show": {
               "target": "visible",
               "guard": [
@@ -3723,17 +3694,8 @@
             "hide": {
               "target": "hidden"
             },
-            "touch": {
-              "guard": [
-                "hasCapacity"
-              ],
-              "reduce": "touch"
-            },
             "leave": {
               "reduce": "leave"
-            },
-            "expire": {
-              "reduce": "expire"
             }
           }
         }
@@ -3861,7 +3823,7 @@
               "mode": "error"
             },
             {
-              "sql": "NOT EXISTS (SELECT FROM hybrid_apexrun_challenge.instance c WHERE c.state->>'phase' = 'offered' AND (c.state->>'deadline')::bigint > hybrid_apexrun_challenge.clock() AND c.state->>'inviter' = current_actor::text)",
+              "sql": "NOT EXISTS (SELECT FROM hybrid_apexrun_challenge.instance c WHERE c.state->>'phase' = 'offered' AND c.state->>'inviter' = current_actor::text)",
               "reason": "outgoing_challenge_pending",
               "mode": "reject"
             },
@@ -3917,13 +3879,6 @@
               "raw": "target"
             }
           }
-        },
-        "wake": {
-          "phases": [
-            "offered"
-          ],
-          "deadline": "deadline",
-          "event": "expire"
         }
       },
       "state": {
@@ -3976,11 +3931,6 @@
             "type": "integer",
             "min": 0,
             "max": 2147483647
-          },
-          "deadline": {
-            "type": "integer",
-            "min": 0,
-            "max": 9007199254740991
           },
           "duel": {
             "type": "string",
@@ -4039,11 +3989,6 @@
             "min": 0,
             "max": 2147483647
           },
-          "deadline": {
-            "type": "integer",
-            "min": 0,
-            "max": 9007199254740991
-          },
           "duel": {
             "type": "string",
             "maxLength": 36
@@ -4062,28 +4007,9 @@
             "_origin"
           ],
           "reason": "not_inviter"
-        },
-        "inTime": {
-          "reads": [
-            "_time"
-          ],
-          "reason": "expired"
-        },
-        "isDue": {
-          "reads": [
-            "_time"
-          ],
-          "reason": "not_due"
         }
       },
       "events": {
-        "expire": {
-          "tier": "mecha",
-          "payload": {
-            "type": "object",
-            "fields": {}
-          }
-        },
         "accept": {
           "tier": "omnishell",
           "payload": {
@@ -4109,12 +4035,18 @@
       "states": {
         "offered": {
           "final": false,
+          "after": {
+            "30000": [
+              {
+                "target": "expired"
+              }
+            ]
+          },
           "on": {
             "accept": {
               "target": "accepted",
               "guard": [
-                "isTarget",
-                "inTime"
+                "isTarget"
               ],
               "requires": [
                 {
@@ -4167,21 +4099,13 @@
             "decline": {
               "target": "declined",
               "guard": [
-                "isTarget",
-                "inTime"
+                "isTarget"
               ]
             },
             "cancel": {
               "target": "cancelled",
               "guard": [
-                "isInviter",
-                "inTime"
-              ]
-            },
-            "expire": {
-              "target": "expired",
-              "guard": [
-                "isDue"
+                "isInviter"
               ]
             }
           }
@@ -4293,7 +4217,7 @@
               "mode": "error"
             },
             {
-              "sql": "NOT EXISTS (SELECT FROM hybrid_apexrun_duel.member m JOIN hybrid_apexrun_duel.instance d ON d.id = m.instance_id WHERE m.actor = current_actor AND d.state->>'phase' IN ('waiting', 'signalling', 'racing'))",
+              "sql": "NOT EXISTS (SELECT FROM hybrid_apexrun_duel.member m JOIN hybrid_apexrun_duel.instance d ON d.id = m.instance_id WHERE m.actor = current_actor AND d.state->>'phase' IN ('waiting', 'signalling', 'racing.open', 'racing.closing'))",
               "reason": "racer_unavailable",
               "mode": "reject"
             }
@@ -4331,15 +4255,6 @@
             "waiting"
           ],
           "event": "start"
-        },
-        "wake": {
-          "phases": [
-            "waiting",
-            "signalling",
-            "racing"
-          ],
-          "deadline": "deadline",
-          "event": "timeout"
         }
       },
       "state": {
@@ -4347,14 +4262,15 @@
         "fields": {
           "phase": {
             "type": "string",
-            "maxLength": 10,
+            "maxLength": 14,
             "values": [
               "waiting",
               "signalling",
-              "racing",
               "finished",
               "disputed",
-              "abandoned"
+              "abandoned",
+              "racing.open",
+              "racing.closing"
             ]
           },
           "stage": {
@@ -4397,11 +4313,6 @@
           "answer": {
             "type": "string",
             "maxLength": 8192
-          },
-          "deadline": {
-            "type": "integer",
-            "min": 0,
-            "max": 9007199254740991
           },
           "lifts": {
             "type": "array",
@@ -4530,11 +4441,6 @@
             "min": 0,
             "max": 2147483647
           },
-          "deadline": {
-            "type": "integer",
-            "min": 0,
-            "max": 9007199254740991
-          },
           "peer": {
             "type": "string",
             "maxLength": 8192
@@ -4617,11 +4523,12 @@
           },
           "phase": {
             "type": "string",
-            "maxLength": 10,
+            "maxLength": 14,
             "values": [
               "waiting",
               "signalling",
-              "racing",
+              "racing.open",
+              "racing.closing",
               "finished",
               "disputed",
               "abandoned"
@@ -4630,20 +4537,6 @@
         }
       },
       "contracts": {
-        "start": {
-          "reads": [
-            "_time"
-          ],
-          "writes": [
-            "deadline"
-          ]
-        },
-        "cancel": {
-          "reads": [],
-          "writes": [
-            "deadline"
-          ]
-        },
         "describe": {
           "reads": [
             "_origin",
@@ -4654,18 +4547,9 @@
             "answer"
           ]
         },
-        "race": {
-          "reads": [
-            "_time"
-          ],
-          "writes": [
-            "deadline"
-          ]
-        },
         "lift": {
           "reads": [
             "_origin",
-            "_time",
             "frame",
             "kind",
             "checksum",
@@ -4676,8 +4560,7 @@
           ],
           "writes": [
             "lifts",
-            "dispute",
-            "deadline"
+            "dispute"
           ]
         },
         "decide": {
@@ -4685,15 +4568,13 @@
           "writes": [
             "winner",
             "goal_a",
-            "goal_b",
-            "deadline"
+            "goal_b"
           ]
         },
         "timeout": {
           "reads": [],
           "writes": [
-            "silent",
-            "deadline"
+            "silent"
           ]
         },
         "allSeated": {
@@ -4728,12 +4609,6 @@
           ],
           "reason": "lifted"
         },
-        "isDue": {
-          "reads": [
-            "_time"
-          ],
-          "reason": "not_due"
-        },
         "connected": {
           "reads": []
         },
@@ -4741,6 +4616,9 @@
           "reads": []
         },
         "settled": {
+          "reads": []
+        },
+        "finishLifted": {
           "reads": []
         }
       },
@@ -4835,28 +4713,28 @@
               }
             }
           }
-        },
-        "timeout": {
-          "tier": "mecha",
-          "payload": {
-            "type": "object",
-            "fields": {}
-          }
         }
       },
       "states": {
         "waiting": {
           "final": false,
+          "after": {
+            "600000": [
+              {
+                "target": "abandoned",
+                "reduce": "timeout"
+              }
+            ]
+          },
           "on": {
             "start": {
               "target": "signalling",
               "guard": [
                 "allSeated"
               ],
-              "reduce": "start",
               "requires": [
                 {
-                  "sql": "NOT EXISTS (SELECT FROM hybrid_apexrun_duel.member m JOIN hybrid_apexrun_duel.member o ON o.actor = m.actor AND o.instance_id <> m.instance_id JOIN hybrid_apexrun_duel.instance d ON d.id = o.instance_id WHERE m.instance_id = game.id AND d.state->>'phase' IN ('waiting', 'signalling', 'racing'))",
+                  "sql": "NOT EXISTS (SELECT FROM hybrid_apexrun_duel.member m JOIN hybrid_apexrun_duel.member o ON o.actor = m.actor AND o.instance_id <> m.instance_id JOIN hybrid_apexrun_duel.instance d ON d.id = o.instance_id WHERE m.instance_id = game.id AND d.state->>'phase' IN ('waiting', 'signalling', 'racing.open', 'racing.closing'))",
                   "reason": "racer_unavailable"
                 }
               ]
@@ -4865,15 +4743,7 @@
               "target": "abandoned",
               "guard": [
                 "mayCancel"
-              ],
-              "reduce": "cancel"
-            },
-            "timeout": {
-              "target": "abandoned",
-              "guard": [
-                "isDue"
-              ],
-              "reduce": "timeout"
+              ]
             }
           }
         },
@@ -4884,17 +4754,23 @@
               "target": "racing",
               "guard": [
                 "connected"
-              ],
-              "reduce": "race"
+              ]
             }
           ],
+          "after": {
+            "30000": [
+              {
+                "target": "abandoned",
+                "reduce": "timeout"
+              }
+            ]
+          },
           "on": {
             "cancel": {
               "target": "abandoned",
               "guard": [
                 "mayCancel"
-              ],
-              "reduce": "cancel"
+              ]
             },
             "describe": {
               "guard": [
@@ -4902,18 +4778,12 @@
                 "offerStands"
               ],
               "reduce": "describe"
-            },
-            "timeout": {
-              "target": "abandoned",
-              "guard": [
-                "isDue"
-              ],
-              "reduce": "timeout"
             }
           }
         },
         "racing": {
           "final": false,
+          "initial": "racing.open",
           "always": [
             {
               "target": "disputed",
@@ -4929,26 +4799,26 @@
               "reduce": "decide"
             }
           ],
+          "after": {
+            "150000": [
+              {
+                "target": "abandoned",
+                "reduce": "timeout"
+              }
+            ]
+          },
           "on": {
             "cancel": {
               "target": "abandoned",
               "guard": [
                 "mayCancel"
-              ],
-              "reduce": "cancel"
+              ]
             },
             "lift": {
               "guard": [
                 "unlifted"
               ],
               "reduce": "lift"
-            },
-            "timeout": {
-              "target": "abandoned",
-              "guard": [
-                "isDue"
-              ],
-              "reduce": "timeout"
             }
           }
         },
@@ -4962,6 +4832,30 @@
         },
         "abandoned": {
           "final": true,
+          "on": {}
+        },
+        "racing.open": {
+          "final": false,
+          "always": [
+            {
+              "target": "racing.closing",
+              "guard": [
+                "finishLifted"
+              ]
+            }
+          ],
+          "on": {}
+        },
+        "racing.closing": {
+          "final": false,
+          "after": {
+            "15000": [
+              {
+                "target": "abandoned",
+                "reduce": "timeout"
+              }
+            ]
+          },
           "on": {}
         }
       },
@@ -4981,7 +4875,7 @@
             "event": "start",
             "requires": [
               {
-                "sql": "NOT EXISTS (SELECT FROM hybrid_apexrun_duel.member m JOIN hybrid_apexrun_duel.member o ON o.actor = m.actor AND o.instance_id <> m.instance_id JOIN hybrid_apexrun_duel.instance d ON d.id = o.instance_id WHERE m.instance_id = game.id AND d.state->>'phase' IN ('waiting', 'signalling', 'racing'))",
+                "sql": "NOT EXISTS (SELECT FROM hybrid_apexrun_duel.member m JOIN hybrid_apexrun_duel.member o ON o.actor = m.actor AND o.instance_id <> m.instance_id JOIN hybrid_apexrun_duel.instance d ON d.id = o.instance_id WHERE m.instance_id = game.id AND d.state->>'phase' IN ('waiting', 'signalling', 'racing.open', 'racing.closing'))",
                 "reason": "racer_unavailable"
               }
             ],

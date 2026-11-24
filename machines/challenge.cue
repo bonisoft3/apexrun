@@ -18,9 +18,8 @@ import pronto "github.com/bonisoft3/pronto"
 	target_name:  {type: "string", maxLength: 16}
 	// The challenger's pick, and their draw the duel is raced from.
 	stage:    #Stage
-	seed:     #Seed
-	deadline: #Number
-	duel:     #Identity
+	seed: #Seed
+	duel: #Identity
 }
 challenge: pronto.#Machine & {
 	config: {
@@ -29,10 +28,11 @@ challenge: pronto.#Machine & {
 		states: {
 			offered: on: {
 				accept:  {guard: "mayAccept", target: "accepted", actions: "openDuel"}
-				decline: {guard: ["isTarget", "inTime"], target: "declined"}
-				cancel:  {guard: ["isInviter", "inTime"], target: "cancelled"}
-				expire:  {guard: "isDue", target: "expired"}
+				decline: {guard: "isTarget", target: "declined"}
+				cancel:  {guard: "isInviter", target: "cancelled"}
 			}
+			// An offer stands thirty seconds from when it was made.
+			offered: after: "30000": "expired"
 			for phase in ["accepted", "declined", "cancelled", "expired"] {
 				(phase): type: "final"
 			}
@@ -50,18 +50,15 @@ challenge: pronto.#Machine & {
 				for event in ["accept", "decline", "cancel"] {
 					(event): {tier: "omnishell", payload: {type: "object", fields: {}}}
 				}
-				expire: {tier: "mecha", payload: {type: "object", fields: {}}}
 			}
 		}
 		guards: {
 			isTarget:  {reads: ["_origin"], reason: "not_target"}
 			isInviter: {reads: ["_origin"], reason: "not_inviter"}
-			inTime:    {reads: ["_time"], reason: "expired"}
-			isDue:     {reads: ["_time"], reason: "not_due"}
 		}
 		// The target's answer, and both racers still free when it is given.
 		guards: mayAccept: {
-			rules:  ["isTarget", "inTime"]
+			rules:  ["isTarget"]
 			sql:    "hybrid_apexrun_presence.available((game.state->>'inviter')::uuid) AND hybrid_apexrun_presence.available((game.state->>'target')::uuid)"
 			reason: "racer_unavailable"
 		}

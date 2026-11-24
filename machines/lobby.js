@@ -11,6 +11,8 @@
 ({ context, event }, { machine, machines }) => {
   const rows = context.rows ?? {};
   const txt = value => String(value);
+  // The state a duel's phase stands in at the top: `racing.closing` races.
+  const top = phase => txt(phase).split(".")[0];
 
   // A uuid from four recorded draws, laid out as the terminal's own keys are,
   // so a replay opens the same one. A draw is 32 bits: the draws an id asks
@@ -137,7 +139,7 @@
     if ((rows.apexrun_duel_seat ?? []).some(d => d.instance_id === joining)) {
       return {updates: [{op: "patch", entity: "lobby_tab", id: "the", row: {join: "", note: "already_in_duel"}}]};
     }
-    if ((rows.apexrun_duel_seat ?? []).some(d => ["waiting", "signalling", "racing"].includes(d.phase))) {
+    if ((rows.apexrun_duel_seat ?? []).some(d => ["waiting", "signalling", "racing"].includes(top(d.phase)))) {
       return {updates: [{op: "patch", entity: "lobby_tab", id: "the", row: {join: "", note: "racer_unavailable"}}]};
     }
     // Admission starts the peer's signalling deadline; cold renderer startup
@@ -176,7 +178,7 @@
   // peer's step that moved it under the command makes it stale, and the next
   // wake sends it again at the new one.
   const run = (rows.run ?? [])[0];
-  const duel = (rows.apexrun_duel_seat ?? []).find(d => d.instance_id === run?.duel && ["signalling", "racing"].includes(d.phase));
+  const duel = (rows.apexrun_duel_seat ?? []).find(d => d.instance_id === run?.duel && ["signalling", "racing"].includes(top(d.phase)));
   const sameRace = duel !== undefined && txt(duel.view.seed) === txt(run.race);
   const abandoned = duel !== undefined && run.mode !== "online";
   const waiting = duel === undefined || (rows.apexrun_duel_command ?? []).some(c => txt(c.id).startsWith(`${duel.instance_id}/${duel.revision}/`));
@@ -188,11 +190,11 @@
     : abandoned ? [command("apexrun_duel", duel.instance_id, duel.revision, duel.seat, "cancel", {})]
     : !sameRace ? []
     : duel.phase === "signalling" && !duel.view.described && signal !== undefined ? [command("apexrun_duel", duel.instance_id, duel.revision, duel.seat, "describe", {description: signal.description})]
-    : duel.phase === "racing" && owed !== undefined ? [command("apexrun_duel", duel.instance_id, duel.revision, duel.seat, "lift", lifted(owed))]
+    : top(duel.phase) === "racing" && owed !== undefined ? [command("apexrun_duel", duel.instance_id, duel.revision, duel.seat, "lift", lifted(owed))]
     : [];
   // The challenge or challenge link you last made or joined, once the cluster
   // answers it: a refusal says why.
-  const inDuel = (rows.apexrun_duel_seat ?? []).some(d => ["signalling", "racing"].includes(d.phase));
+  const inDuel = (rows.apexrun_duel_seat ?? []).some(d => ["signalling", "racing"].includes(top(d.phase)));
   const made = (rows.apexrun_challenge_open ?? []).find(o => o.id === txt(tab.offer ?? "") && o.outcome);
   const linked = (rows.apexrun_duel_open ?? []).find(o => o.id === txt(tab.link ?? "") && o.outcome);
   return {updates: [

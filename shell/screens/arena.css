@@ -1517,10 +1517,6 @@ canvas.stk-layer-over {
 
 .arena-board .empty { color: #9AA6B8; font-size: 13px; }
 
-/* Players are anonymous guests with nothing to sign out of: the strip keeps
-   to the routes, so the guest's session box stays out of it. */
-body > nav .shell-me { display: none; }
-
 /* On a phone only the race's own readouts stay: time, rival, speed. */
 @media (max-width: 720px), (max-height: 480px) {
   .stk-plane2 {

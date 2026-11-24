@@ -11,14 +11,15 @@ const compiled = emitted<Record<string, { source: string; engine: { sha256: stri
 
 export const uuid = (n: number) => `00000000-0000-0000-0000-${String(n).padStart(12, "0")}`;
 
-export type Answer<T> = { kind: string; reason?: string; state: T; views: { viewer: string; value: Record<string, unknown> }[]; public?: unknown };
+export type Answer<T> = { kind: string; reason?: string; state: T; views: { viewer: string; value: Record<string, unknown> }[]; public?: unknown; actions?: { type: string; params: { id?: string; sendId?: string; delay?: number; event?: unknown } }[] };
 
 /** `apexrun_<name>`'s step: `state` taking `kind` from `actor` at `now`, or its first state from `input`. */
 export async function machine<T>(name: string, viewers: string[]) {
   const spec = (await reducers)[`apexrun_${name}`];
   const source = (await compiled)[`apexrun_${name}`]?.source;
   if (!spec || !source) throw new Error(`unknown mecha machine apexrun_${name}`);
-  const tier = (kind: string) => spec.events[kind].tier;
+  // A timer's event, `xstate.after.<delay>.<state>`, is the machine's own.
+  const tier = (kind: string) => spec.events[kind]?.tier ?? "mecha";
   return {
     spec,
     source,

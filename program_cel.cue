@@ -183,7 +183,7 @@ code: state: entities: {
 			id?: strings.MaxRunes(64)
 			seat?: strings.MaxRunes(16)
 			phase?: strings.MaxRunes(16)
-			view?: close({leases: [...close({id: strings.MaxRunes(36), until: int & >=0 & <=9007199254740991})] & list.MaxItems(16), name: strings.MaxRunes(16), phase: ("hidden" | "visible"), until: int & >=0 & <=9007199254740991})
+			view?: close({leases: [...close({id: strings.MaxRunes(36), until: int & >=0 & <=9007199254740991})] & list.MaxItems(16), name: strings.MaxRunes(16), phase: ("hidden" | "visible")})
 			name?: strings.MaxRunes(16)
 		}]
 		cel: {
@@ -191,14 +191,14 @@ code: state: entities: {
 				id: "char_length(id) <= 64"
 				seat: "char_length(seat) <= 16"
 				phase: "char_length(phase) <= 16"
-				view: "public.portable_shape_valid(view, '{\"kind\":\"object\",\"fields\":{\"leases\":{\"kind\":\"array\",\"maxItems\":16,\"items\":{\"kind\":\"object\",\"fields\":{\"id\":{\"kind\":\"string\",\"sizeMax\":36},\"until\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":9007199254740991}}}},\"name\":{\"kind\":\"string\",\"sizeMax\":16},\"phase\":{\"kind\":\"string\",\"enumValues\":[\"hidden\",\"visible\"]},\"until\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":9007199254740991}}}'::jsonb)"
+				view: "public.portable_shape_valid(view, '{\"kind\":\"object\",\"fields\":{\"leases\":{\"kind\":\"array\",\"maxItems\":16,\"items\":{\"kind\":\"object\",\"fields\":{\"id\":{\"kind\":\"string\",\"sizeMax\":36},\"until\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":9007199254740991}}}},\"name\":{\"kind\":\"string\",\"sizeMax\":16},\"phase\":{\"kind\":\"string\",\"enumValues\":[\"hidden\",\"visible\"]}}}'::jsonb)"
 				name: "char_length(name) <= 16"
 			}
 			bounds: {
 				id: {sizeMax: 64}
 				seat: {sizeMax: 16}
 				phase: {sizeMax: 16}
-				view: {kind: "object", fields: {"leases":{"kind":"array","maxItems":16,"items":{"kind":"object","fields":{"id":{"kind":"string","sizeMax":36},"until":{"kind":"integer","intMin":0,"intMax":9007199254740991}}}},"name":{"kind":"string","sizeMax":16},"phase":{"kind":"string","enumValues":["hidden","visible"]},"until":{"kind":"integer","intMin":0,"intMax":9007199254740991}}}
+				view: {kind: "object", fields: {"leases":{"kind":"array","maxItems":16,"items":{"kind":"object","fields":{"id":{"kind":"string","sizeMax":36},"until":{"kind":"integer","intMin":0,"intMax":9007199254740991}}}},"name":{"kind":"string","sizeMax":16},"phase":{"kind":"string","enumValues":["hidden","visible"]}}}
 				name: {sizeMax: 16}
 			}
 		}
@@ -264,7 +264,7 @@ code: state: entities: {
 			id?: strings.MaxRunes(64)
 			seat?: strings.MaxRunes(16)
 			phase?: strings.MaxRunes(16)
-			view?: close({deadline: int & >=0 & <=9007199254740991, duel: strings.MaxRunes(36), inviter: strings.MaxRunes(36), inviter_name: strings.MaxRunes(16), phase: ("offered" | "accepted" | "declined" | "cancelled" | "expired"), seed: int & >=0 & <=2147483647, stage: ("coconut-beach" | "desert-canyons" | "gateway-pass" | "alpine-peaks" | "wilderness-run" | "tulip-gardens" | "sunset-highway" | "ancient-ruins" | "metropolis-night" | "coastal-cliffs"), target: strings.MaxRunes(36), target_name: strings.MaxRunes(16)})
+			view?: close({duel: strings.MaxRunes(36), inviter: strings.MaxRunes(36), inviter_name: strings.MaxRunes(16), phase: ("offered" | "accepted" | "declined" | "cancelled" | "expired"), seed: int & >=0 & <=2147483647, stage: ("coconut-beach" | "desert-canyons" | "gateway-pass" | "alpine-peaks" | "wilderness-run" | "tulip-gardens" | "sunset-highway" | "ancient-ruins" | "metropolis-night" | "coastal-cliffs"), target: strings.MaxRunes(36), target_name: strings.MaxRunes(16)})
 			inviter_name?: strings.MaxRunes(16)
 			target_name?: strings.MaxRunes(16)
 			stage?: strings.MaxRunes(16)
@@ -275,7 +275,7 @@ code: state: entities: {
 				id: "char_length(id) <= 64"
 				seat: "char_length(seat) <= 16"
 				phase: "char_length(phase) <= 16"
-				view: "public.portable_shape_valid(view, '{\"kind\":\"object\",\"fields\":{\"deadline\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":9007199254740991},\"duel\":{\"kind\":\"string\",\"sizeMax\":36},\"inviter\":{\"kind\":\"string\",\"sizeMax\":36},\"inviter_name\":{\"kind\":\"string\",\"sizeMax\":16},\"phase\":{\"kind\":\"string\",\"enumValues\":[\"offered\",\"accepted\",\"declined\",\"cancelled\",\"expired\"]},\"seed\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":2147483647},\"stage\":{\"kind\":\"string\",\"enumValues\":[\"coconut-beach\",\"desert-canyons\",\"gateway-pass\",\"alpine-peaks\",\"wilderness-run\",\"tulip-gardens\",\"sunset-highway\",\"ancient-ruins\",\"metropolis-night\",\"coastal-cliffs\"]},\"target\":{\"kind\":\"string\",\"sizeMax\":36},\"target_name\":{\"kind\":\"string\",\"sizeMax\":16}}}'::jsonb)"
+				view: "public.portable_shape_valid(view, '{\"kind\":\"object\",\"fields\":{\"duel\":{\"kind\":\"string\",\"sizeMax\":36},\"inviter\":{\"kind\":\"string\",\"sizeMax\":36},\"inviter_name\":{\"kind\":\"string\",\"sizeMax\":16},\"phase\":{\"kind\":\"string\",\"enumValues\":[\"offered\",\"accepted\",\"declined\",\"cancelled\",\"expired\"]},\"seed\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":2147483647},\"stage\":{\"kind\":\"string\",\"enumValues\":[\"coconut-beach\",\"desert-canyons\",\"gateway-pass\",\"alpine-peaks\",\"wilderness-run\",\"tulip-gardens\",\"sunset-highway\",\"ancient-ruins\",\"metropolis-night\",\"coastal-cliffs\"]},\"target\":{\"kind\":\"string\",\"sizeMax\":36},\"target_name\":{\"kind\":\"string\",\"sizeMax\":16}}}'::jsonb)"
 				inviter_name: "char_length(inviter_name) <= 16"
 				target_name: "char_length(target_name) <= 16"
 				stage: "char_length(stage) <= 16"
@@ -285,7 +285,7 @@ code: state: entities: {
 				id: {sizeMax: 64}
 				seat: {sizeMax: 16}
 				phase: {sizeMax: 16}
-				view: {kind: "object", fields: {"deadline":{"kind":"integer","intMin":0,"intMax":9007199254740991},"duel":{"kind":"string","sizeMax":36},"inviter":{"kind":"string","sizeMax":36},"inviter_name":{"kind":"string","sizeMax":16},"phase":{"kind":"string","enumValues":["offered","accepted","declined","cancelled","expired"]},"seed":{"kind":"integer","intMin":0,"intMax":2147483647},"stage":{"kind":"string","enumValues":["coconut-beach","desert-canyons","gateway-pass","alpine-peaks","wilderness-run","tulip-gardens","sunset-highway","ancient-ruins","metropolis-night","coastal-cliffs"]},"target":{"kind":"string","sizeMax":36},"target_name":{"kind":"string","sizeMax":16}}}
+				view: {kind: "object", fields: {"duel":{"kind":"string","sizeMax":36},"inviter":{"kind":"string","sizeMax":36},"inviter_name":{"kind":"string","sizeMax":16},"phase":{"kind":"string","enumValues":["offered","accepted","declined","cancelled","expired"]},"seed":{"kind":"integer","intMin":0,"intMax":2147483647},"stage":{"kind":"string","enumValues":["coconut-beach","desert-canyons","gateway-pass","alpine-peaks","wilderness-run","tulip-gardens","sunset-highway","ancient-ruins","metropolis-night","coastal-cliffs"]},"target":{"kind":"string","sizeMax":36},"target_name":{"kind":"string","sizeMax":16}}}
 				inviter_name: {sizeMax: 16}
 				target_name: {sizeMax: 16}
 				stage: {sizeMax: 16}
@@ -346,7 +346,7 @@ code: state: entities: {
 			id?: strings.MaxRunes(64)
 			seat?: strings.MaxRunes(16)
 			phase?: strings.MaxRunes(16)
-			view?: close({deadline: int & >=0 & <=9007199254740991, described: bool, dispute: strings.MaxRunes(24), goal_a: int & >=-1 & <=1000000, goal_b: int & >=-1 & <=1000000, lifted: [...close({by: [...("a" | "b")] & list.MaxItems(2), frame: int & >=0 & <=1000000, kind: ("grid" | "start" | "checkpoint" | "time-over" | "duel-finish")})] & list.MaxItems(8), peer: strings.MaxRunes(8192), phase: ("waiting" | "signalling" | "racing" | "finished" | "disputed" | "abandoned"), seed: int & >=0 & <=2147483647, silent: [...("a" | "b")] & list.MaxItems(2), stage: ("coconut-beach" | "desert-canyons" | "gateway-pass" | "alpine-peaks" | "wilderness-run" | "tulip-gardens" | "sunset-highway" | "ancient-ruins" | "metropolis-night" | "coastal-cliffs"), winner: ("" | "a" | "b" | "draw")})
+			view?: close({described: bool, dispute: strings.MaxRunes(24), goal_a: int & >=-1 & <=1000000, goal_b: int & >=-1 & <=1000000, lifted: [...close({by: [...("a" | "b")] & list.MaxItems(2), frame: int & >=0 & <=1000000, kind: ("grid" | "start" | "checkpoint" | "time-over" | "duel-finish")})] & list.MaxItems(8), peer: strings.MaxRunes(8192), phase: ("waiting" | "signalling" | "racing.open" | "racing.closing" | "finished" | "disputed" | "abandoned"), seed: int & >=0 & <=2147483647, silent: [...("a" | "b")] & list.MaxItems(2), stage: ("coconut-beach" | "desert-canyons" | "gateway-pass" | "alpine-peaks" | "wilderness-run" | "tulip-gardens" | "sunset-highway" | "ancient-ruins" | "metropolis-night" | "coastal-cliffs"), winner: ("" | "a" | "b" | "draw")})
 			stage?: strings.MaxRunes(16)
 			winner?: strings.MaxRunes(4)
 		}]
@@ -355,7 +355,7 @@ code: state: entities: {
 				id: "char_length(id) <= 64"
 				seat: "char_length(seat) <= 16"
 				phase: "char_length(phase) <= 16"
-				view: "public.portable_shape_valid(view, '{\"kind\":\"object\",\"fields\":{\"deadline\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":9007199254740991},\"described\":{\"kind\":\"boolean\"},\"dispute\":{\"kind\":\"string\",\"sizeMax\":24},\"goal_a\":{\"kind\":\"integer\",\"intMin\":-1,\"intMax\":1000000},\"goal_b\":{\"kind\":\"integer\",\"intMin\":-1,\"intMax\":1000000},\"lifted\":{\"kind\":\"array\",\"maxItems\":8,\"items\":{\"kind\":\"object\",\"fields\":{\"by\":{\"kind\":\"array\",\"maxItems\":2,\"items\":{\"kind\":\"string\",\"enumValues\":[\"a\",\"b\"]}},\"frame\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":1000000},\"kind\":{\"kind\":\"string\",\"enumValues\":[\"grid\",\"start\",\"checkpoint\",\"time-over\",\"duel-finish\"]}}}},\"peer\":{\"kind\":\"string\",\"sizeMax\":8192},\"phase\":{\"kind\":\"string\",\"enumValues\":[\"waiting\",\"signalling\",\"racing\",\"finished\",\"disputed\",\"abandoned\"]},\"seed\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":2147483647},\"silent\":{\"kind\":\"array\",\"maxItems\":2,\"items\":{\"kind\":\"string\",\"enumValues\":[\"a\",\"b\"]}},\"stage\":{\"kind\":\"string\",\"enumValues\":[\"coconut-beach\",\"desert-canyons\",\"gateway-pass\",\"alpine-peaks\",\"wilderness-run\",\"tulip-gardens\",\"sunset-highway\",\"ancient-ruins\",\"metropolis-night\",\"coastal-cliffs\"]},\"winner\":{\"kind\":\"string\",\"enumValues\":[\"\",\"a\",\"b\",\"draw\"]}}}'::jsonb)"
+				view: "public.portable_shape_valid(view, '{\"kind\":\"object\",\"fields\":{\"described\":{\"kind\":\"boolean\"},\"dispute\":{\"kind\":\"string\",\"sizeMax\":24},\"goal_a\":{\"kind\":\"integer\",\"intMin\":-1,\"intMax\":1000000},\"goal_b\":{\"kind\":\"integer\",\"intMin\":-1,\"intMax\":1000000},\"lifted\":{\"kind\":\"array\",\"maxItems\":8,\"items\":{\"kind\":\"object\",\"fields\":{\"by\":{\"kind\":\"array\",\"maxItems\":2,\"items\":{\"kind\":\"string\",\"enumValues\":[\"a\",\"b\"]}},\"frame\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":1000000},\"kind\":{\"kind\":\"string\",\"enumValues\":[\"grid\",\"start\",\"checkpoint\",\"time-over\",\"duel-finish\"]}}}},\"peer\":{\"kind\":\"string\",\"sizeMax\":8192},\"phase\":{\"kind\":\"string\",\"enumValues\":[\"waiting\",\"signalling\",\"racing.open\",\"racing.closing\",\"finished\",\"disputed\",\"abandoned\"]},\"seed\":{\"kind\":\"integer\",\"intMin\":0,\"intMax\":2147483647},\"silent\":{\"kind\":\"array\",\"maxItems\":2,\"items\":{\"kind\":\"string\",\"enumValues\":[\"a\",\"b\"]}},\"stage\":{\"kind\":\"string\",\"enumValues\":[\"coconut-beach\",\"desert-canyons\",\"gateway-pass\",\"alpine-peaks\",\"wilderness-run\",\"tulip-gardens\",\"sunset-highway\",\"ancient-ruins\",\"metropolis-night\",\"coastal-cliffs\"]},\"winner\":{\"kind\":\"string\",\"enumValues\":[\"\",\"a\",\"b\",\"draw\"]}}}'::jsonb)"
 				stage: "char_length(stage) <= 16"
 				winner: "char_length(winner) <= 4"
 			}
@@ -363,7 +363,7 @@ code: state: entities: {
 				id: {sizeMax: 64}
 				seat: {sizeMax: 16}
 				phase: {sizeMax: 16}
-				view: {kind: "object", fields: {"deadline":{"kind":"integer","intMin":0,"intMax":9007199254740991},"described":{"kind":"boolean"},"dispute":{"kind":"string","sizeMax":24},"goal_a":{"kind":"integer","intMin":-1,"intMax":1000000},"goal_b":{"kind":"integer","intMin":-1,"intMax":1000000},"lifted":{"kind":"array","maxItems":8,"items":{"kind":"object","fields":{"by":{"kind":"array","maxItems":2,"items":{"kind":"string","enumValues":["a","b"]}},"frame":{"kind":"integer","intMin":0,"intMax":1000000},"kind":{"kind":"string","enumValues":["grid","start","checkpoint","time-over","duel-finish"]}}}},"peer":{"kind":"string","sizeMax":8192},"phase":{"kind":"string","enumValues":["waiting","signalling","racing","finished","disputed","abandoned"]},"seed":{"kind":"integer","intMin":0,"intMax":2147483647},"silent":{"kind":"array","maxItems":2,"items":{"kind":"string","enumValues":["a","b"]}},"stage":{"kind":"string","enumValues":["coconut-beach","desert-canyons","gateway-pass","alpine-peaks","wilderness-run","tulip-gardens","sunset-highway","ancient-ruins","metropolis-night","coastal-cliffs"]},"winner":{"kind":"string","enumValues":["","a","b","draw"]}}}
+				view: {kind: "object", fields: {"described":{"kind":"boolean"},"dispute":{"kind":"string","sizeMax":24},"goal_a":{"kind":"integer","intMin":-1,"intMax":1000000},"goal_b":{"kind":"integer","intMin":-1,"intMax":1000000},"lifted":{"kind":"array","maxItems":8,"items":{"kind":"object","fields":{"by":{"kind":"array","maxItems":2,"items":{"kind":"string","enumValues":["a","b"]}},"frame":{"kind":"integer","intMin":0,"intMax":1000000},"kind":{"kind":"string","enumValues":["grid","start","checkpoint","time-over","duel-finish"]}}}},"peer":{"kind":"string","sizeMax":8192},"phase":{"kind":"string","enumValues":["waiting","signalling","racing.open","racing.closing","finished","disputed","abandoned"]},"seed":{"kind":"integer","intMin":0,"intMax":2147483647},"silent":{"kind":"array","maxItems":2,"items":{"kind":"string","enumValues":["a","b"]}},"stage":{"kind":"string","enumValues":["coconut-beach","desert-canyons","gateway-pass","alpine-peaks","wilderness-run","tulip-gardens","sunset-highway","ancient-ruins","metropolis-night","coastal-cliffs"]},"winner":{"kind":"string","enumValues":["","a","b","draw"]}}}
 				stage: {sizeMax: 16}
 				winner: {sizeMax: 4}
 			}

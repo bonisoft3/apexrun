@@ -48,8 +48,7 @@
   "auth": {
     "required": false,
     "service": "/auth",
-    "mode": "passkey",
-    "promote": false
+    "mode": "passkey"
   },
   "floors": {
     "touch": 24
@@ -294,6 +293,7 @@
     "lobby_tab": "tab",
     "run_signal": "tab"
   },
+  "nav": "none",
   "optional": {
     "lobby_tab": [
       {
@@ -1219,11 +1219,6 @@
                   "hidden",
                   "visible"
                 ]
-              },
-              "until": {
-                "kind": "integer",
-                "intMin": 0,
-                "intMax": 9007199254740991
               }
             }
           },
@@ -1421,11 +1416,6 @@
           "bounds": {
             "kind": "object",
             "fields": {
-              "deadline": {
-                "kind": "integer",
-                "intMin": 0,
-                "intMax": 9007199254740991
-              },
               "duel": {
                 "kind": "string",
                 "sizeMax": 36
@@ -1703,11 +1693,6 @@
           "bounds": {
             "kind": "object",
             "fields": {
-              "deadline": {
-                "kind": "integer",
-                "intMin": 0,
-                "intMax": 9007199254740991
-              },
               "described": {
                 "kind": "boolean"
               },
@@ -1769,7 +1754,8 @@
                 "enumValues": [
                   "waiting",
                   "signalling",
-                  "racing",
+                  "racing.open",
+                  "racing.closing",
                   "finished",
                   "disputed",
                   "abandoned"

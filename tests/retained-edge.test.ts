@@ -9,7 +9,9 @@ Deno.test("a retained edge directory carries its baseline and actors through the
   assert.equal(await digest(baseline[1].sql), "264ee1fabf9b00574b7ed8b475b2d6cf86e184a38de62ae110663f02e16f9697", "even a comment rename in 004_types.sql invalidates retained directories before forward migrations run");
   const upgrade = { name: "017_xstate_engines", sql: await Deno.readTextFile(new URL("../services/database/sql/017_xstate_engines.sql", import.meta.url)) };
   const mecha = { name: "018_mecha_engines", sql: await Deno.readTextFile(new URL("../services/database/sql/018_mecha_engines.sql", import.meta.url)) };
-  const current = { name: "019_rule_argument_engines", sql: await Deno.readTextFile(new URL("../services/database/sql/019_rule_argument_engines.sql", import.meta.url)) };
+  const rule = { name: "019_rule_argument_engines", sql: await Deno.readTextFile(new URL("../services/database/sql/019_rule_argument_engines.sql", import.meta.url)) };
+  const transition = { name: "020_transition_engines", sql: await Deno.readTextFile(new URL("../services/database/sql/020_transition_engines.sql", import.meta.url)) };
+  const current = { name: "021_after_timers", sql: await Deno.readTextFile(new URL("../services/database/sql/021_after_timers.sql", import.meta.url)) };
   const db = await PGlite.create();
   try {
     const names: string[] = [];
@@ -19,7 +21,9 @@ Deno.test("a retained edge directory carries its baseline and actors through the
     await db.query("INSERT INTO hybrid_apexrun_presence.instance (id, version, revision, state) VALUES ($1, 1, 4, $2::jsonb)", [id, JSON.stringify({phase: "visible", name: "RACER", leases: [], until: 0})]);
     await db.query("INSERT INTO hybrid_apexrun_presence.member (instance_id, actor, seat) VALUES ($1, $1, 'owner')", [id]);
     await db.query("INSERT INTO hybrid_apexrun_presence.receipt (instance_id, actor, command_id, request, result, now) VALUES ($1, $1, 'kept', '{}'::jsonb, '{}'::jsonb, 12)", [id]);
-    const snapshot = () => db.query("SELECT (SELECT jsonb_agg(to_jsonb(i)) FROM hybrid_apexrun_presence.instance i) AS instances, (SELECT jsonb_agg(to_jsonb(m)) FROM hybrid_apexrun_presence.member m) AS members, (SELECT jsonb_agg(to_jsonb(r)) FROM hybrid_apexrun_presence.receipt r) AS receipts");
+    // The upgrades keep the retained instance as it was, but for the deadline
+    // field the visible state's timer replaced.
+    const snapshot = () => db.query("SELECT (SELECT jsonb_agg(to_jsonb(i) #- '{state,until}') FROM hybrid_apexrun_presence.instance i) AS instances, (SELECT jsonb_agg(to_jsonb(m)) FROM hybrid_apexrun_presence.member m) AS members, (SELECT jsonb_agg(to_jsonb(r)) FROM hybrid_apexrun_presence.receipt r) AS receipts");
     const before = (await snapshot()).rows;
     await recordScripts(db, baseline);
     await assert.rejects(() => applyScripts(db, [baseline[0], { ...baseline[1], sql: baseline[1].sql + "\n" }, baseline[2], upgrade], () => {}), ChangedScript);
@@ -27,9 +31,13 @@ Deno.test("a retained edge directory carries its baseline and actors through the
     assert.deepEqual((await snapshot()).rows, before);
     assert.deepEqual(await applyScripts(db, [...baseline, upgrade, mecha], () => {}), [mecha.name]);
     assert.deepEqual((await snapshot()).rows, before);
-    assert.deepEqual(await applyScripts(db, [...baseline, upgrade, mecha, current], () => {}), [current.name]);
+    assert.deepEqual(await applyScripts(db, [...baseline, upgrade, mecha, rule], () => {}), [rule.name]);
     assert.deepEqual((await snapshot()).rows, before);
-    assert.deepEqual(await applyScripts(db, [...baseline, upgrade, mecha, current], () => {}), []);
+    assert.deepEqual(await applyScripts(db, [...baseline, upgrade, mecha, rule, transition], () => {}), [transition.name]);
+    assert.deepEqual((await snapshot()).rows, before);
+    assert.deepEqual(await applyScripts(db, [...baseline, upgrade, mecha, rule, transition, current], () => {}), [current.name]);
+    assert.deepEqual((await snapshot()).rows, before);
+    assert.deepEqual(await applyScripts(db, [...baseline, upgrade, mecha, rule, transition, current], () => {}), []);
     assert.deepEqual((await db.query("SELECT to_regprocedure('hybrid_apexrun_presence.engine(jsonb)') AS engine")).rows, [{ engine: null }]);
   } finally { await db.close(); }
 });

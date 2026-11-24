@@ -20,7 +20,7 @@ async function guest(): Promise<string> {
 
 /** The session PostgREST builds from a guest's token, inside the current transaction. */
 const as = (id: string) =>
-  `RESET ROLE; SET LOCAL app.scopes='public:,user:${id}'; SET LOCAL request.jwt.claims='{"sub":"${id}","role":"app_user","guest":true}'; SET LOCAL ROLE app_user;`;
+  `RESET ROLE; SET LOCAL app.scopes='public:,user:${id}'; SET LOCAL request.jwt.claims='{"sub":"${id}","role":"app_user","acr":"0","auth_time":1}'; SET LOCAL ROLE app_user;`;
 
 const row = (fields: Record<string, string | number> = {}) => {
   const r = { initials: "ACE", score: 1000, outcome: "A", stage: 5, run_ms: 200000, ...fields };
@@ -32,7 +32,7 @@ const row = (fields: Record<string, string | number> = {}) => {
 async function token(sub: string): Promise<string> {
   const secret = Deno.env.get("PGRST_JWT_SECRET");
   if (secret === undefined) throw new Error("PGRST_JWT_SECRET is unset");
-  return await new SignJWT({ role: "app_user", handle: `guest-${sub}`, guest: true })
+  return await new SignJWT({ role: "app_user", handle: `guest-${sub}`, acr: "0", auth_time: Math.floor(Date.now() / 1000) })
     .setProtectedHeader({ alg: "HS256" }).setSubject(sub).setExpirationTime("1h")
     .sign(new TextEncoder().encode(secret));
 }

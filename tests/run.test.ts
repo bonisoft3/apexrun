@@ -163,7 +163,7 @@ Deno.test("run: a run the board does not rank gets the board alone, and a duel i
 /** A racer's seat in an online duel, as apexrun_duel writes it. */
 const duelSeat = (seat: string, phase: string, view: Row = {}) => ({
   id: `d1/${seat}`, instance_id: "d1", seat, phase, revision: 2,
-  view: { stage: "alpine-peaks", seed: 4242, peer: "", described: false, lifted: [], winner: "", goal_a: -1, goal_b: -1, dispute: "", silent: [], deadline: 0, phase, ...view },
+  view: { stage: "alpine-peaks", seed: 4242, peer: "", described: false, lifted: [], winner: "", goal_a: -1, goal_b: -1, dispute: "", silent: [], phase, ...view },
 });
 
 Deno.test("run: a duel the lobby opened is the race, from its seed on its stage, seen from this racer's seat", () => {
@@ -175,7 +175,7 @@ Deno.test("run: a duel the lobby opened is the race, from its seed on its stage,
   // The race describes its side; the description waits as a row for the lobby to send.
   a.raise({ type: "describe", detail: { race: "4242", description: '{"type":"answer"}' } });
   assertEquals(a.tables.run_signal, [{ id: "4242", description: '{"type":"answer"}' }]);
-  a.tables.apexrun_duel_seat[0] = duelSeat("b", "racing", { peer: '{"type":"offer"}' });
+  a.tables.apexrun_duel_seat[0] = duelSeat("b", "racing.open", { peer: '{"type":"offer"}' });
   a.raise({ type: "mutation" });
   assertEquals([a.row.peer, a.row.verdict], ['{"type":"offer"}', "pending"], "the peer's description reaches the race");
   a.press("pause");
