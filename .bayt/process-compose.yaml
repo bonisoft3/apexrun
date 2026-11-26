@@ -74,6 +74,8 @@ processes:
       period_seconds: 1
       timeout_seconds: 5
       failure_threshold: 10
+    shutdown:
+      timeout_seconds: 10
   visual:
     depends_on:
       launch:
@@ -465,6 +467,8 @@ processes:
       period_seconds: 5
       timeout_seconds: 5
       failure_threshold: 32
+    shutdown:
+      timeout_seconds: 10
   render:
     depends_on:
       caddy:
@@ -502,6 +506,8 @@ processes:
       period_seconds: 1
       timeout_seconds: 5
       failure_threshold: 150
+    shutdown:
+      timeout_seconds: 10
   assets:
     depends_on:
       "bayt:httpcheck":
@@ -524,6 +530,8 @@ processes:
       period_seconds: 2
       timeout_seconds: 5
       failure_threshold: 150
+    shutdown:
+      timeout_seconds: 10
   crud:
     depends_on:
       database:
@@ -560,6 +568,8 @@ processes:
       period_seconds: 5
       timeout_seconds: 5
       failure_threshold: 36
+    shutdown:
+      timeout_seconds: 10
   electric:
     depends_on:
       database:
@@ -606,3 +616,5 @@ processes:
       period_seconds: 1
       timeout_seconds: 5
       failure_threshold: 60
+    shutdown:
+      timeout_seconds: 10
