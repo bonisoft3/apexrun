@@ -3986,7 +3986,7 @@ export class ApexrunRenderer {
       meshObj.chassis.rotation.z = body.roll;
       const across = 1 / Math.sqrt(1 + body.stretch);
       meshObj.chassis.scaling.set(across, across, 1 + body.stretch);
-      // Scarf, long hair and the waving arm swing on the wind time, faster
+      // Long hair, ribbon and the waving arm swing on the wind time, faster
       // and wider with speed.
       const gust = 0.4 + 0.6 * Math.min(1, Math.abs(kart.speed || 0) / 200);
       meshObj.flutter.forEach(({ node, axis, amp, twins }, n) => {

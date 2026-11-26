@@ -116,28 +116,6 @@ async function main(): Promise<number> {
     if (!(draws > 0)) throw new Error("the presenter drew nothing after a seek backwards");
     if (errors.length) throw new Error(`page errors across a seek backwards: ${errors.join(" | ")}`);
     console.log(`PASS  boot: the presenter keeps drawing across a seek backwards (${draws} draws)`);
-
-    // A hot-seat duel (pronto's kinetic-machine record), chosen on the title
-    // card: the first seat's car is the player's, and the card at its end
-    // says who won.
-    const duel = await context.newPage();
-    duel.on("pageerror", (err: Error) => errors.push(err.message));
-    await openArena(duel, base);
-    await start(duel, "Digit2");
-    const winner = await duel.evaluate(() => {
-      // deno-lint-ignore no-explicit-any
-      const host = (document.querySelector("[data-kinetic]") as any)._prontoKinetic.host;
-      let state = host.getState();
-      while (state.stageState !== "finished") state = host.stepTick([{ up: true }, { up: true, nitro: state.tick % 240 === 0 }]);
-      return state.duel.winner;
-    });
-    await duel.locator(".stk-results-card").waitFor({ state: "visible", timeout: 15_000 });
-    const title = await duel.locator(".stk-res-title").innerText();
-    const expected = winner === null ? "DRAW" : winner === 0 ? "YOU WIN!" : "YOU LOSE";
-    if (title !== expected) throw new Error(`the duel's card reads ${title}, not ${expected}`);
-    await duel.close();
-    if (errors.length) throw new Error(`page errors in a duel: ${errors.join(" | ")}`);
-    console.log("PASS  boot: a hot-seat duel runs to its end and its card names the winner");
     return 0;
   } catch (err) {
     console.log(`FAIL  boot\n      ${err instanceof Error ? err.message : err}`);

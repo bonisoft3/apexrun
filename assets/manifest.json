@@ -9401,18 +9401,18 @@
   "model/riders/lod0": {
     "bounds_m": [
       [
-        -0.8644402033695628,
-        0.47011027180942894,
-        -1.2711708507278776
+        -0.8644941703042442,
+        0.4700350871591585,
+        -1.2700422283596366
       ],
       [
-        0.5908657563594423,
-        1.4236339266510396,
-        0.00033802527804782656
+        0.590971101972099,
+        1.4235620350519005,
+        0.001207428375707087
       ]
     ],
-    "bytes": 862940,
-    "file": "6fbfad59a2ee803994e86ba3edaa071c5be8e9dcd6bc47fb60aa65b925823abb.glb",
+    "bytes": 844796,
+    "file": "99095ccf4c6cae5e595cbb9991080b3040d3abb9700b0c093b5fe484dd8531d6.glb",
     "kind": "model",
     "license": "CC0",
     "lods": [
@@ -9439,7 +9439,6 @@
       "girl_hair",
       "girl_ribbon",
       "boy",
-      "boy_scarf",
       "boy_wave",
       "boy_rest",
       "boy_head"
@@ -9478,16 +9477,6 @@
             -0.525,
             0.89,
             -0.75
-          ]
-        },
-        "boy_scarf": {
-          "figure": "boy",
-          "flutter_axis": "x",
-          "flutter_rad": 0.35,
-          "pivot_m": [
-            -0.33999999999999997,
-            0.9299999999999999,
-            -0.69
           ]
         },
         "boy_wave": {
@@ -9544,39 +9533,39 @@
         ]
       }
     },
-    "sha256": "6fbfad59a2ee803994e86ba3edaa071c5be8e9dcd6bc47fb60aa65b925823abb",
+    "sha256": "99095ccf4c6cae5e595cbb9991080b3040d3abb9700b0c093b5fe484dd8531d6",
     "source": {
       "procedural": {
         "script": "cartoon/riders/build.py",
         "scripts_sha256": {
-          "cartoon/flagman/figure.py": "dab8812c4638a0668dbe249afcb8598723ea78b09cf29d85c29d299847b7eb36",
+          "cartoon/flagman/figure.py": "c14e03719a1d684a47b136603a14a75332a40e4916960fc6716f03b15e97583a",
           "cartoon/flagman/gltf_io.py": "1d92366fb7fff282c3515533bc22cff4fdf8b872f14b01fff026abd8ad9812a6",
           "cartoon/flagman/mats.py": "17091392852cb4cde7a1ff7a14c4b93925d37886ce97bf3c14dc527d9ebce700",
           "cartoon/flagman/toon.py": "10f99f7d02e8134995a8f80e74d253308df3a57e268a97c50d89fd01a61e77c9",
-          "cartoon/riders/build.py": "aedcac2e72422d69e6bb43cfb31e9424319dac721dcec6ec7f9976a4aac2deb0",
-          "cartoon/riders/figures.py": "8844017d41abd3d3dde68de5100246c830bce8ab120776ceed0bd5ee27794c07",
+          "cartoon/riders/build.py": "7a5b767fe9f6b6d39d4c27c645e087f11dcdfb00d720e724a12cb18afbe67542",
+          "cartoon/riders/figures.py": "e7dc0f212153a984162eb2a240366f65833d7e51216dfd1925d9a4d6df99f6af",
           "cartoon/riders/pack.py": "decb5b5406126f883023c4129523ac553019c05e6156da87cc56f0f6196dc24c"
         }
       }
     },
-    "tris": 33620,
+    "tris": 32904,
     "vertex_colors": "COLOR_0 (VEC3 float): baked ambient occlusion, a multiplier of baseColor"
   },
   "model/riders/lod1": {
     "bounds_m": [
       [
-        -0.8644733236660411,
-        0.4700698071632461,
-        -1.2718843818053696
+        -0.8644638364045742,
+        0.4700814060340785,
+        -1.2706232139762563
       ],
       [
-        0.5906356746176286,
-        1.4206126104619377,
-        0.001095736545517978
+        0.5903657388560908,
+        1.4235620350519005,
+        0.001990214657113132
       ]
     ],
-    "bytes": 270812,
-    "file": "28a76145c918d64791b8a9807c5a4b88386e34bcc1944593c5c2159c03badaff.glb",
+    "bytes": 265052,
+    "file": "c58b27b97453b287000efd97849f88970c26ecc0e7dd110bce7a89d9a0997379.glb",
     "kind": "model",
     "license": "CC0",
     "lods": [
@@ -9603,7 +9592,6 @@
       "girl_hair",
       "girl_ribbon",
       "boy",
-      "boy_scarf",
       "boy_wave",
       "boy_rest",
       "boy_head"
@@ -9642,16 +9630,6 @@
             -0.525,
             0.89,
             -0.75
-          ]
-        },
-        "boy_scarf": {
-          "figure": "boy",
-          "flutter_axis": "x",
-          "flutter_rad": 0.35,
-          "pivot_m": [
-            -0.33999999999999997,
-            0.9299999999999999,
-            -0.69
           ]
         },
         "boy_wave": {
@@ -9708,22 +9686,22 @@
         ]
       }
     },
-    "sha256": "28a76145c918d64791b8a9807c5a4b88386e34bcc1944593c5c2159c03badaff",
+    "sha256": "c58b27b97453b287000efd97849f88970c26ecc0e7dd110bce7a89d9a0997379",
     "source": {
       "procedural": {
         "script": "cartoon/riders/build.py",
         "scripts_sha256": {
-          "cartoon/flagman/figure.py": "dab8812c4638a0668dbe249afcb8598723ea78b09cf29d85c29d299847b7eb36",
+          "cartoon/flagman/figure.py": "c14e03719a1d684a47b136603a14a75332a40e4916960fc6716f03b15e97583a",
           "cartoon/flagman/gltf_io.py": "1d92366fb7fff282c3515533bc22cff4fdf8b872f14b01fff026abd8ad9812a6",
           "cartoon/flagman/mats.py": "17091392852cb4cde7a1ff7a14c4b93925d37886ce97bf3c14dc527d9ebce700",
           "cartoon/flagman/toon.py": "10f99f7d02e8134995a8f80e74d253308df3a57e268a97c50d89fd01a61e77c9",
-          "cartoon/riders/build.py": "aedcac2e72422d69e6bb43cfb31e9424319dac721dcec6ec7f9976a4aac2deb0",
-          "cartoon/riders/figures.py": "8844017d41abd3d3dde68de5100246c830bce8ab120776ceed0bd5ee27794c07",
+          "cartoon/riders/build.py": "7a5b767fe9f6b6d39d4c27c645e087f11dcdfb00d720e724a12cb18afbe67542",
+          "cartoon/riders/figures.py": "e7dc0f212153a984162eb2a240366f65833d7e51216dfd1925d9a4d6df99f6af",
           "cartoon/riders/pack.py": "decb5b5406126f883023c4129523ac553019c05e6156da87cc56f0f6196dc24c"
         }
       }
     },
-    "tris": 9474,
+    "tris": 9274,
     "vertex_colors": "COLOR_0 (VEC3 float): baked ambient occlusion, a multiplier of baseColor"
   },
   "model/rock-a/lod0": {

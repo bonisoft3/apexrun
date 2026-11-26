@@ -142,9 +142,6 @@
           "gamepad:button:9",
           "touch:skip"
         ],
-        "duel": [
-          "Digit2"
-        ],
         "letter_a": [
           "KeyA"
         ],
@@ -229,58 +226,6 @@
         "KeyP",
         "gamepad:button:8",
         "touch:pause"
-      ],
-      "seats": [
-        {
-          "up": [
-            "KeyW",
-            "touch:drive"
-          ],
-          "down": [
-            "KeyS",
-            "touch:brake"
-          ],
-          "left": [
-            "KeyA",
-            "touch:left"
-          ],
-          "right": [
-            "KeyD",
-            "touch:right"
-          ],
-          "drift": [
-            "KeyE"
-          ],
-          "nitro": [
-            "KeyQ",
-            "touch:nitro"
-          ]
-        },
-        {
-          "up": [
-            "ArrowUp",
-            "touch:drive-2"
-          ],
-          "down": [
-            "ArrowDown",
-            "touch:brake-2"
-          ],
-          "left": [
-            "ArrowLeft",
-            "touch:left-2"
-          ],
-          "right": [
-            "ArrowRight",
-            "touch:right-2"
-          ],
-          "drift": [
-            "Slash"
-          ],
-          "nitro": [
-            "ShiftRight",
-            "touch:nitro-2"
-          ]
-        }
       ],
       "sound": "shell/engines/sound.json"
     }
@@ -427,7 +372,6 @@
         {
           "enum": [
             "",
-            "hotseat",
             "online"
           ],
           "name": "mode",

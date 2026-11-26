@@ -2,9 +2,7 @@
 // "Touch"): a phone held flat, the same phone upright and a tablet, each an
 // emulated touch device, start a run from the title, drive it on the pad and
 // pedals, pause and resume it, and end it; the initials are edited on the
-// keypad and saved, and the board shows them. A duel on one screen, each seat
-// on its own cluster, is raced on a tablet and a phone either way up. A
-// desktop shows none of it.
+// keypad and saved, and the board shows them. A desktop shows none of it.
 //
 // The fingers are Chromium's own touch points (CDP Input.dispatchTouchEvent),
 // so the race reads them through the pointer events a phone raises. SHOTS
@@ -75,19 +73,16 @@ async function fingers(page: Page) {
   };
 }
 
-/** The commands the race took over the last `frames` frames, a seat's. */
-const commands = (page: Page, frames: number, seat?: number): Promise<Cmd[]> =>
-  page.evaluate(({ frames, seat }: { frames: number; seat?: number }) => {
+/** The commands the race took over the last `frames` frames. */
+const commands = (page: Page, frames: number): Promise<Cmd[]> =>
+  page.evaluate((frames: number) => {
     // deno-lint-ignore no-explicit-any
     const host = (document.querySelector("[data-kinetic]") as any)._prontoKinetic.host;
     const now = host.getCurrentTick();
     const out = [];
-    for (let t = Math.max(1, now - frames + 1); t <= now; t++) {
-      const cmd = host.getInputLog(t);
-      out.push(seat === undefined ? cmd : cmd[seat]);
-    }
+    for (let t = Math.max(1, now - frames + 1); t <= now; t++) out.push(host.getInputLog(t));
     return out;
-  }, { frames, seat });
+  }, frames);
 
 /** Waits for the race to step `n` frames: an emulated phone may draw slower
  * than the race's clock, so wall time is no measure of frames taken. */
@@ -265,52 +260,6 @@ async function main(): Promise<number> {
       await replay(page, "right-fork-time-over");
       await initials(page, "tablet", g);
     }));
-
-    // Regression: the duel's clusters were laid out for a landscape tablet;
-    // on an upright tablet the two NITROs overlapped, and on an upright phone
-    // the seats' pedals sat on each other, so the first seat could never
-    // brake or fire nitro.
-    for (const [name, device] of [["tablet", "iPad Pro 11 landscape"], ["tablet-upright", "iPad Pro 11"], ["phone-flat", "iPhone 15 Pro landscape"], ["phone-upright", "iPhone 15 Pro"]]) {
-      await check(`a duel on one ${name.replace("-", " ")} screen: each seat's cluster stands clear of the other's, and each seat drives on its own`, on(devices[device], async (page) => {
-        const f = await fingers(page);
-        await f.tap("#stk-btn-duel");
-        await until(page, ["race"]);
-        await page.waitForFunction(() => document.querySelector(".arena-run")?.getAttribute("data-racing") === "yes", null, { timeout: 20_000 });
-        const clear = await page.evaluate(() => {
-          const view = { w: innerWidth, h: innerHeight };
-          const seats = [1, 2].map((n) =>
-            [...document.querySelectorAll(`.touch-seat[data-seat="${n}"] [data-touch-zone]`), document.querySelector(`.touch-seat[data-seat="${n}"] .touch-pad`)!]
-              .map((el) => ({ el, r: el.getBoundingClientRect(), zone: el.getAttribute("data-touch-zone") }))
-          );
-          const meet = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-          const faults: string[] = [];
-          for (const a of seats[0]) for (const b of seats[1]) if (meet(a.r, b.r)) faults.push(`${a.zone ?? "pad"} meets ${b.zone ?? "pad"}`);
-          for (const seat of seats) {
-            const [nitro, brake, pad] = [seat.find((c) => c.zone?.startsWith("nitro"))!, seat.find((c) => c.zone?.startsWith("brake"))!, seat.at(-1)!];
-            if (meet(nitro.r, brake.r) || meet(nitro.r, pad.r) || meet(brake.r, pad.r)) faults.push(`${pad.el.parentElement!.getAttribute("data-seat")}'s own controls meet`);
-            for (const c of seat) {
-              if (c.r.left < 0 || c.r.top < 0 || c.r.right > view.w || c.r.bottom > view.h) faults.push(`${c.zone ?? "pad"} leaves the screen`);
-              if (c.zone === null) continue;
-              const hit = document.elementFromPoint(c.r.left + c.r.width / 2, c.r.top + c.r.height / 2)?.closest("[data-touch-zone]");
-              if (hit !== c.el) faults.push(`${c.zone} is covered`);
-            }
-          }
-          return faults;
-        });
-        assert(clear.length === 0, clear.join("; "));
-        await f.down(1, '[data-touch-zone="drive left"]');
-        await f.down(2, '[data-touch-zone="nitro"]');
-        await f.down(3, '[data-touch-zone="drive-2 right-2"]');
-        await f.down(4, '[data-touch-zone="brake-2"]');
-        await frames(page, 12);
-        await shot(page, name, "duel");
-        const one = await commands(page, 5, 0);
-        const two = await commands(page, 5, 1);
-        assert(one.every((c) => c.up && c.left && !c.right && c.nitro && !c.down), `the first seat: ${JSON.stringify(one.at(-1))}`);
-        assert(two.every((c) => c.up && c.right && !c.left && !c.nitro && c.down), `the second seat: ${JSON.stringify(two.at(-1))}`);
-        for (const id of [1, 2, 3, 4]) await f.up(id);
-      }));
-    }
 
     await check("no page error on the way", () => {
       assert(errors.length === 0, errors.join(" | "));

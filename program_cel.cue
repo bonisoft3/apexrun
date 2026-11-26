@@ -49,7 +49,7 @@ code: state: entities: {
 		seed: [...{
 			id?: "run"
 			phase?: ("title" | "race" | "paused" | "ended" | "arrival" | "replay" | "result" | "initials" | "saved")
-			mode?: ("" | "hotseat" | "online")
+			mode?: ("" | "online")
 			input?: ("car" | "menu")
 			clock?: ("play" | "hold")
 			saved?: ("no" | "yes" | "refused")
@@ -65,7 +65,7 @@ code: state: entities: {
 			enums: {
 				id: ["run"]
 				phase: ["title","race","paused","ended","arrival","replay","result","initials","saved"]
-				mode: ["","hotseat","online"]
+				mode: ["","online"]
 				input: ["car","menu"]
 				clock: ["play","hold"]
 				saved: ["no","yes","refused"]

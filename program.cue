@@ -335,17 +335,6 @@ _arenaMarkup: #"""
           <span class="touch-brake" data-touch-zone="brake">BRAKE</span>
         </div>
       </div>
-      <div class="touch-seat" data-seat="2">
-        <div class="touch-pedals">
-          <span class="touch-nitro" data-touch-zone="nitro-2">NITRO</span>
-          <span class="touch-brake" data-touch-zone="brake-2">BRAKE</span>
-        </div>
-        <div class="touch-pad">
-          <span class="touch-pad-left" data-touch-zone="drive-2 left-2">◀</span>
-          <span class="touch-pad-mid" data-touch-zone="drive-2"></span>
-          <span class="touch-pad-right" data-touch-zone="drive-2 right-2">▶</span>
-        </div>
-      </div>
       <span class="touch-pause" data-touch-zone="pause" data-touch-tap></span>
       <span class="touch-skip" data-touch-zone="skip" data-touch-tap>SKIP ▸▸</span>
     </div>
@@ -379,8 +368,6 @@ _arenaMarkup: #"""
         </form>
         <div class="stk-title-actions">
           <button type="button" class="stk-btn stk-btn-go" id="stk-btn-start" data-on-click="run">START RACE<span class="keys-only"> (ENTER)</span></button>
-          <button type="button" class="stk-btn" id="stk-btn-duel" data-on-click="run">DUEL · 2 PLAYERS<span class="keys-only"> (2)</span></button>
-          <button type="button" class="stk-btn" id="stk-btn-pit" data-on-click="run">TELEMETRY</button>
           <div class="stk-lobby-door" data-live="lobby_tab" data-filter="id=eq.the" data-empty-row='\#(_lobbyEmpty)' \#(_lobbyReads)>
             <button type="button" class="stk-btn stk-btn-online" id="stk-btn-lobby" data-on-click="lobby">ONLINE DUEL</button>
           </div>
@@ -628,7 +615,7 @@ code: pronto.#App & {
 					{ordinal: 2, name: "phase", type: "string", cel: "this in ['title', 'race', 'paused', 'ended', 'arrival', 'replay', 'result', 'initials', 'saved']"},
 					{ordinal: 3, name: "seed", type: "int32"},
 					{ordinal: 4, name: "race", type: "int32"},
-					{ordinal: 5, name: "mode", type: "string", cel: "this in ['', 'hotseat', 'online']"},
+					{ordinal: 5, name: "mode", type: "string", cel: "this in ['', 'online']"},
 					{ordinal: 6, name: "input", type: "string", cel: "this in ['car', 'menu']"},
 					{ordinal: 7, name: "clock", type: "string", cel: "this in ['play', 'hold']"},
 					{ordinal: 8, name: "lifted", type: "int32"},
@@ -833,13 +820,6 @@ code: pronto.#App & {
 				enter: ["Enter", "NumpadEnter", "gamepad:button:9"]
 				gear: ["KeyG", "gamepad:button:3"]
 			}
-			// Two players on one keyboard, WASD and the arrows, or on one touch
-			// screen, the first seat's cluster on the left and the second's on
-			// the right.
-			seats: [
-				{up: ["KeyW", "touch:drive"], down: ["KeyS", "touch:brake"], left: ["KeyA", "touch:left"], right: ["KeyD", "touch:right"], drift: ["KeyE"], nitro: ["KeyQ", "touch:nitro"]},
-				{up: ["ArrowUp", "touch:drive-2"], down: ["ArrowDown", "touch:brake-2"], left: ["ArrowLeft", "touch:left-2"], right: ["ArrowRight", "touch:right-2"], drift: ["Slash"], nitro: ["ShiftRight", "touch:nitro-2"]},
-			]
 			// Between races: the title, the initials (▲▼ a letter, ◀▶ a slot,
 			// or the letter typed) and the save; on a touch screen the keypad
 			// around the letters, and SKIP over the road trip.
@@ -850,7 +830,6 @@ code: pronto.#App & {
 				right: ["ArrowRight", "gamepad:axis:0:+", "gamepad:button:15", "touch:menu-right"]
 				back: ["Backspace"]
 				confirm: ["Enter", "NumpadEnter", "gamepad:button:0", "gamepad:button:9", "touch:skip"]
-				duel: ["Digit2"]
 				for l in strings.Split("abcdefghijklmnopqrstuvwxyz", "") {"letter_\(l)": ["Key\(strings.ToUpper(l))"]}
 			}
 			pause: ["Escape", "KeyP", "gamepad:button:8", "touch:pause"]
@@ -1095,7 +1074,7 @@ loop: surface: checks: "run": {
 	cmds: [
 		"\(pronto.#Harness.rule); deno test \(pronto.#Harness.flags) --unstable-raw-imports --allow-read --allow-env tests/run.test.ts",
 	]
-	note: "the run machine: its phases from the title to the saved score, the race's milestones as its rows, the initials a key, a gamepad and the touch keypad edit while nothing reaches the car, and the pad and pedals as the car's and each duel seat's bits"
+	note: "the run machine: its phases from the title to the saved score, the race's milestones as its rows, the initials a key, a gamepad and the touch keypad edit while nothing reaches the car, and the pad and pedals as the car's bits"
 }
 
 loop: surface: checks: "online_machine": {
@@ -1227,7 +1206,7 @@ build: checks: "touch": {
 	browser:  true
 	database: true
 	cmds: ["\(pronto.#Harness.check); deno run \(pronto.#Harness.flags) --unstable-raw-imports --allow-read --allow-write --allow-net --allow-env --allow-run --allow-sys --unsafely-ignore-certificate-errors=caddy tests/touch.ts ."]
-	note: "Apex Run by touch alone on an emulated phone held flat and upright and a tablet: a run driven on the pad and pedals, paused and resumed, ended, its initials edited on the keypad and saved to the board; a duel on one tablet, each seat on its own cluster; a desktop shows none of it"
+	note: "Apex Run by touch alone on an emulated phone held flat and upright and a tablet: a run driven on the pad and pedals, paused and resumed, ended, its initials edited on the keypad and saved to the board; a desktop shows none of it"
 }
 
 build: checks: "leaderboard-access": {

@@ -192,10 +192,10 @@
       "negated": true
     },
     {
-      "selector": ".arena-run[data-mode=\"hotseat\"] .hud-rival-bonus",
+      "selector": ".arena-run[data-mode=\"online\"] .hud-rival-bonus",
       "attr": "mode",
       "op": "eq",
-      "value": "hotseat",
+      "value": "online",
       "targetClass": "hud-rival-bonus",
       "visible": false,
       "negated": false
@@ -418,15 +418,6 @@
     },
     {
       "selector": ".arena-run[data-phase=\"race\"] .touch-seat[data-seat=\"1\"]",
-      "attr": "phase",
-      "op": "eq",
-      "value": "race",
-      "targetClass": "arena-run",
-      "visible": true,
-      "negated": false
-    },
-    {
-      "selector": ".arena-run[data-phase=\"race\"][data-mode=\"hotseat\"] .touch-seat[data-seat=\"2\"]",
       "attr": "phase",
       "op": "eq",
       "value": "race",
@@ -2109,7 +2100,7 @@
                               {
                                 "id": "arena_div_159",
                                 "widget": "StackPanel",
-                                "orientation": "Vertical",
+                                "orientation": "Horizontal",
                                 "classes": [
                                   "hud-velo-meta"
                                 ],
@@ -2317,7 +2308,7 @@
             "children": []
           },
           {
-            "id": "arena_div_196",
+            "id": "arena_div_188",
             "widget": "StackPanel",
             "orientation": "Vertical",
             "classes": [
@@ -2326,7 +2317,7 @@
             "stateAttrs": {},
             "children": [
               {
-                "id": "arena_div_197",
+                "id": "arena_div_189",
                 "widget": "StackPanel",
                 "orientation": "Vertical",
                 "classes": [
@@ -2336,7 +2327,7 @@
                 "stateAttrs": {},
                 "children": [
                   {
-                    "id": "arena_h1_198",
+                    "id": "arena_h1_190",
                     "widget": "Label",
                     "classes": [
                       "stk-modal-title"
@@ -2347,7 +2338,7 @@
                     "children": []
                   },
                   {
-                    "id": "arena_p_199",
+                    "id": "arena_p_191",
                     "widget": "Label",
                     "classes": [
                       "stk-title-sub"
@@ -2358,7 +2349,7 @@
                     "children": []
                   },
                   {
-                    "id": "arena_div_207",
+                    "id": "arena_div_199",
                     "widget": "StackPanel",
                     "orientation": "Vertical",
                     "classes": [
@@ -2368,14 +2359,14 @@
                     "stateAttrs": {},
                     "children": [
                       {
-                        "id": "arena_div_208",
+                        "id": "arena_div_200",
                         "widget": "StackPanel",
                         "orientation": "Vertical",
                         "classes": [],
                         "stateAttrs": {},
                         "children": [
                           {
-                            "id": "arena_b_209",
+                            "id": "arena_b_201",
                             "widget": "Label",
                             "classes": [],
                             "accessibilityLabel": "W / ⬆️",
@@ -2386,14 +2377,14 @@
                         ]
                       },
                       {
-                        "id": "arena_div_210",
+                        "id": "arena_div_202",
                         "widget": "StackPanel",
                         "orientation": "Vertical",
                         "classes": [],
                         "stateAttrs": {},
                         "children": [
                           {
-                            "id": "arena_b_211",
+                            "id": "arena_b_203",
                             "widget": "Label",
                             "classes": [],
                             "accessibilityLabel": "A / D / ⬅️ ➡️",
@@ -2404,14 +2395,14 @@
                         ]
                       },
                       {
-                        "id": "arena_div_212",
+                        "id": "arena_div_204",
                         "widget": "StackPanel",
                         "orientation": "Vertical",
                         "classes": [],
                         "stateAttrs": {},
                         "children": [
                           {
-                            "id": "arena_b_213",
+                            "id": "arena_b_205",
                             "widget": "Label",
                             "classes": [],
                             "accessibilityLabel": "G",
@@ -2422,14 +2413,14 @@
                         ]
                       },
                       {
-                        "id": "arena_div_214",
+                        "id": "arena_div_206",
                         "widget": "StackPanel",
                         "orientation": "Vertical",
                         "classes": [],
                         "stateAttrs": {},
                         "children": [
                           {
-                            "id": "arena_b_215",
+                            "id": "arena_b_207",
                             "widget": "Label",
                             "classes": [],
                             "accessibilityLabel": "Space",
@@ -2440,14 +2431,14 @@
                         ]
                       },
                       {
-                        "id": "arena_div_216",
+                        "id": "arena_div_208",
                         "widget": "StackPanel",
                         "orientation": "Vertical",
                         "classes": [],
                         "stateAttrs": {},
                         "children": [
                           {
-                            "id": "arena_b_217",
+                            "id": "arena_b_209",
                             "widget": "Label",
                             "classes": [],
                             "accessibilityLabel": "Shift / Z",
@@ -2460,7 +2451,7 @@
                     ]
                   },
                   {
-                    "id": "arena_div_218",
+                    "id": "arena_div_210",
                     "widget": "Label",
                     "classes": [
                       "stk-title-pick"
@@ -2471,7 +2462,7 @@
                     "children": []
                   },
                   {
-                    "id": "arena_div_219",
+                    "id": "arena_div_211",
                     "widget": "StackPanel",
                     "orientation": "Horizontal",
                     "classes": [
@@ -2524,7 +2515,7 @@
                     ]
                   },
                   {
-                    "id": "arena_form_229",
+                    "id": "arena_form_221",
                     "widget": "StackPanel",
                     "orientation": "Vertical",
                     "classes": [
@@ -2533,7 +2524,7 @@
                     "stateAttrs": {},
                     "children": [
                       {
-                        "id": "arena_label_230",
+                        "id": "arena_label_222",
                         "widget": "Label",
                         "classes": [],
                         "accessibilityLabel": "VOLUME",
@@ -2555,14 +2546,14 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_231",
+                        "id": "arena_span_223",
                         "widget": "StackPanel",
                         "orientation": "Vertical",
                         "classes": [],
                         "stateAttrs": {},
                         "children": [
                           {
-                            "id": "arena_span_232",
+                            "id": "arena_span_224",
                             "widget": "Label",
                             "classes": [],
                             "accessibilityLabel": "70",
@@ -2576,7 +2567,7 @@
                     ]
                   },
                   {
-                    "id": "arena_div_233",
+                    "id": "arena_div_225",
                     "widget": "StackPanel",
                     "orientation": "Horizontal",
                     "classes": [
@@ -2599,33 +2590,7 @@
                         "children": []
                       },
                       {
-                        "id": "stk-btn-duel",
-                        "widget": "Button",
-                        "classes": [
-                          "stk-btn"
-                        ],
-                        "role": "button",
-                        "accessibilityLabel": "(2)",
-                        "text": "(2)",
-                        "stateAttrs": {},
-                        "actionUri": "pronto://event/CLICK?handler=run&id=stk-btn-duel",
-                        "children": []
-                      },
-                      {
-                        "id": "stk-btn-pit",
-                        "widget": "Button",
-                        "classes": [
-                          "stk-btn"
-                        ],
-                        "role": "button",
-                        "accessibilityLabel": "TELEMETRY",
-                        "text": "TELEMETRY",
-                        "stateAttrs": {},
-                        "actionUri": "pronto://event/CLICK?handler=run&id=stk-btn-pit",
-                        "children": []
-                      },
-                      {
-                        "id": "arena_div_236",
+                        "id": "arena_div_227",
                         "widget": "LiveRegion",
                         "orientation": "Vertical",
                         "classes": [
@@ -2656,7 +2621,7 @@
                 ]
               },
               {
-                "id": "arena_div_237",
+                "id": "arena_div_228",
                 "widget": "LiveRegion",
                 "orientation": "Vertical",
                 "classes": [
@@ -2672,7 +2637,7 @@
                 "liveFilter": "id=eq.the",
                 "children": [
                   {
-                    "id": "arena_div_239",
+                    "id": "arena_div_230",
                     "widget": "StackPanel",
                     "orientation": "Horizontal",
                     "classes": [
@@ -2681,7 +2646,7 @@
                     "stateAttrs": {},
                     "children": [
                       {
-                        "id": "arena_div_240",
+                        "id": "arena_div_231",
                         "widget": "StackPanel",
                         "orientation": "Horizontal",
                         "classes": [
@@ -2690,7 +2655,7 @@
                         "stateAttrs": {},
                         "children": [
                           {
-                            "id": "arena_h2_241",
+                            "id": "arena_h2_232",
                             "widget": "Label",
                             "classes": [
                               "stk-modal-title"
@@ -2701,7 +2666,7 @@
                             "children": []
                           },
                           {
-                            "id": "arena_div_242",
+                            "id": "arena_div_233",
                             "widget": "StackPanel",
                             "orientation": "Horizontal",
                             "classes": [
@@ -2710,7 +2675,7 @@
                             "stateAttrs": {},
                             "children": [
                               {
-                                "id": "arena_span_243",
+                                "id": "arena_span_234",
                                 "widget": "StackPanel",
                                 "orientation": "Vertical",
                                 "classes": [
@@ -2719,7 +2684,7 @@
                                 "stateAttrs": {},
                                 "children": [
                                   {
-                                    "id": "arena_b_244",
+                                    "id": "arena_b_235",
                                     "widget": "Label",
                                     "classes": [],
                                     "accessibilityLabel": "{name}",
@@ -2765,7 +2730,7 @@
                     ]
                   },
                   {
-                    "id": "arena_div_248",
+                    "id": "arena_div_239",
                     "widget": "StackPanel",
                     "orientation": "Vertical",
                     "classes": [
@@ -2774,7 +2739,7 @@
                     "stateAttrs": {},
                     "children": [
                       {
-                        "id": "arena_div_249",
+                        "id": "arena_div_240",
                         "widget": "StackPanel",
                         "orientation": "Vertical",
                         "classes": [
@@ -2784,7 +2749,7 @@
                         "stateAttrs": {},
                         "children": [
                           {
-                            "id": "arena_div_250",
+                            "id": "arena_div_241",
                             "widget": "StackPanel",
                             "orientation": "Horizontal",
                             "classes": [
@@ -2793,7 +2758,7 @@
                             "stateAttrs": {},
                             "children": [
                               {
-                                "id": "arena_span_251",
+                                "id": "arena_span_242",
                                 "widget": "Label",
                                 "classes": [
                                   "stk-title-pick"
@@ -2804,7 +2769,7 @@
                                 "children": []
                               },
                               {
-                                "id": "arena_span_252",
+                                "id": "arena_span_243",
                                 "widget": "Label",
                                 "classes": [
                                   "stk-lobby-sec-tag"
@@ -2817,7 +2782,7 @@
                             ]
                           },
                           {
-                            "id": "arena_div_253",
+                            "id": "arena_div_244",
                             "widget": "StackPanel",
                             "orientation": "Horizontal",
                             "classes": [
@@ -2841,7 +2806,7 @@
                                 "children": []
                               },
                               {
-                                "id": "arena_form_254",
+                                "id": "arena_form_245",
                                 "widget": "StackPanel",
                                 "orientation": "Vertical",
                                 "classes": [
@@ -2850,7 +2815,7 @@
                                 "stateAttrs": {},
                                 "children": [
                                   {
-                                    "id": "arena_div_255",
+                                    "id": "arena_div_246",
                                     "widget": "StackPanel",
                                     "orientation": "Vertical",
                                     "classes": [
@@ -2883,7 +2848,7 @@
                                         "accessibilityLabel": "PASTE",
                                         "text": "PASTE",
                                         "stateAttrs": {},
-                                        "actionUri": "pronto://event/UPDATE",
+                                        "actionUri": "pronto://event/UPDATE?entity=lobby_tab&op=update",
                                         "children": []
                                       }
                                     ]
@@ -2899,7 +2864,7 @@
                                     "accessibilityLabel": "JOIN LINK",
                                     "text": "JOIN LINK",
                                     "stateAttrs": {},
-                                    "actionUri": "pronto://event/UPDATE",
+                                    "actionUri": "pronto://event/UPDATE?entity=lobby_tab&op=update",
                                     "children": []
                                   }
                                 ]
@@ -2907,7 +2872,7 @@
                             ]
                           },
                           {
-                            "id": "arena_div_256",
+                            "id": "arena_div_247",
                             "widget": "LiveRegion",
                             "orientation": "Vertical",
                             "classes": [
@@ -2918,7 +2883,7 @@
                             "liveFilter": "phase=eq.waiting",
                             "children": [
                               {
-                                "id": "arena_div_257",
+                                "id": "arena_div_248",
                                 "widget": "StackPanel",
                                 "orientation": "Horizontal",
                                 "classes": [
@@ -2928,7 +2893,7 @@
                                 "stateAttrs": {},
                                 "children": [
                                   {
-                                    "id": "arena_div_258",
+                                    "id": "arena_div_249",
                                     "widget": "StackPanel",
                                     "orientation": "Vertical",
                                     "classes": [
@@ -2937,7 +2902,7 @@
                                     "stateAttrs": {},
                                     "children": [
                                       {
-                                        "id": "arena_span_259",
+                                        "id": "arena_span_250",
                                         "widget": "Label",
                                         "classes": [
                                           "stk-live-dot",
@@ -2949,14 +2914,14 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "arena_span_260",
+                                        "id": "arena_span_251",
                                         "widget": "StackPanel",
                                         "orientation": "Vertical",
                                         "classes": [],
                                         "stateAttrs": {},
                                         "children": [
                                           {
-                                            "id": "arena_b_261",
+                                            "id": "arena_b_252",
                                             "widget": "Label",
                                             "classes": [],
                                             "accessibilityLabel": "{stage}",
@@ -2970,7 +2935,7 @@
                                     ]
                                   },
                                   {
-                                    "id": "arena_div_262",
+                                    "id": "arena_div_253",
                                     "widget": "StackPanel",
                                     "orientation": "Horizontal",
                                     "classes": [
@@ -2988,7 +2953,7 @@
                                         "stateAttrs": {},
                                         "children": [
                                           {
-                                            "id": "arena_span_263",
+                                            "id": "arena_span_254",
                                             "widget": "Label",
                                             "classes": [],
                                             "accessibilityLabel": "{instance_id}",
@@ -3022,7 +2987,7 @@
                                         "accessibilityLabel": "CANCEL",
                                         "text": "CANCEL",
                                         "stateAttrs": {},
-                                        "actionUri": "pronto://event/COMMAND?handler=lobby&command=cancel&id=cancel-duel-%7Bid%7D",
+                                        "actionUri": "pronto://event/COMMAND?handler=lobby&command=cancel&id=cancel-duel-{id}",
                                         "children": []
                                       }
                                     ]
@@ -3034,7 +2999,7 @@
                         ]
                       },
                       {
-                        "id": "arena_div_264",
+                        "id": "arena_div_255",
                         "widget": "StackPanel",
                         "orientation": "Vertical",
                         "classes": [
@@ -3044,7 +3009,7 @@
                         "stateAttrs": {},
                         "children": [
                           {
-                            "id": "arena_div_265",
+                            "id": "arena_div_256",
                             "widget": "StackPanel",
                             "orientation": "Horizontal",
                             "classes": [
@@ -3053,7 +3018,7 @@
                             "stateAttrs": {},
                             "children": [
                               {
-                                "id": "arena_span_266",
+                                "id": "arena_span_257",
                                 "widget": "Label",
                                 "classes": [
                                   "stk-title-pick"
@@ -3066,7 +3031,7 @@
                             ]
                           },
                           {
-                            "id": "arena_div_267",
+                            "id": "arena_div_258",
                             "widget": "StackPanel",
                             "orientation": "Vertical",
                             "classes": [
@@ -3211,7 +3176,7 @@
                         ]
                       },
                       {
-                        "id": "arena_div_268",
+                        "id": "arena_div_259",
                         "widget": "StackPanel",
                         "orientation": "Vertical",
                         "classes": [
@@ -3221,7 +3186,7 @@
                         "stateAttrs": {},
                         "children": [
                           {
-                            "id": "arena_div_269",
+                            "id": "arena_div_260",
                             "widget": "StackPanel",
                             "orientation": "Horizontal",
                             "classes": [
@@ -3230,7 +3195,7 @@
                             "stateAttrs": {},
                             "children": [
                               {
-                                "id": "arena_span_270",
+                                "id": "arena_span_261",
                                 "widget": "Label",
                                 "classes": [
                                   "stk-title-pick",
@@ -3244,7 +3209,7 @@
                             ]
                           },
                           {
-                            "id": "arena_div_271",
+                            "id": "arena_div_262",
                             "widget": "LiveRegion",
                             "orientation": "Vertical",
                             "classes": [
@@ -3255,7 +3220,7 @@
                             "liveFilter": "phase=eq.offered",
                             "children": [
                               {
-                                "id": "arena_div_272",
+                                "id": "arena_div_263",
                                 "widget": "StackPanel",
                                 "orientation": "Vertical",
                                 "classes": [
@@ -3265,7 +3230,7 @@
                                 "stateAttrs": {},
                                 "children": [
                                   {
-                                    "id": "arena_div_273",
+                                    "id": "arena_div_264",
                                     "widget": "StackPanel",
                                     "orientation": "Vertical",
                                     "classes": [
@@ -3274,7 +3239,7 @@
                                     "stateAttrs": {},
                                     "children": [
                                       {
-                                        "id": "arena_span_274",
+                                        "id": "arena_span_265",
                                         "widget": "Label",
                                         "classes": [
                                           "stk-lobby-offer-icon"
@@ -3285,14 +3250,14 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "arena_span_275",
+                                        "id": "arena_span_266",
                                         "widget": "StackPanel",
                                         "orientation": "Vertical",
                                         "classes": [],
                                         "stateAttrs": {},
                                         "children": [
                                           {
-                                            "id": "arena_b_276",
+                                            "id": "arena_b_267",
                                             "widget": "Label",
                                             "classes": [],
                                             "accessibilityLabel": "{inviter_name}",
@@ -3302,7 +3267,7 @@
                                             "children": []
                                           },
                                           {
-                                            "id": "arena_b_277",
+                                            "id": "arena_b_268",
                                             "widget": "Label",
                                             "classes": [],
                                             "accessibilityLabel": "{stage}",
@@ -3316,7 +3281,7 @@
                                     ]
                                   },
                                   {
-                                    "id": "arena_div_278",
+                                    "id": "arena_div_269",
                                     "widget": "StackPanel",
                                     "orientation": "Horizontal",
                                     "classes": [
@@ -3335,7 +3300,7 @@
                                         "accessibilityLabel": "ACCEPT",
                                         "text": "ACCEPT",
                                         "stateAttrs": {},
-                                        "actionUri": "pronto://event/COMMAND?handler=lobby&command=accept&id=accept-%7Bid%7D",
+                                        "actionUri": "pronto://event/COMMAND?handler=lobby&command=accept&id=accept-{id}",
                                         "children": []
                                       },
                                       {
@@ -3348,7 +3313,7 @@
                                         "accessibilityLabel": "DECLINE",
                                         "text": "DECLINE",
                                         "stateAttrs": {},
-                                        "actionUri": "pronto://event/COMMAND?handler=lobby&command=decline&id=decline-%7Bid%7D",
+                                        "actionUri": "pronto://event/COMMAND?handler=lobby&command=decline&id=decline-{id}",
                                         "children": []
                                       }
                                     ]
@@ -3356,7 +3321,7 @@
                                 ]
                               },
                               {
-                                "id": "arena_div_279",
+                                "id": "arena_div_270",
                                 "widget": "StackPanel",
                                 "orientation": "Vertical",
                                 "classes": [
@@ -3366,14 +3331,14 @@
                                 "stateAttrs": {},
                                 "children": [
                                   {
-                                    "id": "arena_span_280",
+                                    "id": "arena_span_271",
                                     "widget": "StackPanel",
                                     "orientation": "Vertical",
                                     "classes": [],
                                     "stateAttrs": {},
                                     "children": [
                                       {
-                                        "id": "arena_b_281",
+                                        "id": "arena_b_272",
                                         "widget": "Label",
                                         "classes": [],
                                         "accessibilityLabel": "{target_name}",
@@ -3383,7 +3348,7 @@
                                         "children": []
                                       },
                                       {
-                                        "id": "arena_b_282",
+                                        "id": "arena_b_273",
                                         "widget": "Label",
                                         "classes": [],
                                         "accessibilityLabel": "{stage}",
@@ -3404,7 +3369,7 @@
                                     "accessibilityLabel": "CANCEL",
                                     "text": "CANCEL",
                                     "stateAttrs": {},
-                                    "actionUri": "pronto://event/COMMAND?handler=lobby&command=cancel&id=cancel-%7Bid%7D",
+                                    "actionUri": "pronto://event/COMMAND?handler=lobby&command=cancel&id=cancel-{id}",
                                     "children": []
                                   }
                                 ]
@@ -3412,7 +3377,7 @@
                             ]
                           },
                           {
-                            "id": "arena_div_283",
+                            "id": "arena_div_274",
                             "widget": "LiveRegion",
                             "orientation": "Vertical",
                             "classes": [
@@ -3422,7 +3387,7 @@
                             "liveTable": "apexrun_presence_public",
                             "children": [
                               {
-                                "id": "arena_div_284",
+                                "id": "arena_div_275",
                                 "widget": "StackPanel",
                                 "orientation": "Vertical",
                                 "classes": [
@@ -3431,7 +3396,7 @@
                                 "stateAttrs": {},
                                 "children": [
                                   {
-                                    "id": "arena_span_285",
+                                    "id": "arena_span_276",
                                     "widget": "Label",
                                     "classes": [
                                       "stk-racer-avatar"
@@ -3442,7 +3407,7 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "arena_b_286",
+                                    "id": "arena_b_277",
                                     "widget": "Label",
                                     "classes": [],
                                     "accessibilityLabel": "{name}",
@@ -3452,7 +3417,7 @@
                                     "children": []
                                   },
                                   {
-                                    "id": "arena_span_287",
+                                    "id": "arena_span_278",
                                     "widget": "Label",
                                     "classes": [
                                       "stk-racer-status"
@@ -3473,7 +3438,7 @@
                                     "accessibilityLabel": "CHALLENGE",
                                     "text": "CHALLENGE",
                                     "stateAttrs": {},
-                                    "actionUri": "pronto://event/COMMAND?handler=lobby&command=challenge&id=challenge-%7Bid%7D",
+                                    "actionUri": "pronto://event/COMMAND?handler=lobby&command=challenge&id=challenge-{id}",
                                     "children": []
                                   }
                                 ]
@@ -3485,7 +3450,7 @@
                     ]
                   },
                   {
-                    "id": "arena_p_289",
+                    "id": "arena_p_280",
                     "widget": "Label",
                     "classes": [
                       "stk-lobby-note"
@@ -3498,7 +3463,7 @@
                     "children": []
                   },
                   {
-                    "id": "arena_div_290",
+                    "id": "arena_div_281",
                     "widget": "StackPanel",
                     "orientation": "Horizontal",
                     "classes": [
@@ -3521,7 +3486,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_291",
+                        "id": "arena_span_282",
                         "widget": "StackPanel",
                         "orientation": "Vertical",
                         "classes": [
@@ -3530,7 +3495,7 @@
                         "stateAttrs": {},
                         "children": [
                           {
-                            "id": "arena_kbd_292",
+                            "id": "arena_kbd_283",
                             "widget": "Label",
                             "classes": [],
                             "accessibilityLabel": "ESC",
@@ -3545,7 +3510,7 @@
                 ]
               },
               {
-                "id": "arena_div_293",
+                "id": "arena_div_284",
                 "widget": "StackPanel",
                 "orientation": "Vertical",
                 "classes": [
@@ -3555,7 +3520,7 @@
                 "stateAttrs": {},
                 "children": [
                   {
-                    "id": "arena_h2_294",
+                    "id": "arena_h2_285",
                     "widget": "Label",
                     "classes": [
                       "stk-modal-title"
@@ -3566,7 +3531,7 @@
                     "children": []
                   },
                   {
-                    "id": "arena_div_295",
+                    "id": "arena_div_286",
                     "widget": "StackPanel",
                     "orientation": "Horizontal",
                     "classes": [
@@ -3605,7 +3570,7 @@
                 ]
               },
               {
-                "id": "arena_div_297",
+                "id": "arena_div_288",
                 "widget": "StackPanel",
                 "orientation": "Vertical",
                 "classes": [
@@ -3615,7 +3580,7 @@
                 "stateAttrs": {},
                 "children": [
                   {
-                    "id": "arena_div_298",
+                    "id": "arena_div_289",
                     "widget": "Label",
                     "classes": [
                       "stk-res-kicker"
@@ -3627,7 +3592,7 @@
                     "children": []
                   },
                   {
-                    "id": "arena_h2_299",
+                    "id": "arena_h2_290",
                     "widget": "Label",
                     "classes": [
                       "stk-modal-title",
@@ -3642,7 +3607,7 @@
                     "children": []
                   },
                   {
-                    "id": "arena_dl_300",
+                    "id": "arena_dl_291",
                     "widget": "StackPanel",
                     "orientation": "Horizontal",
                     "classes": [
@@ -3651,7 +3616,7 @@
                     "stateAttrs": {},
                     "children": [
                       {
-                        "id": "arena_span_301",
+                        "id": "arena_span_292",
                         "widget": "Label",
                         "classes": [
                           "stk-res-label"
@@ -3663,7 +3628,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_302",
+                        "id": "arena_span_293",
                         "widget": "Label",
                         "classes": [
                           "stk-res-value"
@@ -3675,7 +3640,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_303",
+                        "id": "arena_span_294",
                         "widget": "Label",
                         "classes": [
                           "stk-res-label"
@@ -3687,7 +3652,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_304",
+                        "id": "arena_span_295",
                         "widget": "Label",
                         "classes": [
                           "stk-res-value"
@@ -3699,7 +3664,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_305",
+                        "id": "arena_span_296",
                         "widget": "Label",
                         "classes": [
                           "stk-res-label"
@@ -3711,7 +3676,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_306",
+                        "id": "arena_span_297",
                         "widget": "Label",
                         "classes": [
                           "stk-res-value"
@@ -3723,7 +3688,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_307",
+                        "id": "arena_span_298",
                         "widget": "Label",
                         "classes": [
                           "stk-res-label"
@@ -3735,7 +3700,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_308",
+                        "id": "arena_span_299",
                         "widget": "Label",
                         "classes": [
                           "stk-res-value"
@@ -3747,7 +3712,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_309",
+                        "id": "arena_span_300",
                         "widget": "Label",
                         "classes": [
                           "stk-res-label",
@@ -3759,7 +3724,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_310",
+                        "id": "arena_span_301",
                         "widget": "Label",
                         "classes": [
                           "stk-res-value",
@@ -3774,7 +3739,7 @@
                     ]
                   },
                   {
-                    "id": "arena_p_311",
+                    "id": "arena_p_302",
                     "widget": "StackPanel",
                     "orientation": "Vertical",
                     "classes": [
@@ -3784,7 +3749,7 @@
                     "stateAttrs": {},
                     "children": [
                       {
-                        "id": "arena_span_312",
+                        "id": "arena_span_303",
                         "widget": "Label",
                         "classes": [
                           "verdict-pending"
@@ -3795,7 +3760,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_313",
+                        "id": "arena_span_304",
                         "widget": "Label",
                         "classes": [
                           "verdict-won"
@@ -3806,7 +3771,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_314",
+                        "id": "arena_span_305",
                         "widget": "Label",
                         "classes": [
                           "verdict-lost"
@@ -3817,7 +3782,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_315",
+                        "id": "arena_span_306",
                         "widget": "Label",
                         "classes": [
                           "verdict-draw"
@@ -3828,7 +3793,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_316",
+                        "id": "arena_span_307",
                         "widget": "Label",
                         "classes": [
                           "verdict-disputed"
@@ -3839,7 +3804,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_317",
+                        "id": "arena_span_308",
                         "widget": "Label",
                         "classes": [
                           "verdict-abandoned"
@@ -3883,7 +3848,7 @@
             ]
           },
           {
-            "id": "arena_section_318",
+            "id": "arena_section_309",
             "widget": "StackPanel",
             "orientation": "Vertical",
             "classes": [
@@ -3892,7 +3857,7 @@
             "stateAttrs": {},
             "children": [
               {
-                "id": "arena_div_319",
+                "id": "arena_div_310",
                 "widget": "StackPanel",
                 "orientation": "Vertical",
                 "classes": [
@@ -3901,7 +3866,7 @@
                 "stateAttrs": {},
                 "children": [
                   {
-                    "id": "arena_p_320",
+                    "id": "arena_p_311",
                     "widget": "Label",
                     "classes": [
                       "arena-finish-label"
@@ -3912,7 +3877,7 @@
                     "children": []
                   },
                   {
-                    "id": "arena_div_321",
+                    "id": "arena_div_312",
                     "widget": "StackPanel",
                     "orientation": "Horizontal",
                     "classes": [
@@ -3921,7 +3886,7 @@
                     "stateAttrs": {},
                     "children": [
                       {
-                        "id": "arena_p_324",
+                        "id": "arena_p_315",
                         "widget": "StackPanel",
                         "orientation": "Vertical",
                         "classes": [
@@ -3932,7 +3897,7 @@
                         "stateAttrs": {},
                         "children": [
                           {
-                            "id": "arena_span_325",
+                            "id": "arena_span_316",
                             "widget": "Label",
                             "classes": [
                               "arena-initial"
@@ -3944,7 +3909,7 @@
                             "children": []
                           },
                           {
-                            "id": "arena_span_326",
+                            "id": "arena_span_317",
                             "widget": "Label",
                             "classes": [
                               "arena-initial"
@@ -3956,7 +3921,7 @@
                             "children": []
                           },
                           {
-                            "id": "arena_span_327",
+                            "id": "arena_span_318",
                             "widget": "Label",
                             "classes": [
                               "arena-initial"
@@ -3972,7 +3937,7 @@
                     ]
                   },
                   {
-                    "id": "arena_p_330",
+                    "id": "arena_p_321",
                     "widget": "Label",
                     "classes": [
                       "arena-finish-hint",
@@ -3984,7 +3949,7 @@
                     "children": []
                   },
                   {
-                    "id": "arena_p_332",
+                    "id": "arena_p_323",
                     "widget": "Label",
                     "classes": [
                       "invalid"
@@ -4008,7 +3973,7 @@
                     "children": []
                   },
                   {
-                    "id": "arena_p_333",
+                    "id": "arena_p_324",
                     "widget": "Label",
                     "classes": [
                       "arena-finish-saved"
@@ -4019,7 +3984,7 @@
                     "children": []
                   },
                   {
-                    "id": "arena_p_334",
+                    "id": "arena_p_325",
                     "widget": "Label",
                     "classes": [
                       "store-error"
@@ -4032,7 +3997,7 @@
                 ]
               },
               {
-                "id": "arena_h3_335",
+                "id": "arena_h3_326",
                 "widget": "Label",
                 "classes": [
                   "arena-finish-title"
@@ -4043,7 +4008,7 @@
                 "children": []
               },
               {
-                "id": "arena_ol_336",
+                "id": "arena_ol_327",
                 "widget": "LiveRegion",
                 "orientation": "Vertical",
                 "classes": [
@@ -4054,7 +4019,7 @@
                 "liveFilter": "limit=10",
                 "children": [
                   {
-                    "id": "arena_li_337",
+                    "id": "arena_li_328",
                     "widget": "StackPanel",
                     "orientation": "Horizontal",
                     "classes": [
@@ -4066,7 +4031,7 @@
                     },
                     "children": [
                       {
-                        "id": "arena_span_338",
+                        "id": "arena_span_329",
                         "widget": "Label",
                         "classes": [
                           "arena-board-initials"
@@ -4078,7 +4043,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_339",
+                        "id": "arena_span_330",
                         "widget": "Label",
                         "classes": [
                           "arena-board-outcome"
@@ -4090,7 +4055,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_340",
+                        "id": "arena_span_331",
                         "widget": "Label",
                         "classes": [
                           "arena-board-time"
@@ -4102,7 +4067,7 @@
                         "children": []
                       },
                       {
-                        "id": "arena_span_341",
+                        "id": "arena_span_332",
                         "widget": "Label",
                         "classes": [
                           "arena-board-score"
@@ -4133,7 +4098,7 @@
             "children": []
           },
           {
-            "id": "arena_div_342",
+            "id": "arena_div_333",
             "widget": "StackPanel",
             "orientation": "Vertical",
             "classes": [
@@ -4142,7 +4107,7 @@
             "stateAttrs": {},
             "children": [
               {
-                "id": "arena_div_343",
+                "id": "arena_div_334",
                 "widget": "StackPanel",
                 "orientation": "Horizontal",
                 "classes": [
@@ -4151,7 +4116,7 @@
                 "stateAttrs": {},
                 "children": [
                   {
-                    "id": "arena_span_344",
+                    "id": "arena_span_335",
                     "widget": "Label",
                     "classes": [
                       "pitlane-title"
@@ -4172,6 +4137,206 @@
                     "text": "✕",
                     "stateAttrs": {},
                     "actionUri": "pronto://event/CLICK?handler=run&id=pitlane-close",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "login-modal-overlay",
+        "widget": "StackPanel",
+        "orientation": "Vertical",
+        "classes": [
+          "login-modal-overlay"
+        ],
+        "stateAttrs": {
+          "native-account": ""
+        },
+        "children": [
+          {
+            "id": "arena_div_361",
+            "widget": "StackPanel",
+            "orientation": "Vertical",
+            "classes": [
+              "login-modal-card"
+            ],
+            "role": "dialog",
+            "stateAttrs": {},
+            "children": [
+              {
+                "id": "btn-login-close",
+                "widget": "Button",
+                "classes": [],
+                "role": "button",
+                "accessibilityLabel": "chrome_close",
+                "text": "✕",
+                "stateAttrs": {},
+                "actionUri": "pronto://event/COMMAND?handler=shell&command=close-login&id=btn-login-close",
+                "children": []
+              },
+              {
+                "id": "arena_div_362",
+                "widget": "StackPanel",
+                "orientation": "Vertical",
+                "classes": [
+                  "native-ways"
+                ],
+                "stateAttrs": {},
+                "children": [
+                  {
+                    "id": "native-account-title",
+                    "widget": "Label",
+                    "classes": [],
+                    "accessibilityLabel": "chrome_keep",
+                    "text": "chrome_keep",
+                    "textBinding": "chrome_keep",
+                    "stateAttrs": {},
+                    "children": []
+                  },
+                  {
+                    "id": "btn-auth-passkey",
+                    "widget": "Button",
+                    "classes": [
+                      "login-method-btn"
+                    ],
+                    "role": "button",
+                    "accessibilityLabel": "btn-auth-passkey",
+                    "text": "btn-auth-passkey",
+                    "stateAttrs": {
+                      "auth-action": "passkey-signin"
+                    },
+                    "actionUri": "pronto://event/AUTH?method=passkey-signin&id=btn-auth-passkey",
+                    "children": []
+                  },
+                  {
+                    "id": "btn-auth-signout",
+                    "widget": "Button",
+                    "classes": [
+                      "login-method-btn"
+                    ],
+                    "role": "button",
+                    "accessibilityLabel": "btn-auth-signout",
+                    "text": "btn-auth-signout",
+                    "stateAttrs": {
+                      "auth-action": "signout"
+                    },
+                    "actionUri": "pronto://event/AUTH?method=signout&id=btn-auth-signout",
+                    "children": []
+                  },
+                  {
+                    "id": "arena_div_367",
+                    "widget": "StackPanel",
+                    "orientation": "Vertical",
+                    "classes": [
+                      "native-delete-ask"
+                    ],
+                    "stateAttrs": {},
+                    "children": [
+                      {
+                        "id": "btn-auth-delete",
+                        "widget": "Button",
+                        "classes": [
+                          "login-method-btn"
+                        ],
+                        "role": "button",
+                        "accessibilityLabel": "btn-auth-delete",
+                        "text": "btn-auth-delete",
+                        "stateAttrs": {
+                          "auth-action": "delete-ask"
+                        },
+                        "actionUri": "pronto://event/AUTH?method=delete-ask&id=btn-auth-delete",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "arena_div_370",
+                    "widget": "StackPanel",
+                    "orientation": "Vertical",
+                    "classes": [
+                      "native-delete-confirm"
+                    ],
+                    "stateAttrs": {},
+                    "children": [
+                      {
+                        "id": "btn-auth-delete-confirm",
+                        "widget": "Button",
+                        "classes": [
+                          "login-method-btn"
+                        ],
+                        "role": "button",
+                        "accessibilityLabel": "btn-auth-delete-confirm",
+                        "text": "btn-auth-delete-confirm",
+                        "stateAttrs": {
+                          "auth-action": "delete-account"
+                        },
+                        "actionUri": "pronto://event/AUTH?method=delete-account&id=btn-auth-delete-confirm",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "arena_div_373",
+                "widget": "StackPanel",
+                "orientation": "Vertical",
+                "classes": [
+                  "native-held"
+                ],
+                "stateAttrs": {},
+                "children": [
+                  {
+                    "id": "arena_p_374",
+                    "widget": "Label",
+                    "classes": [],
+                    "accessibilityLabel": "chrome_taken",
+                    "text": "chrome_taken",
+                    "textBinding": "chrome_taken",
+                    "stateAttrs": {},
+                    "children": []
+                  },
+                  {
+                    "id": "arena_strong_375",
+                    "widget": "Label",
+                    "classes": [],
+                    "accessibilityLabel": "{held_handle}",
+                    "text": "{held_handle}",
+                    "textBinding": "{held_handle}",
+                    "stateAttrs": {},
+                    "children": []
+                  },
+                  {
+                    "id": "btn-auth-switch",
+                    "widget": "Button",
+                    "classes": [
+                      "login-method-btn"
+                    ],
+                    "role": "button",
+                    "accessibilityLabel": "btn-auth-switch",
+                    "text": "btn-auth-switch",
+                    "stateAttrs": {
+                      "auth-action": "switch"
+                    },
+                    "actionUri": "pronto://event/AUTH?method=switch&id=btn-auth-switch",
+                    "children": []
+                  },
+                  {
+                    "id": "btn-auth-stay",
+                    "widget": "Button",
+                    "classes": [
+                      "login-method-btn"
+                    ],
+                    "role": "button",
+                    "accessibilityLabel": "btn-auth-stay",
+                    "text": "btn-auth-stay",
+                    "stateAttrs": {
+                      "auth-action": "stay"
+                    },
+                    "actionUri": "pronto://event/AUTH?method=stay&id=btn-auth-stay",
                     "children": []
                   }
                 ]

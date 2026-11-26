@@ -2430,7 +2430,7 @@ fn push_art_vehicle(
         }
     }
 
-    // 2. Emit riders (`girl`, `girl_hair`, `girl_ribbon`, `boy`, `boy_scarf`, `boy_wave`/`boy_rest`, `boy_head`)
+    // 2. Emit riders (`girl`, `girl_hair`, `girl_ribbon`, `boy`, `boy_wave`/`boy_rest`, `boy_head`)
     if let Some(riders) = riders_model {
         let waving = passenger_arm < 1.05;
         for node in &riders.nodes {
@@ -2441,11 +2441,10 @@ fn push_art_vehicle(
                 continue;
             }
             let t = node.translation;
-            // Local node rotation (wind flutter on hair/ribbon/scarf, head glance on boy_head)
+            // Local node rotation (wind flutter on hair/ribbon, head glance on boy_head)
             let (rx_ang, ry_ang, rz_ang) = match node.name.as_str() {
                 "girl_hair" => ((wind_time * 8.0).sin() * 0.14, 0.0, 0.0),
                 "girl_ribbon" => ((wind_time * 8.0 + 1.9).sin() * 0.22, 0.0, 0.0),
-                "boy_scarf" => (0.0, (wind_time * 8.0 + 3.8).sin() * 0.18, 0.0),
                 "boy_head" => (0.0, -passenger_head_yaw, 0.0),
                 "boy_wave" => (0.0, 0.0, -passenger_arm),
                 _ => (0.0, 0.0, 0.0),

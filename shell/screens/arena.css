@@ -1154,9 +1154,13 @@ canvas.stk-layer-over {
 
 .stk-prompt {
   position: absolute;
-  left: 50%;
+  left: 0;
+  right: 0;
   top: 32%;
-  transform: translateX(-50%);
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  text-align: center;
   padding: 8px 16px;
   border-radius: 6px;
   background: rgba(12, 16, 24, 0.75);
@@ -1164,9 +1168,9 @@ canvas.stk-layer-over {
   font: 700 16px/1.2 system-ui, sans-serif;
   letter-spacing: 0.12em;
   pointer-events: none;
-  animation: stk-pulse 1.1s ease-in-out infinite alternate;
+  animation: stk-prompt-pulse 1.1s ease-in-out infinite alternate;
 }
-@keyframes stk-pulse { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes stk-prompt-pulse { from { opacity: 0.55; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .stk-prompt { animation: none; }
 }
@@ -1569,7 +1573,7 @@ canvas.hud-layer-eq {
 .arena-run:not([data-phase="paused"]) .stk-pause-card,
 .arena-run:not([data-phase="result"], [data-phase="initials"], [data-phase="saved"]) :is(.stk-results-card, .arena-finish),
 .arena-run:not([data-racing="yes"]) .hud-rival-card,
-.arena-run[data-mode="hotseat"] .hud-rival-bonus,
+.arena-run[data-mode="online"] .hud-rival-bonus,
 .arena-race:not([data-kinetic-loading]) ~ .arena-art-loading,
 .arena-race:not([data-kinetic-connecting]) ~ .arena-connecting,
 .stk-res-lines > :empty,
@@ -2410,10 +2414,9 @@ canvas.hud-layer-eq {
   font-size: 16px;
 }
 
-/* What shows is the phase's: a run's pad and pedals, a duel's two clusters,
+/* What shows is the phase's: a run's pad and pedals,
    pause while a race can be held, SKIP over the road trip. */
 .arena-run[data-phase="race"] .touch-seat[data-seat="1"],
-.arena-run[data-phase="race"][data-mode="hotseat"] .touch-seat[data-seat="2"],
 .arena-run[data-phase="replay"] .touch-skip {
   display: block;
 }
@@ -2421,73 +2424,22 @@ canvas.hud-layer-eq {
   display: block;
 }
 
-/* A duel on one screen: each seat's cluster a column on its own edge, the
-   pedals over the pad, every width taken from half the screen's, so the two
-   seats never meet on any screen. */
-.arena-run[data-mode="hotseat"] .touch-deck {
-  container-type: size;
-  --duel-w: min(var(--touch-pad-w), calc((100cqw - var(--touch-gut-l) - var(--touch-gut-r) - 24px) / 2));
-  --duel-pedal: min(var(--touch-brake-size), calc((var(--duel-w) - var(--touch-gap)) / 2));
-}
-.arena-run[data-mode="hotseat"] .touch-pad {
-  width: var(--duel-w);
-}
-.arena-run[data-mode="hotseat"] .touch-pedals {
-  width: var(--duel-w);
-  bottom: calc(var(--touch-y) + var(--touch-pad-h) + var(--touch-gap));
-  justify-content: space-between;
-}
-.arena-run[data-mode="hotseat"] .touch-brake {
-  width: var(--duel-pedal);
-  height: calc(var(--duel-pedal) * 1.12);
-}
-.arena-run[data-mode="hotseat"] .touch-nitro {
-  width: min(var(--touch-nitro-size), var(--duel-pedal));
-  height: min(var(--touch-nitro-size), var(--duel-pedal));
-  margin-bottom: 0;
-}
-.arena-run[data-mode="hotseat"] .touch-seat[data-seat="1"] .touch-pedals {
-  right: auto;
-  left: var(--touch-gut-l);
-}
-.arena-run[data-mode="hotseat"] .touch-seat[data-seat="2"] .touch-pad {
-  left: auto;
-  right: var(--touch-gut-r);
-}
-.arena-run[data-mode="hotseat"] .touch-seat[data-seat="2"] .touch-pedals {
-  flex-direction: row-reverse;
-}
-.arena-run[data-mode="hotseat"] .touch-pause {
-  bottom: calc(var(--touch-y) + var(--touch-pad-h) + 2 * var(--touch-gap) + var(--duel-pedal) * 1.12);
-}
-.arena-run[data-mode="hotseat"] .touch-seat[data-seat="2"] :is(.touch-pad, .touch-brake, .touch-nitro) {
-  border-color: #00F0FF;
-}
-.arena-run[data-mode="hotseat"] .touch-seat[data-seat="2"] .touch-pad > span {
-  color: rgba(0, 240, 255, 0.85);
-}
-
 /* Under a thumb: the pad's rim glows gold while it drives, the half it
    steers by fills, a pedal fills and sinks. */
-.screen[data-touch-held~="drive"] .touch-seat[data-seat="1"] .touch-pad,
-.screen[data-touch-held~="drive-2"] .touch-seat[data-seat="2"] .touch-pad {
+.screen[data-touch-held~="drive"] .touch-seat[data-seat="1"] .touch-pad {
   border-color: var(--touch-gold);
   box-shadow: 0 0 0 1px var(--touch-gold), 0 0 22px rgba(255, 179, 71, 0.45);
 }
 .screen[data-touch-held~="left"] [data-touch-zone="drive left"],
-.screen[data-touch-held~="right"] [data-touch-zone="drive right"],
-.screen[data-touch-held~="left-2"] [data-touch-zone="drive-2 left-2"],
-.screen[data-touch-held~="right-2"] [data-touch-zone="drive-2 right-2"] {
+.screen[data-touch-held~="right"] [data-touch-zone="drive right"] {
   background: rgba(255, 179, 71, 0.5);
   color: #141A24;
 }
-.screen[data-touch-held~="brake"] [data-touch-zone="brake"],
-.screen[data-touch-held~="brake-2"] [data-touch-zone="brake-2"] {
+.screen[data-touch-held~="brake"] [data-touch-zone="brake"] {
   background: rgba(255, 77, 77, 0.6);
   transform: scale(0.95);
 }
-.screen[data-touch-held~="nitro"] [data-touch-zone="nitro"],
-.screen[data-touch-held~="nitro-2"] [data-touch-zone="nitro-2"] {
+.screen[data-touch-held~="nitro"] [data-touch-zone="nitro"] {
   background: rgba(255, 94, 0, 0.7);
   transform: scale(0.95);
 }

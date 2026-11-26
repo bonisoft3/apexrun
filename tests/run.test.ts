@@ -139,7 +139,7 @@ Deno.test("run: a finish ranks into initials, which a key edits and Enter saves;
   assertEquals(a.row.saved, "refused");
 });
 
-Deno.test("run: a run the board does not rank gets the board alone, and a duel its end card", () => {
+Deno.test("run: a run the board does not rank gets the board alone", () => {
   const full = Array.from({ length: 10 }, (_, i) => ({ score: 1_000_000 - i }));
   const a = arena(full);
   a.settle();
@@ -148,16 +148,6 @@ Deno.test("run: a run the board does not rank gets the board alone, and a duel i
   a.step({ type: "settled" });
   assertEquals([a.row.phase, a.row.res_title, a.row.res_over], ["result", "TIME OVER", "yes"]);
   assertEquals(a.row.line4_label, "", "time over pays no time");
-
-  const d = arena();
-  d.settle();
-  d.press("duel");
-  assertEquals(d.row.mode, "hotseat");
-  d.raise(lifted(d.row.race as number, 2990, "time-over", { ...castle, duel: true }));
-  assertEquals(d.row.phase, "race", "a duel's time over waits for its finish");
-  d.raise(lifted(d.row.race as number, 3000, "duel-finish", { ...castle, stageName: "Coconut Beach", winner: 1, goal: [null, 2520], holdMs: 2500 }));
-  d.step({ type: "settled" });
-  assertEquals([d.row.phase, d.row.res_title, d.row.line1_value, d.row.line2_value], ["result", "YOU LOSE", "—", "0:42.0"]);
 });
 
 /** A racer's seat in an online duel, as apexrun_duel writes it. */
@@ -335,8 +325,8 @@ function screen() {
 }
 
 // DESIGN.md "Touch": shell.json's bindings make the pad and pedals the car's
-// command bits, as the keys are, and a duel's two clusters each seat's.
-Deno.test("run: the pad and pedals drive the car through its bindings, and each duel seat drives on its own cluster", () => {
+// command bits, as the keys are.
+Deno.test("run: the pad and pedals drive the car through its bindings", () => {
   const fingers = screen();
   const el = {
     dataset: { kinetic: "race" } as Record<string, string>,
@@ -368,18 +358,6 @@ Deno.test("run: the pad and pedals drive the car through its bindings, and each 
   fingers.up(3);
   child.host.stepTick();
   assertEquals([last().up, last().down], [false, false], "lifted, the car coasts");
-  // Between the two races, the results card holds the input.
-  child.update({ seed: "7", phase: "result", mode: "", input: "menu", clock: "hold" });
-  child.host.stepTick();
-
-  child.update({ seed: "8", phase: "race", mode: "hotseat", input: "car", clock: "hold" });
-  fingers.down(1, ["drive", "right"]);
-  fingers.down(2, ["drive-2", "left-2"]);
-  fingers.down(3, ["brake-2"]);
-  child.host.stepTick();
-  const { 0: one, 1: two } = last();
-  assertEquals([one.up, one.right, one.left, one.down], [true, true, false, false], "the first seat");
-  assertEquals([two.up, two.left, two.right, two.down], [true, true, false, true], "the second seat");
   child.destroy();
 });
 

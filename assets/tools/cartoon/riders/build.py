@@ -16,8 +16,8 @@ from mats import pbr, srgb
 
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 H = 0.0044
-BUDGET = {0: {"girl": 12000, "boy": 6800, "girl_hair": 2200, "girl_ribbon": 700, "boy_scarf": 850, "boy_wave": 1900, "boy_rest": 1900, "boy_head": 6800},
-          1: {"girl": 2800, "boy": 1600, "girl_hair": 500, "girl_ribbon": 180, "boy_scarf": 200, "boy_wave": 440, "boy_rest": 440, "boy_head": 1600}}
+BUDGET = {0: {"girl": 12000, "boy": 6800, "girl_hair": 2200, "girl_ribbon": 700, "boy_wave": 1900, "boy_rest": 1900, "boy_head": 6800},
+          1: {"girl": 2800, "boy": 1600, "girl_hair": 500, "girl_ribbon": 180, "boy_wave": 440, "boy_rest": 440, "boy_head": 1600}}
 AO = dict(radius=0.14, lo=0.46)
 MATERIALS = [pbr("skin", srgb("#f2c49b"), rough=0.7), pbr("cheek", srgb("#ee8c86"), rough=0.7),
              pbr("eye", srgb("#1e1a18"), rough=0.3), pbr("mouth", srgb("#b2453a"), rough=0.6),

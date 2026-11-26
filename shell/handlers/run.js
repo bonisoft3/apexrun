@@ -143,8 +143,7 @@
     },
     'duel-finish': (d) => {
       settle(d);
-      // A duel on one screen is seen from the first seat.
-      const mine = run.mode === 'online' ? run.seat : 0;
+      const mine = run.seat;
       return ended({
         res_title: d.winner === -1 ? 'DRAW' : d.winner === mine ? 'YOU WIN!' : 'YOU LOSE',
         res_over: d.winner !== -1 && d.winner !== mine ? 'yes' : 'no',
@@ -223,9 +222,8 @@
     if (action === 'stk-radio-skip') return station(run.station + 1 < STATIONS ? run.station + 1 : -1);
     if (action === 'stk-radio-mute') return { muted: run.muted === 'true' ? 'false' : 'true' };
     if (action.startsWith('stk-station-')) return station(Number(action.slice(12)));
-    if (action === 'pitlane-toggle' || action === 'pitlane-close' || action === 'stk-btn-pit') return { pitlane: run.pitlane === 'yes' ? 'no' : 'yes' };
+    if (action === 'pitlane-toggle' || action === 'pitlane-close') return { pitlane: run.pitlane === 'yes' ? 'no' : 'yes' };
     if (run.phase === 'title' && (action === 'confirm' || action === 'stk-btn-start')) then = { type: 'race', seed: true };
-    if (run.phase === 'title' && (action === 'duel' || action === 'stk-btn-duel')) then = { type: 'race', seed: true, with: 'hotseat' };
     if (action === 'stk-pause-restart' || action === 'stk-res-restart') then = { type: 'race', seed: true };
     if (action === 'stk-res-lobby' || action === 'duel-abort') then = { type: 'title', seed: true };
     // An online race runs on both racers' clocks, which neither holds.
@@ -269,10 +267,10 @@
     verdict: '',
     replay: '',
   });
-  // Racing again keeps a hot-seat duel's keyboard; an online duel is raced once.
+  // An online duel is raced once; racing again starts a solo run.
   // The title idles a race of its own behind its card.
   if (event.type === 'title') run = { ...run, ...fresh(event.seed >>> 1, ''), phase: 'title', input: 'menu' };
-  if (event.type === 'race') run = { ...run, ...fresh(event.seed >>> 1, event.with ?? (run.mode === 'online' ? '' : run.mode)) };
+  if (event.type === 'race') run = { ...run, ...fresh(event.seed >>> 1, '') };
 
   // The racer's seat in a duel still being raced, and not raced here yet
   // (`duel` names the last one), is the race the arena runs, from the duel's

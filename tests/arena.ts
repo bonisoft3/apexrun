@@ -18,7 +18,7 @@ export async function openArena(page: Page, base: string) {
 /** The run row's phase, as the arena wears it. */
 export const phase = (page: Page) => page.evaluate(() => document.querySelector(".arena-run")!.getAttribute("data-phase"));
 
-/** From the title, a race: `key` is Enter for a run, 2 for a hot-seat duel. */
+/** From the title, a race: Enter starts a run. */
 export async function start(page: Page, key = "Enter") {
   await page.keyboard.press(key);
   await page.waitForFunction(() => document.querySelector(".arena-run")?.getAttribute("data-phase") === "race");

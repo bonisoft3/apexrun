@@ -226,7 +226,7 @@ function setupMockBabylon() {
           Object.assign(new MockMesh(), { name: name("crown"), material: cloneMaterials ? { ...frond } : frond }),
           Object.assign(new MockMesh(), { name: name("arm_R"), material: { name: name("trim") } }),
           Object.assign(new MockMesh(), { name: name("flag"), material: { name: name("flag") } }),
-          ...["girl", "girl_hair", "girl_ribbon", "boy", "boy_scarf", "boy_wave", "boy_rest", "boy_head"].map((n) => Object.assign(new MockMesh(), { name: name(n), material: { name: name("skin") } })),
+          ...["girl", "girl_hair", "girl_ribbon", "boy", "boy_wave", "boy_rest", "boy_head"].map((n) => Object.assign(new MockMesh(), { name: name(n), material: { name: name("skin") } })),
           girlSkin(name),
         ];
         for (const child of root.children) {
@@ -2810,7 +2810,7 @@ Deno.test("renderer: a car's paint and chrome are lacquer, outside the toon band
 // DESIGN.md "Ghibli gouache": the owner asked for "the driver should be the
 // girl" and said "the people in the car deserve hero treatment as well": the
 // pack's sculpted riders, the girl at the wheel and the boy beside her,
-// riding the sprung body; her long hair and ribbon and his neckerchief turn
+// riding the sprung body; her long hair and ribbon turn
 // in the wind time. "the guy waving non-stop makes no sense": he waves only
 // while the sim's wave timer runs, and his head glances about on a slow
 // cycle; all of it from the state, so a replay poses them alike. At rest his
@@ -2823,13 +2823,14 @@ Deno.test("renderer: a car's paint and chrome are lacquer, outside the toon band
 Deno.test("renderer: the sculpted riders, the girl at the wheel, the boy holding the door and waving only at a moment", async () => {
   const rig = MANIFEST["model/riders/lod0"].rig;
   assertEquals(rig.driver, "girl", "the girl drives");
-  for (const node of ["girl_hair", "girl_ribbon", "boy_scarf"]) assert(rig.nodes[node].flutter_axis, `${node} moves in the wind`);
+  for (const node of ["girl_hair", "girl_ribbon"]) assert(rig.nodes[node].flutter_axis, `${node} moves in the wind`);
+  assert(!rig.nodes.boy_scarf, "no disconnected boy_scarf tail");
   for (const node of ["boy_wave", "boy_rest", "boy_head"]) assert(rig.nodes[node] && !rig.nodes[node].flutter_axis, `${node} is a gesture`);
   const { renderer, frame, next } = await tickPair(() => {});
   for (const [character, kart] of renderer.bKartMeshes) {
     assertEquals(kart.riders.length, 2, `${character} carries both levels of detail`);
     for (const lod of kart.riders) for (const root of lod) assertEquals(root.parent, kart.chassis, `${character}'s riders ride the body`);
-    assertEquals(kart.flutter.length, 3, `${character}: hair, ribbon and neckerchief`);
+    assertEquals(kart.flutter.length, 2, `${character}: hair and ribbon`);
     assert(kart.wave && kart.rest && kart.head, `${character}: the wave, the resting arm and the head are posed`);
   }
   const me = next.karts.find((k: any) => k.isPlayer);

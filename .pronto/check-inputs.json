@@ -84,58 +84,6 @@
               "gamepad:button:3"
             ]
           },
-          "seats": [
-            {
-              "up": [
-                "KeyW",
-                "touch:drive"
-              ],
-              "down": [
-                "KeyS",
-                "touch:brake"
-              ],
-              "left": [
-                "KeyA",
-                "touch:left"
-              ],
-              "right": [
-                "KeyD",
-                "touch:right"
-              ],
-              "drift": [
-                "KeyE"
-              ],
-              "nitro": [
-                "KeyQ",
-                "touch:nitro"
-              ]
-            },
-            {
-              "up": [
-                "ArrowUp",
-                "touch:drive-2"
-              ],
-              "down": [
-                "ArrowDown",
-                "touch:brake-2"
-              ],
-              "left": [
-                "ArrowLeft",
-                "touch:left-2"
-              ],
-              "right": [
-                "ArrowRight",
-                "touch:right-2"
-              ],
-              "drift": [
-                "Slash"
-              ],
-              "nitro": [
-                "ShiftRight",
-                "touch:nitro-2"
-              ]
-            }
-          ],
           "menu": {
             "up": [
               "ArrowUp",
@@ -170,9 +118,6 @@
               "gamepad:button:0",
               "gamepad:button:9",
               "touch:skip"
-            ],
-            "duel": [
-              "Digit2"
             ],
             "letter_a": [
               "KeyA"
@@ -790,7 +735,7 @@
           "type": "string",
           "pk": false,
           "required": true,
-          "cel": "this in ['', 'hotseat', 'online']"
+          "cel": "this in ['', 'online']"
         },
         {
           "name": "input",
@@ -1212,7 +1157,6 @@
           ],
           "mode": [
             "",
-            "hotseat",
             "online"
           ],
           "input": [

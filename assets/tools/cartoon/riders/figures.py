@@ -3,8 +3,8 @@
 Frame: glTF, the car's own (Y up, metres, the nose on +Z); each figure is built in its seat's frame (origin on the seat
 cushion under the hips, facing +Z) and placed at SEATS. The girl drives from the left seat (glTF +X, the steering
 wheel's side), both hands on the wheel; the boy rides in the right seat, his outer arm on the door, waving with it at a moment.
-Parts that move are their own nodes, built about their pivot: in the wind, the girl's long hair and ribbon tails and the
-boy's neckerchief tail; as gestures, the boy's outer arm (resting on the door, or waving) and his head."""
+Parts that move are their own nodes, built about their pivot: in the wind, the girl's long hair and ribbon tails;
+as gestures, the boy's outer arm (resting on the door, or waving) and his head."""
 import os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "flagman"))
@@ -161,13 +161,6 @@ def boy_head():
     return solid(comps, ([-0.22, -0.08, -0.26], [0.22, 0.34, 0.24]), "skin")
 
 
-def boy_scarf():
-    """The neckerchief's tail streaming back over his shoulder; pivot at the knot's back."""
-    comps = [(capsule([0, 0, 0], [0.03, -0.02, -0.18], taper(0.03, 0.022)), "scarf", 0.0),
-             (capsule([0.03, -0.02, -0.18], [0.07, -0.06, -0.36], taper(0.022, 0.012)), "scarf", 0.02)]
-    return solid(comps, ([-0.06, -0.1, -0.42], [0.12, 0.05, 0.05]), "scarf")
-
-
 def boy_wave():
     """His outer arm raised, waving: sleeve, open hand; pivot at the shoulder, the arm up along +Y and out along -X."""
     el, wr = np.array([-0.2, 0.15, 0.06]), np.array([-0.27, 0.38, 0.1])
@@ -203,7 +196,6 @@ NODES = {
     "girl_hair": (girl_hair, "girl", np.array([0.0, 0.6, -0.1]), "x", 0.22),
     "girl_ribbon": (girl_ribbon, "girl", np.array([0.0, 0.735, -0.1]), "x", 0.4),
     "boy": (boy, "boy", np.zeros(3), None, 0.0),
-    "boy_scarf": (boy_scarf, "boy", np.array([0.02, 0.43, 0.05]), "x", 0.35),
     "boy_wave": (boy_wave, "boy", np.array([-0.165, 0.39, -0.01]), None, 0.0),
     "boy_rest": (boy_rest, "boy", np.array([-0.165, 0.39, -0.01]), None, 0.0),
     "boy_head": (boy_head, "boy", HEAD_PIVOT, None, 0.0),

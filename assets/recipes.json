@@ -12909,11 +12909,11 @@
    "cartoon/riders/pack.py"
   ],
   "scripts_sha256": {
-   "cartoon/riders/build.py": "aedcac2e72422d69e6bb43cfb31e9424319dac721dcec6ec7f9976a4aac2deb0",
-   "cartoon/riders/figures.py": "8844017d41abd3d3dde68de5100246c830bce8ab120776ceed0bd5ee27794c07",
+   "cartoon/riders/build.py": "7a5b767fe9f6b6d39d4c27c645e087f11dcdfb00d720e724a12cb18afbe67542",
+   "cartoon/riders/figures.py": "e7dc0f212153a984162eb2a240366f65833d7e51216dfd1925d9a4d6df99f6af",
    "cartoon/riders/pack.py": "decb5b5406126f883023c4129523ac553019c05e6156da87cc56f0f6196dc24c",
    "cartoon/flagman/toon.py": "10f99f7d02e8134995a8f80e74d253308df3a57e268a97c50d89fd01a61e77c9",
-   "cartoon/flagman/figure.py": "dab8812c4638a0668dbe249afcb8598723ea78b09cf29d85c29d299847b7eb36",
+   "cartoon/flagman/figure.py": "c14e03719a1d684a47b136603a14a75332a40e4916960fc6716f03b15e97583a",
    "cartoon/flagman/gltf_io.py": "1d92366fb7fff282c3515533bc22cff4fdf8b872f14b01fff026abd8ad9812a6",
    "cartoon/flagman/mats.py": "17091392852cb4cde7a1ff7a14c4b93925d37886ce97bf3c14dc527d9ebce700"
   },
