@@ -49,6 +49,11 @@ static UIButton *makeIOSHudButton(NSString *title, id target, SEL action, CGRect
 @property (nonatomic, strong) id<MTLTexture> farBackdropTexture;
 @property (nonatomic, strong) id<MTLTexture> midBackdropTexture;
 @property (nonatomic, strong) id<MTLTexture> groundTexture;
+@property (nonatomic, strong) id<MTLTexture> groundNormalTexture;
+@property (nonatomic, strong) id<MTLTexture> groundArmTexture;
+@property (nonatomic, strong) id<MTLTexture> asphaltTexture;
+@property (nonatomic, strong) id<MTLTexture> asphaltNormalTexture;
+@property (nonatomic, strong) id<MTLTexture> asphaltArmTexture;
 @property (nonatomic, strong) id<MTLTexture> fallbackTexture;
 @property (nonatomic, strong) NSMutableDictionary<NSString *, id<MTLTexture>> *textureCache;
 @property (nonatomic, strong) id<MTLBuffer> staticVertexBuffer;
@@ -279,7 +284,7 @@ static UIButton *makeIOSHudButton(NSString *title, id target, SEL action, CGRect
     if (!self.textureCache) {
         self.textureCache = [NSMutableDictionary dictionary];
     }
-    return apexLoadSeedTexture(self.device, self.textureCache, fileName);
+    return apexLoadSeedTexture(self.device, self.commandQueue, self.textureCache, fileName);
 }
 
 - (void)updateStageEnvironmentTextures:(NSString *)stageId {
@@ -288,6 +293,11 @@ static UIButton *makeIOSHudButton(NSString *title, id target, SEL action, CGRect
     self.farBackdropTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.far_file]];
     self.midBackdropTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.mid_file]];
     self.groundTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.ground_file]];
+    self.groundNormalTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.ground_normal_file]];
+    self.groundArmTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.ground_arm_file]];
+    self.asphaltTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.asphalt_file]];
+    self.asphaltNormalTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.asphalt_normal_file]];
+    self.asphaltArmTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.asphalt_arm_file]];
 }
 
 - (void)uploadStaticStageBuffers {
@@ -942,6 +952,11 @@ static UIButton *makeIOSHudButton(NSString *title, id target, SEL action, CGRect
         self.farBackdropTexture,
         self.midBackdropTexture,
         self.groundTexture,
+        self.groundNormalTexture,
+        self.groundArmTexture,
+        self.asphaltTexture,
+        self.asphaltNormalTexture,
+        self.asphaltArmTexture,
         self.fallbackTexture,
         self.staticVertexBuffer,
         self.staticIndexBuffer,

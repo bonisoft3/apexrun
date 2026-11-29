@@ -1815,6 +1815,7 @@ export class ApexrunRenderer {
     const tex = (map) => {
       const t = this.art.get(`tex/${set}/${map}`);
       t.wrapU = t.wrapV = B.Texture.WRAP_ADDRESSMODE;
+      t.anisotropicFilteringLevel = 16;
       return t;
     };
     mat.albedoTexture = tex('albedo');

@@ -32,17 +32,19 @@ typedef struct {
 
 typedef struct {
     float view_proj[16];
-    float sun_view_proj[16];
-    float camera_eye[4];   // xyz = eye, w = tanHalfFov
-    float sun_dir[4];      // xyz = sunDir (native world), w = skyTurn
-    float haze_params[4];  // [stageHaze, hazeDensity, windTime, aspect]
-    float cam_forward[4];  // xyz = forward, w = nitroActive
-    float cam_right[4];    // xyz = right, w = speedBlur
-    float cam_up[4];       // xyz = up, w = hasSun (1.0 or 0.0)
-    float horizon_col[4];  // rgb = horizonSrgb, w = hasSkyTex (1.0 or 0.0)
-    float toon_sun[4];     // rgb = toonSun (sRGB), w = hasFarTex
-    float toon_shade[4];   // rgb = toonShade (sRGB), w = hasMidTex
-    float sun_col[4];      // rgb = sunColor (sRGB), w = groundTile
+    float sun_view_proj[3][16];
+    float camera_eye[4];    // xyz = eye, w = tanHalfFov
+    float sun_dir[4];       // xyz = sunDir (native world), w = skyTurn
+    float haze_params[4];   // [stageHaze, hazeDensity, windTime, aspect]
+    float cam_forward[4];   // xyz = forward, w = nitroActive
+    float cam_right[4];     // xyz = right, w = speedBlur
+    float cam_up[4];        // xyz = up, w = hasSun (1.0 or 0.0)
+    float horizon_col[4];   // rgb = horizonSrgb, w = hasSkyTex (1.0 or 0.0)
+    float toon_sun[4];      // rgb = toonSun (sRGB), w = hasFarTex
+    float toon_shade[4];    // rgb = toonShade (sRGB), w = hasMidTex
+    float sun_col[4];       // rgb = sunColor (sRGB), w = groundTile
+    float cascade_splits[4];// xyz = CSM far splits [45, 160, 420], w = propArrayLayers
+    float screen_info[4];   // [hdrWidth, hdrHeight, 1/hdrWidth, 1/hdrHeight]
 } SceneUniformsC;
 
 typedef struct {
@@ -90,6 +92,11 @@ typedef struct {
     const char *far_file;
     const char *mid_file;
     const char *ground_file;
+    const char *ground_normal_file;
+    const char *ground_arm_file;
+    const char *asphalt_file;
+    const char *asphalt_normal_file;
+    const char *asphalt_arm_file;
     float ground_tile;
     float turn;
     float sun_dir[3];    // Native left-handed world [-sx_three, sy_three, sz_three]
@@ -136,7 +143,12 @@ extern void apexrun_rust_sync_frame(
 );
 extern void apexrun_rust_render_audio(float *out_stereo, size_t frames);
 extern void apexrun_rust_get_stage_palette(const char *stage_id_cstr, StagePaletteC *out_palette);
-extern const uint8_t *apexrun_rust_get_prop_atlas(uint32_t *out_width, uint32_t *out_height);
+extern void apexrun_rust_get_prop_array_meta(uint32_t *out_dim, uint32_t *out_layers);
+extern uint32_t apexrun_rust_get_prop_array_layer(
+    uint32_t layer_idx,
+    const uint8_t **out_albedo,
+    const uint8_t **out_normal
+);
 
 static inline StagePaletteC stagePaletteForId(NSString *stageId) {
     StagePaletteC pal = {0};
@@ -159,17 +171,19 @@ static NSString *const kApexMetalShaderSource = @""
 "\n"
 "struct SceneUniforms {\n"
 "    float4x4 viewProj;\n"
-"    float4x4 sunViewProj;\n"
-"    float4 cameraEye;   // xyz = eye, w = tanHalfFov\n"
-"    float4 sunDir;      // xyz = sunDir, w = skyTurn\n"
-"    float4 hazeParams;  // x = stageHaze, y = hazeDensity, z = windTime, w = aspect\n"
-"    float4 camForward;  // xyz = forward, w = nitroActive\n"
-"    float4 camRight;    // xyz = right, w = speedBlur\n"
-"    float4 camUp;       // xyz = up, w = hasSun\n"
-"    float4 horizonCol;  // rgb = horizonSrgb, w = hasSkyTex\n"
-"    float4 toonSun;     // rgb = toonSun, w = hasFarTex\n"
-"    float4 toonShade;   // rgb = toonShade, w = hasMidTex\n"
-"    float4 sunCol;      // rgb = sunColor, w = groundTile\n"
+"    float4x4 sunViewProj[3];\n"
+"    float4 cameraEye;     // xyz = eye, w = tanHalfFov\n"
+"    float4 sunDir;        // xyz = sunDir, w = skyTurn\n"
+"    float4 hazeParams;    // x = stageHaze, y = hazeDensity, z = windTime, w = aspect\n"
+"    float4 camForward;    // xyz = forward, w = nitroActive\n"
+"    float4 camRight;      // xyz = right, w = speedBlur\n"
+"    float4 camUp;         // xyz = up, w = hasSun\n"
+"    float4 horizonCol;    // rgb = horizonSrgb, w = hasSkyTex\n"
+"    float4 toonSun;       // rgb = toonSun, w = hasFarTex\n"
+"    float4 toonShade;     // rgb = toonShade, w = hasMidTex\n"
+"    float4 sunCol;        // rgb = sunColor, w = groundTile\n"
+"    float4 cascadeSplits; // xyz = CSM far depths, w = propArrayLayers\n"
+"    float4 screenInfo;    // [hdrW, hdrH, 1/hdrW, 1/hdrH]\n"
 "};\n"
 "\n"
 "float stkHash21(float2 p) {\n"
@@ -242,9 +256,8 @@ static NSString *const kApexMetalShaderSource = @""
 "        return mix(horizonCol, u.toonSun.rgb, clamp(dThree.y * 0.6 + 0.3, 0.0, 1.0));\n"
 "    }\n"
 "    float vSky = acos(clamp(dThree.y, -1.0, 1.0)) / 3.14159265;\n"
-"    float phi = atan2(-dThree.z, dThree.x) + u.sunDir.w;\n"
-"    float uSky = fract(phi / 6.2831853 + 0.5);\n"
-"    float3 texSky = skyTex.sample(skySampler, float2(uSky, clamp(vSky, 0.002, 0.998))).rgb;\n"
+"    float phi = precise::atan2(-dThree.z, dThree.x) + u.sunDir.w;\n"
+"    float3 texSky = skyTex.sample(skySampler, float2(fract(phi / 6.2831853 + 0.5), clamp(vSky, 0.002, 0.998)), level(1.5)).rgb;\n"
 "    float3 env = mix(horizonCol, texSky, smoothstep(-0.04, 0.22, dThree.y));\n"
 "    if (u.camUp.w > 0.5) {\n"
 "        float sunAlign = clamp(dot(normalize(dirW), normalize(u.sunDir.xyz)), 0.0, 1.0);\n"
@@ -289,12 +302,15 @@ static NSString *const kApexMetalShaderSource = @""
 "        : u.horizonCol.rgb;\n"
 "    float3 col = horizonCol;\n"
 "\n"
-"    // Sample Kazuo Oga 2048x1024 painted gouache sky dome (`SKY_GLSL` in renderer.js)\n"
+"    float horizLen = max(length(float2(dThree.x, dThree.z)), 1e-4);\n"
+"    // Analytic derivatives avoid dfdx/dfdy + atan2 branch spikes down screen center.\n"
+"    float duDxSky = (2.0 * aspect * tanHalfFov * u.screenInfo.z) / (6.2831853 * max(horizLen, 0.25));\n"
+"    float dvDySky = (2.0 * tanHalfFov * u.screenInfo.w) / 3.14159265;\n"
+"\n"
 "    if (u.horizonCol.w > 0.5) {\n"
 "        float vSky = acos(clamp(dThree.y, -1.0, 1.0)) / 3.14159265;\n"
-"        float phi = atan2(-dThree.z, dThree.x) + u.sunDir.w;\n"
-"        float uSky = fract(phi / 6.2831853 + 0.5);\n"
-"        float3 texSky = skyTex.sample(skySampler, float2(uSky, clamp(vSky, 0.002, 0.998))).rgb;\n"
+"        float phi = precise::atan2(-dThree.z, dThree.x) + u.sunDir.w;\n"
+"        float3 texSky = skyTex.sample(skySampler, float2(fract(phi / 6.2831853 + 0.5), clamp(vSky, 0.002, 0.998)), gradient2d(float2(duDxSky, 0.0), float2(0.0, dvDySky))).rgb;\n"
 "        float elev = clamp(dThree.y, 0.0, 1.0);\n"
 "        if (isGoldenHour) {\n"
 "            // Dramatic dusky twilight slate-indigo upper sky + warm golden cloud undersides (`2026-10-16-stitch-outrun-vision.png`)\n"
@@ -319,18 +335,14 @@ static NSString *const kApexMetalShaderSource = @""
 "    }\n"
 "\n"
 "    // Cylindrical horizon backdrops (`BACKDROP_GLSL` far & mid layers in renderer.js)\n"
-"    // Anchored strictly in world-space azimuth `uCyl` and world-space elevation `cylElev`\n"
-"    // so distant mountains stay rock-steady on the horizon when steering left or right.\n"
-"    float horizLen = max(length(float2(dThree.x, dThree.z)), 1e-4);\n"
 "    float cylElev = dThree.y / horizLen;\n"
-"    float uCyl = fract(atan2(dThree.x, dThree.z) / 6.2831853 + 0.5);\n"
+"    float uCylRaw = precise::atan2(dThree.x, dThree.z) / 6.2831853 + 0.5;\n"
 "    float backdropMask = 0.0;\n"
 "    float sunWrap = (u.camUp.w > 0.5) ? pow(cosSun, 2.6) : 0.0;\n"
 "    if (u.toonSun.w > 0.5) {\n"
 "        float vFar = (cylElev - (-0.065)) / 0.255;\n"
 "        if (vFar > 0.0 && vFar < 1.0) {\n"
-"            float uFar = fract(uCyl * 2.0);\n"
-"            float4 farS = farTex.sample(skySampler, float2(uFar, clamp(1.0 - vFar, 0.002, 0.998)));\n"
+"            float4 farS = farTex.sample(skySampler, float2(fract(uCylRaw * 2.0), clamp(1.0 - vFar, 0.002, 0.998)), gradient2d(float2(duDxSky * 2.0, 0.0), float2(0.0, (2.0 * tanHalfFov * u.screenInfo.w) / 0.255)));\n"
 "            float farA = farS.a * (1.0 - smoothstep(0.86, 0.99, vFar));\n"
 "            float3 farBase = isGoldenHour ? (farS.rgb * mix(float3(0.56, 0.48, 0.62), float3(0.92, 0.62, 0.42), sunWrap)) : farS.rgb;\n"
 "            float3 farRim = u.sunCol.rgb * smoothstep(0.45, 0.92, vFar) * sunWrap * 0.28;\n"
@@ -342,8 +354,7 @@ static NSString *const kApexMetalShaderSource = @""
 "    if (u.toonShade.w > 0.5) {\n"
 "        float vMid = (cylElev - (-0.055)) / 0.195;\n"
 "        if (vMid > 0.0 && vMid < 1.0) {\n"
-"            float uMid = fract(uCyl * 3.0);\n"
-"            float4 midS = midTex.sample(skySampler, float2(uMid, clamp(1.0 - vMid, 0.002, 0.998)));\n"
+"            float4 midS = midTex.sample(skySampler, float2(fract(uCylRaw * 3.0), clamp(1.0 - vMid, 0.002, 0.998)), gradient2d(float2(duDxSky * 3.0, 0.0), float2(0.0, (2.0 * tanHalfFov * u.screenInfo.w) / 0.195)));\n"
 "            float midA = midS.a * (1.0 - smoothstep(0.86, 0.99, vMid));\n"
 "            float3 midBase = isGoldenHour ? (midS.rgb * mix(float3(0.58, 0.52, 0.58), float3(0.95, 0.68, 0.44), sunWrap)) : midS.rgb;\n"
 "            float3 midRim = u.sunCol.rgb * smoothstep(0.48, 0.92, vMid) * sunWrap * 0.34;\n"
@@ -376,7 +387,8 @@ static NSString *const kApexMetalShaderSource = @""
 "vertex ShadowVSOut shadow_vs(\n"
 "    uint vid [[vertex_id]],\n"
 "    device const GpuVertex *vertices [[buffer(0)]],\n"
-"    constant SceneUniforms &u [[buffer(1)]]\n"
+"    constant SceneUniforms &u [[buffer(1)]],\n"
+"    constant uint &cascadeIdx [[buffer(2)]]\n"
 ") {\n"
 "    GpuVertex v = vertices[vid];\n"
 "    float3 pos = float3(v.pos);\n"
@@ -391,9 +403,63 @@ static NSString *const kApexMetalShaderSource = @""
 "    if (flags.x > 10.5) {\n"
 "        out.position = float4(0.0, 0.0, -2.0, 1.0);\n"
 "    } else {\n"
-"        out.position = u.sunViewProj * float4(pos, 1.0);\n"
+"        out.position = u.sunViewProj[min(cascadeIdx, 2u)] * float4(pos, 1.0);\n"
 "    }\n"
 "    return out;\n"
+"}\n"
+"\n"
+"float3 stkPerturbNormal(float3 N, float3 worldPos, float2 uv, float3 nrmSample, float strength) {\n"
+"    float3 dp1 = dfdx(worldPos);\n"
+"    float3 dp2 = dfdy(worldPos);\n"
+"    float2 duv1 = dfdx(uv);\n"
+"    float2 duv2 = dfdy(uv);\n"
+"    float det = duv1.x * duv2.y - duv1.y * duv2.x;\n"
+"    if (abs(det) < 1e-6) return N;\n"
+"    float invDet = 1.0 / det;\n"
+"    float3 T = (dp1 * duv2.y - dp2 * duv1.y) * invDet;\n"
+"    float3 B = (-dp1 * duv2.x + dp2 * duv1.x) * invDet;\n"
+"    float tLen = length(T);\n"
+"    float bLen = length(B);\n"
+"    if (tLen < 1e-5 || bLen < 1e-5) return N;\n"
+"    T /= tLen;\n"
+"    B /= bLen;\n"
+"    float3 tN = (nrmSample * 2.0 - 1.0) * float3(strength, strength, 1.0);\n"
+"    return normalize(T * tN.x + B * tN.y + N * tN.z);\n"
+"}\n"
+"\n"
+"float stkSampleShadowCascade(\n"
+"    float3 worldPos,\n"
+"    float3 normalW,\n"
+"    uint casc,\n"
+"    constant SceneUniforms &u,\n"
+"    texture2d_array<float> shadowArray,\n"
+"    sampler samp\n"
+") {\n"
+"    float normBias = (casc == 0u) ? 0.10 : ((casc == 1u) ? 0.28 : 0.65);\n"
+"    float4 shadowClip = u.sunViewProj[casc] * float4(worldPos + normalW * normBias, 1.0);\n"
+"    float3 shadowNdc = shadowClip.xyz / max(shadowClip.w, 1e-4);\n"
+"    float2 shadowUv = float2(shadowNdc.x * 0.5 + 0.5, 0.5 - shadowNdc.y * 0.5);\n"
+"    if (shadowUv.x <= 0.01 || shadowUv.x >= 0.99 || shadowUv.y <= 0.01 || shadowUv.y >= 0.99 || shadowNdc.z <= 0.001 || shadowNdc.z >= 0.995) {\n"
+"        return 1.0;\n"
+"    }\n"
+"    float2 poisson[16] = {\n"
+"        float2(-0.94201624, -0.39906216), float2( 0.94558609, -0.76890725),\n"
+"        float2(-0.09418410, -0.92938870), float2( 0.34495938,  0.29387760),\n"
+"        float2(-0.91588581,  0.45771432), float2(-0.81544232, -0.87912464),\n"
+"        float2(-0.38277543,  0.27676845), float2( 0.97484398,  0.75648379),\n"
+"        float2( 0.44323325, -0.97511554), float2( 0.53742981, -0.47373420),\n"
+"        float2(-0.26496911, -0.41893023), float2( 0.79197514,  0.19090188),\n"
+"        float2(-0.24188840,  0.99706507), float2(-0.81409955,  0.91437590),\n"
+"        float2( 0.19984126,  0.78641367), float2( 0.14383161, -0.14100790)\n"
+"    };\n"
+"    float shadowVis = 0.0;\n"
+"    float bias = (casc == 0u) ? 0.0012 : ((casc == 1u) ? 0.0020 : 0.0032);\n"
+"    float texelSz = 1.65 / 2048.0;\n"
+"    for (int si = 0; si < 16; si++) {\n"
+"        float dSample = shadowArray.sample(samp, clamp(shadowUv + poisson[si] * texelSz, 0.002, 0.998), casc).r;\n"
+"        shadowVis += (shadowNdc.z - bias <= dSample) ? (1.0 / 16.0) : 0.0;\n"
+"    }\n"
+"    return shadowVis;\n"
 "}\n"
 "\n"
 "vertex VSOut stage_vs(\n"
@@ -413,25 +479,20 @@ static NSString *const kApexMetalShaderSource = @""
 "        pos.x += sway;\n"
 "        pos.y += cos(windT * 2.3 + pos.z * 0.3) * 0.035 * flags.y * smoothstep(0.25, 1.4, flags.z);\n"
 "    }\n"
-"    // 6-Train Shoaling 3D Trochoidal/Gerstner Ocean Swells (`role == 3.0`) on the 14-band tessellated sea surface\n"
+"    // Smooth long-wavelength swells only on coarse 12m ocean vertices (`role == 3.0`), avoiding triangle faceting;\n"
+"    // higher-frequency wind chop and capillary glitter stay per-pixel in `stage_fs`.\n"
 "    float3 gerstnerNormal = float3(v.normal);\n"
 "    if (abs(flags.x - 3.0) < 0.1) {\n"
 "        float wt = u.hazeParams.z;\n"
 "        float shoreDist = max(abs(pos.x) - 27.0, 0.0);\n"
-"        float shoreDamp = smoothstep(1.0, 26.0, shoreDist);\n"
-"        float shoalBoost = 1.0 + 0.42 * smoothstep(2.0, 14.0, shoreDist) * (1.0 - smoothstep(14.0, 48.0, shoreDist));\n"
-"        float p1 = pos.x * 0.105 + pos.z * 0.068 + wt * 2.15;\n"
-"        float p2 = pos.x * 0.195 - pos.z * 0.125 + wt * 2.85;\n"
-"        float p3 = -pos.x * 0.085 + pos.z * 0.215 + wt * 3.40;\n"
-"        float p4 = pos.x * 0.310 + pos.z * 0.175 - wt * 4.15;\n"
-"        float p5 = pos.x * 0.460 - pos.z * 0.340 + wt * 4.95;\n"
-"        float p6 = pos.x * 0.260 + pos.z * 0.045 + wt * 2.60;\n"
-"        float amp = (0.22 + 0.78 * shoreDamp) * shoalBoost;\n"
-"        pos.x += (cos(p1) * 0.42 + cos(p2) * 0.24 + cos(p4) * 0.11 + cos(p6) * 0.28) * shoreDamp;\n"
-"        pos.z += (cos(p1) * 0.28 + cos(p3) * 0.22 + cos(p5) * 0.09) * shoreDamp;\n"
-"        pos.y += (sin(p1) * 0.56 + sin(p2) * 0.32 + sin(p3) * 0.22 + sin(p4) * 0.12 + sin(p5) * 0.07 + sin(p6) * 0.24) * amp;\n"
-"        float dYx = (cos(p1) * 0.059 + cos(p2) * 0.062 - cos(p3) * 0.019 + cos(p4) * 0.037 + cos(p6) * 0.062) * amp;\n"
-"        float dYz = (cos(p1) * 0.038 - cos(p2) * 0.040 + cos(p3) * 0.047 + cos(p4) * 0.021 + cos(p6) * 0.011) * amp;\n"
+"        float shoreDamp = smoothstep(2.0, 32.0, shoreDist);\n"
+"        float p1 = pos.x * 0.065 + pos.z * 0.042 + wt * 1.65;\n"
+"        float p2 = -pos.x * 0.048 + pos.z * 0.072 + wt * 2.05;\n"
+"        float p3 = pos.x * 0.032 + pos.z * 0.028 - wt * 1.25;\n"
+"        float swell = (sin(p1) * 0.14 + sin(p2) * 0.09 + sin(p3) * 0.07) * shoreDamp;\n"
+"        pos.y += swell;\n"
+"        float dYx = (cos(p1) * 0.0091 - cos(p2) * 0.0043 + cos(p3) * 0.0022) * shoreDamp;\n"
+"        float dYz = (cos(p1) * 0.0059 + cos(p2) * 0.0065 + cos(p3) * 0.0020) * shoreDamp;\n"
 "        gerstnerNormal = normalize(float3(-dYx, 1.0, -dYz));\n"
 "    }\n"
 "\n"
@@ -454,8 +515,14 @@ static NSString *const kApexMetalShaderSource = @""
 "    constant SceneUniforms &u [[buffer(1)]],\n"
 "    texture2d<float> groundTex [[texture(0)]],\n"
 "    texture2d<float> skyTex [[texture(1)]],\n"
-"    texture2d<float> propAtlasTex [[texture(2)]],\n"
-"    texture2d<float> shadowTex [[texture(3)]],\n"
+"    texture2d_array<float> propAlbedoArray [[texture(2)]],\n"
+"    texture2d_array<float> shadowArray [[texture(3)]],\n"
+"    texture2d_array<float> propNormalArray [[texture(4)]],\n"
+"    texture2d<float> groundNormalTex [[texture(5)]],\n"
+"    texture2d<float> groundArmTex [[texture(6)]],\n"
+"    texture2d<float> asphaltTex [[texture(7)]],\n"
+"    texture2d<float> asphaltNormalTex [[texture(8)]],\n"
+"    texture2d<float> asphaltArmTex [[texture(9)]],\n"
 "    sampler groundSampler [[sampler(0)]],\n"
 "    sampler skySampler [[sampler(1)]]\n"
 ") {\n"
@@ -470,19 +537,18 @@ static NSString *const kApexMetalShaderSource = @""
 "    float brushFlag = (atlasTile >= 0) ? (rawBrush - float((atlasTile + 1) * 4)) : rawBrush;\n"
 "    bool isBrushed = (!isCar && role < 10.5 && brushFlag > 0.5 && brushFlag < 1.5);\n"
 "    bool isPainted = (!isCar && role < 10.5 && brushFlag > 1.5);\n"
+"    bool isAlphaMask = (!isCar && role < 10.5 && brushFlag > 2.25);\n"
 "    float3 albedo = in.color.rgb;\n"
-"    if (atlasTile >= 0 && atlasTile < 64) {\n"
-"        float2 tileOrigin = float2(float(atlasTile & 7), float(atlasTile >> 3)) * 0.125;\n"
+"    if (atlasTile >= 0 && atlasTile < int(u.cascadeSplits.w + 0.5)) {\n"
 "        float2 localUv = isPainted ? clamp(in.uv, 0.0, 1.0) : fract(in.uv);\n"
-"        float2 safeUv = clamp(localUv, 1.5 / 1024.0, 1.0 - 1.5 / 1024.0);\n"
-"        float2 atlasUv = tileOrigin + safeUv * 0.125;\n"
-"        float4 atlasSample = propAtlasTex.sample(skySampler, atlasUv);\n"
+"        float2 safeUv = clamp(localUv, 0.0005, 0.9995);\n"
+"        float4 atlasSample = propAlbedoArray.sample(groundSampler, safeUv, uint(atlasTile));\n"
+"        if (isAlphaMask && atlasSample.a < 0.45) {\n"
+"            discard_fragment();\n"
+"        }\n"
 "        albedo = clamp(atlasSample.rgb * in.color.rgb, 0.0, 1.4);\n"
-"        // Impasto brushstroke normal perturbation from heightfield encoded in `atlasSample.a`\n"
-"        float impastoH = atlasSample.a;\n"
-"        float dHx = dfdx(impastoH);\n"
-"        float dHy = dfdy(impastoH);\n"
-"        normalW = normalize(normalW + float3(-dHx * 1.65, -dHy * 1.65, (impastoH - 0.5) * 0.22));\n"
+"        float3 propNrm = propNormalArray.sample(groundSampler, safeUv, uint(atlasTile)).rgb;\n"
+"        normalW = stkPerturbNormal(normalW, in.worldPos, safeUv, propNrm, 0.72);\n"
 "    }\n"
 "    float roadPaintMask = 0.0;\n"
 "\n"
@@ -556,20 +622,28 @@ static NSString *const kApexMetalShaderSource = @""
 "    }\n"
 "\n"
 "    if (abs(role - 1.0) < 0.1) {\n"
-"        // Highway asphalt: isotropic mineral aggregate micro-grain, dual tire-wear polish tracks & weathered road markings\n"
+"        // Highway asphalt: tiled PBR albedo + normal + ARM with dual tire-wear tracks & weathered road markings\n"
 "        bool isForkBranch = (in.uv.x > 1.5);\n"
 "        float uCoord = isForkBranch ? (in.uv.x - 2.0) : in.uv.x;\n"
 "        float vCoord = in.worldPos.z / 24.0;\n"
+"        float2 roadUv = float2(uCoord * 2.2, in.worldPos.z / 6.0);\n"
+"        float3 aspAlb = asphaltTex.sample(groundSampler, roadUv).rgb;\n"
+"        float3 aspNrm = asphaltNormalTex.sample(groundSampler, roadUv).rgb;\n"
+"        float3 aspArm = asphaltArmTex.sample(groundSampler, roadUv).rgb;\n"
 "        float aggFine = stkHash21(floor(in.worldPos.xz * float2(34.0, 28.0)));\n"
 "        float aggMed = stkCells(in.worldPos.xz * 4.8);\n"
 "        float aggMacro = stkCells(in.worldPos.xz * 0.65 + 3.1);\n"
-"        float grain = aggFine * 0.45 + aggMed * 0.35 + aggMacro * 0.20;\n"
+"        float grain = aggFine * 0.40 + aggMed * 0.35 + aggMacro * 0.25;\n"
 "        float laneLocal = fract(uCoord * 4.0);\n"
 "        float tireTrack = exp(-pow((laneLocal - 0.30) / 0.11, 2.0)) + exp(-pow((laneLocal - 0.70) / 0.11, 2.0));\n"
 "        float shoulderDust = smoothstep(0.42, 0.50, abs(uCoord - 0.5));\n"
-"        albedo = float3(0.054, 0.058, 0.068) * (0.86 + 0.22 * grain) * (1.0 - 0.15 * clamp(tireTrack, 0.0, 1.0));\n"
+"        float aspLuma = dot(aspAlb, float3(0.299, 0.587, 0.114));\n"
+"        float3 aspTint = aspAlb / max(aspLuma, 0.08);\n"
+"        float3 charcoal = float3(0.052, 0.056, 0.066) * mix(float3(1.0), aspTint, 0.45) * (0.78 + 0.42 * aspLuma) * mix(0.82, 1.04, aspArm.r);\n"
+"        albedo = charcoal * (0.88 + 0.18 * grain) * (1.0 - 0.14 * clamp(tireTrack, 0.0, 1.0));\n"
 "        albedo = mix(albedo, float3(0.14, 0.13, 0.12), shoulderDust * 0.22);\n"
-"        normalW = normalize(normalW + float3((aggFine - 0.5) * 0.036, 0.0, (aggMed - 0.5) * 0.032));\n"
+"        normalW = stkPerturbNormal(normalW, in.worldPos, roadUv, aspNrm, 0.55);\n"
+"        normalW = normalize(normalW + float3((aggFine - 0.5) * 0.022, 0.0, (aggMed - 0.5) * 0.020));\n"
 "\n"
 "        float paintWear = 0.86 + 0.14 * aggMed;\n"
 "        float edgeLine = smoothstep(0.016, 0.005, abs(uCoord - 0.032)) + smoothstep(0.016, 0.005, abs(uCoord - 0.968));\n"
@@ -612,29 +686,25 @@ static NSString *const kApexMetalShaderSource = @""
 "        albedo = in.color.rgb * (1.0 + blockVar + mineral) * (1.0 - 0.24 * mortar);\n"
 "        normalW = normalize(normalW + float3((fUv.x - 0.5) * 0.10 * mortar, 0.0, (fUv.y - 0.5) * 0.10 * mortar));\n"
 "    } else if (abs(role - 3.0) < 0.1) {\n"
-"        // Stylized coastal ocean:\n"
-"        //   - Bathymetric reef-to-abyss depth absorption + mottled coral/sand patches\n"
-"        //   - Dual-layer animated Voronoi shallow seabed caustics\n"
-"        //   - 7-octave domain-warped Trochoidal swell + wind-chop + micro-capillary wave normals\n"
-"        //   - Asymmetric curling shoreward surf rollers, Voronoi foam lace & undertow streaks\n"
+"        // Stylized coastal ocean: aquamarine shallows -> cerulean shelf -> deep sapphire abyss\n"
+"        // High-frequency chop fades gracefully with camera distance so distant sea has zero aliasing.\n"
 "        float wt = u.hazeParams.z;\n"
+"        float distOcean = length(u.cameraEye.xyz - in.worldPos);\n"
+"        float detailFade = 1.0 - smoothstep(140.0, 580.0, distOcean);\n"
 "        float shoreDist = max(abs(in.worldPos.x) - 27.0, 0.0);\n"
 "        float shallowMask = 1.0 - smoothstep(1.5, 38.0, shoreDist);\n"
 "        float shelfMask = 1.0 - smoothstep(24.0, 210.0, shoreDist);\n"
 "        float reefPatch = stkCells(in.worldPos.xz * 0.065 + 1.9);\n"
-"        // Bathymetry palette: translucent aquamarine-jade shallows -> emerald-cerulean shelf -> deep sapphire abyss\n"
 "        float3 shallowCol = mix(float3(0.09, 0.72, 0.66), float3(0.18, 0.78, 0.62), smoothstep(0.35, 0.75, reefPatch));\n"
 "        float3 shelfCol = mix(in.color.rgb, float3(0.05, 0.40, 0.60), 0.72);\n"
 "        float3 abyssCol = mix(in.color.rgb * 0.45, float3(0.02, 0.13, 0.32), 0.82);\n"
 "        float3 bathyCol = mix(abyssCol, shelfCol, shelfMask);\n"
 "        bathyCol = mix(bathyCol, shallowCol, shallowMask);\n"
-"        // Dual-layer animated Voronoi sunlight caustics on the shallow coral-sand floor\n"
 "        float2 cWarp = float2(sin(in.worldPos.z * 0.22 + wt * 1.4), cos(in.worldPos.x * 0.25 - wt * 1.2)) * 0.35;\n"
 "        float cA = stkCells(in.worldPos.xz * 0.52 + cWarp + float2(wt * 0.45, -wt * 0.32));\n"
 "        float cB = stkCells(in.worldPos.xz * 0.84 - cWarp - float2(wt * 0.38, wt * 0.51) + 2.7);\n"
-"        float causticNet = pow(clamp(1.0 - abs(cA - cB) * 2.1, 0.0, 1.0), 2.2) * shallowMask;\n"
+"        float causticNet = pow(clamp(1.0 - abs(cA - cB) * 2.1, 0.0, 1.0), 2.2) * shallowMask * (0.45 + 0.55 * detailFade);\n"
 "        bathyCol += float3(0.32, 0.82, 0.68) * causticNet * 0.55;\n"
-"        // 7-octave domain-warped ocean wave & capillary chop normal spectrum\n"
 "        float p1 = in.worldPos.x * 0.105 + in.worldPos.z * 0.068 + wt * 2.15;\n"
 "        float p2 = in.worldPos.x * 0.195 - in.worldPos.z * 0.125 + wt * 2.85;\n"
 "        float p3 = -in.worldPos.x * 0.085 + in.worldPos.z * 0.215 + wt * 3.40;\n"
@@ -642,12 +712,11 @@ static NSString *const kApexMetalShaderSource = @""
 "        float p5 = in.worldPos.x * 0.82 - in.worldPos.z * 0.58 + wt * 5.60 + 0.40 * cos(p2);\n"
 "        float p6 = -in.worldPos.x * 1.45 + in.worldPos.z * 1.12 - wt * 6.80;\n"
 "        float p7 = in.worldPos.x * 2.35 + in.worldPos.z * 1.85 + wt * 8.20;\n"
-"        float waveH = 0.40 * sin(p1) + 0.25 * sin(p2) + 0.17 * sin(p3) + 0.10 * sin(p4) + 0.05 * sin(p5) + 0.03 * sin(p6);\n"
-"        float dWx = 0.14 * cos(p1) + 0.15 * cos(p2) - 0.06 * cos(p3) + 0.12 * cos(p4) + 0.09 * cos(p5) - 0.07 * cos(p6) + 0.05 * cos(p7);\n"
-"        float dWz = 0.09 * cos(p1) - 0.10 * cos(p2) + 0.13 * cos(p3) + 0.09 * cos(p4) - 0.07 * cos(p5) + 0.06 * cos(p6) + 0.04 * cos(p7);\n"
+"        float waveH = 0.40 * sin(p1) + 0.25 * sin(p2) + 0.17 * sin(p3) + (0.10 * sin(p4) + 0.05 * sin(p5) + 0.03 * sin(p6)) * detailFade;\n"
+"        float dWx = (0.14 * cos(p1) + 0.15 * cos(p2) - 0.06 * cos(p3)) + (0.12 * cos(p4) + 0.09 * cos(p5) - 0.07 * cos(p6) + 0.05 * cos(p7)) * detailFade;\n"
+"        float dWz = (0.09 * cos(p1) - 0.10 * cos(p2) + 0.13 * cos(p3)) + (0.09 * cos(p4) - 0.07 * cos(p5) + 0.06 * cos(p6) + 0.04 * cos(p7)) * detailFade;\n"
 "        normalW = normalize(float3(normalW.x - dWx * 1.25, 1.0, normalW.z - dWz * 1.25));\n"
 "        albedo = bathyCol * (0.84 + 0.32 * (0.5 + 0.5 * waveH));\n"
-"        // Asymmetric curling shoreward surf rollers + 3-scale Voronoi foam lace + undertow streaks\n"
 "        float surfZone = 1.0 - smoothstep(3.0, 58.0, shoreDist);\n"
 "        float rawPhase = shoreDist * 0.31 + wt * 2.75 + 0.75 * sin(in.worldPos.z * 0.085 + wt * 0.65);\n"
 "        float curlPhase = rawPhase + 0.52 * sin(rawPhase);\n"
@@ -669,20 +738,32 @@ static NSString *const kApexMetalShaderSource = @""
 "        albedo = mix(albedo, foamCrest, crestMix);\n"
 "        roadPaintMask = crestMix;\n"
 "    } else if (abs(role - 4.0) < 0.1) {\n"
-"        // Biome-aware gouache landscape shader:\n"
-"        //   - Aperiodic dual-scale ground canvas\n"
-"        //   - Coastal wet-sand swash mirror & coral beach dunes\n"
-"        //   - Desert wind-rippled barchan sand micro-dunes\n"
-"        //   - Gouache meadow brushstrokes, wayside wildflowers & steep-cliff strata (`normalW.y < 0.75`)\n"
-"        if (u.sunCol.w > 0.5) {\n"
-"            float2 uvFine = in.worldPos.xz / u.sunCol.w;\n"
+"        // Stochastic non-repeating PBR ground with tulip row preservation when `groundTile > 15.0`\n"
+"        if (u.sunCol.w > 15.0) {\n"
+"            float2 uvTulip = in.worldPos.xz / u.sunCol.w;\n"
+"            albedo = groundTex.sample(groundSampler, uvTulip).rgb;\n"
+"            float3 tNrm = groundNormalTex.sample(groundSampler, uvTulip).rgb;\n"
+"            float3 tArm = groundArmTex.sample(groundSampler, uvTulip).rgb;\n"
+"            albedo *= mix(0.84, 1.04, tArm.r);\n"
+"            normalW = stkPerturbNormal(normalW, in.worldPos, uvTulip, tNrm, 0.45);\n"
+"        } else if (u.sunCol.w > 0.5) {\n"
+"            float2 uvBase = in.worldPos.xz / u.sunCol.w;\n"
+"            float2 cell = floor(uvBase * 0.5);\n"
+"            float2 hOff = float2(stkHash21(cell), stkHash21(cell + 17.3));\n"
+"            float2 uvFine = uvBase + hOff * 0.35;\n"
 "            float2 rotXz = float2(in.worldPos.x * 0.7986 - in.worldPos.z * 0.6018, in.worldPos.x * 0.6018 + in.worldPos.z * 0.7986);\n"
-"            float2 uvMacro = rotXz / (u.sunCol.w * 3.7);\n"
+"            float2 uvMacro = rotXz / (u.sunCol.w * 3.1);\n"
 "            float3 sFine = groundTex.sample(groundSampler, uvFine).rgb;\n"
 "            float3 sMacro = groundTex.sample(groundSampler, uvMacro).rgb;\n"
-"            float blendNoise = smoothstep(0.25, 0.75, stkCells(in.worldPos.xz * 0.085));\n"
-"            float macroWeight = (u.sunCol.w > 15.0) ? 0.15 : (0.35 + 0.35 * blendNoise);\n"
+"            float3 nFine = groundNormalTex.sample(groundSampler, uvFine).rgb;\n"
+"            float3 nMacro = groundNormalTex.sample(groundSampler, uvMacro).rgb;\n"
+"            float3 aFine = groundArmTex.sample(groundSampler, uvFine).rgb;\n"
+"            float3 aMacro = groundArmTex.sample(groundSampler, uvMacro).rgb;\n"
+"            float blendNoise = smoothstep(0.22, 0.78, stkCells(in.worldPos.xz * 0.085));\n"
+"            float macroWeight = 0.30 + 0.42 * blendNoise;\n"
 "            albedo = mix(sFine, sMacro, macroWeight);\n"
+"            albedo *= mix(0.76, 1.06, mix(aFine.r, aMacro.r, macroWeight));\n"
+"            normalW = stkPerturbNormal(normalW, in.worldPos, uvFine, mix(nFine, nMacro, macroWeight), 0.55);\n"
 "        }\n"
 "        float dapple = sin(in.worldPos.x * 0.014 + in.worldPos.z * 0.011) * cos(in.worldPos.x * 0.009 - in.worldPos.z * 0.015);\n"
 "        float turfA = stkCells(in.worldPos.xz * 0.28);\n"
@@ -789,28 +870,27 @@ static NSString *const kApexMetalShaderSource = @""
 "        albedo *= brushTint;\n"
 "    }\n"
 "\n"
-"    // Real-time 4-tap Poisson Directional Sun Shadow Map + analytical roadside canopy shadow\n"
+"    // 3-Cascade 16-tap Poisson Directional Sun Shadow Map + analytical roadside canopy shadow\n"
 "    float treeShadow = 1.0;\n"
 "    if (u.camUp.w > 0.5) {\n"
 "        if (abs(role - 1.0) < 0.1 || abs(role - 2.0) < 0.1 || abs(role - 4.0) < 0.1 || abs(role - 5.0) < 0.1) {\n"
 "            treeShadow = stkRoadsideTreeShadow(in.worldPos, sunDir, u.hazeParams.z);\n"
 "        }\n"
-"        float4 shadowClip = u.sunViewProj * float4(in.worldPos + normalW * 0.18, 1.0);\n"
-"        float3 shadowNdc = shadowClip.xyz / max(shadowClip.w, 1e-4);\n"
-"        float2 shadowUv = float2(shadowNdc.x * 0.5 + 0.5, 0.5 - shadowNdc.y * 0.5);\n"
-"        if (shadowUv.x > 0.01 && shadowUv.x < 0.99 && shadowUv.y > 0.01 && shadowUv.y < 0.99 && shadowNdc.z > 0.001 && shadowNdc.z < 0.995) {\n"
-"            float2 poisson[4] = {\n"
-"                float2(-0.94201624, -0.39906216),\n"
-"                float2( 0.94558609, -0.76890725),\n"
-"                float2(-0.09418410, -0.92938870),\n"
-"                float2( 0.34495938,  0.29387760)\n"
-"            };\n"
-"            float shadowVis = 0.0;\n"
-"            float bias = 0.0022;\n"
-"            float texelSz = 1.35 / 2048.0;\n"
-"            for (int si = 0; si < 4; si++) {\n"
-"                float dSample = shadowTex.sample(skySampler, clamp(shadowUv + poisson[si] * texelSz, 0.002, 0.998)).r;\n"
-"                shadowVis += (shadowNdc.z - bias <= dSample) ? 0.25 : 0.0;\n"
+"        float shadowCamDist = distance(u.cameraEye.xyz, in.worldPos);\n"
+"        float shadowVis = 1.0;\n"
+"        if (shadowCamDist < u.cascadeSplits.z) {\n"
+"            if (shadowCamDist < u.cascadeSplits.x) {\n"
+"                float v0 = stkSampleShadowCascade(in.worldPos, normalW, 0u, u, shadowArray, skySampler);\n"
+"                float blend01 = smoothstep(u.cascadeSplits.x * 0.80, u.cascadeSplits.x, shadowCamDist);\n"
+"                shadowVis = (blend01 > 0.01) ? mix(v0, stkSampleShadowCascade(in.worldPos, normalW, 1u, u, shadowArray, skySampler), blend01) : v0;\n"
+"            } else if (shadowCamDist < u.cascadeSplits.y) {\n"
+"                float v1 = stkSampleShadowCascade(in.worldPos, normalW, 1u, u, shadowArray, skySampler);\n"
+"                float blend12 = smoothstep(u.cascadeSplits.y * 0.82, u.cascadeSplits.y, shadowCamDist);\n"
+"                shadowVis = (blend12 > 0.01) ? mix(v1, stkSampleShadowCascade(in.worldPos, normalW, 2u, u, shadowArray, skySampler), blend12) : v1;\n"
+"            } else {\n"
+"                float v2 = stkSampleShadowCascade(in.worldPos, normalW, 2u, u, shadowArray, skySampler);\n"
+"                float fadeOut = smoothstep(u.cascadeSplits.z * 0.85, u.cascadeSplits.z, shadowCamDist);\n"
+"                shadowVis = mix(v2, 1.0, fadeOut);\n"
 "            }\n"
 "            float brushEdge = (stkCells(in.worldPos.xz * 1.8) - 0.5) * 0.08;\n"
 "            float csmShadow = mix(0.38, 1.0, smoothstep(0.15, 0.85, shadowVis + brushEdge));\n"
@@ -882,16 +962,17 @@ static NSString *const kApexMetalShaderSource = @""
 "        float waveTilt = smoothstep(0.06, 0.42, 1.0 - normalW.y);\n"
 "        float waveBacklit = pow(clamp(dot(-viewDir, sunDir), 0.0, 1.0), 1.5) * waveTilt;\n"
 "        float3 waveSss = float3(0.06, 0.84, 0.72) * (0.28 * waveTilt + 0.72 * waveBacklit) * (1.0 - 0.65 * foamMask) * u.camUp.w * 0.58;\n"
-"        // Dual-scale sun glitter: broad golden sun path + high-frequency capillary diamond micro-facets\n"
+"        // Dual-scale sun glitter: broad golden sun path + distance-filtered capillary micro-facets\n"
 "        float3 halfV = normalize(sunDir + viewDir);\n"
 "        float ndh = max(dot(normalW, halfV), 0.0);\n"
+"        float capFade = 1.0 - smoothstep(140.0, 580.0, length(u.cameraEye.xyz - in.worldPos));\n"
 "        float2 capG = float2(\n"
 "            sin(in.worldPos.x * 3.8 + in.worldPos.z * 2.9 + wt * 6.4) + cos(in.worldPos.x * 5.2 - in.worldPos.z * 4.1 - wt * 7.8),\n"
 "            cos(in.worldPos.x * 3.4 - in.worldPos.z * 3.7 + wt * 5.9) - sin(in.worldPos.x * 4.7 + in.worldPos.z * 4.9 - wt * 8.3)\n"
-"        ) * 0.09;\n"
+"        ) * (0.09 * capFade);\n"
 "        float3 microN = normalize(normalW + float3(capG.x, 0.0, capG.y));\n"
 "        float ndhMicro = max(dot(microN, halfV), 0.0);\n"
-"        float sunGlint = (pow(ndhMicro, 180.0) * 2.45 + pow(ndh, 48.0) * 0.95 + pow(ndh, 12.0) * 0.36) * (1.0 - 0.55 * foamMask) * u.camUp.w;\n"
+"        float sunGlint = (pow(ndhMicro, 180.0) * 2.45 * capFade + pow(ndh, 48.0) * 0.95 + pow(ndh, 12.0) * 0.36) * (1.0 - 0.55 * foamMask) * u.camUp.w;\n"
 "        float3 glintCol = mix(u.sunCol.rgb, float3(1.0, 0.78, 0.42), 0.38);\n"
 "        lit = mix(waterBase + waveSss, skyRefl, clamp(waterFresnel, 0.0, 0.92)) + glintCol * sunGlint;\n"
 "    }\n"
@@ -982,42 +1063,86 @@ static NSString *const kApexMetalShaderSource = @""
 "    return float4(max(finalRgb, float3(0.0)), 1.0);\n"
 "}\n"
 "\n"
+"fragment float4 bloom_down_fs(\n"
+"    SkyOut in [[stage_in]],\n"
+"    constant float4 &params [[buffer(0)]],\n"
+"    texture2d<float> srcTex [[texture(0)]],\n"
+"    sampler postSampler [[sampler(0)]]\n"
+") {\n"
+"    float2 uv = float2(in.uv.x, 1.0 - in.uv.y);\n"
+"    float2 t = params.yz;\n"
+"    float3 c = srcTex.sample(postSampler, uv).rgb * 0.25;\n"
+"    c += srcTex.sample(postSampler, clamp(uv + float2(-1.0, -1.0) * t, 0.001, 0.999)).rgb * 0.1875;\n"
+"    c += srcTex.sample(postSampler, clamp(uv + float2( 1.0, -1.0) * t, 0.001, 0.999)).rgb * 0.1875;\n"
+"    c += srcTex.sample(postSampler, clamp(uv + float2(-1.0,  1.0) * t, 0.001, 0.999)).rgb * 0.1875;\n"
+"    c += srcTex.sample(postSampler, clamp(uv + float2( 1.0,  1.0) * t, 0.001, 0.999)).rgb * 0.1875;\n"
+"    if (params.x > 0.01) {\n"
+"        float l = max(c.r, max(c.g, c.b));\n"
+"        float soft = clamp((l - params.x + 0.16) / 0.32, 0.0, 1.0);\n"
+"        float w = max(l - params.x, soft * soft * 0.16);\n"
+"        c = (l > 1e-4) ? c * (w / l) : float3(0.0);\n"
+"    }\n"
+"    return float4(max(c, float3(0.0)), 1.0);\n"
+"}\n"
+"\n"
+"fragment float4 bloom_up_fs(\n"
+"    SkyOut in [[stage_in]],\n"
+"    constant float4 &params [[buffer(0)]],\n"
+"    texture2d<float> srcTex [[texture(0)]],\n"
+"    sampler postSampler [[sampler(0)]]\n"
+") {\n"
+"    float2 uv = float2(in.uv.x, 1.0 - in.uv.y);\n"
+"    float2 t = params.yz * params.w;\n"
+"    float3 c = srcTex.sample(postSampler, clamp(uv + float2(-t.x, -t.y), 0.001, 0.999)).rgb * 0.0625;\n"
+"    c += srcTex.sample(postSampler, clamp(uv + float2( 0.0, -t.y), 0.001, 0.999)).rgb * 0.1250;\n"
+"    c += srcTex.sample(postSampler, clamp(uv + float2( t.x, -t.y), 0.001, 0.999)).rgb * 0.0625;\n"
+"    c += srcTex.sample(postSampler, clamp(uv + float2(-t.x,  0.0), 0.001, 0.999)).rgb * 0.1250;\n"
+"    c += srcTex.sample(postSampler, clamp(uv, 0.001, 0.999)).rgb * 0.2500;\n"
+"    c += srcTex.sample(postSampler, clamp(uv + float2( t.x,  0.0), 0.001, 0.999)).rgb * 0.1250;\n"
+"    c += srcTex.sample(postSampler, clamp(uv + float2(-t.x,  t.y), 0.001, 0.999)).rgb * 0.0625;\n"
+"    c += srcTex.sample(postSampler, clamp(uv + float2( 0.0,  t.y), 0.001, 0.999)).rgb * 0.1250;\n"
+"    c += srcTex.sample(postSampler, clamp(uv + float2( t.x,  t.y), 0.001, 0.999)).rgb * 0.0625;\n"
+"    return float4(max(c, float3(0.0)), 1.0);\n"
+"}\n"
+"\n"
 "// Pass 2: Fullscreen HDR composite pass (`post_fs`):\n"
-"//   0. Screen-Space Horizon Ground-Truth Ambient Occlusion (GTAO) from `depthTex`\n"
+"//   0. 8-direction Horizon Ground-Truth Ambient Occlusion (GTAO) from resolved `depthTex`\n"
 "//   1. Peripheral high-speed radial asphalt streak blur (keeping hero car & horizon sharp)\n"
 "//   2. 24-tap shadow-occluded crepuscular god-rays streaming through palm fronds from `sunDir`\n"
-"//   3. Dual-radius 8-tap HDR Kawase/tent bloom on taillights, nitro flames, windows & sun corona\n"
-"//   4. Golden-hour ACES filmic tonemapping + subtle optical vignette\n"
+"//   3. 5-level Dual-Filter Kawase HDR Bloom composite (`bloomTex`)\n"
+"//   4. Golden-hour filmic shoulder tonemapping + subtle optical vignette\n"
 "fragment float4 post_fs(\n"
 "    SkyOut in [[stage_in]],\n"
 "    constant SceneUniforms &u [[buffer(0)]],\n"
 "    texture2d<float> hdrTex [[texture(0)]],\n"
 "    texture2d<float> depthTex [[texture(1)]],\n"
+"    texture2d<float> bloomTex [[texture(2)]],\n"
 "    sampler postSampler [[sampler(0)]]\n"
 ") {\n"
 "    float2 texUv = float2(in.uv.x, 1.0 - in.uv.y);\n"
 "    float4 centerSample = hdrTex.sample(postSampler, texUv);\n"
 "    float3 hdrCol = centerSample.rgb;\n"
+"    float2 aoTexel = float2(1.0 / max(float(hdrTex.get_width()), 1.0), 1.0 / max(float(hdrTex.get_height()), 1.0));\n"
 "\n"
-"    // 0. Screen-Space Ground-Truth Ambient Occlusion (GTAO) at prop/tree/curb/cliff crevices\n"
+"    // 0. 8-direction Dual-Radius Ground-Truth Ambient Occlusion (GTAO)\n"
 "    float dCenter = depthTex.sample(postSampler, texUv).r;\n"
 "    if (dCenter < 0.9985) {\n"
-"        float2 aoTexel = float2(1.0 / 1280.0, 1.0 / 800.0);\n"
-"        float2 aoDirs[4] = {\n"
-"            float2( 1.0,  0.0),\n"
-"            float2( 0.0,  1.0),\n"
-"            float2( 0.707,  0.707),\n"
-"            float2(-0.707,  0.707)\n"
+"        float2 aoDirs[8] = {\n"
+"            float2( 1.0,    0.0),    float2( 0.0,    1.0),\n"
+"            float2( 0.7071, 0.7071), float2(-0.7071, 0.7071),\n"
+"            float2( 0.9239, 0.3827), float2( 0.3827, 0.9239),\n"
+"            float2(-0.3827, 0.9239), float2(-0.9239, 0.3827)\n"
 "        };\n"
 "        float occ = 0.0;\n"
-"        for (int k = 0; k < 4; k++) {\n"
-"            float dPos = depthTex.sample(postSampler, clamp(texUv + aoDirs[k] * aoTexel * 3.0, 0.002, 0.998)).r;\n"
-"            float dNeg = depthTex.sample(postSampler, clamp(texUv - aoDirs[k] * aoTexel * 3.0, 0.002, 0.998)).r;\n"
+"        for (int k = 0; k < 8; k++) {\n"
+"            float rScale = (k & 1) ? 5.2 : 2.6;\n"
+"            float dPos = depthTex.sample(postSampler, clamp(texUv + aoDirs[k] * aoTexel * rScale, 0.002, 0.998)).r;\n"
+"            float dNeg = depthTex.sample(postSampler, clamp(texUv - aoDirs[k] * aoTexel * rScale, 0.002, 0.998)).r;\n"
 "            float valley = max(dCenter - 0.5 * (dPos + dNeg), 0.0);\n"
-"            float rangeCheck = smoothstep(0.012, 0.001, abs(dPos - dNeg));\n"
-"            occ += clamp(valley * 420.0, 0.0, 1.0) * rangeCheck;\n"
+"            float rangeCheck = smoothstep(0.014, 0.001, abs(dPos - dNeg));\n"
+"            occ += clamp(valley * 440.0, 0.0, 1.0) * rangeCheck;\n"
 "        }\n"
-"        float gtao = 1.0 - clamp(occ * 0.14, 0.0, 0.34);\n"
+"        float gtao = 1.0 - clamp(occ * 0.075, 0.0, 0.36);\n"
 "        hdrCol *= mix(u.toonShade.rgb * 0.78, float3(1.0), gtao);\n"
 "    }\n"
 "\n"
@@ -1071,19 +1196,8 @@ static NSString *const kApexMetalShaderSource = @""
 "        }\n"
 "    }\n"
 "\n"
-"    // 3. Dual-radius HDR Bloom (taillights, nitro exhaust flames, lit skyscraper windows & sun corona)\n"
-"    float2 texel = float2(1.0 / 1280.0, 1.0 / 800.0);\n"
-"    float2 offsets[8] = {\n"
-"        float2(-1.5, -1.5), float2(1.5, -1.5), float2(-1.5, 1.5), float2(1.5, 1.5),\n"
-"        float2(-3.8,  0.0), float2(3.8,  0.0), float2( 0.0, -3.8), float2(0.0, 3.8)\n"
-"    };\n"
-"    float3 bloomAccum = float3(0.0);\n"
-"    for (int k = 0; k < 8; k++) {\n"
-"        float3 bSample = hdrTex.sample(postSampler, clamp(texUv + offsets[k] * texel, 0.002, 0.998)).rgb;\n"
-"        float3 bright = max(bSample - float3(0.95), float3(0.0));\n"
-"        bloomAccum += bright;\n"
-"    }\n"
-"    hdrCol += (bloomAccum / 8.0) * 0.52;\n"
+"    // 3. 5-Level Dual-Filter Kawase HDR Bloom composite\n"
+"    hdrCol += bloomTex.sample(postSampler, texUv).rgb * 0.42;\n"
 "\n"
 "    // 4. Filmic shoulder tonemapping + subtle optical corner vignette\n"
 "    float3 mapped = stkFilmicShoulder(hdrCol);\n"
@@ -1250,6 +1364,7 @@ static inline NSString *locateSeedAssetsDirectory(void) {
 
 static inline id<MTLTexture> apexLoadSeedTexture(
     id<MTLDevice> device,
+    id<MTLCommandQueue> cmdQueue,
     NSMutableDictionary<NSString *, id<MTLTexture>> *cache,
     NSString *fileName
 ) {
@@ -1319,10 +1434,11 @@ static inline id<MTLTexture> apexLoadSeedTexture(
         }
     }
 
+    BOOL wantsMip = (width > 1 || height > 1);
     MTLTextureDescriptor *td = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm
                                                                                   width:width
                                                                                  height:height
-                                                                              mipmapped:NO];
+                                                                              mipmapped:wantsMip];
     td.usage = MTLTextureUsageShaderRead;
     id<MTLTexture> tex = [device newTextureWithDescriptor:td];
     [tex replaceRegion:MTLRegionMake2D(0, 0, width, height)
@@ -1330,6 +1446,13 @@ static inline id<MTLTexture> apexLoadSeedTexture(
              withBytes:rgba
            bytesPerRow:width * 4];
     free(rgba);
+    if (tex && wantsMip && cmdQueue) {
+        id<MTLCommandBuffer> mipCmd = [cmdQueue commandBuffer];
+        id<MTLBlitCommandEncoder> blit = [mipCmd blitCommandEncoder];
+        [blit generateMipmapsForTexture:tex];
+        [blit endEncoding];
+        [mipCmd commit];
+    }
     if (tex && cache) {
         cache[fileName] = tex;
     }
@@ -1337,17 +1460,48 @@ static inline id<MTLTexture> apexLoadSeedTexture(
 }
 
 static id<MTLRenderPipelineState> sShadowPipeline = nil;
+static id<MTLRenderPipelineState> sBloomDownPipeline = nil;
+static id<MTLRenderPipelineState> sBloomUpPipeline = nil;
 static id<MTLRenderPipelineState> sPostPipeline = nil;
 static id<MTLSamplerState> sPostSampler = nil;
-static id<MTLTexture> sShadowDepthTex = nil;
+static id<MTLTexture> sShadowDepthArrayTex = nil;
+static id<MTLTexture> sHdrMsaaColorTex = nil;
+static id<MTLTexture> sHdrMsaaDepthTex = nil;
 static id<MTLTexture> sHdrColorTex = nil;
 static id<MTLTexture> sHdrDepthTex = nil;
-static id<MTLTexture> sPropAtlasTex = nil;
+static id<MTLTexture> sBloomTex[5] = { nil, nil, nil, nil, nil };
+static NSUInteger sBloomWidth[5] = { 0, 0, 0, 0, 0 };
+static NSUInteger sBloomHeight[5] = { 0, 0, 0, 0, 0 };
+static id<MTLTexture> sPropAlbedoArrayTex = nil;
+static id<MTLTexture> sPropNormalArrayTex = nil;
+static uint32_t sPropArrayLayers = 0;
+static id<MTLTexture> sNeutralNormalTex = nil;
+static id<MTLTexture> sNeutralArmTex = nil;
+static id<MTLTexture> sNeutralAsphaltTex = nil;
 static NSUInteger sHdrWidth = 0;
 static NSUInteger sHdrHeight = 0;
 static double sLastFrameWallSec = 0.0;
 static float sEmaFrameMs = 8.0f;
 static float sDynamicRenderScale = 1.0f;
+
+static inline NSUInteger apexHdrSampleCount(void) {
+#if TARGET_OS_OSX
+    return 4;
+#else
+    return 1;
+#endif
+}
+
+static inline id<MTLTexture> apexMake1x1RgbaTex(id<MTLDevice> device, const uint8_t px[4]) {
+    MTLTextureDescriptor *desc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm
+                                                                                    width:1
+                                                                                   height:1
+                                                                                mipmapped:NO];
+    desc.usage = MTLTextureUsageShaderRead;
+    id<MTLTexture> tex = [device newTextureWithDescriptor:desc];
+    [tex replaceRegion:MTLRegionMake2D(0, 0, 1, 1) mipmapLevel:0 withBytes:px bytesPerRow:4];
+    return tex;
+}
 
 static inline void apexSetupMetalPipelines(
     id<MTLDevice> device,
@@ -1366,6 +1520,8 @@ static inline void apexSetupMetalPipelines(
         [NSException raise:@"ApexRunMetalShaderException" format:@"Metal shader compile error: %@", err];
     }
 
+    NSUInteger hdrSamples = apexHdrSampleCount();
+
     MTLRenderPipelineDescriptor *shadowDesc = [[MTLRenderPipelineDescriptor alloc] init];
     shadowDesc.vertexFunction = [lib newFunctionWithName:@"shadow_vs"];
     shadowDesc.fragmentFunction = nil;
@@ -1381,7 +1537,7 @@ static inline void apexSetupMetalPipelines(
     skyDesc.fragmentFunction = [lib newFunctionWithName:@"sky_fs"];
     skyDesc.colorAttachments[0].pixelFormat = MTLPixelFormatRGBA16Float;
     skyDesc.depthAttachmentPixelFormat = MTLPixelFormatDepth32Float;
-    skyDesc.rasterSampleCount = 1;
+    skyDesc.rasterSampleCount = hdrSamples;
     *outSkyPipeline = [device newRenderPipelineStateWithDescriptor:skyDesc error:&err];
     if (!*outSkyPipeline) {
         [NSException raise:@"ApexRunMetalPipelineException" format:@"Failed to create sky pipeline: %@", err];
@@ -1402,10 +1558,35 @@ static inline void apexSetupMetalPipelines(
     stageDesc.colorAttachments[0].sourceAlphaBlendFactor = MTLBlendFactorOne;
     stageDesc.colorAttachments[0].destinationAlphaBlendFactor = MTLBlendFactorOne;
     stageDesc.depthAttachmentPixelFormat = MTLPixelFormatDepth32Float;
-    stageDesc.rasterSampleCount = 1;
+    stageDesc.rasterSampleCount = hdrSamples;
     *outStagePipeline = [device newRenderPipelineStateWithDescriptor:stageDesc error:&err];
     if (!*outStagePipeline) {
         [NSException raise:@"ApexRunMetalPipelineException" format:@"Failed to create stage pipeline: %@", err];
+    }
+
+    MTLRenderPipelineDescriptor *bDownDesc = [[MTLRenderPipelineDescriptor alloc] init];
+    bDownDesc.vertexFunction = [lib newFunctionWithName:@"sky_vs"];
+    bDownDesc.fragmentFunction = [lib newFunctionWithName:@"bloom_down_fs"];
+    bDownDesc.colorAttachments[0].pixelFormat = MTLPixelFormatRGBA16Float;
+    bDownDesc.rasterSampleCount = 1;
+    sBloomDownPipeline = [device newRenderPipelineStateWithDescriptor:bDownDesc error:&err];
+    if (!sBloomDownPipeline) {
+        [NSException raise:@"ApexRunMetalPipelineException" format:@"Failed to create bloom_down pipeline: %@", err];
+    }
+
+    MTLRenderPipelineDescriptor *bUpDesc = [[MTLRenderPipelineDescriptor alloc] init];
+    bUpDesc.vertexFunction = [lib newFunctionWithName:@"sky_vs"];
+    bUpDesc.fragmentFunction = [lib newFunctionWithName:@"bloom_up_fs"];
+    bUpDesc.colorAttachments[0].pixelFormat = MTLPixelFormatRGBA16Float;
+    bUpDesc.colorAttachments[0].blendingEnabled = YES;
+    bUpDesc.colorAttachments[0].sourceRGBBlendFactor = MTLBlendFactorOne;
+    bUpDesc.colorAttachments[0].destinationRGBBlendFactor = MTLBlendFactorOne;
+    bUpDesc.colorAttachments[0].sourceAlphaBlendFactor = MTLBlendFactorOne;
+    bUpDesc.colorAttachments[0].destinationAlphaBlendFactor = MTLBlendFactorOne;
+    bUpDesc.rasterSampleCount = 1;
+    sBloomUpPipeline = [device newRenderPipelineStateWithDescriptor:bUpDesc error:&err];
+    if (!sBloomUpPipeline) {
+        [NSException raise:@"ApexRunMetalPipelineException" format:@"Failed to create bloom_up pipeline: %@", err];
     }
 
     MTLRenderPipelineDescriptor *postDesc = [[MTLRenderPipelineDescriptor alloc] init];
@@ -1449,15 +1630,14 @@ static inline void apexSetupMetalPipelines(
     groundSampDesc.tAddressMode = MTLSamplerAddressModeRepeat;
     *outGroundSampler = [device newSamplerStateWithDescriptor:groundSampDesc];
 
-    MTLTextureDescriptor *fbDesc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm
-                                                                                      width:1
-                                                                                     height:1
-                                                                                  mipmapped:NO];
-    fbDesc.usage = MTLTextureUsageShaderRead;
-    id<MTLTexture> fbTex = [device newTextureWithDescriptor:fbDesc];
     uint8_t whitePx[4] = { 205, 218, 208, 0 };
-    [fbTex replaceRegion:MTLRegionMake2D(0, 0, 1, 1) mipmapLevel:0 withBytes:whitePx bytesPerRow:4];
-    *outFallbackTexture = fbTex;
+    *outFallbackTexture = apexMake1x1RgbaTex(device, whitePx);
+    uint8_t flatNrmPx[4] = { 128, 128, 255, 255 };
+    sNeutralNormalTex = apexMake1x1RgbaTex(device, flatNrmPx);
+    uint8_t armPx[4] = { 255, 215, 0, 255 };
+    sNeutralArmTex = apexMake1x1RgbaTex(device, armPx);
+    uint8_t aspPx[4] = { 38, 40, 46, 255 };
+    sNeutralAsphaltTex = apexMake1x1RgbaTex(device, aspPx);
 }
 
 static inline void apexEncodeSceneRenderPass(
@@ -1478,31 +1658,43 @@ static inline void apexEncodeSceneRenderPass(
     id<MTLTexture> farBackdropTexture,
     id<MTLTexture> midBackdropTexture,
     id<MTLTexture> groundTexture,
+    id<MTLTexture> groundNormalTexture,
+    id<MTLTexture> groundArmTexture,
+    id<MTLTexture> asphaltTexture,
+    id<MTLTexture> asphaltNormalTexture,
+    id<MTLTexture> asphaltArmTexture,
     id<MTLTexture> fallbackTexture,
     id<MTLBuffer> staticVertexBuffer,
     id<MTLBuffer> staticIndexBuffer,
     NSUInteger staticIndexCount
 ) {
-    // Dynamic Cross-Platform Performance Governor:
-    // Measures rolling frame pacing (`sEmaFrameMs`) and smoothly adapts internal HDR render scale (`0.72..1.0`)
-    // with hysteresis so both high-refresh Desktop GPUs and thermal-constrained mobile GPUs stay locked at target Hz.
-    double nowSec = CACurrentMediaTime();
-    if (sLastFrameWallSec > 0.0) {
-        float dtMs = (float)((nowSec - sLastFrameWallSec) * 1000.0);
-        if (dtMs > 1.0f && dtMs < 80.0f) {
-            sEmaFrameMs = sEmaFrameMs * 0.90f + dtMs * 0.10f;
+    // Dynamic Cross-Platform Performance Governor (locked at native resolution during deterministic screenshot capture):
+    static int sLockFullRes = -1;
+    if (sLockFullRes < 0) {
+        const char *sd = getenv("APEXRUN_SCREENSHOT_DIR");
+        sLockFullRes = (sd && sd[0] != '\0') ? 1 : 0;
+    }
+    if (sLockFullRes == 1) {
+        sDynamicRenderScale = 1.0f;
+    } else {
+        double nowSec = CACurrentMediaTime();
+        if (sLastFrameWallSec > 0.0) {
+            float dtMs = (float)((nowSec - sLastFrameWallSec) * 1000.0);
+            if (dtMs > 1.0f && dtMs < 80.0f) {
+                sEmaFrameMs = sEmaFrameMs * 0.90f + dtMs * 0.10f;
+            }
+        }
+        sLastFrameWallSec = nowSec;
+        if (sEmaFrameMs > 15.8f && sDynamicRenderScale > 0.72f) {
+            sDynamicRenderScale = fmaxf(0.72f, sDynamicRenderScale - 0.04f);
+        } else if (sEmaFrameMs < 11.2f && sDynamicRenderScale < 1.0f) {
+            sDynamicRenderScale = fminf(1.0f, sDynamicRenderScale + 0.02f);
         }
     }
-    sLastFrameWallSec = nowSec;
-    if (sEmaFrameMs > 15.8f && sDynamicRenderScale > 0.72f) {
-        sDynamicRenderScale = fmaxf(0.72f, sDynamicRenderScale - 0.04f);
-    } else if (sEmaFrameMs < 11.2f && sDynamicRenderScale < 1.0f) {
-        sDynamicRenderScale = fminf(1.0f, sDynamicRenderScale + 0.02f);
-    }
-    // Quantize scale to 8% steps to avoid reallocating textures on tiny jitter
     float quantScale = roundf(sDynamicRenderScale * 12.5f) / 12.5f;
     NSUInteger w = (NSUInteger)fmax(320.0, round(metalView.drawableSize.width * quantScale));
     NSUInteger h = (NSUInteger)fmax(200.0, round(metalView.drawableSize.height * quantScale));
+    NSUInteger hdrSamples = apexHdrSampleCount();
     if (!sHdrColorTex || !sHdrDepthTex || sHdrWidth != w || sHdrHeight != h) {
         sHdrWidth = w;
         sHdrHeight = h;
@@ -1521,35 +1713,111 @@ static inline void apexEncodeSceneRenderPass(
         dDesc.usage = MTLTextureUsageRenderTarget | MTLTextureUsageShaderRead;
         dDesc.storageMode = MTLStorageModePrivate;
         sHdrDepthTex = [device newTextureWithDescriptor:dDesc];
+
+        if (hdrSamples > 1) {
+            MTLTextureDescriptor *mcDesc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA16Float
+                                                                                              width:w
+                                                                                             height:h
+                                                                                          mipmapped:NO];
+            mcDesc.textureType = MTLTextureType2DMultisample;
+            mcDesc.sampleCount = hdrSamples;
+            mcDesc.usage = MTLTextureUsageRenderTarget;
+            mcDesc.storageMode = MTLStorageModePrivate;
+            sHdrMsaaColorTex = [device newTextureWithDescriptor:mcDesc];
+
+            MTLTextureDescriptor *mdDesc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatDepth32Float
+                                                                                              width:w
+                                                                                             height:h
+                                                                                          mipmapped:NO];
+            mdDesc.textureType = MTLTextureType2DMultisample;
+            mdDesc.sampleCount = hdrSamples;
+            mdDesc.usage = MTLTextureUsageRenderTarget;
+            mdDesc.storageMode = MTLStorageModePrivate;
+            sHdrMsaaDepthTex = [device newTextureWithDescriptor:mdDesc];
+        } else {
+            sHdrMsaaColorTex = nil;
+            sHdrMsaaDepthTex = nil;
+        }
+
+        NSUInteger bw = w;
+        NSUInteger bh = h;
+        for (int bi = 0; bi < 5; bi++) {
+            bw = bw / 2; if (bw < 4) bw = 4;
+            bh = bh / 2; if (bh < 4) bh = 4;
+            sBloomWidth[bi] = bw;
+            sBloomHeight[bi] = bh;
+            MTLTextureDescriptor *bDesc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA16Float
+                                                                                             width:bw
+                                                                                            height:bh
+                                                                                         mipmapped:NO];
+            bDesc.usage = MTLTextureUsageRenderTarget | MTLTextureUsageShaderRead;
+            bDesc.storageMode = MTLStorageModePrivate;
+            sBloomTex[bi] = [device newTextureWithDescriptor:bDesc];
+        }
     }
 
-    if (!sShadowDepthTex) {
+    if (!sShadowDepthArrayTex) {
         MTLTextureDescriptor *sdDesc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatDepth32Float
                                                                                           width:2048
                                                                                          height:2048
                                                                                       mipmapped:NO];
+        sdDesc.textureType = MTLTextureType2DArray;
+        sdDesc.arrayLength = 3;
         sdDesc.usage = MTLTextureUsageRenderTarget | MTLTextureUsageShaderRead;
         sdDesc.storageMode = MTLStorageModePrivate;
-        sShadowDepthTex = [device newTextureWithDescriptor:sdDesc];
+        sShadowDepthArrayTex = [device newTextureWithDescriptor:sdDesc];
     }
 
-    if (!sPropAtlasTex) {
-        uint32_t aw = 0, ah = 0;
-        const uint8_t *atlasPtr = apexrun_rust_get_prop_atlas(&aw, &ah);
-        if (atlasPtr && aw > 0 && ah > 0) {
-            MTLTextureDescriptor *aDesc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm
-                                                                                             width:aw
-                                                                                            height:ah
-                                                                                         mipmapped:YES];
-            aDesc.usage = MTLTextureUsageShaderRead;
-            sPropAtlasTex = [device newTextureWithDescriptor:aDesc];
-            [sPropAtlasTex replaceRegion:MTLRegionMake2D(0, 0, aw, ah)
-                             mipmapLevel:0
-                               withBytes:atlasPtr
-                             bytesPerRow:aw * 4];
+    if (!sPropAlbedoArrayTex) {
+        uint32_t arrDim = 0, arrLayers = 0;
+        apexrun_rust_get_prop_array_meta(&arrDim, &arrLayers);
+        sPropArrayLayers = arrLayers;
+        if (arrDim > 0 && arrLayers > 0) {
+            MTLTextureDescriptor *paDesc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm
+                                                                                              width:arrDim
+                                                                                             height:arrDim
+                                                                                          mipmapped:YES];
+            paDesc.textureType = MTLTextureType2DArray;
+            paDesc.arrayLength = arrLayers;
+            paDesc.usage = MTLTextureUsageShaderRead;
+            sPropAlbedoArrayTex = [device newTextureWithDescriptor:paDesc];
+            sPropNormalArrayTex = [device newTextureWithDescriptor:paDesc];
+            for (uint32_t li = 0; li < arrLayers; li++) {
+                const uint8_t *albPtr = NULL;
+                const uint8_t *nrmPtr = NULL;
+                if (apexrun_rust_get_prop_array_layer(li, &albPtr, &nrmPtr)) {
+                    [sPropAlbedoArrayTex replaceRegion:MTLRegionMake2D(0, 0, arrDim, arrDim)
+                                           mipmapLevel:0
+                                                 slice:li
+                                             withBytes:albPtr
+                                           bytesPerRow:arrDim * 4
+                                         bytesPerImage:0];
+                    [sPropNormalArrayTex replaceRegion:MTLRegionMake2D(0, 0, arrDim, arrDim)
+                                           mipmapLevel:0
+                                                 slice:li
+                                             withBytes:nrmPtr
+                                           bytesPerRow:arrDim * 4
+                                         bytesPerImage:0];
+                }
+            }
             id<MTLBlitCommandEncoder> blit = [cmdBuf blitCommandEncoder];
-            [blit generateMipmapsForTexture:sPropAtlasTex];
+            [blit generateMipmapsForTexture:sPropAlbedoArrayTex];
+            [blit generateMipmapsForTexture:sPropNormalArrayTex];
             [blit endEncoding];
+        } else {
+            MTLTextureDescriptor *dumDesc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm
+                                                                                               width:1
+                                                                                              height:1
+                                                                                           mipmapped:NO];
+            dumDesc.textureType = MTLTextureType2DArray;
+            dumDesc.arrayLength = 1;
+            dumDesc.usage = MTLTextureUsageShaderRead;
+            sPropAlbedoArrayTex = [device newTextureWithDescriptor:dumDesc];
+            sPropNormalArrayTex = [device newTextureWithDescriptor:dumDesc];
+            uint8_t white[4] = { 255, 255, 255, 255 };
+            uint8_t flatN[4] = { 128, 128, 255, 255 };
+            [sPropAlbedoArrayTex replaceRegion:MTLRegionMake2D(0, 0, 1, 1) mipmapLevel:0 slice:0 withBytes:white bytesPerRow:4 bytesPerImage:0];
+            [sPropNormalArrayTex replaceRegion:MTLRegionMake2D(0, 0, 1, 1) mipmapLevel:0 slice:0 withBytes:flatN bytesPerRow:4 bytesPerImage:0];
         }
     }
 
@@ -1575,26 +1843,47 @@ static inline void apexEncodeSceneRenderPass(
     u.sun_dir[2] = pal.sun_dir[2];
     u.sun_dir[3] = pal.turn;
 
-    // Directional Sun Shadow orthographic cascade centered 55m ahead of the camera
-    float sunFocus[3] = {
-        eye[0] + fwd[0] * 55.0f,
-        eye[1] + fwd[1] * 10.0f,
-        eye[2] + fwd[2] * 55.0f
-    };
+    // 3-Cascade Texel-Snapped Directional Sun Shadow Matrices
     float sx = pal.sun_dir[0];
     float sy = fmaxf(pal.sun_dir[1], 0.22f);
     float sz = pal.sun_dir[2];
     float slen = sqrtf(sx * sx + sy * sy + sz * sz);
     sx /= slen; sy /= slen; sz /= slen;
-    float sunEye[3] = {
-        sunFocus[0] + sx * 180.0f,
-        sunFocus[1] + sy * 180.0f,
-        sunFocus[2] + sz * 180.0f
-    };
-    float sunView[16], sunProj[16], sFwd[3], sRight[3], sUp[3];
-    mat4_look_at_lh(sunView, sunEye, sunFocus, up, sFwd, sRight, sUp);
-    mat4_ortho_lh(sunProj, 110.0f, 110.0f, 10.0f, 380.0f);
-    mat4_mul(u.sun_view_proj, sunProj, sunView);
+    static const float kCascHalfExt[3] = { 42.0f, 115.0f, 290.0f };
+    static const float kCascFwdOff[3]  = { 22.0f,  95.0f, 240.0f };
+    static const float kCascDist[3]    = { 150.0f, 260.0f, 400.0f };
+    static const float kCascZFar[3]    = { 320.0f, 540.0f, 820.0f };
+    float zeroOrigin[3] = { 0.0f, 0.0f, 0.0f };
+    float negSun[3] = { -sx, -sy, -sz };
+    float basisView[16], sFwdB[3], sRightB[3], sUpB[3];
+    mat4_look_at_lh(basisView, zeroOrigin, negSun, up, sFwdB, sRightB, sUpB);
+    for (int ci = 0; ci < 3; ci++) {
+        float focus[3] = {
+            eye[0] + fwd[0] * kCascFwdOff[ci],
+            eye[1] + fwd[1] * 8.0f,
+            eye[2] + fwd[2] * kCascFwdOff[ci]
+        };
+        float texel = (2.0f * kCascHalfExt[ci]) / 2048.0f;
+        float uProj = focus[0] * sRightB[0] + focus[1] * sRightB[1] + focus[2] * sRightB[2];
+        float vProj = focus[0] * sUpB[0]    + focus[1] * sUpB[1]    + focus[2] * sUpB[2];
+        float dProj = focus[0] * sFwdB[0]   + focus[1] * sFwdB[1]   + focus[2] * sFwdB[2];
+        uProj = floorf(uProj / texel) * texel;
+        vProj = floorf(vProj / texel) * texel;
+        float snappedFocus[3] = {
+            sRightB[0] * uProj + sUpB[0] * vProj + sFwdB[0] * dProj,
+            sRightB[1] * uProj + sUpB[1] * vProj + sFwdB[1] * dProj,
+            sRightB[2] * uProj + sUpB[2] * vProj + sFwdB[2] * dProj
+        };
+        float sunEye[3] = {
+            snappedFocus[0] + sx * kCascDist[ci],
+            snappedFocus[1] + sy * kCascDist[ci],
+            snappedFocus[2] + sz * kCascDist[ci]
+        };
+        float sunView[16], sunProj[16], unused1[3], unused2[3], unused3[3];
+        mat4_look_at_lh(sunView, sunEye, snappedFocus, up, unused1, unused2, unused3);
+        mat4_ortho_lh(sunProj, kCascHalfExt[ci], kCascHalfExt[ci], 8.0f, kCascZFar[ci]);
+        mat4_mul(u.sun_view_proj[ci], sunProj, sunView);
+    }
 
     u.haze_params[0] = latestPose[58];
     u.haze_params[1] = latestPose[13] > 0.0001f ? latestPose[13] : 0.012f;
@@ -1628,6 +1917,16 @@ static inline void apexEncodeSceneRenderPass(
     u.sun_col[2] = pal.sun_col[2];
     u.sun_col[3] = (groundTexture != nil) ? pal.ground_tile : 0.0f;
 
+    u.cascade_splits[0] = 45.0f;
+    u.cascade_splits[1] = 160.0f;
+    u.cascade_splits[2] = 420.0f;
+    u.cascade_splits[3] = (float)sPropArrayLayers;
+
+    u.screen_info[0] = (float)w;
+    u.screen_info[1] = (float)h;
+    u.screen_info[2] = 1.0f / (float)w;
+    u.screen_info[3] = 1.0f / (float)h;
+
     const GpuVertexC *dynVerts = NULL;
     size_t dynVertCount = 0;
     const uint32_t *dynIndices = NULL;
@@ -1653,65 +1952,82 @@ static inline void apexEncodeSceneRenderPass(
     size_t staticChunkCount = 0;
     apexrun_rust_get_static_chunks(&staticChunks, &staticChunkCount);
 
-    // Pass 0: Directional Sun Shadow Map Depth Pass (`2048x2048` `MTLPixelFormatDepth32Float`)
-    // Culls static spatial chunks outside the shadow cascade (`[eye.z - 55m .. eye.z + 195m]`).
-    if (sShadowPipeline && sShadowDepthTex) {
-        MTLRenderPassDescriptor *shadowRpd = [MTLRenderPassDescriptor renderPassDescriptor];
-        shadowRpd.depthAttachment.texture = sShadowDepthTex;
-        shadowRpd.depthAttachment.loadAction = MTLLoadActionClear;
-        shadowRpd.depthAttachment.storeAction = MTLStoreActionStore;
-        shadowRpd.depthAttachment.clearDepth = 1.0;
+    // Pass 0: 3-Cascade Directional Sun Shadow Map (`2048x2048x3`)
+    if (sShadowPipeline && sShadowDepthArrayTex) {
+        for (uint32_t ci = 0; ci < 3; ci++) {
+            MTLRenderPassDescriptor *shadowRpd = [MTLRenderPassDescriptor renderPassDescriptor];
+            shadowRpd.depthAttachment.texture = sShadowDepthArrayTex;
+            shadowRpd.depthAttachment.slice = ci;
+            shadowRpd.depthAttachment.loadAction = MTLLoadActionClear;
+            shadowRpd.depthAttachment.storeAction = MTLStoreActionStore;
+            shadowRpd.depthAttachment.clearDepth = 1.0;
 
-        id<MTLRenderCommandEncoder> sEnc = [cmdBuf renderCommandEncoderWithDescriptor:shadowRpd];
-        if (pal.has_sun > 0.5f) {
-            [sEnc setRenderPipelineState:sShadowPipeline];
-            [sEnc setDepthStencilState:stageDepthState];
-            [sEnc setVertexBytes:&u length:sizeof(u) atIndex:1];
-            if (staticVertexBuffer && staticIndexBuffer && staticIndexCount > 0) {
-                [sEnc setVertexBuffer:staticVertexBuffer offset:0 atIndex:0];
-                if (staticChunks && staticChunkCount > 0) {
-                    float shadowZMin = eye[2] - 55.0f;
-                    float shadowZMax = eye[2] + 195.0f;
-                    for (size_t ci = 0; ci < staticChunkCount; ci++) {
-                        StaticChunkC ch = staticChunks[ci];
-                        if (ch.z_max >= shadowZMin && ch.z_min <= shadowZMax && ch.index_count > 0) {
-                            [sEnc drawIndexedPrimitives:MTLPrimitiveTypeTriangle
-                                             indexCount:ch.index_count
-                                              indexType:MTLIndexTypeUInt32
-                                            indexBuffer:staticIndexBuffer
-                                      indexBufferOffset:(NSUInteger)ch.index_offset * sizeof(uint32_t)];
+            id<MTLRenderCommandEncoder> sEnc = [cmdBuf renderCommandEncoderWithDescriptor:shadowRpd];
+            if (pal.has_sun > 0.5f) {
+                [sEnc setRenderPipelineState:sShadowPipeline];
+                [sEnc setDepthStencilState:stageDepthState];
+                [sEnc setVertexBytes:&u length:sizeof(u) atIndex:1];
+                [sEnc setVertexBytes:&ci length:sizeof(ci) atIndex:2];
+                if (staticVertexBuffer && staticIndexBuffer && staticIndexCount > 0) {
+                    [sEnc setVertexBuffer:staticVertexBuffer offset:0 atIndex:0];
+                    if (staticChunks && staticChunkCount > 0) {
+                        float shadowZMin = eye[2] - 40.0f;
+                        float shadowZMax = eye[2] + kCascFwdOff[ci] + kCascHalfExt[ci] + 30.0f;
+                        for (size_t k = 0; k < staticChunkCount; k++) {
+                            StaticChunkC ch = staticChunks[k];
+                            if (ch.z_max >= shadowZMin && ch.z_min <= shadowZMax && ch.index_count > 0) {
+                                [sEnc drawIndexedPrimitives:MTLPrimitiveTypeTriangle
+                                                 indexCount:ch.index_count
+                                                  indexType:MTLIndexTypeUInt32
+                                                indexBuffer:staticIndexBuffer
+                                          indexBufferOffset:(NSUInteger)ch.index_offset * sizeof(uint32_t)];
+                            }
                         }
+                    } else {
+                        [sEnc drawIndexedPrimitives:MTLPrimitiveTypeTriangle
+                                         indexCount:staticIndexCount
+                                          indexType:MTLIndexTypeUInt32
+                                        indexBuffer:staticIndexBuffer
+                                  indexBufferOffset:0];
                     }
-                } else {
+                }
+                if (dynVBuf && dynIBuf && dynIndexCount > 0) {
+                    [sEnc setVertexBuffer:dynVBuf offset:0 atIndex:0];
                     [sEnc drawIndexedPrimitives:MTLPrimitiveTypeTriangle
-                                     indexCount:staticIndexCount
+                                     indexCount:dynIndexCount
                                       indexType:MTLIndexTypeUInt32
-                                    indexBuffer:staticIndexBuffer
+                                    indexBuffer:dynIBuf
                               indexBufferOffset:0];
                 }
             }
-            if (dynVBuf && dynIBuf && dynIndexCount > 0) {
-                [sEnc setVertexBuffer:dynVBuf offset:0 atIndex:0];
-                [sEnc drawIndexedPrimitives:MTLPrimitiveTypeTriangle
-                                 indexCount:dynIndexCount
-                                  indexType:MTLIndexTypeUInt32
-                                indexBuffer:dynIBuf
-                          indexBufferOffset:0];
-            }
+            [sEnc endEncoding];
         }
-        [sEnc endEncoding];
     }
 
-    // Pass 1: Offscreen RGBA16Float HDR 3D Scene Pass
+    // Pass 1: Offscreen RGBA16Float HDR 3D Scene Pass (4x MSAA -> resolved on macOS)
     MTLRenderPassDescriptor *hdrRpd = [MTLRenderPassDescriptor renderPassDescriptor];
-    hdrRpd.colorAttachments[0].texture = sHdrColorTex;
-    hdrRpd.colorAttachments[0].loadAction = MTLLoadActionClear;
-    hdrRpd.colorAttachments[0].storeAction = MTLStoreActionStore;
-    hdrRpd.colorAttachments[0].clearColor = MTLClearColorMake(0.0, 0.0, 0.0, 0.0);
-    hdrRpd.depthAttachment.texture = sHdrDepthTex;
-    hdrRpd.depthAttachment.loadAction = MTLLoadActionClear;
-    hdrRpd.depthAttachment.storeAction = MTLStoreActionStore;
-    hdrRpd.depthAttachment.clearDepth = 1.0;
+    if (hdrSamples > 1 && sHdrMsaaColorTex && sHdrMsaaDepthTex) {
+        hdrRpd.colorAttachments[0].texture = sHdrMsaaColorTex;
+        hdrRpd.colorAttachments[0].resolveTexture = sHdrColorTex;
+        hdrRpd.colorAttachments[0].loadAction = MTLLoadActionClear;
+        hdrRpd.colorAttachments[0].storeAction = MTLStoreActionMultisampleResolve;
+        hdrRpd.colorAttachments[0].clearColor = MTLClearColorMake(0.0, 0.0, 0.0, 0.0);
+        hdrRpd.depthAttachment.texture = sHdrMsaaDepthTex;
+        hdrRpd.depthAttachment.resolveTexture = sHdrDepthTex;
+        hdrRpd.depthAttachment.depthResolveFilter = MTLMultisampleDepthResolveFilterMin;
+        hdrRpd.depthAttachment.loadAction = MTLLoadActionClear;
+        hdrRpd.depthAttachment.storeAction = MTLStoreActionMultisampleResolve;
+        hdrRpd.depthAttachment.clearDepth = 1.0;
+    } else {
+        hdrRpd.colorAttachments[0].texture = sHdrColorTex;
+        hdrRpd.colorAttachments[0].loadAction = MTLLoadActionClear;
+        hdrRpd.colorAttachments[0].storeAction = MTLStoreActionStore;
+        hdrRpd.colorAttachments[0].clearColor = MTLClearColorMake(0.0, 0.0, 0.0, 0.0);
+        hdrRpd.depthAttachment.texture = sHdrDepthTex;
+        hdrRpd.depthAttachment.loadAction = MTLLoadActionClear;
+        hdrRpd.depthAttachment.storeAction = MTLStoreActionStore;
+        hdrRpd.depthAttachment.clearDepth = 1.0;
+    }
 
     id<MTLRenderCommandEncoder> enc = [cmdBuf renderCommandEncoderWithDescriptor:hdrRpd];
     if (skyPipeline) {
@@ -1732,8 +2048,14 @@ static inline void apexEncodeSceneRenderPass(
         [enc setFragmentBytes:&u length:sizeof(u) atIndex:1];
         [enc setFragmentTexture:(groundTexture ?: fallbackTexture) atIndex:0];
         [enc setFragmentTexture:(skyTexture ?: fallbackTexture) atIndex:1];
-        [enc setFragmentTexture:(sPropAtlasTex ?: fallbackTexture) atIndex:2];
-        [enc setFragmentTexture:(sShadowDepthTex ?: fallbackTexture) atIndex:3];
+        [enc setFragmentTexture:sPropAlbedoArrayTex atIndex:2];
+        [enc setFragmentTexture:sShadowDepthArrayTex atIndex:3];
+        [enc setFragmentTexture:sPropNormalArrayTex atIndex:4];
+        [enc setFragmentTexture:(groundNormalTexture ?: sNeutralNormalTex) atIndex:5];
+        [enc setFragmentTexture:(groundArmTexture ?: sNeutralArmTex) atIndex:6];
+        [enc setFragmentTexture:(asphaltTexture ?: sNeutralAsphaltTex) atIndex:7];
+        [enc setFragmentTexture:(asphaltNormalTexture ?: sNeutralNormalTex) atIndex:8];
+        [enc setFragmentTexture:(asphaltArmTexture ?: sNeutralArmTex) atIndex:9];
         [enc setFragmentSamplerState:(groundSampler ?: skySampler) atIndex:0];
         [enc setFragmentSamplerState:skySampler atIndex:1];
 
@@ -1772,7 +2094,43 @@ static inline void apexEncodeSceneRenderPass(
     }
     [enc endEncoding];
 
-    // Pass 2: Fullscreen Post-Process Composite Pass (GTAO, God-Rays, HDR Bloom, Speed Streaks & ACES Grade)
+    // Pass 1.5: 5-Level Dual-Filter Kawase Bloom Pyramid
+    if (sBloomDownPipeline && sBloomUpPipeline && sHdrColorTex && sBloomTex[0]) {
+        for (int bi = 0; bi < 5; bi++) {
+            id<MTLTexture> src = (bi == 0) ? sHdrColorTex : sBloomTex[bi - 1];
+            NSUInteger sw = (bi == 0) ? w : sBloomWidth[bi - 1];
+            NSUInteger sh = (bi == 0) ? h : sBloomHeight[bi - 1];
+            float params[4] = { (bi == 0) ? 0.90f : 0.0f, 1.0f / (float)sw, 1.0f / (float)sh, 1.0f };
+            MTLRenderPassDescriptor *bRpd = [MTLRenderPassDescriptor renderPassDescriptor];
+            bRpd.colorAttachments[0].texture = sBloomTex[bi];
+            bRpd.colorAttachments[0].loadAction = MTLLoadActionDontCare;
+            bRpd.colorAttachments[0].storeAction = MTLStoreActionStore;
+            id<MTLRenderCommandEncoder> bEnc = [cmdBuf renderCommandEncoderWithDescriptor:bRpd];
+            [bEnc setRenderPipelineState:sBloomDownPipeline];
+            [bEnc setFragmentBytes:params length:sizeof(params) atIndex:0];
+            [bEnc setFragmentTexture:src atIndex:0];
+            [bEnc setFragmentSamplerState:sPostSampler atIndex:0];
+            [bEnc drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
+            [bEnc endEncoding];
+        }
+        for (int bi = 3; bi >= 0; bi--) {
+            id<MTLTexture> src = sBloomTex[bi + 1];
+            float params[4] = { 0.0f, 1.0f / (float)sBloomWidth[bi + 1], 1.0f / (float)sBloomHeight[bi + 1], 1.15f };
+            MTLRenderPassDescriptor *bRpd = [MTLRenderPassDescriptor renderPassDescriptor];
+            bRpd.colorAttachments[0].texture = sBloomTex[bi];
+            bRpd.colorAttachments[0].loadAction = MTLLoadActionLoad;
+            bRpd.colorAttachments[0].storeAction = MTLStoreActionStore;
+            id<MTLRenderCommandEncoder> bEnc = [cmdBuf renderCommandEncoderWithDescriptor:bRpd];
+            [bEnc setRenderPipelineState:sBloomUpPipeline];
+            [bEnc setFragmentBytes:params length:sizeof(params) atIndex:0];
+            [bEnc setFragmentTexture:src atIndex:0];
+            [bEnc setFragmentSamplerState:sPostSampler atIndex:0];
+            [bEnc drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
+            [bEnc endEncoding];
+        }
+    }
+
+    // Pass 2: Fullscreen Post-Process Composite Pass (GTAO, God-Rays, Kawase Bloom, Speed Streaks & ACES Grade)
     id<MTLRenderCommandEncoder> postEnc = [cmdBuf renderCommandEncoderWithDescriptor:drawableRpd];
     if (sPostPipeline && sHdrColorTex) {
         [postEnc setRenderPipelineState:sPostPipeline];
@@ -1780,6 +2138,7 @@ static inline void apexEncodeSceneRenderPass(
         [postEnc setFragmentBytes:&u length:sizeof(u) atIndex:0];
         [postEnc setFragmentTexture:sHdrColorTex atIndex:0];
         [postEnc setFragmentTexture:(sHdrDepthTex ?: sHdrColorTex) atIndex:1];
+        [postEnc setFragmentTexture:(sBloomTex[0] ?: sHdrColorTex) atIndex:2];
         [postEnc setFragmentSamplerState:(sPostSampler ?: skySampler) atIndex:0];
         [postEnc drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
     }

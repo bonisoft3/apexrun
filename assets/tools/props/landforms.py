@@ -13,7 +13,7 @@ from mats import pbr, srgb
 from props import build_all
 
 SKIRT = -2.0
-COLS = ((10, 6), (3, 1), (1, 0))  # per LOD: segments per corner fillet, interior points per straight side
+COLS = ((12, 8), (3, 1), (1, 0))  # per LOD: segments per corner fillet, interior points per straight side
 
 
 class Outline:

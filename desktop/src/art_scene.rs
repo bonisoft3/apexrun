@@ -3,8 +3,8 @@
 
 use omnishell_bevy_presenter::{
     decode_image_rgba8, linear_to_srgb, parse_glb_chunks, read_f32_slice, read_index_slice,
-    AccessorMeta, BufferViewMeta, DecodedImage, GpuVertex, PoseBuffer, PropAtlasBuilder,
-    BODY_PIVOT_Y, MAX_TRAFFIC_CARS, PROP_ATLAS_DIM, TRAFFIC_STRIDE,
+    AccessorMeta, BufferViewMeta, DecodedImage, GpuVertex, PoseBuffer, PropTextureArrayBuilder,
+    BODY_PIVOT_Y, MAX_TRAFFIC_CARS, PROP_ARRAY_MAX_LAYERS, PROP_ARRAY_TILE, TRAFFIC_STRIDE,
 };
 use omnishell_winio::{parse_json, JsonVal};
 
@@ -67,7 +67,9 @@ struct ParsedGlbModel {
 
 struct ArtPackLibrary {
     models: std::collections::HashMap<String, ParsedGlbModel>,
-    atlas_rgba: Vec<u8>,
+    prop_array_dim: u32,
+    prop_albedo_layers: Vec<Vec<u8>>,
+    prop_normal_layers: Vec<Vec<u8>>,
 }
 
 
@@ -146,13 +148,21 @@ pub fn partition_indices_into_z_chunks(
     chunks
 }
 
-pub fn apex_art_atlas_rgba() -> (*const u8, u32, u32) {
+pub fn apex_prop_array_meta() -> (u32, u32) {
     let lib = ArtPackLibrary::global();
-    (
-        lib.atlas_rgba.as_ptr(),
-        PROP_ATLAS_DIM as u32,
-        PROP_ATLAS_DIM as u32,
-    )
+    (lib.prop_array_dim, lib.prop_albedo_layers.len() as u32)
+}
+
+pub fn apex_prop_array_layer(layer_idx: u32) -> (*const u8, *const u8) {
+    let lib = ArtPackLibrary::global();
+    let idx = layer_idx as usize;
+    match (
+        lib.prop_albedo_layers.get(idx),
+        lib.prop_normal_layers.get(idx),
+    ) {
+        (Some(alb), Some(nrm)) => (alb.as_ptr(), nrm.as_ptr()),
+        _ => (std::ptr::null(), std::ptr::null()),
+    }
 }
 
 pub fn manifest_file_cstr(logical_id: &str) -> *const std::ffi::c_char {
@@ -223,7 +233,7 @@ fn parse_art_glb_model(
     glb_bytes: &[u8],
     model_key: &str,
     pack_into_atlas: bool,
-    atlas: &mut PropAtlasBuilder,
+    prop_array: &mut PropTextureArrayBuilder,
 ) -> Result<ParsedGlbModel, String> {
     let (json_str, bin) = parse_glb_chunks(glb_bytes)?;
     let root = parse_json(json_str)?;
@@ -300,6 +310,7 @@ fn parse_art_glb_model(
         tex_image_idx: Option<usize>,
         atlas_tile: Option<usize>,
         is_painted: bool,
+        is_alpha_mask: bool,
     }
 
     let mut decoded_images: Vec<Option<DecodedImage>> = vec![None; image_slices.len()];
@@ -357,19 +368,34 @@ fn parse_art_glb_model(
                         .and_then(|v| v.as_f64())
                         .map(|ti| ti as usize)
                         .and_then(|ti| texture_sources.get(ti).copied().flatten());
+                    let nrm_image_idx = m
+                        .get("normalTexture")
+                        .and_then(|t| t.get("index"))
+                        .and_then(|v| v.as_f64())
+                        .map(|ti| ti as usize)
+                        .and_then(|ti| texture_sources.get(ti).copied().flatten());
                     let mut atlas_tile = None;
                     let alpha_mode = m
                         .get("alphaMode")
                         .and_then(|v| v.as_str())
                         .unwrap_or("OPAQUE");
+                    let is_alpha_mask = alpha_mode == "MASK";
                     if let Some(ii) = tex_image_idx {
-                        if let Some(Some(raw_bytes)) = image_slices.get(ii) {
+                        if let Some(Some(raw_alb)) = image_slices.get(ii) {
                             if decoded_images[ii].is_none() {
-                                decoded_images[ii] = decode_image_rgba8(raw_bytes);
+                                decoded_images[ii] = decode_image_rgba8(raw_alb);
                             }
-                            if pack_into_atlas && alpha_mode == "OPAQUE" {
-                                if let Some(ref img) = decoded_images[ii] {
-                                    atlas_tile = atlas.insert_image(raw_bytes, img);
+                            let raw_nrm = nrm_image_idx
+                                .and_then(|ni| image_slices.get(ni).copied().flatten());
+                            if let (Some(ni), Some(rn)) = (nrm_image_idx, raw_nrm) {
+                                if decoded_images[ni].is_none() {
+                                    decoded_images[ni] = decode_image_rgba8(rn);
+                                }
+                            }
+                            if pack_into_atlas && (alpha_mode == "OPAQUE" || is_alpha_mask) {
+                                if let Some(ref alb_img) = decoded_images[ii] {
+                                    let nrm_img = nrm_image_idx.and_then(|ni| decoded_images[ni].as_ref());
+                                    atlas_tile = prop_array.insert_pair(raw_alb, alb_img, raw_nrm, nrm_img);
                                 }
                             }
                         }
@@ -388,6 +414,7 @@ fn parse_art_glb_model(
                         tex_image_idx,
                         atlas_tile,
                         is_painted,
+                        is_alpha_mask,
                     }
                 })
                 .collect()
@@ -486,10 +513,12 @@ fn parse_art_glb_model(
                             tex_image_idx: None,
                             atlas_tile: None,
                             is_painted: false,
+                            is_alpha_mask: false,
                         });
                         let mat_name = mat_meta.name;
                         let factor = mat_meta.factor;
                         let is_painted = mat_meta.is_painted;
+                        let is_alpha_mask = mat_meta.is_alpha_mask;
                         let atlas_tile = mat_meta.atlas_tile;
                         let tex_img = mat_meta
                             .tex_image_idx
@@ -546,6 +575,8 @@ fn parse_art_glb_model(
                             }
                         } else if is_lamp || is_window {
                             0.0
+                        } else if is_alpha_mask {
+                            2.5
                         } else if is_painted {
                             2.0
                         } else {
@@ -678,29 +709,24 @@ impl ArtPackLibrary {
         static INSTANCE: std::sync::OnceLock<ArtPackLibrary> = std::sync::OnceLock::new();
         INSTANCE.get_or_init(|| {
             let mut models = std::collections::HashMap::new();
-            let mut atlas = PropAtlasBuilder::new();
+            let mut prop_array = PropTextureArrayBuilder::new(PROP_ARRAY_TILE, PROP_ARRAY_MAX_LAYERS);
+            let empty = |pa: PropTextureArrayBuilder| ArtPackLibrary {
+                models: std::collections::HashMap::new(),
+                prop_array_dim: pa.tile_dim as u32,
+                prop_albedo_layers: pa.albedo_layers,
+                prop_normal_layers: pa.normal_layers,
+            };
             let Some(seed_dir) = locate_seed_assets_dir() else {
-                return ArtPackLibrary {
-                    models,
-                    atlas_rgba: atlas.rgba,
-                };
+                return empty(prop_array);
             };
             let Ok(manifest_root) = parse_json(ART_MANIFEST_JSON) else {
-                return ArtPackLibrary {
-                    models,
-                    atlas_rgba: atlas.rgba,
-                };
+                return empty(prop_array);
             };
             let JsonVal::Obj(entries) = manifest_root else {
-                return ArtPackLibrary {
-                    models,
-                    atlas_rgba: atlas.rgba,
-                };
+                return empty(prop_array);
             };
             for (logical_id, meta) in entries {
-                // Desktop stage props use `/lod0` (and `/lod1` for cars/riders which use 0 atlas tiles).
-                // Skipping `/lod1` and `/lod2` for stage props keeps total unique atlas textures at 35
-                // (inside the 64-tile 8192x8192 atlas) so `tree-*` and `windmill` do not overflow.
+                // Stage props pack `/lod0` (plus `/lod1` for cars/riders) into bounded 2D texture arrays.
                 if !logical_id.starts_with("model/")
                     || logical_id.ends_with("/lod2")
                     || (logical_id.ends_with("/lod1")
@@ -729,14 +755,18 @@ impl ArtPackLibrary {
                 };
                 let parts: Vec<&str> = logical_id.split('/').collect();
                 let model_key = parts.get(1).copied().unwrap_or("");
-                let pack_into_atlas = !model_key.starts_with("car-");
-                if let Ok(parsed) = parse_art_glb_model(&bytes, model_key, pack_into_atlas, &mut atlas) {
+                let pack_into_atlas = true;
+                if let Ok(parsed) =
+                    parse_art_glb_model(&bytes, model_key, pack_into_atlas, &mut prop_array)
+                {
                     models.insert(logical_id, parsed);
                 }
             }
             ArtPackLibrary {
                 models,
-                atlas_rgba: atlas.rgba,
+                prop_array_dim: prop_array.tile_dim as u32,
+                prop_albedo_layers: prop_array.albedo_layers,
+                prop_normal_layers: prop_array.normal_layers,
             }
         })
     }
@@ -3071,13 +3101,20 @@ mod tests {
             #[cfg(any(target_os = "macos", target_os = "ios"))]
             {
                 let has_atlas = mdl.nodes.iter().any(|n| n.primitives.iter().any(|p| p.stk_flags[3] >= 3.5));
-                assert!(has_atlas, "{id} must have a valid GPU Mega-Atlas tile (stk_flags[3] >= 3.5)");
+                assert!(has_atlas, "{id} must have a valid GPU PropTextureArray layer (stk_flags[3] >= 3.5)");
             }
             #[cfg(not(any(target_os = "macos", target_os = "ios")))]
             {
                 let is_painted = mdl.nodes.iter().any(|n| n.primitives.iter().any(|p| p.stk_flags[3] >= 1.5));
                 assert!(is_painted, "{id} must carry painted gouache material flags (stk_flags[3] >= 1.5)");
             }
+        }
+        #[cfg(any(target_os = "macos", target_os = "ios"))]
+        {
+            let (dim, layer_count) = apex_prop_array_meta();
+            assert!(dim >= 512 && layer_count > 0, "expected populated PropTextureArray (dim={dim}, layers={layer_count})");
+            let (alb_ptr, nrm_ptr) = apex_prop_array_layer(0);
+            assert!(!alb_ptr.is_null() && !nrm_ptr.is_null(), "layer 0 albedo/normal pointers must be non-null");
         }
 
         let mut pose = PoseBuffer::default();

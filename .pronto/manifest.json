@@ -1,6 +1,7 @@
 {
   "written": [
     ".github/workflows/cd.yml",
+    ".goreleaser.native.yaml",
     ".goreleaser.yaml",
     ".pronto/check-inputs.json",
     ".pronto/cluster.json",

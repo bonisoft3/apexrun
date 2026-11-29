@@ -850,6 +850,7 @@ code: pronto.#App & {
 	]
 
 	capabilities: {
+		native: ["android", "ios", "macos", "windows", "linux"]
 		seedAssets: {manifest: "assets/manifest.json", origin: "https://storage.googleapis.com/trash-362115-supertuxkart-assets"}
 		hatches: assets: {ir: "hatch-assets", kind: "container", note: "Serves the art pack in a cluster, fetched from its public origin as it starts, each file checked against the manifest's sha256."}
 		// The renderer paints the kinetic host's frames on a canvas its seat

@@ -5,6 +5,7 @@
 //!   - `GgrsDuelSession` (native GGRS P2P rollback duel compatible with the Web peer input stream)
 
 pub mod art_scene;
+pub mod desktop_host;
 
 use crate::art_scene::TOON_WGSL;
 use omnishell_audio::NativeSoundEngine;
@@ -374,8 +375,9 @@ impl OmnishellDesktopHost {
 pub mod macos_ffi {
     use super::*;
     use crate::art_scene::{
-        apex_art_atlas_rgba, build_dynamic_frame_geometry, build_static_stage_geometry,
-        manifest_file_cstr, partition_indices_into_z_chunks, StaticChunkC,
+        apex_prop_array_layer, apex_prop_array_meta, build_dynamic_frame_geometry,
+        build_static_stage_geometry, manifest_file_cstr, partition_indices_into_z_chunks,
+        StaticChunkC,
     };
     use omnishell_bevy_presenter::{GpuVertex, POSE_BUFFER_FLOATS};
     use std::ffi::{c_char, CStr};
@@ -1197,22 +1199,45 @@ pub mod macos_ffi {
     }
 
     /// # Safety
-    /// Caller must pass valid or null pointers for `out_width` and `out_height`.
+    /// Caller must pass valid or null pointers for `out_dim` and `out_layers`.
     #[no_mangle]
-    pub unsafe extern "C" fn apexrun_rust_get_prop_atlas(
-        out_width: *mut u32,
-        out_height: *mut u32,
-    ) -> *const u8 {
-        let (ptr, w, h) = apex_art_atlas_rgba();
+    pub unsafe extern "C" fn apexrun_rust_get_prop_array_meta(
+        out_dim: *mut u32,
+        out_layers: *mut u32,
+    ) {
+        let (dim, layers) = apex_prop_array_meta();
         unsafe {
-            if !out_width.is_null() {
-                *out_width = w;
+            if !out_dim.is_null() {
+                *out_dim = dim;
             }
-            if !out_height.is_null() {
-                *out_height = h;
+            if !out_layers.is_null() {
+                *out_layers = layers;
             }
         }
-        ptr
+    }
+
+    /// # Safety
+    /// Caller must pass valid or null pointers for `out_albedo` and `out_normal`.
+    #[no_mangle]
+    pub unsafe extern "C" fn apexrun_rust_get_prop_array_layer(
+        layer_idx: u32,
+        out_albedo: *mut *const u8,
+        out_normal: *mut *const u8,
+    ) -> u32 {
+        let (alb, nrm) = apex_prop_array_layer(layer_idx);
+        unsafe {
+            if !out_albedo.is_null() {
+                *out_albedo = alb;
+            }
+            if !out_normal.is_null() {
+                *out_normal = nrm;
+            }
+        }
+        if alb.is_null() {
+            0
+        } else {
+            1
+        }
     }
 
     /// # Safety
@@ -1242,6 +1267,11 @@ pub mod macos_ffi {
         pub far_file: *const c_char,
         pub mid_file: *const c_char,
         pub ground_file: *const c_char,
+        pub ground_normal_file: *const c_char,
+        pub ground_arm_file: *const c_char,
+        pub asphalt_file: *const c_char,
+        pub asphalt_normal_file: *const c_char,
+        pub asphalt_arm_file: *const c_char,
         pub ground_tile: f32,
         pub turn: f32,
         pub sun_dir: [f32; 3],
@@ -1250,6 +1280,42 @@ pub mod macos_ffi {
         pub toon_shade: [f32; 3],
         pub sun_col: [f32; 3],
         pub has_sun: f32,
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn build_stage_palette(
+        sky: &str,
+        far: &str,
+        mid: &str,
+        ground_set: &str,
+        ground_tile: f32,
+        turn: f32,
+        sun_dir: [f32; 3],
+        horizon_srgb: [f32; 3],
+        toon_sun: [f32; 3],
+        toon_shade: [f32; 3],
+        sun_col: [f32; 3],
+        has_sun: f32,
+    ) -> StagePaletteC {
+        StagePaletteC {
+            sky_file: manifest_file_cstr(sky),
+            far_file: manifest_file_cstr(far),
+            mid_file: manifest_file_cstr(mid),
+            ground_file: manifest_file_cstr(&format!("tex/{ground_set}/albedo")),
+            ground_normal_file: manifest_file_cstr(&format!("tex/{ground_set}/normal")),
+            ground_arm_file: manifest_file_cstr(&format!("tex/{ground_set}/arm")),
+            asphalt_file: manifest_file_cstr("tex/asphalt/albedo"),
+            asphalt_normal_file: manifest_file_cstr("tex/asphalt/normal"),
+            asphalt_arm_file: manifest_file_cstr("tex/asphalt/arm"),
+            ground_tile,
+            turn,
+            sun_dir,
+            horizon_srgb,
+            toon_sun,
+            toon_shade,
+            sun_col,
+            has_sun,
+        }
     }
 
     /// # Safety
@@ -1270,216 +1336,216 @@ pub mod macos_ffi {
             "coconut-beach".to_string()
         };
         let pal = match stage_id.as_str() {
-            "desert-canyons" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/desert-canyons.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/desert-canyons.far"),
-                mid_file: manifest_file_cstr("backdrop/desert-canyons.mid"),
-                ground_file: manifest_file_cstr("tex/sand-desert/albedo"),
-                ground_tile: 9.0,
-                turn: -3.1803,
-                sun_dir: [0.5329, 0.4739, 0.7010],
-                horizon_srgb: [0.8577, 0.8737, 0.8112],
-                toon_sun: [1.175, 1.125, 1.015],
-                toon_shade: [0.679, 0.769, 0.877],
-                sun_col: [1.00, 0.97, 0.87],
-                has_sun: 1.0,
-            },
-            "gateway-pass" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/gateway-pass.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/gateway-pass.far"),
-                mid_file: manifest_file_cstr("backdrop/gateway-pass.mid"),
-                ground_file: manifest_file_cstr("tex/grass/albedo"),
-                ground_tile: 9.0,
-                turn: 0.0,
-                sun_dir: [0.0, 0.35, 0.936],
-                horizon_srgb: [0.6434, 0.7758, 0.7788],
-                toon_sun: [1.175, 1.135, 1.048],
-                toon_shade: [0.745, 0.797, 0.892],
-                sun_col: [1.00, 0.78, 0.64],
-                has_sun: 0.0,
-            },
-            "alpine-heights" | "alpine-peaks" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/alpine-peaks.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/alpine-peaks.far"),
-                mid_file: manifest_file_cstr("backdrop/alpine-peaks.mid"),
-                ground_file: manifest_file_cstr("tex/snow/albedo"),
-                ground_tile: 9.0,
-                turn: -3.1936,
-                sun_dir: [0.5159, 0.5227, 0.6787],
-                horizon_srgb: [0.6709, 0.7887, 0.7954],
-                toon_sun: [1.173, 1.135, 1.029],
-                toon_shade: [0.694, 0.792, 0.892],
-                sun_col: [1.00, 1.00, 1.00],
-                has_sun: 1.0,
-            },
-            "wilderness-run" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/wilderness-run.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/wilderness-run.far"),
-                mid_file: manifest_file_cstr("backdrop/wilderness-run.mid"),
-                ground_file: manifest_file_cstr("tex/forest-floor/albedo"),
-                ground_tile: 9.0,
-                turn: 0.0,
-                sun_dir: [0.1830, 0.3894, 0.9027],
-                horizon_srgb: [0.6051, 0.7528, 0.7611],
-                toon_sun: [1.175, 1.135, 1.048],
-                toon_shade: [0.726, 0.826, 0.892],
-                sun_col: [0.91, 0.92, 0.85],
-                has_sun: 0.0,
-            },
-            "tulip-gardens" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/tulip-gardens.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/tulip-gardens.far"),
-                mid_file: manifest_file_cstr("backdrop/tulip-gardens.mid"),
-                ground_file: manifest_file_cstr("tex/tulip-field/albedo"),
-                ground_tile: 16.0,
-                turn: -3.1604,
-                sun_dir: [0.5159, 0.5227, 0.6787],
-                horizon_srgb: [0.6806, 0.7730, 0.7893],
-                toon_sun: [1.175, 1.083, 0.918],
-                toon_shade: [0.765, 0.852, 0.888],
-                sun_col: [1.00, 0.98, 0.91],
-                has_sun: 1.0,
-            },
-            "sunset-highway" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/sunset-highway.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/sunset-highway.far"),
-                mid_file: manifest_file_cstr("backdrop/sunset-highway.mid"),
-                ground_file: manifest_file_cstr("tex/sand-desert/albedo"),
-                ground_tile: 9.0,
-                turn: 0.0,
-                sun_dir: [-0.22, 0.135, 0.966],
-                horizon_srgb: [0.84, 0.52, 0.32],
-                toon_sun: [1.18, 0.88, 0.62],
-                toon_shade: [0.34, 0.36, 0.52],
-                sun_col: [1.00, 0.66, 0.28],
-                has_sun: 1.0,
-            },
-            "ancient-ruins" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/ancient-ruins.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/ancient-ruins.far"),
-                mid_file: manifest_file_cstr("backdrop/ancient-ruins.mid"),
-                ground_file: manifest_file_cstr("tex/grass/albedo"),
-                ground_tile: 9.0,
-                turn: -2.9229,
-                sun_dir: [0.5906, 0.2182, 0.7769],
-                horizon_srgb: [0.8727, 0.8811, 0.8267],
-                toon_sun: [1.175, 1.098, 0.914],
-                toon_shade: [0.764, 0.832, 0.879],
-                sun_col: [1.00, 0.88, 0.63],
-                has_sun: 1.0,
-            },
-            "metropolis-night" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/metropolis-night.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/metropolis-night.far"),
-                mid_file: manifest_file_cstr("backdrop/metropolis-night.mid"),
-                ground_file: manifest_file_cstr("tex/cobble/albedo"),
-                ground_tile: 9.0,
-                turn: 0.0,
-                sun_dir: [-0.2863, 0.2474, 0.9256],
-                horizon_srgb: [0.1820, 0.1563, 0.2090],
-                toon_sun: [1.080, 1.060, 1.120],
-                toon_shade: [0.620, 0.580, 0.680],
-                sun_col: [0.87, 0.90, 1.00],
-                has_sun: 0.0,
-            },
-            "coastal-cliffs" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/coconut-beach.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/coastal-cliffs.far"),
-                mid_file: manifest_file_cstr("backdrop/coastal-cliffs.mid"),
-                ground_file: manifest_file_cstr("tex/grass/albedo"),
-                ground_tile: 9.0,
-                turn: -3.1628,
-                sun_dir: [0.5906, 0.2182, 0.7769],
-                horizon_srgb: [0.8079, 0.8531, 0.8144],
-                toon_sun: [1.175, 0.968, 0.806],
-                toon_shade: [0.744, 0.819, 0.882],
-                sun_col: [0.94, 0.96, 0.94],
-                has_sun: 1.0,
-            },
-            "goal-a" | "destination-marina" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/coconut-beach.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/destination-marina.far"),
-                mid_file: manifest_file_cstr("backdrop/destination-marina.mid"),
-                ground_file: manifest_file_cstr("tex/sand-beach/albedo"),
-                ground_tile: 9.0,
-                turn: -3.1628,
-                sun_dir: [0.5906, 0.2182, 0.7769],
-                horizon_srgb: [0.8079, 0.8531, 0.8144],
-                toon_sun: [1.175, 0.968, 0.806],
-                toon_shade: [0.744, 0.819, 0.882],
-                sun_col: [1.00, 1.00, 1.00],
-                has_sun: 1.0,
-            },
-            "goal-b" | "destination-oasis" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/desert-canyons.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/destination-oasis.far"),
-                mid_file: manifest_file_cstr("backdrop/destination-oasis.mid"),
-                ground_file: manifest_file_cstr("tex/sand-desert/albedo"),
-                ground_tile: 9.0,
-                turn: -3.1803,
-                sun_dir: [0.5329, 0.4739, 0.7010],
-                horizon_srgb: [0.8577, 0.8737, 0.8112],
-                toon_sun: [1.175, 1.125, 1.015],
-                toon_shade: [0.679, 0.769, 0.877],
-                sun_col: [1.00, 0.82, 0.54],
-                has_sun: 1.0,
-            },
-            "goal-c" | "destination-castle" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/wilderness-run.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/destination-castle.far"),
-                mid_file: manifest_file_cstr("backdrop/destination-castle.mid"),
-                ground_file: manifest_file_cstr("tex/grass/albedo"),
-                ground_tile: 9.0,
-                turn: 0.0,
-                sun_dir: [-0.3892, 0.30, 0.871],
-                horizon_srgb: [0.6051, 0.7528, 0.7611],
-                toon_sun: [1.175, 1.135, 1.048],
-                toon_shade: [0.726, 0.826, 0.892],
-                sun_col: [0.91, 0.85, 1.00],
-                has_sun: 0.0,
-            },
-            "goal-d" | "destination-colosseum" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/ancient-ruins.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/destination-colosseum.far"),
-                mid_file: manifest_file_cstr("backdrop/destination-colosseum.mid"),
-                ground_file: manifest_file_cstr("tex/ruins-stone/albedo"),
-                ground_tile: 9.0,
-                turn: -2.9229,
-                sun_dir: [0.5906, 0.2182, 0.7769],
-                horizon_srgb: [0.8727, 0.8811, 0.8267],
-                toon_sun: [1.175, 1.098, 0.914],
-                toon_shade: [0.764, 0.832, 0.879],
-                sun_col: [1.00, 0.94, 0.78],
-                has_sun: 1.0,
-            },
-            "goal-e" | "destination-aerodrome" => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/tulip-gardens.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/destination-aerodrome.far"),
-                mid_file: manifest_file_cstr("backdrop/destination-aerodrome.mid"),
-                ground_file: manifest_file_cstr("tex/grass/albedo"),
-                ground_tile: 9.0,
-                turn: -3.1604,
-                sun_dir: [0.5159, 0.5227, 0.6787],
-                horizon_srgb: [0.6806, 0.7730, 0.7893],
-                toon_sun: [1.175, 1.083, 0.918],
-                toon_shade: [0.765, 0.852, 0.888],
-                sun_col: [1.00, 0.85, 0.69],
-                has_sun: 1.0,
-            },
-            _ => StagePaletteC {
-                sky_file: manifest_file_cstr("sky/coconut-beach.paint.jpg"),
-                far_file: manifest_file_cstr("backdrop/coconut-beach.far"),
-                mid_file: manifest_file_cstr("backdrop/coconut-beach.mid"),
-                ground_file: manifest_file_cstr("tex/grass/albedo"),
-                ground_tile: 9.0,
-                turn: -3.1628,
-                sun_dir: [-0.26, 0.135, 0.956],
-                horizon_srgb: [0.82, 0.54, 0.36],
-                toon_sun: [1.18, 0.88, 0.64],
-                toon_shade: [0.32, 0.36, 0.50],
-                sun_col: [1.00, 0.68, 0.30],
-                has_sun: 1.0,
-            },
+            "desert-canyons" => build_stage_palette(
+                "sky/desert-canyons.paint.jpg",
+                "backdrop/desert-canyons.far",
+                "backdrop/desert-canyons.mid",
+                "sand-desert",
+                9.0,
+                -3.1803,
+                [0.5329, 0.4739, 0.7010],
+                [0.8577, 0.8737, 0.8112],
+                [1.175, 1.125, 1.015],
+                [0.679, 0.769, 0.877],
+                [1.00, 0.97, 0.87],
+                1.0,
+            ),
+            "gateway-pass" => build_stage_palette(
+                "sky/gateway-pass.paint.jpg",
+                "backdrop/gateway-pass.far",
+                "backdrop/gateway-pass.mid",
+                "grass",
+                9.0,
+                0.0,
+                [0.0, 0.35, 0.936],
+                [0.6434, 0.7758, 0.7788],
+                [1.175, 1.135, 1.048],
+                [0.745, 0.797, 0.892],
+                [1.00, 0.78, 0.64],
+                0.0,
+            ),
+            "alpine-heights" | "alpine-peaks" => build_stage_palette(
+                "sky/alpine-peaks.paint.jpg",
+                "backdrop/alpine-peaks.far",
+                "backdrop/alpine-peaks.mid",
+                "snow",
+                9.0,
+                -3.1936,
+                [0.5159, 0.5227, 0.6787],
+                [0.6709, 0.7887, 0.7954],
+                [1.173, 1.135, 1.029],
+                [0.694, 0.792, 0.892],
+                [1.00, 1.00, 1.00],
+                1.0,
+            ),
+            "wilderness-run" => build_stage_palette(
+                "sky/wilderness-run.paint.jpg",
+                "backdrop/wilderness-run.far",
+                "backdrop/wilderness-run.mid",
+                "forest-floor",
+                9.0,
+                0.0,
+                [0.1830, 0.3894, 0.9027],
+                [0.6051, 0.7528, 0.7611],
+                [1.175, 1.135, 1.048],
+                [0.726, 0.826, 0.892],
+                [0.91, 0.92, 0.85],
+                0.0,
+            ),
+            "tulip-gardens" => build_stage_palette(
+                "sky/tulip-gardens.paint.jpg",
+                "backdrop/tulip-gardens.far",
+                "backdrop/tulip-gardens.mid",
+                "tulip-field",
+                16.0,
+                -3.1604,
+                [0.5159, 0.5227, 0.6787],
+                [0.6806, 0.7730, 0.7893],
+                [1.175, 1.083, 0.918],
+                [0.765, 0.852, 0.888],
+                [1.00, 0.98, 0.91],
+                1.0,
+            ),
+            "sunset-highway" => build_stage_palette(
+                "sky/sunset-highway.paint.jpg",
+                "backdrop/sunset-highway.far",
+                "backdrop/sunset-highway.mid",
+                "sand-desert",
+                9.0,
+                0.0,
+                [-0.22, 0.135, 0.966],
+                [0.84, 0.52, 0.32],
+                [1.18, 0.88, 0.62],
+                [0.34, 0.36, 0.52],
+                [1.00, 0.66, 0.28],
+                1.0,
+            ),
+            "ancient-ruins" => build_stage_palette(
+                "sky/ancient-ruins.paint.jpg",
+                "backdrop/ancient-ruins.far",
+                "backdrop/ancient-ruins.mid",
+                "grass",
+                9.0,
+                -2.9229,
+                [0.5906, 0.2182, 0.7769],
+                [0.8727, 0.8811, 0.8267],
+                [1.175, 1.098, 0.914],
+                [0.764, 0.832, 0.879],
+                [1.00, 0.88, 0.63],
+                1.0,
+            ),
+            "metropolis-night" => build_stage_palette(
+                "sky/metropolis-night.paint.jpg",
+                "backdrop/metropolis-night.far",
+                "backdrop/metropolis-night.mid",
+                "cobble",
+                9.0,
+                0.0,
+                [-0.2863, 0.2474, 0.9256],
+                [0.1820, 0.1563, 0.2090],
+                [1.080, 1.060, 1.120],
+                [0.620, 0.580, 0.680],
+                [0.87, 0.90, 1.00],
+                0.0,
+            ),
+            "coastal-cliffs" => build_stage_palette(
+                "sky/coconut-beach.paint.jpg",
+                "backdrop/coastal-cliffs.far",
+                "backdrop/coastal-cliffs.mid",
+                "grass",
+                9.0,
+                -3.1628,
+                [0.5906, 0.2182, 0.7769],
+                [0.8079, 0.8531, 0.8144],
+                [1.175, 0.968, 0.806],
+                [0.744, 0.819, 0.882],
+                [0.94, 0.96, 0.94],
+                1.0,
+            ),
+            "goal-a" | "destination-marina" => build_stage_palette(
+                "sky/coconut-beach.paint.jpg",
+                "backdrop/destination-marina.far",
+                "backdrop/destination-marina.mid",
+                "sand-beach",
+                9.0,
+                -3.1628,
+                [0.5906, 0.2182, 0.7769],
+                [0.8079, 0.8531, 0.8144],
+                [1.175, 0.968, 0.806],
+                [0.744, 0.819, 0.882],
+                [1.00, 1.00, 1.00],
+                1.0,
+            ),
+            "goal-b" | "destination-oasis" => build_stage_palette(
+                "sky/desert-canyons.paint.jpg",
+                "backdrop/destination-oasis.far",
+                "backdrop/destination-oasis.mid",
+                "sand-desert",
+                9.0,
+                -3.1803,
+                [0.5329, 0.4739, 0.7010],
+                [0.8577, 0.8737, 0.8112],
+                [1.175, 1.125, 1.015],
+                [0.679, 0.769, 0.877],
+                [1.00, 0.82, 0.54],
+                1.0,
+            ),
+            "goal-c" | "destination-castle" => build_stage_palette(
+                "sky/wilderness-run.paint.jpg",
+                "backdrop/destination-castle.far",
+                "backdrop/destination-castle.mid",
+                "grass",
+                9.0,
+                0.0,
+                [-0.3892, 0.30, 0.871],
+                [0.6051, 0.7528, 0.7611],
+                [1.175, 1.135, 1.048],
+                [0.726, 0.826, 0.892],
+                [0.91, 0.85, 1.00],
+                0.0,
+            ),
+            "goal-d" | "destination-colosseum" => build_stage_palette(
+                "sky/ancient-ruins.paint.jpg",
+                "backdrop/destination-colosseum.far",
+                "backdrop/destination-colosseum.mid",
+                "ruins-stone",
+                9.0,
+                -2.9229,
+                [0.5906, 0.2182, 0.7769],
+                [0.8727, 0.8811, 0.8267],
+                [1.175, 1.098, 0.914],
+                [0.764, 0.832, 0.879],
+                [1.00, 0.94, 0.78],
+                1.0,
+            ),
+            "goal-e" | "destination-aerodrome" => build_stage_palette(
+                "sky/tulip-gardens.paint.jpg",
+                "backdrop/destination-aerodrome.far",
+                "backdrop/destination-aerodrome.mid",
+                "grass",
+                9.0,
+                -3.1604,
+                [0.5159, 0.5227, 0.6787],
+                [0.6806, 0.7730, 0.7893],
+                [1.175, 1.083, 0.918],
+                [0.765, 0.852, 0.888],
+                [1.00, 0.85, 0.69],
+                1.0,
+            ),
+            _ => build_stage_palette(
+                "sky/coconut-beach.paint.jpg",
+                "backdrop/coconut-beach.far",
+                "backdrop/coconut-beach.mid",
+                "grass",
+                9.0,
+                -3.1628,
+                [-0.26, 0.135, 0.956],
+                [0.82, 0.54, 0.36],
+                [1.18, 0.88, 0.64],
+                [0.32, 0.36, 0.50],
+                [1.00, 0.68, 0.30],
+                1.0,
+            ),
         };
         unsafe {
             *out_palette = pal;

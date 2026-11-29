@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Apex OutRun
+Comment=Coast-to-coast Kazuo Oga gouache arcade highway racer
+Exec=/usr/bin/apexrun
+Terminal=false
+Categories=Game;ArcadeGame;
+StartupNotify=true

@@ -263,6 +263,11 @@
 @property (nonatomic, strong) id<MTLTexture> farBackdropTexture;
 @property (nonatomic, strong) id<MTLTexture> midBackdropTexture;
 @property (nonatomic, strong) id<MTLTexture> groundTexture;
+@property (nonatomic, strong) id<MTLTexture> groundNormalTexture;
+@property (nonatomic, strong) id<MTLTexture> groundArmTexture;
+@property (nonatomic, strong) id<MTLTexture> asphaltTexture;
+@property (nonatomic, strong) id<MTLTexture> asphaltNormalTexture;
+@property (nonatomic, strong) id<MTLTexture> asphaltArmTexture;
 @property (nonatomic, strong) id<MTLSamplerState> skySampler;
 @property (nonatomic, strong) id<MTLSamplerState> groundSampler;
 @property (nonatomic, strong) NSMutableDictionary<NSString *, id<MTLTexture>> *textureCache;
@@ -593,7 +598,7 @@ static void indexWinioWidgetNode(
     if (!self.textureCache) {
         self.textureCache = [NSMutableDictionary dictionary];
     }
-    return apexLoadSeedTexture(self.device, self.textureCache, fileName);
+    return apexLoadSeedTexture(self.device, self.commandQueue, self.textureCache, fileName);
 }
 
 - (void)updateStageEnvironmentTextures:(NSString *)stageId {
@@ -602,6 +607,11 @@ static void indexWinioWidgetNode(
     self.farBackdropTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.far_file]];
     self.midBackdropTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.mid_file]];
     self.groundTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.ground_file]];
+    self.groundNormalTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.ground_normal_file]];
+    self.groundArmTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.ground_arm_file]];
+    self.asphaltTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.asphalt_file]];
+    self.asphaltNormalTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.asphalt_normal_file]];
+    self.asphaltArmTexture = [self loadSeedTexture:[NSString stringWithUTF8String:pal.asphalt_arm_file]];
 }
 
 - (void)setupWindowAndMetal {
@@ -1435,6 +1445,11 @@ static void indexWinioWidgetNode(
         self.farBackdropTexture,
         self.midBackdropTexture,
         self.groundTexture,
+        self.groundNormalTexture,
+        self.groundArmTexture,
+        self.asphaltTexture,
+        self.asphaltNormalTexture,
+        self.asphaltArmTexture,
         self.fallbackTexture,
         self.staticVertexBuffer,
         self.staticIndexBuffer,
@@ -1469,6 +1484,8 @@ static const AutodriveShotC kAutodriveShots[] = {
     { "04_gateway_pass_hill.png",   "gateway-pass",     5000.0f,  210.0f,  60, 1 },
     { "05_tulip_gardens.png",       "tulip-gardens",    3000.0f,  210.0f,  60, 1 },
     { "06_metropolis_night.png",    "metropolis-night", 4000.0f,  220.0f,  60, 1 },
+    { "07_desert_canyons.png",      "desert-canyons",   4000.0f,  220.0f,  60, 1 },
+    { "08_alpine_peaks.png",        "alpine-peaks",     4000.0f,  215.0f,  60, 1 },
 };
 static const int kAutodriveShotCount = (int)(sizeof(kAutodriveShots) / sizeof(kAutodriveShots[0]));
 

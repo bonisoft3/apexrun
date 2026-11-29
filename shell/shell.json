@@ -238,6 +238,13 @@
     "lobby_tab": "tab",
     "run_signal": "tab"
   },
+  "native": [
+    "android",
+    "ios",
+    "macos",
+    "windows",
+    "linux"
+  ],
   "nav": "none",
   "optional": {
     "lobby_tab": [

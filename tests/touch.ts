@@ -255,6 +255,8 @@ async function main(): Promise<number> {
       await shot(page, "tablet", "lobby");
       await f.tap("#btn-lobby-close");
       await page.locator(".stk-lobby-card").waitFor({ state: "hidden" });
+      // A hidden lobby is not yet proof that the title has been presented.
+      await page.locator(".stk-title-touch").waitFor({ state: "visible" });
       const g = await drive(page, "tablet");
       await pauseAndResume(page, "tablet", g);
       await replay(page, "right-fork-time-over");

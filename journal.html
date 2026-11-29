@@ -44,6 +44,29 @@
     <p>An Out Run highway simcade built on Pronto: pick a tuned sports car, race sixty-second stages through branching forks from Coconut Beach to five distinct coast-to-coast endings, and challenge friends in live two-seat online or split-screen duels. <a href="#brief-2026-10-25">Latest product brief ↓</a> · <a href="#initial-brief">Initial brief ↓</a></p>
   </header>
 
+  <article id="turn-45">
+    <time datetime="2026-11-28">2026-11-28 · Turn 45</time>
+    <h2>RTX 4090 4K/2K Gouache Bake &amp; Native Metal 4× MSAA / CSM / GTAO / Kawase Bloom Upgrade</h2>
+    <div class="now">
+      <p><b>Results.</b> Re-baked the entire Kazuo Oga gouache art pack on RTX 4090 across five GPU batches (217 glTF models across hero vehicles, riders, traffic, landmarks, trees, boulders, and roadside props, plus 78 4K equirectangular skies, 4K ControlNet horizon backdrops, and 2K seamless PBR ground/road/bark/rock texture sets with normals and ARM maps) while preserving exact simulation and scatter parity, and upgraded the native Metal and WebGPU renderers.</p>
+      <ul>
+        <li><b>160-Layer RGBA+Normal Texture Array (<code>PropTextureArrayBuilder</code>, <code>art_scene.rs</code>, <code>apple_host_common.h</code>).</b> Replaced flat RGB prop packing with a mipmapped <code>MTLTextureType2DArray</code> carrying full RGBA cutout alpha and per-texel tangent-space normals (extracted from glTF <code>normalTexture</code> or synthesized via Sobel luma impasto relief), with 16× anisotropic filtering across Metal and WebGPU.</li>
+        <li><b>Native Metal Lighting &amp; Post Pipeline (<code>apple_host_common.h</code>).</b> Upgraded to 3-cascade texel-snapped <code>2048×2048×3</code> directional CSM with 16-tap Poisson PCF, 4× MSAA <code>RGBA16Float</code> + <code>Depth32Float</code> resolve on macOS, 5-level dual-filter Kawase bloom, 8-direction dual-radius GTAO, mipmapped 4K skies and backdrops with analytic wrap derivatives (zero center-screen mip seam), long-wavelength ocean swells, and PBR asphalt/ground normal+ARM maps.</li>
+      </ul>
+      <div class="grid">
+        <figure><img src="journal/2026-11-28-t45-start-swoop.jpg" alt="Start line warmup swoop on Coconut Beach"><figcaption><b>Start Swoop (Coconut Beach)</b> · 4090 gouache foliage, riders &amp; golden-hour palm avenue</figcaption></figure>
+        <figure><img src="journal/2026-11-28-t45-coconut-beach.jpg" alt="Coconut Beach chase camera at golden hour"><figcaption><b>Coconut Beach</b> · 4K painted sky, translucent palms, crepuscular rays &amp; long ocean swells</figcaption></figure>
+        <figure><img src="journal/2026-11-28-t45-coconut-beach-nitro.jpg" alt="Coconut Beach during nitro boost"><figcaption><b>Nitro Boost</b> · Kawase bloom, motion streaks, LED halo taillights &amp; Mach flames</figcaption></figure>
+        <figure><img src="journal/2026-11-28-t45-coconut-beach-fork.jpg" alt="Coconut Beach Y-fork approach with coastal cliffs"><figcaption><b>Coastal Y-Fork</b> · 4090 gouache cliffs, rock outcrops &amp; CSM shadow cascades</figcaption></figure>
+        <figure><img src="journal/2026-11-28-t45-gateway-pass.jpg" alt="Gateway Pass climbing hill through columns toward arches"><figcaption><b>Gateway Pass</b> · 4K sky with analytic wrap sampling, stone arches &amp; cypresses</figcaption></figure>
+        <figure><img src="journal/2026-11-28-t45-tulip-gardens.jpg" alt="Tulip Gardens windmill highway and striped tulip fields"><figcaption><b>Tulip Gardens</b> · gouache windmills, vivid striped tulip fields &amp; turbines</figcaption></figure>
+        <figure><img src="journal/2026-11-28-t45-metropolis-night.jpg" alt="Metropolis Night wet asphalt reflections and glowing towers"><figcaption><b>Metropolis Night</b> · wet asphalt reflections, 2K cobble PBR &amp; city towers</figcaption></figure>
+        <figure><img src="journal/2026-11-28-t45-desert-canyons.jpg" alt="Desert Canyons red sand highway and saguaro cacti"><figcaption><b>Desert Canyons</b> · 2K desert PBR terrain, saguaro cacti &amp; distant mesas</figcaption></figure>
+        <figure><img src="journal/2026-11-28-t45-alpine-peaks.jpg" alt="Alpine Peaks snowy embankment and fir avenue"><figcaption><b>Alpine Peaks</b> · 4K mountain horizon, snowy PBR road verges &amp; painted firs</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
   <article id="milestone-contract-2026-11-05">
     <time datetime="2026-11-05">2026-11-05 · Race milestones</time>
     <h2>Race results from typed milestones</h2>

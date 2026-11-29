@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -51,3 +51,203 @@ jobs:
         working-directory: .
       - run: sayt verify@cloudflare --target="$(cat dist/cloudflare/origin.txt)"
         working-directory: .
+  build-macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.49.2
+        with:
+          version: v0.49.2
+      - run: sayt setup
+        working-directory: .
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build macOS installer and archive
+        run: |
+          VER="${GITHUB_REF_NAME:-0.0.0-dev}"
+          VER="${VER#v}"
+          mkdir -p dist/release
+          APEXRUN_VERSION="${VER}" ./build-mac-app.sh --version "${VER}" --dmg "dist/release/apexrun-${VER}-macos-arm64.dmg" --zip "dist/release/apexrun-${VER}-macos-arm64.zip"
+        working-directory: .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-macos
+          path: ./dist/release/*
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.49.2
+        with:
+          version: v0.49.2
+      - run: sayt setup
+        working-directory: .
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim
+      - name: Build iOS dev-mode assets
+        run: |
+          VER="${GITHUB_REF_NAME:-0.0.0-dev}"
+          VER="${VER#v}"
+          mkdir -p dist/release
+          if [ -x scripts/build-ios-dev.sh ]; then
+            APEXRUN_VERSION="${VER}" ./scripts/build-ios-dev.sh dist/release
+          else
+            sayt build@ios
+            (cd dist/ios && swift build)
+            (cd dist/ios && zip -qr "../release/apexrun-${VER}-ios-dev-project.zip" . -x '.build/*' '*/.build/*' '.swiftpm/*')
+          fi
+        working-directory: .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-ios
+          path: ./dist/release/*
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.49.2
+        with:
+          version: v0.49.2
+      - run: sayt setup
+        working-directory: .
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build Windows binary
+        shell: pwsh
+        run: |
+          if (Test-Path scripts/prepare-native.ts) { deno run -A scripts/prepare-native.ts }
+          $omnishell = if ($env:OMNISHELL_DIR -and (Test-Path $env:OMNISHELL_DIR)) { $env:OMNISHELL_DIR } elseif (Test-Path ../../plugins/omnishell/desktop) { (Resolve-Path ../../plugins/omnishell).Path } else { (mise where github:bonisoft3/omnishell).Trim() }
+          $buildDir = (Resolve-Path desktop).Path
+          $tmpStage = $null
+          if (-not (Test-Path ../../plugins/omnishell/desktop)) {
+            $tmpStage = Join-Path ([System.IO.Path]::GetTempPath()) ("desktop-" + [System.Guid]::NewGuid().ToString("N"))
+            New-Item -ItemType Directory -Force -Path $tmpStage | Out-Null
+            Copy-Item -Recurse -Force desktop/* $tmpStage
+            Remove-Item -Recurse -Force (Join-Path $tmpStage "target") -ErrorAction SilentlyContinue
+            $cargoToml = Join-Path $tmpStage "Cargo.toml"
+            $omSlash = $omnishell.Replace([string][char]92, "/")
+            (Get-Content $cargoToml -Raw).Replace("../../../plugins/omnishell/desktop/", "$omSlash/desktop/") | Set-Content $cargoToml -Encoding UTF8
+            $buildDir = $tmpStage
+          }
+          try {
+            Push-Location $buildDir
+            cargo build --release --bin apexrun
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          } finally {
+            Pop-Location
+          }
+          New-Item -ItemType Directory -Force -Path dist/windows | Out-Null
+          Copy-Item -Force (Join-Path $buildDir "target/release/apexrun.exe") "dist/windows/apexrun.exe"
+          if ($tmpStage) { Remove-Item -Recurse -Force $tmpStage }
+        working-directory: .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-windows-bin
+          path: ./dist/windows
+  build-linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.49.2
+        with:
+          version: v0.49.2
+      - run: sayt setup
+        working-directory: .
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build Linux binary and desktop share bundle
+        run: |
+          if [ -f scripts/prepare-native.ts ]; then deno run -A scripts/prepare-native.ts; fi
+          OMNISHELL_DIR="${OMNISHELL_DIR:-$( [ -d ../../plugins/omnishell/desktop ] && (cd ../../plugins/omnishell && pwd) || mise where github:bonisoft3/omnishell )}"
+          PRONTO_DIR="${PRONTO_DIR:-$( [ -d ../../plugins/pronto/bundle ] && (cd ../../plugins/pronto && pwd) || mise where github:bonisoft3/pronto )}"
+          BUILD_DIR="desktop"
+          TMP_STAGE=""
+          if [ ! -d ../../plugins/omnishell/desktop ]; then
+            TMP_STAGE="$(mktemp -d)"
+            trap 'rm -rf "${TMP_STAGE}"' EXIT
+            cp -R desktop/. "${TMP_STAGE}/"
+            rm -rf "${TMP_STAGE}/target"
+            python3 -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]) / "Cargo.toml"; p.write_text(p.read_text().replace("../../../plugins/omnishell/desktop/", sys.argv[2] + "/desktop/"))' "${TMP_STAGE}" "${OMNISHELL_DIR}"
+            BUILD_DIR="${TMP_STAGE}"
+          fi
+          (cd "${BUILD_DIR}" && cargo build --release --bin apexrun)
+          rm -rf dist/linux dist/share
+          mkdir -p dist/linux
+          cp "${BUILD_DIR}/target/release/apexrun" "dist/linux/apexrun"
+          chmod +x "dist/linux/apexrun"
+          deno run -A --config "${PRONTO_DIR}/bundle/deno.json" "${PRONTO_DIR}/bundle/native.ts" . --platform desktop-share --omnishell "${OMNISHELL_DIR}" --out dist/share
+        working-directory: .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-linux-bin
+          path: ./dist/linux
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-desktop-share
+          path: ./dist/share
+  build-android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.49.2
+        with:
+          version: v0.49.2
+      - run: sayt setup
+        working-directory: .
+      - name: Build Android dev-mode APK
+        run: |
+          VER="${GITHUB_REF_NAME:-0.0.0-dev}"
+          VER="${VER#v}"
+          mkdir -p dist/release
+          if [ -f scripts/prepare-native.ts ]; then deno run -A scripts/prepare-native.ts; fi
+          sayt build@android
+          (cd dist/android && ANDROID_VERSION_NAME="${VER}" ./gradlew :app:assembleDebug --no-daemon)
+          cp dist/android/app/build/outputs/apk/debug/app-debug.apk "dist/release/apexrun-${VER}-android-dev.apk"
+        working-directory: .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-android
+          path: ./dist/release/*
+  github-release:
+    needs: [build-macos, build-ios, build-windows, build-linux, build-android]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-macos
+          path: ./dist/release
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-ios
+          path: ./dist/release
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-android
+          path: ./dist/release
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-linux-bin
+          path: ./dist/linux
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-windows-bin
+          path: ./dist/windows
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-desktop-share
+          path: ./share
+      - run: chmod +x "./dist/linux/apexrun"
+      - uses: goreleaser/goreleaser-action@v6
+        with:
+          distribution: goreleaser
+          version: v2.18.3
+          workdir: .
+          args: release --config .goreleaser.native.yaml --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

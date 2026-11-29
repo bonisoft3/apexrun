@@ -11,6 +11,10 @@ build = "build.rs"
 name = "apexrun-mac"
 path = "src/bin/apexrun_mac.rs"
 
+[[bin]]
+name = "apexrun"
+path = "src/bin/apexrun.rs"
+
 [dependencies]
 omnishell-winio = { path = "../../../plugins/omnishell/desktop/winio" }
 omnishell-bevy-presenter = { path = "../../../plugins/omnishell/desktop/bevy-presenter" }

@@ -212,6 +212,33 @@ services:
         path: ../journal/2026-11-05-t44-tulip-gardens.jpg
         target: /srv/docs/journal/2026-11-05-t44-tulip-gardens.jpg
       - action: rebuild
+        path: ../journal/2026-11-28-t45-alpine-peaks.jpg
+        target: /srv/docs/journal/2026-11-28-t45-alpine-peaks.jpg
+      - action: rebuild
+        path: ../journal/2026-11-28-t45-coconut-beach-fork.jpg
+        target: /srv/docs/journal/2026-11-28-t45-coconut-beach-fork.jpg
+      - action: rebuild
+        path: ../journal/2026-11-28-t45-coconut-beach-nitro.jpg
+        target: /srv/docs/journal/2026-11-28-t45-coconut-beach-nitro.jpg
+      - action: rebuild
+        path: ../journal/2026-11-28-t45-coconut-beach.jpg
+        target: /srv/docs/journal/2026-11-28-t45-coconut-beach.jpg
+      - action: rebuild
+        path: ../journal/2026-11-28-t45-desert-canyons.jpg
+        target: /srv/docs/journal/2026-11-28-t45-desert-canyons.jpg
+      - action: rebuild
+        path: ../journal/2026-11-28-t45-gateway-pass.jpg
+        target: /srv/docs/journal/2026-11-28-t45-gateway-pass.jpg
+      - action: rebuild
+        path: ../journal/2026-11-28-t45-metropolis-night.jpg
+        target: /srv/docs/journal/2026-11-28-t45-metropolis-night.jpg
+      - action: rebuild
+        path: ../journal/2026-11-28-t45-start-swoop.jpg
+        target: /srv/docs/journal/2026-11-28-t45-start-swoop.jpg
+      - action: rebuild
+        path: ../journal/2026-11-28-t45-tulip-gardens.jpg
+        target: /srv/docs/journal/2026-11-28-t45-tulip-gardens.jpg
+      - action: rebuild
         path: ../robots.txt
         target: /srv/robots.txt
       - action: rebuild

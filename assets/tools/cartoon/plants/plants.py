@@ -112,14 +112,15 @@ def conifer(name, lod):
                     dome_centre=[0.0, yb + 0.45 * h, 0.0], dome_radii=[R, 0.65 * h, R], dome_weight=0.35)
         parts.append(leaf_masses(part, p["seed"] + i))
         if lod < 2 and i < n - 1:
-            # Overhanging bough fans along the scalloped tier rim
-            nbough = k if lod == 0 else max(4, k // 2)
+            # Double staggered rows of overhanging bough fans along the scalloped tier rim
+            nbough = (k * 2) if lod == 0 else max(4, k // 2)
             for jb in range(nbough):
-                th_b = (2 * np.pi * jb - ph) / k
-                rb = R * 0.86
-                cb = np.array([rb * np.sin(th_b), yb + 0.12 * h, rb * np.cos(th_b)])
-                nb_dir = np.array([np.sin(th_b) * 0.85, 0.42, np.cos(th_b) * 0.85])
-                Vt, Ft = kit.leaf_tuft_shell(cb, nb_dir, R * 0.28, R * 0.22, lobes=5, cup=0.26,
+                th_b = (2 * np.pi * (jb * 0.5) - ph) / k
+                rb = R * (0.86 if jb % 2 == 0 else 0.72)
+                yb_off = (0.12 if jb % 2 == 0 else 0.24) * h
+                cb = np.array([rb * np.sin(th_b), yb + yb_off, rb * np.cos(th_b)])
+                nb_dir = np.array([np.sin(th_b) * 0.85, 0.40, np.cos(th_b) * 0.85])
+                Vt, Ft = kit.leaf_tuft_shell(cb, nb_dir, R * 0.30, R * 0.23, lobes=5, cup=0.28,
                                              rings=2 if lod == 0 else 1, segs=10 if lod == 0 else 6)
                 parts.append(Part("foliage", Vt, Ft, lambda V, g=g_ramp: g(V) * 0.94,
                                   dome_centre=[0.0, yb + 0.45 * h, 0.0], dome_radii=[R, 0.65 * h, R], dome_weight=0.45))
@@ -174,7 +175,7 @@ def broadleaf(name, lod):
     parts = [leaf_masses(core_part, p["seed"])]
 
     # Outer sculpted 3D gouache leaf-cluster tufts arranged on a Fibonacci dome around the canopy
-    ntufts = (34, 14, 0)[lod]
+    ntufts = (52, 16, 0)[lod]
     if ntufts > 0:
         Dt, _ = kit.fib_sphere(ntufts)
         for jt, d in enumerate(Dt):
@@ -256,7 +257,7 @@ def shrub(name, lod):
     parts = [mound]
 
     # Layered 3D gouache leaf-cluster tufts rooted into the mound surface (zero floating leaves)
-    ntufts = (28, 12, 0)[lod] if name != "shrub-desert" else (24, 10, 0)[lod]
+    ntufts = (40, 14, 0)[lod] if name != "shrub-desert" else (34, 12, 0)[lod]
     if ntufts > 0:
         Dt, _ = kit.fib_sphere(ntufts)
         for jt, d in enumerate(Dt):
@@ -377,9 +378,9 @@ def grass(name, lod):
 # ---------------------------------------------------------------- palms
 
 PALMS = {  # trunk height, lean and bow (m) and seed as apps/apexrun/assets/tools/scripts/palm.py
-    "palm-a": dict(height=13.0, lean=1.6, bow=0.7, fronds=13, dead=2, nuts=4, seed=11),
-    "palm-b": dict(height=15.0, lean=2.4, bow=1.1, fronds=12, dead=2, nuts=3, seed=23),
-    "palm-c": dict(height=11.0, lean=0.9, bow=0.4, fronds=13, dead=2, nuts=5, seed=37),
+    "palm-a": dict(height=13.0, lean=1.6, bow=0.7, fronds=15, dead=2, nuts=4, seed=11),
+    "palm-b": dict(height=15.0, lean=2.4, bow=1.1, fronds=14, dead=2, nuts=3, seed=23),
+    "palm-c": dict(height=11.0, lean=0.9, bow=0.4, fronds=15, dead=2, nuts=5, seed=37),
 }
 
 
@@ -414,8 +415,8 @@ def palm(name, lod):
     R = _align(UP, T)
     Vb = Vb @ R.T + top - T * rb * 0.28
     parts.append(Part("bark", Vb, Fb, np.full((len(Vb), 3), 0.72)))
-    # fronds: 45 rows on LOD0 for ~15 distinct separated pinnae pairs per frond + 3D curved rachis tube
-    rows, cols = ((45, [-1.0, -0.48, 0.0, 0.48, 1.0]), (19, [-1.0, 0.0, 1.0]), (6, [-1.0, 0.0, 1.0]))[lod]
+    # fronds: 55 rows on LOD0 for ~18 distinct separated pinnae pairs per frond + 3D curved rachis tube
+    rows, cols = ((55, [-1.0, -0.48, 0.0, 0.48, 1.0]), (19, [-1.0, 0.0, 1.0]), (6, [-1.0, 0.0, 1.0]))[lod]
     golden = np.pi * (3 - np.sqrt(5))
     spears = 4 if lod == 0 else (2 if lod == 1 else 0)
     nf = (v["fronds"] if lod < 2 else 8) + spears

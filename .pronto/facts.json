@@ -995,13 +995,13 @@
     {"path":"shell/screens/arena.css","token":"--touch-gap"}
   ],
   "artifact": [
-    {"path":"program.cue","sha256":"3a529b9959cd2113387b8943b6d2e4d29b086a8c373a563422451f24f0bb88c8","derived":false},
-    {"path":"DESIGN.md","sha256":"9ffbcc3097841eb0e22c3ad5eee40bd7187da472aca22af30b47c298b16bf8af","derived":false},
+    {"path":"program.cue","sha256":"0931ed72674a7292fadcea27686e5a84fef01a173aebfe95f610b22e71ab9737","derived":false},
+    {"path":"DESIGN.md","sha256":"38cdf8a2a815e5535f30e9c9361e95b9a5ab4c4aac7b8c0d18ef02aea22ecc34","derived":false},
     {"path":"ir.html","sha256":"ad14cff9e985a5d8062acd12c960948fbff26aac7afcb128f8493274442a512c","derived":false},
     {"path":"acceptance.md","sha256":"0e126bc9793c506f6696c23d2d12bd83d93994cf32e86776666d6a82c14dc35c","derived":false},
     {"path":".pronto/cel.json","sha256":"38a4a55b1ccd6dd5a6702fefa66c001b6dabe8c0583ac54fb80c4938c0d39b67","derived":true},
     {"path":"program_cel.cue","sha256":"35d5515042c00357adae1c05f30edd3f80269d87666a7cb40ee5b3c9de439830","derived":true},
-    {"path":"program_derived.cue","sha256":"3736456cc192230b7741873b9b700c434c50d266ba047bf648abbcfb25a26b93","derived":true},
+    {"path":"program_derived.cue","sha256":"5183361bc9fe4701b8c21b3ef2880bda314edb7e5202d1cfc887b7f1b4a8f425","derived":true},
     {"path":"shell/screens/arena.css","sha256":"ee78408d173fe9964925215685f81ccd817598b8dc7e6a42c4202c09830478a1","derived":false},
     {"path":"shell/design.css","sha256":"8db79e7c8fbf71efe68090dd3f85fcf1e93df879264e300665c9cfe7184e3169","derived":true}
   ],
@@ -2515,6 +2515,15 @@
     {"file":"journal/2026-11-05-t44-metropolis-night.jpg","target":"/srv/docs/journal/2026-11-05-t44-metropolis-night.jpg"},
     {"file":"journal/2026-11-05-t44-start-grounded-swoop.jpg","target":"/srv/docs/journal/2026-11-05-t44-start-grounded-swoop.jpg"},
     {"file":"journal/2026-11-05-t44-tulip-gardens.jpg","target":"/srv/docs/journal/2026-11-05-t44-tulip-gardens.jpg"},
+    {"file":"journal/2026-11-28-t45-alpine-peaks.jpg","target":"/srv/docs/journal/2026-11-28-t45-alpine-peaks.jpg"},
+    {"file":"journal/2026-11-28-t45-coconut-beach-fork.jpg","target":"/srv/docs/journal/2026-11-28-t45-coconut-beach-fork.jpg"},
+    {"file":"journal/2026-11-28-t45-coconut-beach-nitro.jpg","target":"/srv/docs/journal/2026-11-28-t45-coconut-beach-nitro.jpg"},
+    {"file":"journal/2026-11-28-t45-coconut-beach.jpg","target":"/srv/docs/journal/2026-11-28-t45-coconut-beach.jpg"},
+    {"file":"journal/2026-11-28-t45-desert-canyons.jpg","target":"/srv/docs/journal/2026-11-28-t45-desert-canyons.jpg"},
+    {"file":"journal/2026-11-28-t45-gateway-pass.jpg","target":"/srv/docs/journal/2026-11-28-t45-gateway-pass.jpg"},
+    {"file":"journal/2026-11-28-t45-metropolis-night.jpg","target":"/srv/docs/journal/2026-11-28-t45-metropolis-night.jpg"},
+    {"file":"journal/2026-11-28-t45-start-swoop.jpg","target":"/srv/docs/journal/2026-11-28-t45-start-swoop.jpg"},
+    {"file":"journal/2026-11-28-t45-tulip-gardens.jpg","target":"/srv/docs/journal/2026-11-28-t45-tulip-gardens.jpg"},
     {"file":"robots.txt","target":"/srv/robots.txt"},
     {"file":"sitemap.xml","target":"/srv/sitemap.xml"}
   ],

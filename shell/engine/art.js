@@ -170,13 +170,19 @@ export class ArtLibrary {
       const B = this.B;
       const kind = artEntry(this.manifest, id).kind;
       const loading = this.locate(artUrl(this.manifest, id)).then(({ url, release }) => (kind === 'model'
-        ? B.LoadAssetContainerAsync(url, this.scene, { pluginExtension: '.glb' })
+        ? B.LoadAssetContainerAsync(url, this.scene, { pluginExtension: '.glb' }).then((container) => {
+          for (const t of container.textures ?? []) t.anisotropicFilteringLevel = 16;
+          return container;
+        })
         : kind === 'hdri-env'
           ? new Promise((resolve, reject) => {
             const env = new B.CubeTexture(url, this.scene, null, false, null, () => resolve(env), (message) => reject(new Error(`art: ${id}: ${message}`)), undefined, true, '.env');
           })
           : new Promise((resolve, reject) => {
-            const tex = new B.Texture(url, this.scene, false, false, B.Texture.TRILINEAR_SAMPLINGMODE, () => resolve(tex), (message) => reject(new Error(`art: ${id}: ${message}`)));
+            const tex = new B.Texture(url, this.scene, false, false, B.Texture.TRILINEAR_SAMPLINGMODE, () => {
+              tex.anisotropicFilteringLevel = 16;
+              resolve(tex);
+            }, (message) => reject(new Error(`art: ${id}: ${message}`)));
           })).then((asset) => {
         release();
         return asset;

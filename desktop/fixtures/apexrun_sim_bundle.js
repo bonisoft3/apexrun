@@ -1,5 +1,5 @@
 (() => {
-  // apps/apexrun/shell/engine/prng.js
+  // shell/engine/prng.js
   function prngStep(seed) {
     const a = seed + 1831565813 | 0;
     let t = Math.imul(a ^ a >>> 15, 1 | a);
@@ -18,7 +18,7 @@
     };
   }
 
-  // apps/apexrun/shell/engine/stage_look.js
+  // shell/engine/stage_look.js
   var SHORE = 30;
   var BOAT_CLEARANCE = 10;
   var DRY_TERRAIN_OFFSETS = [
@@ -2022,7 +2022,7 @@
     }
   };
 
-  // apps/apexrun/shell/engine/simulation.js
+  // shell/engine/simulation.js
   var solidCache = /* @__PURE__ */ new Map();
   function solidProps(stage) {
     let bySegment = solidCache.get(stage.id);
@@ -3496,7 +3496,7 @@
   var MAX_KMH = Math.max(...Object.values(CHARACTERS).map((c) => c.topSpeed)) + NITRO_KMH + TURBO_KMH;
   var SCORE_CEILING = Math.ceil(MAX_RACING_TICKS * MAX_KMH * KMH_TO_UNITS_PER_TICK * METRES_PER_UNIT * 10) + TRAFFIC_COUNT * (Math.ceil(MAX_RACING_TICKS / 2) + FINAL_STAGE) * CLOSE_PASS_POINTS + FINAL_STAGE * RIVAL_POINTS + MAX_RUN_S * 1e3;
 
-  // apps/apexrun/shell/engine/scenery.js
+  // shell/engine/scenery.js
   var NIGHT_STAGES = /* @__PURE__ */ new Set([
     "metropolis-night"
   ]);
@@ -3689,7 +3689,7 @@
     };
   }
 
-  // apps/apexrun/shell/engine/effects.js
+  // shell/engine/effects.js
   var clamp = (lo, v, hi) => Math.max(lo, Math.min(hi, v));
   var named = (name) => name.replace(/\s*\[.*\]/, "").toUpperCase();
   var TRIP_TITLE = [
@@ -3762,7 +3762,7 @@
     };
   }
 
-  // apps/apexrun/shell/engine/scatter.js
+  // shell/engine/scatter.js
   var NEAR_BAND = [
     0.3,
     5
@@ -4005,7 +4005,7 @@
     return out;
   }
 
-  // apps/apexrun/shell/engine/art.js
+  // shell/engine/art.js
   var LOD_SIZE = 6;
   var LOD_FAR = 520;
   var LOD_SPLITS = [
@@ -4382,10 +4382,10 @@
     "mid"
   ];
 
-  // apps/apexrun/assets/manifest.json
+  // assets/manifest.json
   var manifest_default = {
     "backdrop/alpine-peaks.far": {
-      bytes: 37182,
+      bytes: 85948,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4397,11 +4397,15 @@
           512
         ]
       },
-      file: "dc2a355272c7995a0bde2bd1814582d1996f38c8c2594c4719eb96e04ab3213c.webp",
+      file: "21b31da29a8dfcf704f416f3704f96bde59c78587f8e75bb7d854e46abb282c8.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "dc2a355272c7995a0bde2bd1814582d1996f38c8c2594c4719eb96e04ab3213c",
+      sha256: "21b31da29a8dfcf704f416f3704f96bde59c78587f8e75bb7d854e46abb282c8",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4427,7 +4431,7 @@
       }
     },
     "backdrop/alpine-peaks.mid": {
-      bytes: 35032,
+      bytes: 106670,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4439,11 +4443,15 @@
           512
         ]
       },
-      file: "1bffe80a4f7f153e664d6d03732557fea67171817224a82aebdbb452c691ab01.webp",
+      file: "1e1244616382cce5ca482ed2cc36030677d5a1be30f3f246828da16df7cffc7b.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "1bffe80a4f7f153e664d6d03732557fea67171817224a82aebdbb452c691ab01",
+      sha256: "1e1244616382cce5ca482ed2cc36030677d5a1be30f3f246828da16df7cffc7b",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4471,7 +4479,7 @@
       }
     },
     "backdrop/ancient-ruins.far": {
-      bytes: 21392,
+      bytes: 55942,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4483,11 +4491,15 @@
           512
         ]
       },
-      file: "05f532ca3f5bd3b26932b6ecf1f8b196944e267ee781bb3ce38518f5c6442bb7.webp",
+      file: "1033f41cdda280b4c3b73bcd7b90157da76d021dc9c7a9f0a80e3591e2121e0d.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "05f532ca3f5bd3b26932b6ecf1f8b196944e267ee781bb3ce38518f5c6442bb7",
+      sha256: "1033f41cdda280b4c3b73bcd7b90157da76d021dc9c7a9f0a80e3591e2121e0d",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4514,7 +4526,7 @@
       }
     },
     "backdrop/ancient-ruins.mid": {
-      bytes: 31984,
+      bytes: 89318,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4526,11 +4538,15 @@
           512
         ]
       },
-      file: "4e24443709e30de7cf02d70072eb6b26abc6d1f8df3198770faaeedf2d43c9da.webp",
+      file: "9b161c159acabd5a62eb7e7a26d603cd8ea0adff2e9a4ae164e926d64ca7da8e.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "4e24443709e30de7cf02d70072eb6b26abc6d1f8df3198770faaeedf2d43c9da",
+      sha256: "9b161c159acabd5a62eb7e7a26d603cd8ea0adff2e9a4ae164e926d64ca7da8e",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4558,7 +4574,7 @@
       }
     },
     "backdrop/coastal-cliffs.far": {
-      bytes: 19382,
+      bytes: 61564,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4570,11 +4586,15 @@
           512
         ]
       },
-      file: "84399067f6cb7c0f9baac259ea6607032acb2ba88aac585b33c4f2fb07c7cf3c.webp",
+      file: "4ee6cae2fd2cc61c9624d962106412eb4aa459b721314784cf54ceeb1222ed76.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "84399067f6cb7c0f9baac259ea6607032acb2ba88aac585b33c4f2fb07c7cf3c",
+      sha256: "4ee6cae2fd2cc61c9624d962106412eb4aa459b721314784cf54ceeb1222ed76",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4601,7 +4621,7 @@
       }
     },
     "backdrop/coastal-cliffs.mid": {
-      bytes: 16936,
+      bytes: 54480,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4613,11 +4633,15 @@
           512
         ]
       },
-      file: "5900b12ee6100ebe8f9b6946f41ae5d08d4f6541e4f042ffefb5add39b92dc2d.webp",
+      file: "7b4a9a170b7c4803086dfd41062fbff5a6a00b0c033c820e832a0acaad83e3ca.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "5900b12ee6100ebe8f9b6946f41ae5d08d4f6541e4f042ffefb5add39b92dc2d",
+      sha256: "7b4a9a170b7c4803086dfd41062fbff5a6a00b0c033c820e832a0acaad83e3ca",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4644,7 +4668,7 @@
       }
     },
     "backdrop/coconut-beach.far": {
-      bytes: 14758,
+      bytes: 44696,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4656,11 +4680,15 @@
           512
         ]
       },
-      file: "eb895ea8919b22f153466bf0cecd0d2a3974b941829b12af56d63667655c71e6.webp",
+      file: "c0dff8a8030ffdd01ef822910386272cbf764b78cc0959d378d56c038f257a14.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "eb895ea8919b22f153466bf0cecd0d2a3974b941829b12af56d63667655c71e6",
+      sha256: "c0dff8a8030ffdd01ef822910386272cbf764b78cc0959d378d56c038f257a14",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4686,7 +4714,7 @@
       }
     },
     "backdrop/coconut-beach.mid": {
-      bytes: 29790,
+      bytes: 73398,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4698,11 +4726,15 @@
           512
         ]
       },
-      file: "417e3acf2ff83e413de8e5b3f5db412071651236d428719439fc8e054feddd80.webp",
+      file: "534e02a9736349b42df82f783bb4a3fc175180612e11a110985a60e0c9590e14.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "417e3acf2ff83e413de8e5b3f5db412071651236d428719439fc8e054feddd80",
+      sha256: "534e02a9736349b42df82f783bb4a3fc175180612e11a110985a60e0c9590e14",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4730,7 +4762,7 @@
       }
     },
     "backdrop/desert-canyons.far": {
-      bytes: 24882,
+      bytes: 68588,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4742,11 +4774,15 @@
           512
         ]
       },
-      file: "f0494aef655ce5378f2020c26a4e46a85e73fefbc6d16b04e1b590983fe6e3aa.webp",
+      file: "d47bad35cf946573864bff3ce0cc5cdbf8ab6becd75bdfd392aaf46b72fe8e79.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "f0494aef655ce5378f2020c26a4e46a85e73fefbc6d16b04e1b590983fe6e3aa",
+      sha256: "d47bad35cf946573864bff3ce0cc5cdbf8ab6becd75bdfd392aaf46b72fe8e79",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4772,7 +4808,7 @@
       }
     },
     "backdrop/desert-canyons.mid": {
-      bytes: 19922,
+      bytes: 60208,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4784,11 +4820,15 @@
           512
         ]
       },
-      file: "23930ff0b65d7f7c3bd37608163dc3ac0364097d43021e53043a41f1476274f7.webp",
+      file: "b80381c22c2edf1df1eec2a294fe6da1a7306caef40f5082cddfa197c27fa00e.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "23930ff0b65d7f7c3bd37608163dc3ac0364097d43021e53043a41f1476274f7",
+      sha256: "b80381c22c2edf1df1eec2a294fe6da1a7306caef40f5082cddfa197c27fa00e",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4815,7 +4855,7 @@
       }
     },
     "backdrop/destination-aerodrome.far": {
-      bytes: 10262,
+      bytes: 30864,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4827,11 +4867,15 @@
           512
         ]
       },
-      file: "3ea4aad9b184822dcf1c8733ba52631e9c636c2f3253d92db568c0e9a7999472.webp",
+      file: "7866768aeca7bfc9f49d6fd29328cd872a02e4e47823ffb604d0115578397444.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "3ea4aad9b184822dcf1c8733ba52631e9c636c2f3253d92db568c0e9a7999472",
+      sha256: "7866768aeca7bfc9f49d6fd29328cd872a02e4e47823ffb604d0115578397444",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4858,7 +4902,7 @@
       }
     },
     "backdrop/destination-aerodrome.mid": {
-      bytes: 28010,
+      bytes: 71996,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4870,11 +4914,15 @@
           512
         ]
       },
-      file: "b5f01ca7378e52e4f3ff7b151e57627fcfe336a4e66701be2929ff9a315ac21b.webp",
+      file: "85ba8f63fa3a3c00c688053a0ca1637e5ec0bf6c90cc6cdd65b1ba33f74fc5bd.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "b5f01ca7378e52e4f3ff7b151e57627fcfe336a4e66701be2929ff9a315ac21b",
+      sha256: "85ba8f63fa3a3c00c688053a0ca1637e5ec0bf6c90cc6cdd65b1ba33f74fc5bd",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4902,7 +4950,7 @@
       }
     },
     "backdrop/destination-castle.far": {
-      bytes: 20944,
+      bytes: 66218,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4914,11 +4962,15 @@
           512
         ]
       },
-      file: "9ab17e507cc3d9e03240e5afa09b26e55329b40ad491760d6b5df0ec90083ef2.webp",
+      file: "3d300b336ee3a80ddde3d84886e5a744901a74b41adb4d2d0efbac521cf2a820.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "9ab17e507cc3d9e03240e5afa09b26e55329b40ad491760d6b5df0ec90083ef2",
+      sha256: "3d300b336ee3a80ddde3d84886e5a744901a74b41adb4d2d0efbac521cf2a820",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4945,7 +4997,7 @@
       }
     },
     "backdrop/destination-castle.mid": {
-      bytes: 30976,
+      bytes: 84556,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -4957,11 +5009,15 @@
           512
         ]
       },
-      file: "e2138e8eed3e5e6607230f04f798e18c9ffe2b0968eaa99203127a7cdb9d83e7.webp",
+      file: "f9d7f57711c1c346752041dc668fb94e0d46b5a84742bb6aeeb58b938e2f0308.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "e2138e8eed3e5e6607230f04f798e18c9ffe2b0968eaa99203127a7cdb9d83e7",
+      sha256: "f9d7f57711c1c346752041dc668fb94e0d46b5a84742bb6aeeb58b938e2f0308",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -4989,7 +5045,7 @@
       }
     },
     "backdrop/destination-colosseum.far": {
-      bytes: 20974,
+      bytes: 56034,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5001,11 +5057,15 @@
           512
         ]
       },
-      file: "b2841bbdd26f3fb6238b99175facdea14470f5cf138012dff44e694ba76b91e4.webp",
+      file: "e6b7c58b5c0f721ebf166ff8abd775cf463413f1337238bd2a713dc15c6fc63c.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "b2841bbdd26f3fb6238b99175facdea14470f5cf138012dff44e694ba76b91e4",
+      sha256: "e6b7c58b5c0f721ebf166ff8abd775cf463413f1337238bd2a713dc15c6fc63c",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5032,7 +5092,7 @@
       }
     },
     "backdrop/destination-colosseum.mid": {
-      bytes: 30856,
+      bytes: 84166,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5044,11 +5104,15 @@
           512
         ]
       },
-      file: "40eb8a74179b1025cb9d3c65c5eead3d70944345456bd427c10c95c5b759025d.webp",
+      file: "223f3a02302df666412f94fc97e67a0114947357a1565ef820f8215950637cb7.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "40eb8a74179b1025cb9d3c65c5eead3d70944345456bd427c10c95c5b759025d",
+      sha256: "223f3a02302df666412f94fc97e67a0114947357a1565ef820f8215950637cb7",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5076,7 +5140,7 @@
       }
     },
     "backdrop/destination-marina.far": {
-      bytes: 14896,
+      bytes: 41956,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5088,11 +5152,15 @@
           512
         ]
       },
-      file: "3ba751f3ce333e8d1b91336eae86a95822b3c30e395f3c6739493635ddd911e1.webp",
+      file: "5eb3e8096799a7778ef4ab9567e95e37142dc71570f8c424346fed2683381ea6.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "3ba751f3ce333e8d1b91336eae86a95822b3c30e395f3c6739493635ddd911e1",
+      sha256: "5eb3e8096799a7778ef4ab9567e95e37142dc71570f8c424346fed2683381ea6",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5119,7 +5187,7 @@
       }
     },
     "backdrop/destination-marina.mid": {
-      bytes: 25946,
+      bytes: 70416,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5131,11 +5199,15 @@
           512
         ]
       },
-      file: "1174a86045b91cec1cd04883e06fe130daba23140f96d33f1e4caf7162de486c.webp",
+      file: "a24a57ec585df429c9fd8c39de905a338a5d8355bce8373734255f3f92cfec8f.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "1174a86045b91cec1cd04883e06fe130daba23140f96d33f1e4caf7162de486c",
+      sha256: "a24a57ec585df429c9fd8c39de905a338a5d8355bce8373734255f3f92cfec8f",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5163,7 +5235,7 @@
       }
     },
     "backdrop/destination-oasis.far": {
-      bytes: 19384,
+      bytes: 68050,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5175,11 +5247,15 @@
           512
         ]
       },
-      file: "a9066ac194015987f3a81512c4ea3b84a7284a99d60b9c4333cb7cca0f8d6828.webp",
+      file: "1f098906e3f2b99147c7bcae3ddbdba61919dd62b195b4a8bfb613499c9a7339.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "a9066ac194015987f3a81512c4ea3b84a7284a99d60b9c4333cb7cca0f8d6828",
+      sha256: "1f098906e3f2b99147c7bcae3ddbdba61919dd62b195b4a8bfb613499c9a7339",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5206,7 +5282,7 @@
       }
     },
     "backdrop/destination-oasis.mid": {
-      bytes: 27148,
+      bytes: 72222,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5218,11 +5294,15 @@
           512
         ]
       },
-      file: "f010ccb4d541934cdfd27c51c35fd2dae0bb083328d554bc3f5d8c382e63b0b4.webp",
+      file: "74b696bac3ed7716024fce7e02fd150f611d0ad6e657e1488f23b98f2226b94e.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "f010ccb4d541934cdfd27c51c35fd2dae0bb083328d554bc3f5d8c382e63b0b4",
+      sha256: "74b696bac3ed7716024fce7e02fd150f611d0ad6e657e1488f23b98f2226b94e",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5250,7 +5330,7 @@
       }
     },
     "backdrop/gateway-pass.far": {
-      bytes: 20850,
+      bytes: 64886,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5262,11 +5342,15 @@
           512
         ]
       },
-      file: "d212abc86c9be9463a37d61cd87829ddb4253e2c3f0d28ba19e320cd39958e27.webp",
+      file: "67c40c19eee04278e96f03b7494448ce3e84905ba06b4a271c207c234d85a746.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "d212abc86c9be9463a37d61cd87829ddb4253e2c3f0d28ba19e320cd39958e27",
+      sha256: "67c40c19eee04278e96f03b7494448ce3e84905ba06b4a271c207c234d85a746",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5292,7 +5376,7 @@
       }
     },
     "backdrop/gateway-pass.mid": {
-      bytes: 32412,
+      bytes: 87084,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5304,11 +5388,15 @@
           512
         ]
       },
-      file: "c8c7e6c9792d1eb9d7ba38f198ebdc2e5993ce5b0d2fcf6786d3538d9db1a2e4.webp",
+      file: "de6e0a0b5763947a096d0a4c973820d78eda70c6e5912efebfa05032e0124b04.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "c8c7e6c9792d1eb9d7ba38f198ebdc2e5993ce5b0d2fcf6786d3538d9db1a2e4",
+      sha256: "de6e0a0b5763947a096d0a4c973820d78eda70c6e5912efebfa05032e0124b04",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5336,7 +5424,7 @@
       }
     },
     "backdrop/metropolis-night.far": {
-      bytes: 88560,
+      bytes: 108172,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5348,11 +5436,15 @@
           512
         ]
       },
-      file: "ea0fce64882c0394754089718b80e9c404a9dfc4646c920b174703437e9a492f.webp",
+      file: "697c9aabee282b05833bbd3a7ceee396399d7b8163adab31c69c5c21ba64203e.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "ea0fce64882c0394754089718b80e9c404a9dfc4646c920b174703437e9a492f",
+      sha256: "697c9aabee282b05833bbd3a7ceee396399d7b8163adab31c69c5c21ba64203e",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5378,7 +5470,7 @@
       }
     },
     "backdrop/metropolis-night.mid": {
-      bytes: 59962,
+      bytes: 95006,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5390,11 +5482,15 @@
           512
         ]
       },
-      file: "cc069690e31b303203e24e72ce7778b03a3ad15cac15e70918b8d9813e97177a.webp",
+      file: "1bc2de13dd8aa5b9677ba3e76ef92287b0e3225b858c794835edf9daa37c19e5.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "cc069690e31b303203e24e72ce7778b03a3ad15cac15e70918b8d9813e97177a",
+      sha256: "1bc2de13dd8aa5b9677ba3e76ef92287b0e3225b858c794835edf9daa37c19e5",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5421,7 +5517,7 @@
       }
     },
     "backdrop/sunset-highway.far": {
-      bytes: 24870,
+      bytes: 71228,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5433,11 +5529,15 @@
           512
         ]
       },
-      file: "b2b673dc3a63f73ebbf3f62c95a4b395b1d24a51a91cfae462715cbe5622b25a.webp",
+      file: "7580a7be0c3136c5349d22fc5fbb3262159b7d5c0781a8f1d38107ad6bcc6b9d.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "b2b673dc3a63f73ebbf3f62c95a4b395b1d24a51a91cfae462715cbe5622b25a",
+      sha256: "7580a7be0c3136c5349d22fc5fbb3262159b7d5c0781a8f1d38107ad6bcc6b9d",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5464,7 +5564,7 @@
       }
     },
     "backdrop/sunset-highway.mid": {
-      bytes: 20148,
+      bytes: 59460,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5476,11 +5576,15 @@
           512
         ]
       },
-      file: "a013a4ca9ccad9c68a2f4ee05efcf628560013be79402b1b8d603e98b164289d.webp",
+      file: "ad929c476f08341225662b28192f2dfa52f2b7d7ec13396d79ba70a5549670d4.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "a013a4ca9ccad9c68a2f4ee05efcf628560013be79402b1b8d603e98b164289d",
+      sha256: "ad929c476f08341225662b28192f2dfa52f2b7d7ec13396d79ba70a5549670d4",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5507,7 +5611,7 @@
       }
     },
     "backdrop/tulip-gardens.far": {
-      bytes: 10162,
+      bytes: 32560,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5519,11 +5623,15 @@
           512
         ]
       },
-      file: "7d72abecdedf67e35ef52f135246064ef75ca2f3976327cc86f3ce77e7e3f95a.webp",
+      file: "295fdfb8b4a57bd2974198718cdd53f72d92a25a6c6425e9f3e6d1e69386b698.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "7d72abecdedf67e35ef52f135246064ef75ca2f3976327cc86f3ce77e7e3f95a",
+      sha256: "295fdfb8b4a57bd2974198718cdd53f72d92a25a6c6425e9f3e6d1e69386b698",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5550,7 +5658,7 @@
       }
     },
     "backdrop/tulip-gardens.mid": {
-      bytes: 39812,
+      bytes: 110368,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5562,11 +5670,15 @@
           512
         ]
       },
-      file: "02412eb5c38428d2c6be1686fc06a755f3b27b7da2ee6daebcb785b3e99c03e1.webp",
+      file: "a3f2ae8758e5fda091a7a40c42ea7b9c02fb39cc48ce1362a66c7cd094c5b37c.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "02412eb5c38428d2c6be1686fc06a755f3b27b7da2ee6daebcb785b3e99c03e1",
+      sha256: "a3f2ae8758e5fda091a7a40c42ea7b9c02fb39cc48ce1362a66c7cd094c5b37c",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5592,7 +5704,7 @@
       }
     },
     "backdrop/wilderness-run.far": {
-      bytes: 20546,
+      bytes: 58954,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5604,11 +5716,15 @@
           512
         ]
       },
-      file: "f5c6f3df657459c633de09ed0a4e710ff9f90ea84e7efd900ef4e0fa63dfe76d.webp",
+      file: "42bd5e5c8d2106d7744b3c965720a241a7a7b76cf90db74bffcb5b5930dca5dc.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "f5c6f3df657459c633de09ed0a4e710ff9f90ea84e7efd900ef4e0fa63dfe76d",
+      sha256: "42bd5e5c8d2106d7744b3c965720a241a7a7b76cf90db74bffcb5b5930dca5dc",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5635,7 +5751,7 @@
       }
     },
     "backdrop/wilderness-run.mid": {
-      bytes: 34784,
+      bytes: 98242,
       channels: "RGBA",
       colorspace: "srgb",
       encode: {
@@ -5647,11 +5763,15 @@
           512
         ]
       },
-      file: "0393ccb776a7f5bfe1e7be1d6c7442d8517ca2a078ff8021d495303fc3b71fdc.webp",
+      file: "e0e43fda22825a9fdcde72c9401a171adeb9e066bf118c6679a0e809559c1850.webp",
       kind: "texture",
       license: "CC0",
       note: "painted distance strip, tiles horizontally; alpha is the silhouette; the game undoes ACES and the exposure when drawing it",
-      sha256: "0393ccb776a7f5bfe1e7be1d6c7442d8517ca2a078ff8021d495303fc3b71fdc",
+      sha256: "e0e43fda22825a9fdcde72c9401a171adeb9e066bf118c6679a0e809559c1850",
+      size: [
+        4096,
+        1024
+      ],
       source: {
         generated: {
           colours: [
@@ -5691,9 +5811,9 @@
           4.457802745448422
         ]
       ],
-      bytes: 1299428,
+      bytes: 2654456,
       emissive: [],
-      file: "9eb4d215a43008090ae43b71b4da1eb3fd0173a2277016b1ac45e395ac930c3e.glb",
+      file: "777658a657d20302087904b78e2199e08bfc94d31969077db53811655750a209.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -5709,7 +5829,7 @@
         null
       ],
       note: "a Roman aqueduct, 25 m, 87 m long along X: two tiers of round arches under the channel, moss on top, its east end fallen with blocks on the ground; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "9eb4d215a43008090ae43b71b4da1eb3fd0173a2277016b1ac45e395ac930c3e",
+      sha256: "777658a657d20302087904b78e2199e08bfc94d31969077db53811655750a209",
       source: {
         baked: {
           atlas_px: [
@@ -5717,39 +5837,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "c3b6cd896e9c1660143c156791783d23682ba837907e11e40afe5812ed2a3115.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a ruined roman aqueduct of warm limestone, two tiers of round arches, moss on top",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -5775,9 +5931,9 @@
           4.457796732050525
         ]
       ],
-      bytes: 412376,
+      bytes: 1297492,
       emissive: [],
-      file: "cf2fbd0f3964cbf54133e9618c36c5e8bbcedb012a5ef0d62aee6eddbcc3a9c7.glb",
+      file: "47fe4ec686c42249a64596ad61a4062c29963620b88583ada2f72d60e887f790.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -5793,7 +5949,7 @@
         null
       ],
       note: "a Roman aqueduct, 25 m, 87 m long along X: two tiers of round arches under the channel, moss on top, its east end fallen with blocks on the ground; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "cf2fbd0f3964cbf54133e9618c36c5e8bbcedb012a5ef0d62aee6eddbcc3a9c7",
+      sha256: "47fe4ec686c42249a64596ad61a4062c29963620b88583ada2f72d60e887f790",
       source: {
         baked: {
           atlas_px: [
@@ -5801,39 +5957,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "d38273a218238dca142327acbb12eeb4c545fd6ccadef9979d4ffa18e569a469.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a ruined roman aqueduct of warm limestone, two tiers of round arches, moss on top",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -5859,9 +6051,9 @@
           4.430211886269966
         ]
       ],
-      bytes: 132488,
+      bytes: 401528,
       emissive: [],
-      file: "3aad2117edecf7a69d1074ee5e6469ed6cfd150c2f4b4846f742844331788e7b.glb",
+      file: "c7849ff293bd3e2bd397cb27052517f03da73d2fd1b9a35c64b4787f9183e1ea.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -5877,7 +6069,7 @@
         null
       ],
       note: "a Roman aqueduct, 25 m, 87 m long along X: two tiers of round arches under the channel, moss on top, its east end fallen with blocks on the ground; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "3aad2117edecf7a69d1074ee5e6469ed6cfd150c2f4b4846f742844331788e7b",
+      sha256: "c7849ff293bd3e2bd397cb27052517f03da73d2fd1b9a35c64b4787f9183e1ea",
       source: {
         baked: {
           atlas_px: [
@@ -5885,39 +6077,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "6b8977f5c9d6d0c21af71ac17e790121b18eab22eb7c6363625801cfc0159238.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a ruined roman aqueduct of warm limestone, two tiers of round arches, moss on top",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -5951,8 +6179,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 764944,
-      file: "4834c2624fc3b0bc77172ea248729e9a970170eaca970ef149f4bdb2a12d665e.glb",
+      bytes: 1295968,
+      file: "ccde08635755ce5de91774b1ffab26a163f93e6bbb86716c58dde31b0a25ff53.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -5960,8 +6188,93 @@
         "model/barrier-concrete/lod1",
         "model/barrier-concrete/lod2"
       ],
-      sha256: "4834c2624fc3b0bc77172ea248729e9a970170eaca970ef149f4bdb2a12d665e",
+      materials: [
+        "concrete_road_barrier"
+      ],
+      nodes: [
+        "barrier-concrete_lod0"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "ccde08635755ce5de91774b1ffab26a163f93e6bbb86716c58dde31b0a25ff53",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "4834c2624fc3b0bc77172ea248729e9a970170eaca970ef149f4bdb2a12d665e.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered highway concrete Jersey barrier with subtle road grime and bevelled edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "concrete_road_barrier",
           res: "2k",
@@ -6004,8 +6317,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 186744,
-      file: "7913cfa97f7e59e14979f598d9eb538efe57369da91e0ce13fa59ccb2a81eae1.glb",
+      bytes: 353100,
+      file: "4009e38283dcb81cef114289332e2fbd98af89fd86527fdfc7b8c435c5392679.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -6013,8 +6326,93 @@
         "model/barrier-concrete/lod1",
         "model/barrier-concrete/lod2"
       ],
-      sha256: "7913cfa97f7e59e14979f598d9eb538efe57369da91e0ce13fa59ccb2a81eae1",
+      materials: [
+        "concrete_road_barrier"
+      ],
+      nodes: [
+        "barrier-concrete_lod1"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "4009e38283dcb81cef114289332e2fbd98af89fd86527fdfc7b8c435c5392679",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "7913cfa97f7e59e14979f598d9eb538efe57369da91e0ce13fa59ccb2a81eae1.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered highway concrete Jersey barrier with subtle road grime and bevelled edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "concrete_road_barrier",
           res: "2k",
@@ -6057,8 +6455,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 27284,
-      file: "42f404167dade19c471df2530eee361e8998800d67ad7c8253b225568905ebaf.glb",
+      bytes: 97404,
+      file: "e61cb6ffce1bd7c2fdc09623a41cccfb2b7fac2f8b554eb1a20a37c8c7bf1c80.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -6066,8 +6464,93 @@
         "model/barrier-concrete/lod1",
         "model/barrier-concrete/lod2"
       ],
-      sha256: "42f404167dade19c471df2530eee361e8998800d67ad7c8253b225568905ebaf",
+      materials: [
+        "concrete_road_barrier"
+      ],
+      nodes: [
+        "barrier-concrete_lod2"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "e61cb6ffce1bd7c2fdc09623a41cccfb2b7fac2f8b554eb1a20a37c8c7bf1c80",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "42f404167dade19c471df2530eee361e8998800d67ad7c8253b225568905ebaf.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered highway concrete Jersey barrier with subtle road grime and bevelled edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "concrete_road_barrier",
           res: "2k",
@@ -6102,9 +6585,9 @@
           0.9338897702331013
         ]
       ],
-      bytes: 55948,
+      bytes: 462292,
       emissive: [],
-      file: "9586ce193dd03b10213d804311f4c1149c118939e542cd3ab5de9956cdee6d90.glb",
+      file: "ca8f5fc3fcc5e0d6ee05b1f7ae96ad976b5c0027e654488b5470f4283883c16b.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -6118,9 +6601,87 @@
       nodes: [
         "boulder-granite"
       ],
-      note: "granite boulder, 1.0 m: chunky planar facets with rounded edges, a sloping top facet, a smaller block fused at its foot, a V-groove split across the top; material granite (grey-blue); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "9586ce193dd03b10213d804311f4c1149c118939e542cd3ab5de9956cdee6d90",
+      note: "granite boulder, 1.0 m: chunky planar facets with rounded edges, a sloping top facet, a smaller block fused at its foot, a V-groove split across the top; material granite (grey-blue); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "ca8f5fc3fcc5e0d6ee05b1f7ae96ad976b5c0027e654488b5470f4283883c16b",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "9586ce193dd03b10213d804311f4c1149c118939e542cd3ab5de9956cdee6d90.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a large sculpted grey-blue granite boulder with lichen and crisp bevelled facets",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "boulder_granite",
           params: {
@@ -6154,9 +6715,9 @@
           0.9353867299683558
         ]
       ],
-      bytes: 17768,
+      bytes: 160092,
       emissive: [],
-      file: "a71a51334e6a9b3552a6aaa824f0c293beae9c69481b5b71c03dbe5393e61043.glb",
+      file: "79b868d9858f5b976b97313ee0a1a776b455dfff5bdf6dddcf37d09988f38410.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -6170,9 +6731,87 @@
       nodes: [
         "boulder-granite"
       ],
-      note: "granite boulder, 1.0 m: chunky planar facets with rounded edges, a sloping top facet, a smaller block fused at its foot, a V-groove split across the top; material granite (grey-blue); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "a71a51334e6a9b3552a6aaa824f0c293beae9c69481b5b71c03dbe5393e61043",
+      note: "granite boulder, 1.0 m: chunky planar facets with rounded edges, a sloping top facet, a smaller block fused at its foot, a V-groove split across the top; material granite (grey-blue); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "79b868d9858f5b976b97313ee0a1a776b455dfff5bdf6dddcf37d09988f38410",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "a71a51334e6a9b3552a6aaa824f0c293beae9c69481b5b71c03dbe5393e61043.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a large sculpted grey-blue granite boulder with lichen and crisp bevelled facets",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "boulder_granite",
           params: {
@@ -6206,9 +6845,9 @@
           0.9216520728839861
         ]
       ],
-      bytes: 5420,
+      bytes: 54940,
       emissive: [],
-      file: "950964b9cdc9fafaa1b01533a68bdc78033f3c83c94ef4f18354ed2adfa16301.glb",
+      file: "9ca570047a75e13a3225393a6557f0c81ebf78cd1989a3d92c07071d3fa15012.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -6222,9 +6861,87 @@
       nodes: [
         "boulder-granite"
       ],
-      note: "granite boulder, 1.0 m: chunky planar facets with rounded edges, a sloping top facet, a smaller block fused at its foot, a V-groove split across the top; material granite (grey-blue); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "950964b9cdc9fafaa1b01533a68bdc78033f3c83c94ef4f18354ed2adfa16301",
+      note: "granite boulder, 1.0 m: chunky planar facets with rounded edges, a sloping top facet, a smaller block fused at its foot, a V-groove split across the top; material granite (grey-blue); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "9ca570047a75e13a3225393a6557f0c81ebf78cd1989a3d92c07071d3fa15012",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "950964b9cdc9fafaa1b01533a68bdc78033f3c83c94ef4f18354ed2adfa16301.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a large sculpted grey-blue granite boulder with lichen and crisp bevelled facets",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "boulder_granite",
           params: {
@@ -6258,9 +6975,9 @@
           2.0396797867995398
         ]
       ],
-      bytes: 212708,
+      bytes: 1273176,
       emissive: [],
-      file: "42a5b4632df4e1c0602a18de92bf86dee76c961d5abf8865259bb6a761abb592.glb",
+      file: "5b77042066074b9d037097a28cd4a9d321c6072b3746907a6044720556d2a8a6.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -6276,47 +6993,83 @@
         "broken-arch"
       ],
       note: "passage along Z; the fallen corner is at +X, five of its blocks lie on the ground either side; picked over two Hunyuan arches (work/build/broken-arch-hy3, -hy4), which came out intact and baroque; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "42a5b4632df4e1c0602a18de92bf86dee76c961d5abf8865259bb6a761abb592",
+      sha256: "5b77042066074b9d037097a28cd4a9d321c6072b3746907a6044720556d2a8a6",
       source: {
         baked: {
           atlas_px: [
+            2048,
             1024,
-            512,
-            256
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
           ],
           from: "8e9f08ce7132205db51cb388f1fb716262afe3fd0000afd1a20a9721b4cd85d6.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered roman stone arch ruin, warm limestone",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered roman stone arch ruin, warm limestone blocks with mossy crevices",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -6342,9 +7095,9 @@
           2.0396797867995398
         ]
       ],
-      bytes: 126188,
+      bytes: 847336,
       emissive: [],
-      file: "b42fa2dec98bf9ccb844efec6ad1aa0e0eace4aff30ea950f6221886d59671ec.glb",
+      file: "4e3073d2541eb65f9b5498413d7e4a50e5ef011998ac9d61432ee873d8a61ed6.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -6360,47 +7113,83 @@
         "broken-arch"
       ],
       note: "passage along Z; the fallen corner is at +X, five of its blocks lie on the ground either side; picked over two Hunyuan arches (work/build/broken-arch-hy3, -hy4), which came out intact and baroque; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "b42fa2dec98bf9ccb844efec6ad1aa0e0eace4aff30ea950f6221886d59671ec",
+      sha256: "4e3073d2541eb65f9b5498413d7e4a50e5ef011998ac9d61432ee873d8a61ed6",
       source: {
         baked: {
           atlas_px: [
+            2048,
             1024,
-            512,
-            256
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
           ],
           from: "f0feca892b6da4dd734e2af20707be4d103d555d0b07bde7dcb61708d11a9576.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered roman stone arch ruin, warm limestone",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered roman stone arch ruin, warm limestone blocks with mossy crevices",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -6426,9 +7215,9 @@
           1.2110661831926461
         ]
       ],
-      bytes: 63156,
+      bytes: 286196,
       emissive: [],
-      file: "c5ec585e3cfab6dbea48fbdc96f157e8eb3e35647c360b95a11557de87feaaa2.glb",
+      file: "e1db334caaf1e47f967814ab1d7700075139a5a9db67358b5df4e47dabd60672.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -6444,47 +7233,83 @@
         "broken-arch"
       ],
       note: "passage along Z; the fallen corner is at +X, five of its blocks lie on the ground either side; picked over two Hunyuan arches (work/build/broken-arch-hy3, -hy4), which came out intact and baroque; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "c5ec585e3cfab6dbea48fbdc96f157e8eb3e35647c360b95a11557de87feaaa2",
+      sha256: "e1db334caaf1e47f967814ab1d7700075139a5a9db67358b5df4e47dabd60672",
       source: {
         baked: {
           atlas_px: [
+            2048,
             1024,
-            512,
-            256
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
           ],
           from: "9ef8a5b51e2cbc2fa07bf24609a6963662badef522b374c3e493abb31cb23e27.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered roman stone arch ruin, warm limestone",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered roman stone arch ruin, warm limestone blocks with mossy crevices",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -6510,9 +7335,9 @@
           0.538970207346484
         ]
       ],
-      bytes: 99352,
+      bytes: 1362828,
       emissive: [],
-      file: "ab32e66d47f221655bbdb2641435603608c50ba65ab9fb2bacad5d6732eb7006.glb",
+      file: "6f3c03be25b15336f2d8b63fa6931f1663b028e9ca84212fabeb692074013ba2.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -6527,9 +7352,87 @@
       nodes: [
         "cactus"
       ],
-      note: "saguaro, 4.6 m: a ribbed trunk (12 soft grooves) with a domed crown, two arms elbowing out to +-x and up, a small arm budding toward -z, filleted joints; materials cactus (green), cactus_tip (light green crowns); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "ab32e66d47f221655bbdb2641435603608c50ba65ab9fb2bacad5d6732eb7006",
+      note: "saguaro, 4.6 m: a ribbed trunk (12 soft grooves) with a domed crown, two arms elbowing out to +-x and up, a small arm budding toward -z, filleted joints; materials cactus (green), cactus_tip (light green crowns); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "6f3c03be25b15336f2d8b63fa6931f1663b028e9ca84212fabeb692074013ba2",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "ab32e66d47f221655bbdb2641435603608c50ba65ab9fb2bacad5d6732eb7006.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall fluted green saguaro desert cactus with two curving arms, sun-baked sage green ridges and cool vertical folds",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "cactus",
           params: {
@@ -6562,9 +7465,9 @@
           0.5398010748974766
         ]
       ],
-      bytes: 31428,
+      bytes: 825192,
       emissive: [],
-      file: "7a9d51343d984e2ed5f7ae79cb8a017a2ceffb74bd7139130a549c3245f67b2a.glb",
+      file: "d6eebc5e3d0dc4339280fb8a748926f010b8d50204409677f0de94317a7250d1.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -6579,9 +7482,87 @@
       nodes: [
         "cactus"
       ],
-      note: "saguaro, 4.6 m: a ribbed trunk (12 soft grooves) with a domed crown, two arms elbowing out to +-x and up, a small arm budding toward -z, filleted joints; materials cactus (green), cactus_tip (light green crowns); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "7a9d51343d984e2ed5f7ae79cb8a017a2ceffb74bd7139130a549c3245f67b2a",
+      note: "saguaro, 4.6 m: a ribbed trunk (12 soft grooves) with a domed crown, two arms elbowing out to +-x and up, a small arm budding toward -z, filleted joints; materials cactus (green), cactus_tip (light green crowns); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "d6eebc5e3d0dc4339280fb8a748926f010b8d50204409677f0de94317a7250d1",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "7a9d51343d984e2ed5f7ae79cb8a017a2ceffb74bd7139130a549c3245f67b2a.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall fluted green saguaro desert cactus with two curving arms, sun-baked sage green ridges and cool vertical folds",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "cactus",
           params: {
@@ -6614,9 +7595,9 @@
           0.5393835275119709
         ]
       ],
-      bytes: 10676,
+      bytes: 271616,
       emissive: [],
-      file: "e37fc7bee32ad77f6e6c0b2784517cd1eb806134bbabe2718a6d120e8f2bda93.glb",
+      file: "600acec41965c4e5796c67380cedc6fb4ddd53038e291b902a383d00dfe5b1e1.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -6631,9 +7612,87 @@
       nodes: [
         "cactus"
       ],
-      note: "saguaro, 4.6 m: a ribbed trunk (12 soft grooves) with a domed crown, two arms elbowing out to +-x and up, a small arm budding toward -z, filleted joints; materials cactus (green), cactus_tip (light green crowns); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "e37fc7bee32ad77f6e6c0b2784517cd1eb806134bbabe2718a6d120e8f2bda93",
+      note: "saguaro, 4.6 m: a ribbed trunk (12 soft grooves) with a domed crown, two arms elbowing out to +-x and up, a small arm budding toward -z, filleted joints; materials cactus (green), cactus_tip (light green crowns); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "600acec41965c4e5796c67380cedc6fb4ddd53038e291b902a383d00dfe5b1e1",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "e37fc7bee32ad77f6e6c0b2784517cd1eb806134bbabe2718a6d120e8f2bda93.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall fluted green saguaro desert cactus with two curving arms, sun-baked sage green ridges and cool vertical folds",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "cactus",
           params: {
@@ -6666,12 +7725,12 @@
           3.4996721032072204
         ]
       ],
-      bytes: 1227192,
+      bytes: 2501932,
       emissive: [
         "headlight",
         "taillight"
       ],
-      file: "8e81d63ab8ba34bb86dc76864f1381ab33d3799bd885e9a9c452a9c869997432.glb",
+      file: "95d3409bcfa934e9d8cebe79846b92ac57cb3a4d777c480d7dd048b9d6aec96a.glb",
       forward: "+Z",
       kind: "model",
       license: "CC0",
@@ -6695,14 +7754,91 @@
         "wheel_RL",
         "wheel_RR"
       ],
-      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).",
+      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       paint_rgb: [
         0.62,
         0.62,
         0.6
       ],
-      sha256: "8e81d63ab8ba34bb86dc76864f1381ab33d3799bd885e9a9c452a9c869997432",
+      sha256: "95d3409bcfa934e9d8cebe79846b92ac57cb3a4d777c480d7dd048b9d6aec96a",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "8e81d63ab8ba34bb86dc76864f1381ab33d3799bd885e9a9c452a9c869997432.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, highway box truck matte chassis trim, mudflaps and grooved rubber tires",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         generated: {
           model: "tencent/Hunyuan3D-2",
           model_revision: "9cd649ba6913f7a852e3286bad86bfa9a2d83dcf",
@@ -6819,12 +7955,12 @@
           3.4977563284037454
         ]
       ],
-      bytes: 428976,
+      bytes: 869076,
       emissive: [
         "headlight",
         "taillight"
       ],
-      file: "1f8ad13ab2fe84d140f7454f09fbcfeb3fb77f9fd85f0bb3c798315200ac582f.glb",
+      file: "fc81fff65533f4effe7189a263fd7bc76cde11edb5f6ef16886e2c306af3e492.glb",
       forward: "+Z",
       kind: "model",
       license: "CC0",
@@ -6848,14 +7984,91 @@
         "wheel_RL",
         "wheel_RR"
       ],
-      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).",
+      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       paint_rgb: [
         0.62,
         0.62,
         0.6
       ],
-      sha256: "1f8ad13ab2fe84d140f7454f09fbcfeb3fb77f9fd85f0bb3c798315200ac582f",
+      sha256: "fc81fff65533f4effe7189a263fd7bc76cde11edb5f6ef16886e2c306af3e492",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "1f8ad13ab2fe84d140f7454f09fbcfeb3fb77f9fd85f0bb3c798315200ac582f.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, highway box truck matte chassis trim, mudflaps and grooved rubber tires",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         generated: {
           model: "tencent/Hunyuan3D-2",
           model_revision: "9cd649ba6913f7a852e3286bad86bfa9a2d83dcf",
@@ -6972,12 +8185,12 @@
           2.14864450286962
         ]
       ],
-      bytes: 1050160,
+      bytes: 2142048,
       emissive: [
         "headlight",
         "taillight"
       ],
-      file: "673af88ebb024de490c2d215dae66c630e86b26ed666ac2ae85c075d28d42a26.glb",
+      file: "041ea2914763283f83be579706861230ba302c6c2bfbb57e319e9dfd45bb2921.glb",
       forward: "+Z",
       kind: "model",
       license: "CC0",
@@ -7001,14 +8214,91 @@
         "wheel_RL",
         "wheel_RR"
       ],
-      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).",
+      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       paint_rgb: [
         0.5,
         0.06,
         0.07
       ],
-      sha256: "673af88ebb024de490c2d215dae66c630e86b26ed666ac2ae85c075d28d42a26",
+      sha256: "041ea2914763283f83be579706861230ba302c6c2bfbb57e319e9dfd45bb2921",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "673af88ebb024de490c2d215dae66c630e86b26ed666ac2ae85c075d28d42a26.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, 1980s convertible matte interior trim, folded boot and grooved rubber tires",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         generated: {
           model: "tencent/Hunyuan3D-2",
           model_revision: "9cd649ba6913f7a852e3286bad86bfa9a2d83dcf",
@@ -7135,12 +8425,12 @@
           2.1491097763894382
         ]
       ],
-      bytes: 411048,
+      bytes: 801260,
       emissive: [
         "headlight",
         "taillight"
       ],
-      file: "fb10f26448aa90ec300c9991b0db3d4d76ebd1f11f89167df0e68717f25b12e2.glb",
+      file: "cdef722c925d4acf3a06e3de1972ad7ab04579cc1c3f285ac4f6ffed9ca3c17d.glb",
       forward: "+Z",
       kind: "model",
       license: "CC0",
@@ -7164,14 +8454,91 @@
         "wheel_RL",
         "wheel_RR"
       ],
-      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).",
+      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       paint_rgb: [
         0.5,
         0.06,
         0.07
       ],
-      sha256: "fb10f26448aa90ec300c9991b0db3d4d76ebd1f11f89167df0e68717f25b12e2",
+      sha256: "cdef722c925d4acf3a06e3de1972ad7ab04579cc1c3f285ac4f6ffed9ca3c17d",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "fb10f26448aa90ec300c9991b0db3d4d76ebd1f11f89167df0e68717f25b12e2.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, 1980s convertible matte interior trim, folded boot and grooved rubber tires",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         generated: {
           model: "tencent/Hunyuan3D-2",
           model_revision: "9cd649ba6913f7a852e3286bad86bfa9a2d83dcf",
@@ -7298,8 +8665,8 @@
           2.2313371664356483
         ]
       ],
-      bytes: 2505456,
-      file: "5583cd1b86a4cec997f18b010c357b565262a5eaa8fd3141cf23f31368510573.glb",
+      bytes: 4590572,
+      file: "c4fdcdb1e0959429c93408ca20c127941e73927de2fb9d4c609ff168ec978164.glb",
       forward: "+Z",
       kind: "model",
       license: "CC0",
@@ -7320,9 +8687,93 @@
         "rim",
         "plate"
       ],
-      note: "Y up, metres, origin on the ground midway between the axles; +X is the car's left (wheel_FL/RL at +X). Each wheel node is pivoted at its hub (spin about local X, steer about Y). Recolour `paint` albedo per character; drive brake lights with `taillight` emissiveStrength. Babylon's glTF loader (left-handed scene) puts +Z forward at Babylon -Z.",
-      sha256: "5583cd1b86a4cec997f18b010c357b565262a5eaa8fd3141cf23f31368510573",
+      nodes: [
+        "body",
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR"
+      ],
+      note: "Y up, metres, origin on the ground midway between the axles; +X is the car's left (wheel_FL/RL at +X). Each wheel node is pivoted at its hub (spin about local X, steer about Y). Recolour `paint` albedo per character; drive brake lights with `taillight` emissiveStrength. Babylon's glTF loader (left-handed scene) puts +Z forward at Babylon -Z.; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "c4fdcdb1e0959429c93408ca20c127941e73927de2fb9d4c609ff168ec978164",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "5583cd1b86a4cec997f18b010c357b565262a5eaa8fd3141cf23f31368510573.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, detailed 1980s grand tourer convertible leather cockpit seats, stitched dashboard gauges, rubber tires and matte trim",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         generated: {
           model: "tencent/Hunyuan3D-2",
           model_revision: "9cd649ba6913f7a852e3286bad86bfa9a2d83dcf",
@@ -7445,8 +8896,8 @@
           2.231729301204702
         ]
       ],
-      bytes: 707212,
-      file: "8fcac921c4dbafbc379cc0e4686451d2b0c573c7a3616508201234a3a9d306a2.glb",
+      bytes: 1671148,
+      file: "a09f02bcf36fb4129790b59b853e72878846f698b8fdda4d34b27351008b9b64.glb",
       forward: "+Z",
       kind: "model",
       license: "CC0",
@@ -7467,9 +8918,93 @@
         "rim",
         "plate"
       ],
-      note: "Y up, metres, origin on the ground midway between the axles; +X is the car's left (wheel_FL/RL at +X). Each wheel node is pivoted at its hub (spin about local X, steer about Y). Recolour `paint` albedo per character; drive brake lights with `taillight` emissiveStrength. Babylon's glTF loader (left-handed scene) puts +Z forward at Babylon -Z.",
-      sha256: "8fcac921c4dbafbc379cc0e4686451d2b0c573c7a3616508201234a3a9d306a2",
+      nodes: [
+        "body",
+        "wheel_FL",
+        "wheel_FR",
+        "wheel_RL",
+        "wheel_RR"
+      ],
+      note: "Y up, metres, origin on the ground midway between the axles; +X is the car's left (wheel_FL/RL at +X). Each wheel node is pivoted at its hub (spin about local X, steer about Y). Recolour `paint` albedo per character; drive brake lights with `taillight` emissiveStrength. Babylon's glTF loader (left-handed scene) puts +Z forward at Babylon -Z.; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "a09f02bcf36fb4129790b59b853e72878846f698b8fdda4d34b27351008b9b64",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "8fcac921c4dbafbc379cc0e4686451d2b0c573c7a3616508201234a3a9d306a2.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, detailed 1980s grand tourer convertible leather cockpit seats, stitched dashboard gauges, rubber tires and matte trim",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         generated: {
           model: "tencent/Hunyuan3D-2",
           model_revision: "9cd649ba6913f7a852e3286bad86bfa9a2d83dcf",
@@ -7592,12 +9127,12 @@
           2.275374767811315
         ]
       ],
-      bytes: 1072544,
+      bytes: 2220796,
       emissive: [
         "headlight",
         "taillight"
       ],
-      file: "58819e324b86aba513cdea7938b67898dffe297fdf892a32f5f6cc1d97445a6b.glb",
+      file: "ca1f9c640a79f855fe924d00906a2538ab5e0b653bc7359ef3022518c1e2671d.glb",
       forward: "+Z",
       kind: "model",
       license: "CC0",
@@ -7621,14 +9156,91 @@
         "wheel_RL",
         "wheel_RR"
       ],
-      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).",
+      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       paint_rgb: [
         0.12,
         0.09,
         0.09
       ],
-      sha256: "58819e324b86aba513cdea7938b67898dffe297fdf892a32f5f6cc1d97445a6b",
+      sha256: "ca1f9c640a79f855fe924d00906a2538ab5e0b653bc7359ef3022518c1e2671d",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "58819e324b86aba513cdea7938b67898dffe297fdf892a32f5f6cc1d97445a6b.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, 1980s pickup truck matte bed liner, bumper trim and grooved rubber tires",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         generated: {
           model: "tencent/Hunyuan3D-2",
           model_revision: "9cd649ba6913f7a852e3286bad86bfa9a2d83dcf",
@@ -7755,12 +9367,12 @@
           2.2778903055610424
         ]
       ],
-      bytes: 400272,
+      bytes: 802244,
       emissive: [
         "headlight",
         "taillight"
       ],
-      file: "3e7acf97631134c797897127973fc94b5ddf4fe99433f6dd48ae8bd29c45e5ff.glb",
+      file: "5a96079531ca1f381b3d7f46c1bad1b8225b3a8754b873a3d5629707bc54351c.glb",
       forward: "+Z",
       kind: "model",
       license: "CC0",
@@ -7784,14 +9396,91 @@
         "wheel_RL",
         "wheel_RR"
       ],
-      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).",
+      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       paint_rgb: [
         0.12,
         0.09,
         0.09
       ],
-      sha256: "3e7acf97631134c797897127973fc94b5ddf4fe99433f6dd48ae8bd29c45e5ff",
+      sha256: "5a96079531ca1f381b3d7f46c1bad1b8225b3a8754b873a3d5629707bc54351c",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "3e7acf97631134c797897127973fc94b5ddf4fe99433f6dd48ae8bd29c45e5ff.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, 1980s pickup truck matte bed liner, bumper trim and grooved rubber tires",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         generated: {
           model: "tencent/Hunyuan3D-2",
           model_revision: "9cd649ba6913f7a852e3286bad86bfa9a2d83dcf",
@@ -7918,12 +9607,12 @@
           2.3261890854697804
         ]
       ],
-      bytes: 1022320,
+      bytes: 2048296,
       emissive: [
         "headlight",
         "taillight"
       ],
-      file: "aa59dc519f2cca32b801847033800f1c4f1adc253d6540d959b2a21370aa6780.glb",
+      file: "57a87c7c3ac132cfa928137e24fca98cd11e7694828225638b426dcae50fe474.glb",
       forward: "+Z",
       kind: "model",
       license: "CC0",
@@ -7947,14 +9636,91 @@
         "wheel_RL",
         "wheel_RR"
       ],
-      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).",
+      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       paint_rgb: [
         0.55,
         0.53,
         0.5
       ],
-      sha256: "aa59dc519f2cca32b801847033800f1c4f1adc253d6540d959b2a21370aa6780",
+      sha256: "57a87c7c3ac132cfa928137e24fca98cd11e7694828225638b426dcae50fe474",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "aa59dc519f2cca32b801847033800f1c4f1adc253d6540d959b2a21370aa6780.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, 1980s sedan matte bumper trim, window seals and grooved rubber tires",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         generated: {
           model: "tencent/Hunyuan3D-2",
           model_revision: "9cd649ba6913f7a852e3286bad86bfa9a2d83dcf",
@@ -8081,12 +9847,12 @@
           2.3245595252428193
         ]
       ],
-      bytes: 394992,
+      bytes: 763472,
       emissive: [
         "headlight",
         "taillight"
       ],
-      file: "3ea572638d9ab9c8e5961b822677a258a99464f4ff149d361b009fb462c77688.glb",
+      file: "74a52be4c61ed62edc9488497b0013e6d908b3b3090a3898cf0a14241cc94431.glb",
       forward: "+Z",
       kind: "model",
       license: "CC0",
@@ -8110,14 +9876,91 @@
         "wheel_RL",
         "wheel_RR"
       ],
-      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).",
+      note: "Y up, metres, origin on the ground at the centre of the body's footprint, forward +Z (as the hero car), +X is the car's left. Wheel nodes wheel_FL/FR/RL/RR are pivoted at their hubs (spin about local X, steer about Y). Recolour `paint`; drive brake lights with `taillight` emissiveStrength. Materials cut from geometry only (hero pipeline).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       paint_rgb: [
         0.55,
         0.53,
         0.5
       ],
-      sha256: "3ea572638d9ab9c8e5961b822677a258a99464f4ff149d361b009fb462c77688",
+      sha256: "74a52be4c61ed62edc9488497b0013e6d908b3b3090a3898cf0a14241cc94431",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "3ea572638d9ab9c8e5961b822677a258a99464f4ff149d361b009fb462c77688.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, 1980s sedan matte bumper trim, window seals and grooved rubber tires",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         generated: {
           model: "tencent/Hunyuan3D-2",
           model_revision: "9cd649ba6913f7a852e3286bad86bfa9a2d83dcf",
@@ -8244,9 +10087,9 @@
           5.295
         ]
       ],
-      bytes: 114720,
+      bytes: 1941756,
       emissive: [],
-      file: "efd3b848b6b59d724635b77f06d82751bf6cb62333c55e1b4ffcf88e349c7954.glb",
+      file: "37e983cbf69949896ab1466875059940d88ab73173f9aebc19c6d5f66f250689.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -8263,9 +10106,87 @@
       nodes: [
         "castle-tower"
       ],
-      note: "portal faces +Z; wall walk floor at 17.6 m; masonry texture tiles every 3.6 m",
-      sha256: "efd3b848b6b59d724635b77f06d82751bf6cb62333c55e1b4ffcf88e349c7954",
+      note: "portal faces +Z; wall walk floor at 17.6 m; masonry texture tiles every 3.6 m; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "37e983cbf69949896ab1466875059940d88ab73173f9aebc19c6d5f66f250689",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "efd3b848b6b59d724635b77f06d82751bf6cb62333c55e1b4ffcf88e349c7954.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a medieval round stone castle keep with weathered ashlar masonry, corbelled battlements and arched oak portal",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "castle_tower",
           params: {},
@@ -8288,9 +10209,9 @@
           5.26
         ]
       ],
-      bytes: 43500,
+      bytes: 1264856,
       emissive: [],
-      file: "35cb812d0abe59239f7e9789567da8f6f3fa2999d9973af254dca1872c425a2f.glb",
+      file: "192dd67ef03c60ee139565eb79fa2050067947a84b636d1e151e5b9db0faee2e.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -8306,9 +10227,87 @@
       nodes: [
         "castle-tower"
       ],
-      note: "portal faces +Z; wall walk floor at 17.6 m; masonry texture tiles every 3.6 m",
-      sha256: "35cb812d0abe59239f7e9789567da8f6f3fa2999d9973af254dca1872c425a2f",
+      note: "portal faces +Z; wall walk floor at 17.6 m; masonry texture tiles every 3.6 m; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "192dd67ef03c60ee139565eb79fa2050067947a84b636d1e151e5b9db0faee2e",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "35cb812d0abe59239f7e9789567da8f6f3fa2999d9973af254dca1872c425a2f.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a medieval round stone castle keep with weathered ashlar masonry, corbelled battlements and arched oak portal",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "castle_tower",
           params: {},
@@ -8331,9 +10330,9 @@
           5.26
         ]
       ],
-      bytes: 24228,
+      bytes: 365200,
       emissive: [],
-      file: "06610a0f5b724df1d8bdfd55c1eeed35c3ebb9950ee20d7387b73960f418240e.glb",
+      file: "6f77f85b8924c50fd03b8b45dc3568aa3bb086f8a8f872f180268466a8736f16.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -8348,9 +10347,87 @@
       nodes: [
         "castle-tower"
       ],
-      note: "portal faces +Z; wall walk floor at 17.6 m; masonry texture tiles every 3.6 m",
-      sha256: "06610a0f5b724df1d8bdfd55c1eeed35c3ebb9950ee20d7387b73960f418240e",
+      note: "portal faces +Z; wall walk floor at 17.6 m; masonry texture tiles every 3.6 m; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "6f77f85b8924c50fd03b8b45dc3568aa3bb086f8a8f872f180268466a8736f16",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "06610a0f5b724df1d8bdfd55c1eeed35c3ebb9950ee20d7387b73960f418240e.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a medieval round stone castle keep with weathered ashlar masonry, corbelled battlements and arched oak portal",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "castle_tower",
           params: {},
@@ -8373,9 +10450,9 @@
           13.99741825759492
         ]
       ],
-      bytes: 1170196,
+      bytes: 1904432,
       emissive: [],
-      file: "29cc6dcf11407c05c4cca30130cac7a4993228748a6a9a29ca40a2715a41adb6.glb",
+      file: "27bf5d36e3675a8441efa72f913e08753147686c5adc18100f417f63d326e2e1.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -8394,7 +10471,7 @@
         null
       ],
       note: "an alpine ridge chapel on a rock knoll, 28 m: white walls, a steep red-brown roof, a slim tower under a copper onion dome; the door at -X, the tower at +X; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "29cc6dcf11407c05c4cca30130cac7a4993228748a6a9a29ca40a2715a41adb6",
+      sha256: "27bf5d36e3675a8441efa72f913e08753147686c5adc18100f417f63d326e2e1",
       source: {
         baked: {
           atlas_px: [
@@ -8402,39 +10479,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "1c3920cea4ec04ab9703347753441bd48a383e716a567dc39871f86300c23eb6.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a small white alpine chapel with a steep red roof and a slim bell tower under a green copper onion dome, on a grey rock knoll",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -8460,9 +10573,9 @@
           13.998534980641049
         ]
       ],
-      bytes: 371484,
+      bytes: 854844,
       emissive: [],
-      file: "a7916523af28559679e65cf2c18bacfb51df60d8488e386e119620efd5da9dbb.glb",
+      file: "eb05235c567853c7b51c5af21e348e0ab1e8d3292a94ff86703da5e303358b7e.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -8481,7 +10594,7 @@
         null
       ],
       note: "an alpine ridge chapel on a rock knoll, 28 m: white walls, a steep red-brown roof, a slim tower under a copper onion dome; the door at -X, the tower at +X; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "a7916523af28559679e65cf2c18bacfb51df60d8488e386e119620efd5da9dbb",
+      sha256: "eb05235c567853c7b51c5af21e348e0ab1e8d3292a94ff86703da5e303358b7e",
       source: {
         baked: {
           atlas_px: [
@@ -8489,39 +10602,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "76e6636e37c45347edd4dec490a201ff3dd70f74e75bf81364d8a29b6d760de5.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a small white alpine chapel with a steep red roof and a slim bell tower under a green copper onion dome, on a grey rock knoll",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -8547,9 +10696,9 @@
           13.979016715855794
         ]
       ],
-      bytes: 133376,
+      bytes: 289660,
       emissive: [],
-      file: "637551f0d751447d1218ede96cad4859a4ca14f734579242416fea1663b07bfb.glb",
+      file: "9407c439a8ac3b24eb99020eda3c8f1c8ccf4581bfcb17fb2a3e243432c45117.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -8568,7 +10717,7 @@
         null
       ],
       note: "an alpine ridge chapel on a rock knoll, 28 m: white walls, a steep red-brown roof, a slim tower under a copper onion dome; the door at -X, the tower at +X; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "637551f0d751447d1218ede96cad4859a4ca14f734579242416fea1663b07bfb",
+      sha256: "9407c439a8ac3b24eb99020eda3c8f1c8ccf4581bfcb17fb2a3e243432c45117",
       source: {
         baked: {
           atlas_px: [
@@ -8576,39 +10725,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "c33e0b278e8c08ef0880da716dfa5cf4d1fbc7e258388dd4e6545546a206e5f6.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a small white alpine chapel with a steep red roof and a slim bell tower under a green copper onion dome, on a grey rock knoll",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -8634,9 +10819,9 @@
           13.999417765112117
         ]
       ],
-      bytes: 1164928,
+      bytes: 1913136,
       emissive: [],
-      file: "15def039fd14ddce110e43c0cd204aa1ec4a7779c0b1bfcc08bb52c2b4bd4c4c.glb",
+      file: "cacea5a64ebbc6563b4d95bb935a53da0ad33f1856acdfdf183b0612db477be7.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -8654,7 +10839,7 @@
         null
       ],
       note: "a Tuscan hill chapel on a grass knoll, 32 m: ochre walls, terracotta roof, a square campanile under a low pyramid roof; the door at -X, the tower at +X; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "15def039fd14ddce110e43c0cd204aa1ec4a7779c0b1bfcc08bb52c2b4bd4c4c",
+      sha256: "cacea5a64ebbc6563b4d95bb935a53da0ad33f1856acdfdf183b0612db477be7",
       source: {
         baked: {
           atlas_px: [
@@ -8662,39 +10847,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "0fce57fb2b05f830bb4db80bd051f0ef2ef21a9ef226cce09aa8513fab646f51.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a small ochre Tuscan hill chapel with a terracotta roof and a square bell tower, on a green grass knoll",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -8720,9 +10941,9 @@
           13.993956479059397
         ]
       ],
-      bytes: 375076,
+      bytes: 867740,
       emissive: [],
-      file: "29a9dd389660dca5460131f303386df7287a00d13292e07cf999accd2114abba.glb",
+      file: "a4e0a3ef29c618f7c0869fc37e116f08d3e6350e6d18a8ac7373788e90a244d6.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -8740,7 +10961,7 @@
         null
       ],
       note: "a Tuscan hill chapel on a grass knoll, 32 m: ochre walls, terracotta roof, a square campanile under a low pyramid roof; the door at -X, the tower at +X; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "29a9dd389660dca5460131f303386df7287a00d13292e07cf999accd2114abba",
+      sha256: "a4e0a3ef29c618f7c0869fc37e116f08d3e6350e6d18a8ac7373788e90a244d6",
       source: {
         baked: {
           atlas_px: [
@@ -8748,39 +10969,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "7da7d6cd82246834492245748ccc98bd2b3a03e4b2ffcef9ebe795b0c5a7f1e7.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a small ochre Tuscan hill chapel with a terracotta roof and a square bell tower, on a green grass knoll",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -8806,9 +11063,9 @@
           13.958061365680592
         ]
       ],
-      bytes: 135708,
+      bytes: 300708,
       emissive: [],
-      file: "173c5c3584427e3d2537f78e31f158f03a8db26879aa46c926d973cd7200fe74.glb",
+      file: "6e3ecea13a11679d804bb262776fd676af2408ed26d520d5b9bd4345709da887.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -8826,7 +11083,7 @@
         null
       ],
       note: "a Tuscan hill chapel on a grass knoll, 32 m: ochre walls, terracotta roof, a square campanile under a low pyramid roof; the door at -X, the tower at +X; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "173c5c3584427e3d2537f78e31f158f03a8db26879aa46c926d973cd7200fe74",
+      sha256: "6e3ecea13a11679d804bb262776fd676af2408ed26d520d5b9bd4345709da887",
       source: {
         baked: {
           atlas_px: [
@@ -8834,39 +11091,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "d5597cfbab973bb36dc96c82823527adfb23cebf016376a1d75f852840de4779.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a small ochre Tuscan hill chapel with a terracotta roof and a square bell tower, on a green grass knoll",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -8882,19 +11175,19 @@
     "model/cliff-coast-a/lod0": {
       bounds_m: [
         [
-          -15.542663987176995,
+          -12.578189066320807,
           -2,
-          -12.922756450659065
+          -10.432506332921808
         ],
         [
-          15.542663987176995,
+          12.578189066320807,
           25.2,
-          12.922756450659065
+          10.432506332921808
         ]
       ],
-      bytes: 2006684,
+      bytes: 2121912,
       emissive: [],
-      file: "7bfa2f66c30cb64383c33e17511902fb34fcd93faf00981e6c9d5396b8b78718.glb",
+      file: "aa35261447bb100e61afa15160a74d0f61bbeb209c459b1c626784ed87e63a4f.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -8909,8 +11202,8 @@
       nodes: [
         null
       ],
-      note: "sea stack, 24 m: a rounded, fluted grey rock wall over a scree foot, a rounded shoulder and a domed grass cap; closed, skirt to y = -2 m, materials rock, grass (no textures); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "7bfa2f66c30cb64383c33e17511902fb34fcd93faf00981e6c9d5396b8b78718",
+      note: "sea stack, 24 m: a rounded, fluted grey rock wall over a scree foot, a rounded shoulder and a domed grass cap; closed, skirt to y = -2 m, materials rock, grass (no textures); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "aa35261447bb100e61afa15160a74d0f61bbeb209c459b1c626784ed87e63a4f",
       source: {
         baked: {
           atlas_px: [
@@ -8918,39 +11211,75 @@
             1024,
             512
           ],
-          from: "acd572ea92d41e080090e71979c7abd3e473f1411392f8b4a36e0604aafd3e78.glb",
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "85522fb24f587e1ffcf473d9695360cc0478032d585e0257d8350cdb9b44e8aa.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a rounded grey coastal sea stack, fluted weathered rock under a grassy cap",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a craggy grey coastal sea stack, fluted weathered rock under a grassy cap",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -8958,27 +11287,27 @@
           builder: "cliff-coast-a",
           params: {},
           script: "props/landforms.py",
-          script_sha256: "5fe4b2b262a95c919c0ea061b02ddbfd55be9ed8eeb827558fd2c14ed5437af6"
+          script_sha256: "9c50b9bb3ff18493f40ae78944bb8f600ee634069e48ee36abad7deaac9bca56"
         }
       },
-      tris: 4284
+      tris: 16632
     },
     "model/cliff-coast-a/lod1": {
       bounds_m: [
         [
-          -15.465248868851246,
+          -12.48740414836545,
           -2,
-          -12.923097354029506
+          -10.430766233060893
         ],
         [
-          15.494761486661412,
+          12.580064896006235,
           25.2,
-          12.897355307960007
+          10.376416315080842
         ]
       ],
-      bytes: 817088,
+      bytes: 763304,
       emissive: [],
-      file: "1bbedea428cc2050bf2443e62ae1bb8f76a8ed2398311d7e693c9136dc89adcc.glb",
+      file: "81ce976003b09d732e57d4c68fe34c54acca46d1ed6bc5e42854b28ae843d551.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -8993,8 +11322,8 @@
       nodes: [
         null
       ],
-      note: "sea stack, 24 m: a rounded, fluted grey rock wall over a scree foot, a rounded shoulder and a domed grass cap; closed, skirt to y = -2 m, materials rock, grass (no textures); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "1bbedea428cc2050bf2443e62ae1bb8f76a8ed2398311d7e693c9136dc89adcc",
+      note: "sea stack, 24 m: a rounded, fluted grey rock wall over a scree foot, a rounded shoulder and a domed grass cap; closed, skirt to y = -2 m, materials rock, grass (no textures); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "81ce976003b09d732e57d4c68fe34c54acca46d1ed6bc5e42854b28ae843d551",
       source: {
         baked: {
           atlas_px: [
@@ -9002,39 +11331,75 @@
             1024,
             512
           ],
-          from: "8c9868f87808b8951d1dd6db8f46cd1c4ff5772c72db9af7ee9aba8d08bd9a1d.glb",
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "f250a2a0a99244458c188c766caa876b3bba525709a0739a47aee6274485ed0f.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a rounded grey coastal sea stack, fluted weathered rock under a grassy cap",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a craggy grey coastal sea stack, fluted weathered rock under a grassy cap",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -9042,27 +11407,27 @@
           builder: "cliff-coast-a",
           params: {},
           script: "props/landforms.py",
-          script_sha256: "5fe4b2b262a95c919c0ea061b02ddbfd55be9ed8eeb827558fd2c14ed5437af6"
+          script_sha256: "9c50b9bb3ff18493f40ae78944bb8f600ee634069e48ee36abad7deaac9bca56"
         }
       },
-      tris: 1050
+      tris: 3420
     },
     "model/cliff-coast-a/lod2": {
       bounds_m: [
         [
-          -15.334328340773059,
+          -12.385940514729754,
           -2,
-          -12.926033600924919
+          -10.014839371555997
         ],
         [
-          14.286456688456871,
+          12.316691812226122,
           25.199999999999996,
-          12.897355307960007
+          10.376416315080842
         ]
       ],
-      bytes: 507708,
+      bytes: 217564,
       emissive: [],
-      file: "4acda2ebb1e96efbb345116b42c09ae63d2721e5088286d7141d9b927001cf12.glb",
+      file: "16715d6b1dae05bb5b641024a85004d46f84e3a6058860206f7b9dce4fc24e04.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -9077,8 +11442,8 @@
       nodes: [
         null
       ],
-      note: "sea stack, 24 m: a rounded, fluted grey rock wall over a scree foot, a rounded shoulder and a domed grass cap; closed, skirt to y = -2 m, materials rock, grass (no textures); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "4acda2ebb1e96efbb345116b42c09ae63d2721e5088286d7141d9b927001cf12",
+      note: "sea stack, 24 m: a rounded, fluted grey rock wall over a scree foot, a rounded shoulder and a domed grass cap; closed, skirt to y = -2 m, materials rock, grass (no textures); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "16715d6b1dae05bb5b641024a85004d46f84e3a6058860206f7b9dce4fc24e04",
       source: {
         baked: {
           atlas_px: [
@@ -9086,39 +11451,75 @@
             1024,
             512
           ],
-          from: "cdfb60f07a45e014d3b65f27bdfd36507308767a539a9294cfce0a192a8f9443.glb",
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "d713c655ce8eef059dd9401c2f34f69eb810d320317aaf70ea38ce87d910bb59.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a rounded grey coastal sea stack, fluted weathered rock under a grassy cap",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a craggy grey coastal sea stack, fluted weathered rock under a grassy cap",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -9126,27 +11527,27 @@
           builder: "cliff-coast-a",
           params: {},
           script: "props/landforms.py",
-          script_sha256: "5fe4b2b262a95c919c0ea061b02ddbfd55be9ed8eeb827558fd2c14ed5437af6"
+          script_sha256: "9c50b9bb3ff18493f40ae78944bb8f600ee634069e48ee36abad7deaac9bca56"
         }
       },
-      tris: 252
+      tris: 648
     },
     "model/cliff-coast-b/lod0": {
       bounds_m: [
         [
-          -18.287927094769152,
+          -14.182757310929109,
           -2,
-          -14.035024346926432
+          -10.988225952886465
         ],
         [
-          18.287927094769152,
+          14.182757310929109,
           23,
-          14.035024346926432
+          10.988225952886465
         ]
       ],
-      bytes: 2008704,
+      bytes: 2057032,
       emissive: [],
-      file: "884f1f38b951de027896616fa069ab2be622041642e288a17b2a3d3622148f59.glb",
+      file: "15119f9abe863456e6c025d1c334aa14e3de125460557063958ea2becf5d1a21.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -9161,8 +11562,8 @@
       nodes: [
         null
       ],
-      note: "elongated headland, 22 m: a rounded, fluted grey rock wall over a scree foot, a rounded shoulder and a domed grass cap; closed, skirt to y = -2 m, materials rock, grass (no textures); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "884f1f38b951de027896616fa069ab2be622041642e288a17b2a3d3622148f59",
+      note: "elongated headland, 22 m: a rounded, fluted grey rock wall over a scree foot, a rounded shoulder and a domed grass cap; closed, skirt to y = -2 m, materials rock, grass (no textures); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "15119f9abe863456e6c025d1c334aa14e3de125460557063958ea2becf5d1a21",
       source: {
         baked: {
           atlas_px: [
@@ -9170,39 +11571,75 @@
             1024,
             512
           ],
-          from: "3f1c4038ec51e4093d8f5c8d0800764237526b8121f7dc7133e8002df8ec2fb7.glb",
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "d46534bbed24d27accd127d279a49a8d2997e2e08800597240cb2528d6b0f37b.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a rounded grey coastal sea stack, fluted weathered rock under a grassy cap",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a craggy grey coastal sea stack, fluted weathered rock under a grassy cap",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -9210,27 +11647,27 @@
           builder: "cliff-coast-b",
           params: {},
           script: "props/landforms.py",
-          script_sha256: "5fe4b2b262a95c919c0ea061b02ddbfd55be9ed8eeb827558fd2c14ed5437af6"
+          script_sha256: "9c50b9bb3ff18493f40ae78944bb8f600ee634069e48ee36abad7deaac9bca56"
         }
       },
-      tris: 4896
+      tris: 17556
     },
     "model/cliff-coast-b/lod1": {
       bounds_m: [
         [
-          -18.21515350497997,
+          -14.182548062223802,
           -2,
-          -14.035255303393368
+          -10.937353894638157
         ],
         [
-          18.285418540890667,
+          14.085087061977557,
           23,
-          14.053742884008324
+          10.997462677460119
         ]
       ],
-      bytes: 811784,
+      bytes: 736976,
       emissive: [],
-      file: "f1057ec0bba1dd9ab7035a6ad9b59c74db6615ee7b33a30b9ccc2255c115fa78.glb",
+      file: "98fd44e8edbf4dfce576f8e4b54bc47612093ceaf61783dee2b9e0ee7ba59ea7.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -9245,8 +11682,8 @@
       nodes: [
         null
       ],
-      note: "elongated headland, 22 m: a rounded, fluted grey rock wall over a scree foot, a rounded shoulder and a domed grass cap; closed, skirt to y = -2 m, materials rock, grass (no textures); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "f1057ec0bba1dd9ab7035a6ad9b59c74db6615ee7b33a30b9ccc2255c115fa78",
+      note: "elongated headland, 22 m: a rounded, fluted grey rock wall over a scree foot, a rounded shoulder and a domed grass cap; closed, skirt to y = -2 m, materials rock, grass (no textures); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "98fd44e8edbf4dfce576f8e4b54bc47612093ceaf61783dee2b9e0ee7ba59ea7",
       source: {
         baked: {
           atlas_px: [
@@ -9254,39 +11691,75 @@
             1024,
             512
           ],
-          from: "a2f14c4600e8704a6e676569a340e26d77353ff7d3b9aafc9ad9e3703b2fbd4f.glb",
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "8c84f8e1db2defaa022e422cffdb7ad3849672155cbe522dc7e65cd7fb8ef109.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a rounded grey coastal sea stack, fluted weathered rock under a grassy cap",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a craggy grey coastal sea stack, fluted weathered rock under a grassy cap",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -9294,27 +11767,27 @@
           builder: "cliff-coast-b",
           params: {},
           script: "props/landforms.py",
-          script_sha256: "5fe4b2b262a95c919c0ea061b02ddbfd55be9ed8eeb827558fd2c14ed5437af6"
+          script_sha256: "9c50b9bb3ff18493f40ae78944bb8f600ee634069e48ee36abad7deaac9bca56"
         }
       },
-      tris: 1200
+      tris: 3610
     },
     "model/cliff-coast-b/lod2": {
       bounds_m: [
         [
-          -17.13585642175976,
+          -14.180888935983386,
           -2,
-          -13.998780788228165
+          -10.642755981834593
         ],
         [
-          17.098287476859518,
+          12.257367314969361,
           23,
-          13.230205225082925
+          10.249662617857522
         ]
       ],
-      bytes: 498112,
+      bytes: 188732,
       emissive: [],
-      file: "95335f7916c2ec6c886b9e77d5223a9d8ab49fcfcada8b2a351906902436390b.glb",
+      file: "961dfb4f67a10969a5379ce671aaa0c1d088af77ad327131bf1a597de9ce2079.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -9329,8 +11802,8 @@
       nodes: [
         null
       ],
-      note: "elongated headland, 22 m: a rounded, fluted grey rock wall over a scree foot, a rounded shoulder and a domed grass cap; closed, skirt to y = -2 m, materials rock, grass (no textures); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "95335f7916c2ec6c886b9e77d5223a9d8ab49fcfcada8b2a351906902436390b",
+      note: "elongated headland, 22 m: a rounded, fluted grey rock wall over a scree foot, a rounded shoulder and a domed grass cap; closed, skirt to y = -2 m, materials rock, grass (no textures); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "961dfb4f67a10969a5379ce671aaa0c1d088af77ad327131bf1a597de9ce2079",
       source: {
         baked: {
           atlas_px: [
@@ -9338,39 +11811,75 @@
             1024,
             512
           ],
-          from: "b8404571cb10377e67c4a731113b54ea430c80702d7e3aa3107f2a02c36d39ea.glb",
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "fa83ac46680b62941ec63a84251b4256c4403335224c3c55da8077199a2c4080.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a rounded grey coastal sea stack, fluted weathered rock under a grassy cap",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a craggy grey coastal sea stack, fluted weathered rock under a grassy cap",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -9378,10 +11887,10 @@
           builder: "cliff-coast-b",
           params: {},
           script: "props/landforms.py",
-          script_sha256: "5fe4b2b262a95c919c0ea061b02ddbfd55be9ed8eeb827558fd2c14ed5437af6"
+          script_sha256: "9c50b9bb3ff18493f40ae78944bb8f600ee634069e48ee36abad7deaac9bca56"
         }
       },
-      tris: 288
+      tris: 684
     },
     "model/clock-tower/lod0": {
       bounds_m: [
@@ -9396,9 +11905,9 @@
           13.99741825759492
         ]
       ],
-      bytes: 1205092,
+      bytes: 1967008,
       emissive: [],
-      file: "d326a13787d1cb22e000d1c98aacc8591fb7ccc85430667160810921d2b1a364.glb",
+      file: "d71eae0879423b9a31e44c47dffe6a404820c0e1f67f5ed9248eddeccb8dc445.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -9417,7 +11926,7 @@
         null
       ],
       note: "a harbour clock tower on a rock knoll, 39 m: white walls, a green copper spire over clock faces; the door at -X, the tower at +X; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "d326a13787d1cb22e000d1c98aacc8591fb7ccc85430667160810921d2b1a364",
+      sha256: "d71eae0879423b9a31e44c47dffe6a404820c0e1f67f5ed9248eddeccb8dc445",
       source: {
         baked: {
           atlas_px: [
@@ -9425,39 +11934,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "26438211e13891e2b78f597a411d386ddedcb32aee8e2602205512bf0cfa1541.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a white harbour clock tower with a green copper spire beside a small chapel, on a grey rock knoll",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -9483,9 +12028,9 @@
           13.994936682696489
         ]
       ],
-      bytes: 408552,
+      bytes: 928184,
       emissive: [],
-      file: "fa4f861be239db90fc2ca78eb7cdff7d1af1d39f835a0eb21173a9288d60cee8.glb",
+      file: "292b4da5ef2a3fa52cb2651b27f9f8dac1e03c4fd2602c925c20e6f2fc287755.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -9504,7 +12049,7 @@
         null
       ],
       note: "a harbour clock tower on a rock knoll, 39 m: white walls, a green copper spire over clock faces; the door at -X, the tower at +X; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "fa4f861be239db90fc2ca78eb7cdff7d1af1d39f835a0eb21173a9288d60cee8",
+      sha256: "292b4da5ef2a3fa52cb2651b27f9f8dac1e03c4fd2602c925c20e6f2fc287755",
       source: {
         baked: {
           atlas_px: [
@@ -9512,39 +12057,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "7464b6b45181a2d5679e2882e82d11a123bf3175f8c309b225cf52ed7386380d.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a white harbour clock tower with a green copper spire beside a small chapel, on a grey rock knoll",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -9570,9 +12151,9 @@
           13.963131903071432
         ]
       ],
-      bytes: 136244,
+      bytes: 299432,
       emissive: [],
-      file: "6d40bd6abc1e0c36c15f98c3a6a762084f67203626d8a5204070ad58e6e78e98.glb",
+      file: "9a75d0e972922a51f13346696f4c670f01a1d4c61447c5d83f4413b9d139cc8f.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -9591,7 +12172,7 @@
         null
       ],
       note: "a harbour clock tower on a rock knoll, 39 m: white walls, a green copper spire over clock faces; the door at -X, the tower at +X; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "6d40bd6abc1e0c36c15f98c3a6a762084f67203626d8a5204070ad58e6e78e98",
+      sha256: "9a75d0e972922a51f13346696f4c670f01a1d4c61447c5d83f4413b9d139cc8f",
       source: {
         baked: {
           atlas_px: [
@@ -9599,39 +12180,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "1273c5fb68a45fdc1568ee63ccf0a95fdafa41d3729b82953a1a8a47fcc7df32.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a white harbour clock tower with a green copper spire beside a small chapel, on a grey rock knoll",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -9657,9 +12274,9 @@
           75.74986610482244
         ]
       ],
-      bytes: 2030112,
+      bytes: 5389352,
       emissive: [],
-      file: "e932dc77d7dd5900eeb16c09c8b19fa93303b2a3ff3233aadb4ca7dadec31787.glb",
+      file: "ba7608b6edecb7edce2f94c1ab2153442801902dba66889838fb4e084129db36.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -9677,9 +12294,87 @@
       nodes: [
         "colosseum"
       ],
-      note: "outer ring ruined to its first storey around -Z (bays within 38 deg of 270 deg), stepped up over 11 deg either side; arena long axis along X",
-      sha256: "e932dc77d7dd5900eeb16c09c8b19fa93303b2a3ff3233aadb4ca7dadec31787",
+      note: "outer ring ruined to its first storey around -Z (bays within 38 deg of 270 deg), stepped up over 11 deg either side; arena long axis along X; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "ba7608b6edecb7edce2f94c1ab2153442801902dba66889838fb4e084129db36",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "e932dc77d7dd5900eeb16c09c8b19fa93303b2a3ff3233aadb4ca7dadec31787.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a monumental ancient Roman travertine stone amphitheatre with tiered arches and sandy arena",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "colosseum",
           params: {},
@@ -9702,9 +12397,9 @@
           75.70453372650088
         ]
       ],
-      bytes: 556300,
+      bytes: 2348440,
       emissive: [],
-      file: "9155bac2b6210d7b4223d70db07667e378d402d9ce8cad25b9b3ead11ab904ee.glb",
+      file: "8523fbe8304c0deaff2001a91532e6b8d0699e0fef5f0ce8634046592aea57da.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -9722,9 +12417,87 @@
       nodes: [
         "colosseum"
       ],
-      note: "outer ring ruined to its first storey around -Z (bays within 38 deg of 270 deg), stepped up over 11 deg either side; arena long axis along X",
-      sha256: "9155bac2b6210d7b4223d70db07667e378d402d9ce8cad25b9b3ead11ab904ee",
+      note: "outer ring ruined to its first storey around -Z (bays within 38 deg of 270 deg), stepped up over 11 deg either side; arena long axis along X; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "8523fbe8304c0deaff2001a91532e6b8d0699e0fef5f0ce8634046592aea57da",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "9155bac2b6210d7b4223d70db07667e378d402d9ce8cad25b9b3ead11ab904ee.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a monumental ancient Roman travertine stone amphitheatre with tiered arches and sandy arena",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "colosseum",
           params: {},
@@ -9747,9 +12520,9 @@
           75
         ]
       ],
-      bytes: 95600,
+      bytes: 542688,
       emissive: [],
-      file: "9a90ce5525de773ff9e25a6af9e72ab196c15867baa8977d211d478d49cefc58.glb",
+      file: "4cd7d890cec4655897c3494cff0ea1228a832a8a678ce179e1938e86f1ad38bf.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -9766,9 +12539,87 @@
       nodes: [
         "colosseum"
       ],
-      note: "outer ring ruined to its first storey around -Z (bays within 38 deg of 270 deg), stepped up over 11 deg either side; arena long axis along X",
-      sha256: "9a90ce5525de773ff9e25a6af9e72ab196c15867baa8977d211d478d49cefc58",
+      note: "outer ring ruined to its first storey around -Z (bays within 38 deg of 270 deg), stepped up over 11 deg either side; arena long axis along X; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "4cd7d890cec4655897c3494cff0ea1228a832a8a678ce179e1938e86f1ad38bf",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "9a90ce5525de773ff9e25a6af9e72ab196c15867baa8977d211d478d49cefc58.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a monumental ancient Roman travertine stone amphitheatre with tiered arches and sandy arena",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "colosseum",
           params: {},
@@ -9791,9 +12642,9 @@
           0.7195514722270993
         ]
       ],
-      bytes: 285544,
+      bytes: 1313052,
       emissive: [],
-      file: "1bac95853689c750c6486b455f99ad3eef2b8f1900f29d6e9797acf64ea61956.glb",
+      file: "87d5e485dc7e40da259fe72467dbc65f9529ab356a2741fff6f10bc76c639f38.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -9808,47 +12659,83 @@
         "column"
       ],
       note: "Ionic column, 5.2 m: square plinth, Attic base (two tori, scotia), a lathed shaft of 24 flutes with entasis and rounded flute ends, astragal and echinus, a volute capital (two drums whose faces carry a cartoon scroll of rings, front and back on +-z, joined by a cushion), thin abacus, weathered chips off the plinth; separate closed shells; material marble (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "1bac95853689c750c6486b455f99ad3eef2b8f1900f29d6e9797acf64ea61956",
+      sha256: "87d5e485dc7e40da259fe72467dbc65f9529ab356a2741fff6f10bc76c639f38",
       source: {
         baked: {
           atlas_px: [
+            2048,
             1024,
-            512,
-            256
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
           ],
           from: "a10702bcb5adb36dd37249cd0266c546d7da628eb7bc2ac85f34a4a6d4c05068.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered white marble roman column",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered white marble roman column with fluted shaft and carved capital",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -9884,9 +12771,9 @@
           0.7194389647736483
         ]
       ],
-      bytes: 92424,
+      bytes: 751456,
       emissive: [],
-      file: "53aaae3fec7581985c1281b4c4828f132d3df9112a7ddcfc0f0d6495025201be.glb",
+      file: "abc4164af445514cf9b1730e3947b591d1949e5a4099286c6b2562bd6435b57f.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -9901,47 +12788,83 @@
         "column"
       ],
       note: "Ionic column, 5.2 m: square plinth, Attic base (two tori, scotia), a lathed shaft of 24 flutes with entasis and rounded flute ends, astragal and echinus, a volute capital (two drums whose faces carry a cartoon scroll of rings, front and back on +-z, joined by a cushion), thin abacus, weathered chips off the plinth; separate closed shells; material marble (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "53aaae3fec7581985c1281b4c4828f132d3df9112a7ddcfc0f0d6495025201be",
+      sha256: "abc4164af445514cf9b1730e3947b591d1949e5a4099286c6b2562bd6435b57f",
       source: {
         baked: {
           atlas_px: [
+            2048,
             1024,
-            512,
-            256
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
           ],
           from: "aca9c275e74e0f354cd2a2527f48448936f4be1c91301f30c62749cb2777f54b.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered white marble roman column",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered white marble roman column with fluted shaft and carved capital",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -9977,9 +12900,9 @@
           0.7193042637476114
         ]
       ],
-      bytes: 30404,
+      bytes: 212308,
       emissive: [],
-      file: "685bf0bfa0dc84da0ef12b2a8fac3ce2dc947734bb3dc683be1540f63427e548.glb",
+      file: "415d6a93b72ebb1347227797ed323aa15d75bfa1f066dfe10776770ae18b245e.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -9994,47 +12917,83 @@
         "column"
       ],
       note: "Ionic column, 5.2 m: square plinth, Attic base (two tori, scotia), a lathed shaft of 24 flutes with entasis and rounded flute ends, astragal and echinus, a volute capital (two drums whose faces carry a cartoon scroll of rings, front and back on +-z, joined by a cushion), thin abacus, weathered chips off the plinth; separate closed shells; material marble (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "685bf0bfa0dc84da0ef12b2a8fac3ce2dc947734bb3dc683be1540f63427e548",
+      sha256: "415d6a93b72ebb1347227797ed323aa15d75bfa1f066dfe10776770ae18b245e",
       source: {
         baked: {
           atlas_px: [
+            2048,
             1024,
-            512,
-            256
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
           ],
           from: "55e1d44da484a77a39e6602a09786b11a03de4c7854e11115f239f5a1dbc38d0.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered white marble roman column",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered white marble roman column with fluted shaft and carved capital",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -10070,9 +13029,9 @@
           1.0367620424028352
         ]
       ],
-      bytes: 268296,
+      bytes: 1176580,
       emissive: [],
-      file: "b2251eb9a3e4259f0d49a5b5231c3ec525e0a675861878e04a1ddbc45620c2ec.glb",
+      file: "14b8e7ef53c11429216251cb347ed290d982e5890473c6d4de31c42e7066a424.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -10088,47 +13047,83 @@
         "cypress"
       ],
       note: "solid stylised crown (no alpha cards); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "b2251eb9a3e4259f0d49a5b5231c3ec525e0a675861878e04a1ddbc45620c2ec",
+      sha256: "14b8e7ef53c11429216251cb347ed290d982e5890473c6d4de31c42e7066a424",
       source: {
         baked: {
           atlas_px: [
+            2048,
             1024,
-            512,
-            256
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
           ],
           from: "00feda07b4b16fdea76d5b04e702116daaee6d4ab5e80b5e928c040ac8d7d4ca.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall slender Italian cypress tree, dense dark green foliage with warm lit edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -10154,9 +13149,9 @@
           1.035443271369544
         ]
       ],
-      bytes: 65080,
+      bytes: 631992,
       emissive: [],
-      file: "34743964d21f68e24b6493b5d6f37ac46420abc11b9f40a4db620f5c22fe6f99.glb",
+      file: "f226d073865c3f6d14e7e06c85acf2da04fb846656bb077cb52be2e33b1f8540.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -10172,47 +13167,83 @@
         "cypress"
       ],
       note: "solid stylised crown (no alpha cards); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "34743964d21f68e24b6493b5d6f37ac46420abc11b9f40a4db620f5c22fe6f99",
+      sha256: "f226d073865c3f6d14e7e06c85acf2da04fb846656bb077cb52be2e33b1f8540",
       source: {
         baked: {
           atlas_px: [
+            2048,
             1024,
-            512,
-            256
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
           ],
           from: "ce7b9f5ab8c3f8863faa4e484a45f331412a6cb8e660957de4eb941986808172.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall slender Italian cypress tree, dense dark green foliage with warm lit edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -10238,9 +13269,9 @@
           0.8381535863693763
         ]
       ],
-      bytes: 13988,
+      bytes: 139272,
       emissive: [],
-      file: "c642d24d6c96bf7b4384418a8f891df2d1d468471967ad656b1532fc66c10500.glb",
+      file: "d1075db01aec71352ab7b9719077fa215c1ec06aadfb8a8a599519c048956b20.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -10256,47 +13287,83 @@
         "cypress"
       ],
       note: "solid stylised crown (no alpha cards); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "c642d24d6c96bf7b4384418a8f891df2d1d468471967ad656b1532fc66c10500",
+      sha256: "d1075db01aec71352ab7b9719077fa215c1ec06aadfb8a8a599519c048956b20",
       source: {
         baked: {
           atlas_px: [
+            2048,
             1024,
-            512,
-            256
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
           ],
           from: "f554a9ed8d6614f3126b8ae33c850d6ad279074a7aa481ad964fb69e79a83715.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall slender Italian cypress tree, dense dark green foliage with warm lit edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -10330,8 +13397,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 943736,
-      file: "655af55e6b3e16ca758cdd0636d091bfc93e29bf0e1230d18a8ccfe7c3e5a64d.glb",
+      bytes: 1645796,
+      file: "6b9e5294e997d44981ea5484dbe364457e7cfab12fd82ddaaff9f1fdd026863a.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -10339,8 +13406,93 @@
         "model/deadwood-log/lod1",
         "model/deadwood-log/lod2"
       ],
-      sha256: "655af55e6b3e16ca758cdd0636d091bfc93e29bf0e1230d18a8ccfe7c3e5a64d",
+      materials: [
+        "dead_tree_trunk"
+      ],
+      nodes: [
+        "deadwood-log_lod0"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "6b9e5294e997d44981ea5484dbe364457e7cfab12fd82ddaaff9f1fdd026863a",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "655af55e6b3e16ca758cdd0636d091bfc93e29bf0e1230d18a8ccfe7c3e5a64d.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a fallen weathered timber log with peeling bark and lichen",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "dead_tree_trunk",
           res: "2k",
@@ -10382,8 +13534,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 264464,
-      file: "ca7ba5595dfc046da195b8e48b824bbbe4d292ee4937f2be5d795aaca55722fd.glb",
+      bytes: 423280,
+      file: "a3ae5851e44df2dfed0cf4f9b8286cd2543eae893754ae45d4bc28f48a1463fa.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -10391,8 +13543,93 @@
         "model/deadwood-log/lod1",
         "model/deadwood-log/lod2"
       ],
-      sha256: "ca7ba5595dfc046da195b8e48b824bbbe4d292ee4937f2be5d795aaca55722fd",
+      materials: [
+        "dead_tree_trunk"
+      ],
+      nodes: [
+        "deadwood-log_lod1"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "a3ae5851e44df2dfed0cf4f9b8286cd2543eae893754ae45d4bc28f48a1463fa",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "ca7ba5595dfc046da195b8e48b824bbbe4d292ee4937f2be5d795aaca55722fd.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a fallen weathered timber log with peeling bark and lichen",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "dead_tree_trunk",
           res: "2k",
@@ -10434,8 +13671,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 42184,
-      file: "214cf22c066c6a7c4d53898ee15aa06379000d87f6d5d596a9e929118a3da903.glb",
+      bytes: 116188,
+      file: "a3d47455f7472ab234b8c0dfde44407b20acf265c024ba8293649faad3ce9351.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -10443,8 +13680,93 @@
         "model/deadwood-log/lod1",
         "model/deadwood-log/lod2"
       ],
-      sha256: "214cf22c066c6a7c4d53898ee15aa06379000d87f6d5d596a9e929118a3da903",
+      materials: [
+        "dead_tree_trunk"
+      ],
+      nodes: [
+        "deadwood-log_lod2"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "a3d47455f7472ab234b8c0dfde44407b20acf265c024ba8293649faad3ce9351",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "214cf22c066c6a7c4d53898ee15aa06379000d87f6d5d596a9e929118a3da903.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a fallen weathered timber log with peeling bark and lichen",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "dead_tree_trunk",
           res: "2k",
@@ -10486,8 +13808,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 604460,
-      file: "2c8449a52b9cd55efe9d9faf4a9e0dd84173480311f74c9b5c8af1988e806c6c.glb",
+      bytes: 1858288,
+      file: "ba5a0600fdffef47f1bbf0e7995f2a4829b3dbc71284d95a0c5cc23dc7f1608d.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -10495,8 +13817,93 @@
         "model/deadwood-quiver/lod1",
         "model/deadwood-quiver/lod2"
       ],
-      sha256: "2c8449a52b9cd55efe9d9faf4a9e0dd84173480311f74c9b5c8af1988e806c6c",
+      materials: [
+        "dead_quiver_trunk"
+      ],
+      nodes: [
+        "deadwood-quiver_lod0"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "ba5a0600fdffef47f1bbf0e7995f2a4829b3dbc71284d95a0c5cc23dc7f1608d",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "2c8449a52b9cd55efe9d9faf4a9e0dd84173480311f74c9b5c8af1988e806c6c.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a dry desert fallen quiver tree trunk with pale sun-bleached fibrous bark",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "dead_quiver_trunk",
           res: "2k",
@@ -10538,8 +13945,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 183424,
-      file: "3b208afb364314ef5d12b8b6cdd8892c414fbf1d7bf8fd863c58c89d4996e33a.glb",
+      bytes: 483172,
+      file: "16c35d710fc73adc03ab0c1630d6e4c0221fbbc62d4b3c0be11293a1600d7991.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -10547,8 +13954,93 @@
         "model/deadwood-quiver/lod1",
         "model/deadwood-quiver/lod2"
       ],
-      sha256: "3b208afb364314ef5d12b8b6cdd8892c414fbf1d7bf8fd863c58c89d4996e33a",
+      materials: [
+        "dead_quiver_trunk"
+      ],
+      nodes: [
+        "deadwood-quiver_lod1"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "16c35d710fc73adc03ab0c1630d6e4c0221fbbc62d4b3c0be11293a1600d7991",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "3b208afb364314ef5d12b8b6cdd8892c414fbf1d7bf8fd863c58c89d4996e33a.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a dry desert fallen quiver tree trunk with pale sun-bleached fibrous bark",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "dead_quiver_trunk",
           res: "2k",
@@ -10590,8 +14082,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 42040,
-      file: "37420fa3687900cb9f3792cae32f57b9104274af9e5bb0b9d188741392f54654.glb",
+      bytes: 130788,
+      file: "3448459c1f880c945387e5f2cf723a359de52a2c4cc8c3f3709d5aaf06387871.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -10599,8 +14091,93 @@
         "model/deadwood-quiver/lod1",
         "model/deadwood-quiver/lod2"
       ],
-      sha256: "37420fa3687900cb9f3792cae32f57b9104274af9e5bb0b9d188741392f54654",
+      materials: [
+        "dead_quiver_trunk"
+      ],
+      nodes: [
+        "deadwood-quiver_lod2"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "3448459c1f880c945387e5f2cf723a359de52a2c4cc8c3f3709d5aaf06387871",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "37420fa3687900cb9f3792cae32f57b9104274af9e5bb0b9d188741392f54654.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a dry desert fallen quiver tree trunk with pale sun-bleached fibrous bark",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "dead_quiver_trunk",
           res: "2k",
@@ -10658,7 +14235,7 @@
           kit_sha256: "ef94683bb2ec19a45782e00b7b33b601985f261bb62a5bea6dda70846995dc8c",
           params: {},
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -10703,7 +14280,7 @@
           kit_sha256: "ef94683bb2ec19a45782e00b7b33b601985f261bb62a5bea6dda70846995dc8c",
           params: {},
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -10748,7 +14325,7 @@
           kit_sha256: "ef94683bb2ec19a45782e00b7b33b601985f261bb62a5bea6dda70846995dc8c",
           params: {},
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -10769,9 +14346,9 @@
           0.31840723289944944
         ]
       ],
-      bytes: 429876,
+      bytes: 1847668,
       emissive: [],
-      file: "f2200f5c23bc47fc3a2367000f520346369eaf71a36e0adaf3aaa37a842fdf2e.glb",
+      file: "48ff2b0b5140c5c9c716cb3d5f69b1f6e97d44e4ae0dfdc66f4e202f177865c5.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -10794,7 +14371,7 @@
         "arm_R",
         "flag"
       ],
-      note: "1980s race marshal, cartoon proportions, 1.86 m tall; Y up, metres, origin on the ground between the feet, faces +Z",
+      note: "1980s race marshal, cartoon proportions, 1.86 m tall; Y up, metres, origin on the ground between the feet, faces +Z; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       rig: {
         arm_R: {
           measured_babylon: {
@@ -10865,8 +14442,86 @@
         },
         tree: "flagman (body, left hand on the hip) > arm_R (right arm) > flag (pole + cloth)"
       },
-      sha256: "f2200f5c23bc47fc3a2367000f520346369eaf71a36e0adaf3aaa37a842fdf2e",
+      sha256: "48ff2b0b5140c5c9c716cb3d5f69b1f6e97d44e4ae0dfdc66f4e202f177865c5",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "f2200f5c23bc47fc3a2367000f520346369eaf71a36e0adaf3aaa37a842fdf2e.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a stylized Studio Ghibli racing flag marshal in crisp racing suit holding a checkered flag",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "body, arm, pole, cloth",
           params: {
@@ -10944,7 +14599,7 @@
             w: 0.026
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -11011,7 +14666,7 @@
             w: 0.026
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -11078,7 +14733,7 @@
             w: 0.026
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -11145,7 +14800,7 @@
             w: 0.04
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -11215,7 +14870,7 @@
             w: 0.04
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -11285,7 +14940,7 @@
             w: 0.04
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -11309,9 +14964,9 @@
           25.799999999999997
         ]
       ],
-      bytes: 311076,
+      bytes: 1936668,
       emissive: [],
-      file: "b887a558ec2ed25d65d001afa56e78c0288b165579b626dbe280f716bcce9ed5.glb",
+      file: "09ea17ee1a34f21d4d128821d1e70e342638dff33575b677efd8a527bad4b7d5.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -11329,9 +14984,87 @@
       nodes: [
         "hangar"
       ],
-      note: "doors face +Z; roof texture tiles every 4 m (corrugation)",
-      sha256: "b887a558ec2ed25d65d001afa56e78c0288b165579b626dbe280f716bcce9ed5",
+      note: "doors face +Z; roof texture tiles every 4 m (corrugation); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "09ea17ee1a34f21d4d128821d1e70e342638dff33575b677efd8a527bad4b7d5",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "b887a558ec2ed25d65d001afa56e78c0288b165579b626dbe280f716bcce9ed5.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a curved corrugated-metal aircraft hangar with weathered concrete end walls and steel sliding doors",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "hangar",
           params: {},
@@ -11354,9 +15087,9 @@
           25.799999999999997
         ]
       ],
-      bytes: 67936,
+      bytes: 1100668,
       emissive: [],
-      file: "bb2bb1f4f34f0fcb3d8ae3f50f8beeb07913c7327a06c5cb2a8017ec8ad30df7.glb",
+      file: "cb74fd1b8a8831a45eccbfccbae547095c6e08462123c813fd701248080b8e1a.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -11374,9 +15107,87 @@
       nodes: [
         "hangar"
       ],
-      note: "doors face +Z; roof texture tiles every 4 m (corrugation)",
-      sha256: "bb2bb1f4f34f0fcb3d8ae3f50f8beeb07913c7327a06c5cb2a8017ec8ad30df7",
+      note: "doors face +Z; roof texture tiles every 4 m (corrugation); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "cb74fd1b8a8831a45eccbfccbae547095c6e08462123c813fd701248080b8e1a",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "bb2bb1f4f34f0fcb3d8ae3f50f8beeb07913c7327a06c5cb2a8017ec8ad30df7.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a curved corrugated-metal aircraft hangar with weathered concrete end walls and steel sliding doors",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "hangar",
           params: {},
@@ -11399,9 +15210,9 @@
           25.799999999999997
         ]
       ],
-      bytes: 11836,
+      bytes: 281236,
       emissive: [],
-      file: "d64d647581f4e4b2f299d78a2a2fa4d65197029fe66103d2370fe2be5b6eab20.glb",
+      file: "c5ffda14893c8ccc810a0f60a3431a2b223ccaa44bcba79208b9fdd7799603ec.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -11418,9 +15229,87 @@
       nodes: [
         "hangar"
       ],
-      note: "doors face +Z; roof texture tiles every 4 m (corrugation)",
-      sha256: "d64d647581f4e4b2f299d78a2a2fa4d65197029fe66103d2370fe2be5b6eab20",
+      note: "doors face +Z; roof texture tiles every 4 m (corrugation); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "c5ffda14893c8ccc810a0f60a3431a2b223ccaa44bcba79208b9fdd7799603ec",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "d64d647581f4e4b2f299d78a2a2fa4d65197029fe66103d2370fe2be5b6eab20.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a curved corrugated-metal aircraft hangar with weathered concrete end walls and steel sliding doors",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "hangar",
           params: {},
@@ -11457,8 +15346,8 @@
         ],
         origin: "bbox"
       },
-      bytes: 222208,
-      file: "37f9775463961db9df29a32a3c75f91deb417ee24dcc09c75ce659bc59163e90.glb",
+      bytes: 1262400,
+      file: "ccb2ac4ac95f74954b617ffe6314c0908023d4af0eced917002316cf9eaef1c0.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -11466,8 +15355,93 @@
         "model/hydrant/lod1",
         "model/hydrant/lod2"
       ],
-      sha256: "37f9775463961db9df29a32a3c75f91deb417ee24dcc09c75ce659bc59163e90",
+      materials: [
+        "fire_hydrant"
+      ],
+      nodes: [
+        "hydrant_lod0"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "ccb2ac4ac95f74954b617ffe6314c0908023d4af0eced917002316cf9eaef1c0",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "37f9775463961db9df29a32a3c75f91deb417ee24dcc09c75ce659bc59163e90.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered painted cast-iron roadside fire hydrant with chipped crimson enamel",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "fire_hydrant",
           res: "2k",
@@ -11514,8 +15488,8 @@
         ],
         origin: "bbox"
       },
-      bytes: 86032,
-      file: "e78bddf2c11d1b254bb5bb362a22da9227534883d2f1033ac59d229c6a634aff.glb",
+      bytes: 386556,
+      file: "a57f581255101b25839b669ef35222cfad1369ae4a542e143e7f79185dcbc359.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -11523,8 +15497,93 @@
         "model/hydrant/lod1",
         "model/hydrant/lod2"
       ],
-      sha256: "e78bddf2c11d1b254bb5bb362a22da9227534883d2f1033ac59d229c6a634aff",
+      materials: [
+        "fire_hydrant"
+      ],
+      nodes: [
+        "hydrant_lod1"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "a57f581255101b25839b669ef35222cfad1369ae4a542e143e7f79185dcbc359",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "e78bddf2c11d1b254bb5bb362a22da9227534883d2f1033ac59d229c6a634aff.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered painted cast-iron roadside fire hydrant with chipped crimson enamel",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "fire_hydrant",
           res: "2k",
@@ -11571,8 +15630,8 @@
         ],
         origin: "bbox"
       },
-      bytes: 41416,
-      file: "f830d2feca80837f8764987559c03e396702ef7030a52892e6a5101c9e34d426.glb",
+      bytes: 163252,
+      file: "a9345f0335c584634d9fbbfc31eef3880e02b090d9c3d99c5e390da2ca33b8fe.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -11580,8 +15639,93 @@
         "model/hydrant/lod1",
         "model/hydrant/lod2"
       ],
-      sha256: "f830d2feca80837f8764987559c03e396702ef7030a52892e6a5101c9e34d426",
+      materials: [
+        "fire_hydrant"
+      ],
+      nodes: [
+        "hydrant_lod2"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "a9345f0335c584634d9fbbfc31eef3880e02b090d9c3d99c5e390da2ca33b8fe",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "f830d2feca80837f8764987559c03e396702ef7030a52892e6a5101c9e34d426.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered painted cast-iron roadside fire hydrant with chipped crimson enamel",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "fire_hydrant",
           res: "2k",
@@ -11614,9 +15758,9 @@
           13.999957924579688
         ]
       ],
-      bytes: 1220756,
+      bytes: 2039380,
       emissive: [],
-      file: "3f646c10aca5fa9242e1185d12568bca4a2f032d858457f4bd8685afa0954043.glb",
+      file: "b7e6aa27b9642b42c9fb63914aaa5191eb332c28683f4a63c3e647c76a9378ea.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -11633,7 +15777,7 @@
         null
       ],
       note: "a mud-brick kasbah on a rock knoll, 29 m: crenellated walls and watchtower; the door at -X, the tower at +X; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "3f646c10aca5fa9242e1185d12568bca4a2f032d858457f4bd8685afa0954043",
+      sha256: "b7e6aa27b9642b42c9fb63914aaa5191eb332c28683f4a63c3e647c76a9378ea",
       source: {
         baked: {
           atlas_px: [
@@ -11641,39 +15785,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "e52650c95b43746dd9f923ee64a683aa3e5aa9ca1c8f58f858fb7ec2ca10fa81.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a mud-brick desert kasbah with crenellated walls and a watchtower, on a red rock knoll",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -11699,9 +15879,9 @@
           13.995409111494995
         ]
       ],
-      bytes: 419684,
+      bytes: 987280,
       emissive: [],
-      file: "2ed8d3df6b24e19c1871c350cc0867df36352acc9589c0f137948cd04f9e5182.glb",
+      file: "5522324a841433afac4cf94347ec216c0f7f7d7923e40e1cc5a78f524b417eba.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -11718,7 +15898,7 @@
         null
       ],
       note: "a mud-brick kasbah on a rock knoll, 29 m: crenellated walls and watchtower; the door at -X, the tower at +X; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "2ed8d3df6b24e19c1871c350cc0867df36352acc9589c0f137948cd04f9e5182",
+      sha256: "5522324a841433afac4cf94347ec216c0f7f7d7923e40e1cc5a78f524b417eba",
       source: {
         baked: {
           atlas_px: [
@@ -11726,39 +15906,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "36d4729f1d6b6d6efc39a7f93057c4fe1cceb1ea3db229d935aff48003abe7b9.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a mud-brick desert kasbah with crenellated walls and a watchtower, on a red rock knoll",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -11784,9 +16000,9 @@
           13.94720032055105
         ]
       ],
-      bytes: 142172,
+      bytes: 323656,
       emissive: [],
-      file: "f7c6af6e85e5363a0ebd41e7a79e9299d3644067984b580a444bf1bced63340a.glb",
+      file: "7940152645855f4e853d4f73802aa6a58da8fbccc5d82dfa1dd403653a84f3f6.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -11803,7 +16019,7 @@
         null
       ],
       note: "a mud-brick kasbah on a rock knoll, 29 m: crenellated walls and watchtower; the door at -X, the tower at +X; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "f7c6af6e85e5363a0ebd41e7a79e9299d3644067984b580a444bf1bced63340a",
+      sha256: "7940152645855f4e853d4f73802aa6a58da8fbccc5d82dfa1dd403653a84f3f6",
       source: {
         baked: {
           atlas_px: [
@@ -11811,39 +16027,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "54b92913113ab51d9ad95ed467d1236ac80559e0488adf537904671f8ad9b96b.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a mud-brick desert kasbah with crenellated walls and a watchtower, on a red rock knoll",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -11869,11 +16121,11 @@
           4.2
         ]
       ],
-      bytes: 698856,
+      bytes: 2315964,
       emissive: [
         "lamp"
       ],
-      file: "37ec5b76918b729208de1ea280161bca1a9d9e941feda96d12a6933f9388bbc6.glb",
+      file: "e901daade80087497ea118bd868c973109d9249894637c6e4687420490ed37a6.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -11894,9 +16146,87 @@
       nodes: [
         "lighthouse"
       ],
-      note: "lamp centre at y 20.2 m (sphere `lamp` behind `glass`, alpha 0.3)",
-      sha256: "37ec5b76918b729208de1ea280161bca1a9d9e941feda96d12a6933f9388bbc6",
+      note: "lamp centre at y 20.2 m (sphere `lamp` behind `glass`, alpha 0.3); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "e901daade80087497ea118bd868c973109d9249894637c6e4687420490ed37a6",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "37ec5b76918b729208de1ea280161bca1a9d9e941feda96d12a6933f9388bbc6.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a coastal red-and-white striped masonry lighthouse on a weathered grey stone plinth",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lighthouse",
           params: {},
@@ -11919,11 +16249,11 @@
           4.2
         ]
       ],
-      bytes: 45648,
+      bytes: 992772,
       emissive: [
         "lamp"
       ],
-      file: "93a2083c0b95d9a41bb386883df083d62a3492a29d7f9920119390a49e0bc373.glb",
+      file: "52f7aaa02c5aa126b4ae5a73a1d0e39231c7526818a021f7ad2aed2c24c66770.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -11944,9 +16274,87 @@
       nodes: [
         "lighthouse"
       ],
-      note: "lamp centre at y 20.2 m (sphere `lamp` behind `glass`, alpha 0.3)",
-      sha256: "93a2083c0b95d9a41bb386883df083d62a3492a29d7f9920119390a49e0bc373",
+      note: "lamp centre at y 20.2 m (sphere `lamp` behind `glass`, alpha 0.3); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "52f7aaa02c5aa126b4ae5a73a1d0e39231c7526818a021f7ad2aed2c24c66770",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "93a2083c0b95d9a41bb386883df083d62a3492a29d7f9920119390a49e0bc373.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a coastal red-and-white striped masonry lighthouse on a weathered grey stone plinth",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lighthouse",
           params: {},
@@ -11969,11 +16377,11 @@
           4.2
         ]
       ],
-      bytes: 19216,
+      bytes: 315140,
       emissive: [
         "lamp"
       ],
-      file: "dce35fd899482cbf10b19a628dabf784a78b551a33efff80f7b66c83c269275a.glb",
+      file: "f37c2f1c3ec7ddb2adbdceed01b92759ec3ecc9c50bbed07aa08d7e0ab8d5854.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -11992,9 +16400,87 @@
       nodes: [
         "lighthouse"
       ],
-      note: "lamp centre at y 20.2 m (sphere `lamp` behind `glass`, alpha 0.3)",
-      sha256: "dce35fd899482cbf10b19a628dabf784a78b551a33efff80f7b66c83c269275a",
+      note: "lamp centre at y 20.2 m (sphere `lamp` behind `glass`, alpha 0.3); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "f37c2f1c3ec7ddb2adbdceed01b92759ec3ecc9c50bbed07aa08d7e0ab8d5854",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "dce35fd899482cbf10b19a628dabf784a78b551a33efff80f7b66c83c269275a.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a coastal red-and-white striped masonry lighthouse on a weathered grey stone plinth",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lighthouse",
           params: {},
@@ -12007,19 +16493,19 @@
     "model/mesa-a/lod0": {
       bounds_m: [
         [
-          -18.939334141871882,
+          -18.94242530483826,
           -2,
-          -12.377862097262817
+          -12.376659579113593
         ],
         [
-          18.939334141871882,
-          58.8,
-          12.377862097262817
+          18.94242530483826,
+          58.79999999999999,
+          12.376659579113593
         ]
       ],
-      bytes: 2316088,
+      bytes: 2407172,
       emissive: [],
-      file: "480deb9179c2428fa4bc1803e5f03b2a2355d487e877393a8d6accaca39e586c.glb",
+      file: "e24a10392548c7f9318f8d2d04017729768516a45d65b5381bea3ae72da07fb6.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -12035,8 +16521,8 @@
       nodes: [
         null
       ],
-      note: "three tall painted buttes, 58, 44 and 33 m: lumpy scree aprons to near-vertical faceted walls deeply fluted top to bottom, one warm red rock without horizontal bands, rounded shoulders and domed tops; each butte closed, skirt to y = -2 m, materials talus, rock_red, caprock (no textures); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "480deb9179c2428fa4bc1803e5f03b2a2355d487e877393a8d6accaca39e586c",
+      note: "three tall painted buttes, 58, 44 and 33 m: lumpy scree aprons to near-vertical faceted walls deeply fluted top to bottom, one warm red rock without horizontal bands, rounded shoulders and domed tops; each butte closed, skirt to y = -2 m, materials talus, rock_red, caprock (no textures); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "e24a10392548c7f9318f8d2d04017729768516a45d65b5381bea3ae72da07fb6",
       source: {
         baked: {
           atlas_px: [
@@ -12044,39 +16530,75 @@
             1024,
             512
           ],
-          from: "eefa32b3d77153c834ad41ab625d2fc501ffce04794a2ac0fe0f889642d83418.glb",
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "05e771741b67fe9112238f20475d2e416e8c12fdc8c9bc9c27b108b84be413b4.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall red sandstone butte, deeply fluted vertical rock, warm red and orange faces, violet shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -12084,27 +16606,27 @@
           builder: "mesa-a",
           params: {},
           script: "props/landforms.py",
-          script_sha256: "5fe4b2b262a95c919c0ea061b02ddbfd55be9ed8eeb827558fd2c14ed5437af6"
+          script_sha256: "9c50b9bb3ff18493f40ae78944bb8f600ee634069e48ee36abad7deaac9bca56"
         }
       },
-      tris: 10404
+      tris: 14280
     },
     "model/mesa-a/lod1": {
       bounds_m: [
         [
-          -18.772816553927697,
+          -18.76972559830498,
           -2,
-          -12.36007578972928
+          -12.361454723851956
         ],
         [
-          18.781094167890046,
+          18.784185123512763,
           58.80000000000002,
-          12.378016015222913
+          12.376637081100236
         ]
       ],
-      bytes: 870500,
+      bytes: 891408,
       emissive: [],
-      file: "941209ed367097b50f5429791abdb672ecdbd2e073ef36f8a95f08b552d50b05.glb",
+      file: "1d994eb27d9e5dcc847b8443ae6eb1f3c301313e66fd259bb5ea949805e788dc.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -12120,8 +16642,8 @@
       nodes: [
         null
       ],
-      note: "three tall painted buttes, 58, 44 and 33 m: lumpy scree aprons to near-vertical faceted walls deeply fluted top to bottom, one warm red rock without horizontal bands, rounded shoulders and domed tops; each butte closed, skirt to y = -2 m, materials talus, rock_red, caprock (no textures); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "941209ed367097b50f5429791abdb672ecdbd2e073ef36f8a95f08b552d50b05",
+      note: "three tall painted buttes, 58, 44 and 33 m: lumpy scree aprons to near-vertical faceted walls deeply fluted top to bottom, one warm red rock without horizontal bands, rounded shoulders and domed tops; each butte closed, skirt to y = -2 m, materials talus, rock_red, caprock (no textures); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "1d994eb27d9e5dcc847b8443ae6eb1f3c301313e66fd259bb5ea949805e788dc",
       source: {
         baked: {
           atlas_px: [
@@ -12129,39 +16651,75 @@
             1024,
             512
           ],
-          from: "4ee184b16f9674a696282cce543b0c8227cbb442dacd2b64969810c7bec3eaaf.glb",
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "c2b1ab11f5307ae1defa55675ebd1996a131fb1a1d7af715474782db23f9734b.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall red sandstone butte, deeply fluted vertical rock, warm red and orange faces, violet shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -12169,27 +16727,27 @@
           builder: "mesa-a",
           params: {},
           script: "props/landforms.py",
-          script_sha256: "5fe4b2b262a95c919c0ea061b02ddbfd55be9ed8eeb827558fd2c14ed5437af6"
+          script_sha256: "9c50b9bb3ff18493f40ae78944bb8f600ee634069e48ee36abad7deaac9bca56"
         }
       },
-      tris: 2550
+      tris: 2890
     },
     "model/mesa-a/lod2": {
       bounds_m: [
         [
-          -18.773332922161273,
+          -18.770241966538556,
           -2,
-          -12.305646782289914
+          -12.307025716412591
         ],
         [
-          17.152154949220545,
+          17.155245904843262,
           58.800000000000004,
-          12.218734046220161
+          12.217355112097485
         ]
       ],
-      bytes: 517404,
+      bytes: 237508,
       emissive: [],
-      file: "f2b1906a2a4ce97d9d203b5a63cac8d7deed916f14dfd31f10dd288b3928fa87.glb",
+      file: "aede06850e633fcf662c9a24782ffaaa7d450e7544633862c52c9b8a2040fefb.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -12205,8 +16763,8 @@
       nodes: [
         null
       ],
-      note: "three tall painted buttes, 58, 44 and 33 m: lumpy scree aprons to near-vertical faceted walls deeply fluted top to bottom, one warm red rock without horizontal bands, rounded shoulders and domed tops; each butte closed, skirt to y = -2 m, materials talus, rock_red, caprock (no textures); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "f2b1906a2a4ce97d9d203b5a63cac8d7deed916f14dfd31f10dd288b3928fa87",
+      note: "three tall painted buttes, 58, 44 and 33 m: lumpy scree aprons to near-vertical faceted walls deeply fluted top to bottom, one warm red rock without horizontal bands, rounded shoulders and domed tops; each butte closed, skirt to y = -2 m, materials talus, rock_red, caprock (no textures); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "aede06850e633fcf662c9a24782ffaaa7d450e7544633862c52c9b8a2040fefb",
       source: {
         baked: {
           atlas_px: [
@@ -12214,39 +16772,75 @@
             1024,
             512
           ],
-          from: "df9da23fb4b16f872f983c80e4a3153f01894f2de1b8f9d143a96b4d03260e69.glb",
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "9fc1266e4c8009b3cc04092967296926b5da769a383fbd68599f8080a1c0a18f.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall red sandstone butte, deeply fluted vertical rock, warm red and orange faces, violet shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -12254,7 +16848,7 @@
           builder: "mesa-a",
           params: {},
           script: "props/landforms.py",
-          script_sha256: "5fe4b2b262a95c919c0ea061b02ddbfd55be9ed8eeb827558fd2c14ed5437af6"
+          script_sha256: "9c50b9bb3ff18493f40ae78944bb8f600ee634069e48ee36abad7deaac9bca56"
         }
       },
       tris: 612
@@ -12262,19 +16856,19 @@
     "model/mesa-b/lod0": {
       bounds_m: [
         [
-          -20.076876228663494,
+          -20.047319629924992,
           -2,
-          -15.548534554267485
+          -15.543228080702171
         ],
         [
-          20.076876228663494,
-          46.5,
-          15.548534554267485
+          20.047319629924992,
+          46.49999999999999,
+          15.543228080702171
         ]
       ],
-      bytes: 1523200,
+      bytes: 1537752,
       emissive: [],
-      file: "1bd59422c3ebb2161d0522da3e73c4b0fb5541eb6199441ce7851c128a41bca0.glb",
+      file: "be1041b6b516b12675fcf514497582d5d12ead8dc73539da05442fcfc5ab3312.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -12290,8 +16884,8 @@
       nodes: [
         null
       ],
-      note: "broad painted mesa, 46 m: two alcoves, a lumpy scree apron to a near-vertical faceted wall deeply fluted top to bottom, one warm red rock without horizontal bands, a rounded shoulder and a gently domed top; each butte closed, skirt to y = -2 m, materials talus, rock_red, caprock (no textures); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "1bd59422c3ebb2161d0522da3e73c4b0fb5541eb6199441ce7851c128a41bca0",
+      note: "broad painted mesa, 46 m: two alcoves, a lumpy scree apron to a near-vertical faceted wall deeply fluted top to bottom, one warm red rock without horizontal bands, a rounded shoulder and a gently domed top; each butte closed, skirt to y = -2 m, materials talus, rock_red, caprock (no textures); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "be1041b6b516b12675fcf514497582d5d12ead8dc73539da05442fcfc5ab3312",
       source: {
         baked: {
           atlas_px: [
@@ -12299,39 +16893,75 @@
             1024,
             512
           ],
-          from: "a761d96fa5ed0b9dd59d05344d8ae94526c8924811e386628caa5eb64a004060.glb",
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "4bafc68078b3d4933967e81305dbdd8d12c5be0dedcf51c8627f2c3003615ce0.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall red sandstone butte, deeply fluted vertical rock, warm red and orange faces, violet shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -12339,27 +16969,27 @@
           builder: "mesa-b",
           params: {},
           script: "props/landforms.py",
-          script_sha256: "5fe4b2b262a95c919c0ea061b02ddbfd55be9ed8eeb827558fd2c14ed5437af6"
+          script_sha256: "9c50b9bb3ff18493f40ae78944bb8f600ee634069e48ee36abad7deaac9bca56"
         }
       },
-      tris: 4284
+      tris: 5880
     },
     "model/mesa-b/lod1": {
       bounds_m: [
         [
-          -19.962328922206506,
+          -19.933546874641443,
           -2,
-          -15.542033605455806
+          -15.54479116024832
         ],
         [
-          19.962979702165473,
+          19.899844894563927,
           46.49999999999999,
-          15.550296715262677
+          15.543228056533545
         ]
       ],
-      bytes: 677052,
+      bytes: 647152,
       emissive: [],
-      file: "2ee6593dce71a705c2280620b5c20ac05414419ac3adc27e94d6ebe921fa067f.glb",
+      file: "7bf6e106eca3bd9eeacc9a59fad0c84b0a8ef3a5e381ae8692be8d8d6a7b58fb.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -12375,8 +17005,8 @@
       nodes: [
         null
       ],
-      note: "broad painted mesa, 46 m: two alcoves, a lumpy scree apron to a near-vertical faceted wall deeply fluted top to bottom, one warm red rock without horizontal bands, a rounded shoulder and a gently domed top; each butte closed, skirt to y = -2 m, materials talus, rock_red, caprock (no textures); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "2ee6593dce71a705c2280620b5c20ac05414419ac3adc27e94d6ebe921fa067f",
+      note: "broad painted mesa, 46 m: two alcoves, a lumpy scree apron to a near-vertical faceted wall deeply fluted top to bottom, one warm red rock without horizontal bands, a rounded shoulder and a gently domed top; each butte closed, skirt to y = -2 m, materials talus, rock_red, caprock (no textures); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "7bf6e106eca3bd9eeacc9a59fad0c84b0a8ef3a5e381ae8692be8d8d6a7b58fb",
       source: {
         baked: {
           atlas_px: [
@@ -12384,39 +17014,75 @@
             1024,
             512
           ],
-          from: "b5e6c43696e7f818185440a3f382606a36269f26aab862b3c9af57a7545645b5.glb",
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "5f92e0e820e30daa57646d12bf288f5fa638cbdea87571d02f3ea180f8ad602f.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall red sandstone butte, deeply fluted vertical rock, warm red and orange faces, violet shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -12424,27 +17090,27 @@
           builder: "mesa-b",
           params: {},
           script: "props/landforms.py",
-          script_sha256: "5fe4b2b262a95c919c0ea061b02ddbfd55be9ed8eeb827558fd2c14ed5437af6"
+          script_sha256: "9c50b9bb3ff18493f40ae78944bb8f600ee634069e48ee36abad7deaac9bca56"
         }
       },
-      tris: 1050
+      tris: 1190
     },
     "model/mesa-b/lod2": {
       bounds_m: [
         [
-          -19.778380703897792,
+          -19.758214923126243,
           -2,
-          -15.314887419088953
+          -15.267343412827728
         ],
         [
-          18.04482870602227,
+          17.866165765090486,
           46.5,
-          15.442335867490064
+          15.435161811203558
         ]
       ],
-      bytes: 467380,
+      bytes: 180472,
       emissive: [],
-      file: "fad79adf1aed86bf185719405b66b7b590f3e5bd8bfb2dce29be9cd9461b5435.glb",
+      file: "d86cc65bd830a45678bb35b98dfcf9830ab9da7f2c97be8137cdea3b89bcd027.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -12460,8 +17126,8 @@
       nodes: [
         null
       ],
-      note: "broad painted mesa, 46 m: two alcoves, a lumpy scree apron to a near-vertical faceted wall deeply fluted top to bottom, one warm red rock without horizontal bands, a rounded shoulder and a gently domed top; each butte closed, skirt to y = -2 m, materials talus, rock_red, caprock (no textures); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "fad79adf1aed86bf185719405b66b7b590f3e5bd8bfb2dce29be9cd9461b5435",
+      note: "broad painted mesa, 46 m: two alcoves, a lumpy scree apron to a near-vertical faceted wall deeply fluted top to bottom, one warm red rock without horizontal bands, a rounded shoulder and a gently domed top; each butte closed, skirt to y = -2 m, materials talus, rock_red, caprock (no textures); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "d86cc65bd830a45678bb35b98dfcf9830ab9da7f2c97be8137cdea3b89bcd027",
       source: {
         baked: {
           atlas_px: [
@@ -12469,39 +17135,75 @@
             1024,
             512
           ],
-          from: "5fdc970ef6c9c30e0fe7210d0dfa5191004b5321fa821e0d6ed87dbc892f04aa.glb",
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "eee6f574817d0bece043fe3b1fdefc7306d12342df188a7428b41b2638fb3ae2.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall red sandstone butte, deeply fluted vertical rock, warm red and orange faces, violet shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "6f81b658e4a51cda8d11b0e34667588e0f347011ee11473843fe8a7002d139ff",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -12509,7 +17211,7 @@
           builder: "mesa-b",
           params: {},
           script: "props/landforms.py",
-          script_sha256: "5fe4b2b262a95c919c0ea061b02ddbfd55be9ed8eeb827558fd2c14ed5437af6"
+          script_sha256: "9c50b9bb3ff18493f40ae78944bb8f600ee634069e48ee36abad7deaac9bca56"
         }
       },
       tris: 252
@@ -12517,19 +17219,19 @@
     "model/palm-a/lod0": {
       bounds_m: [
         [
-          -4.01318921725805,
+          -4.013196121978743,
           -0.09089414170756319,
-          -3.9664385149309482
+          -3.966435751374113
         ],
         [
-          5.966535245696642,
-          14.433275005807602,
-          5.592648294599079
+          6.29699959800325,
+          14.436990482688918,
+          5.592638492984644
         ]
       ],
-      bytes: 2222376,
+      bytes: 2958508,
       emissive: [],
-      file: "6e9e734a196aa0604661763f18db1d79f1e46ad7c1db35d39224260da34bd529.glb",
+      file: "091ef0c9c523023f18f9eec280b896e349e595efb1ba15d094f2c166d25ebb1a.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -12546,8 +17248,8 @@
       nodes: [
         "palm-a"
       ],
-      note: "coconut palm (palm.py's trunk curve: height 13.0 m, lean 1.6 m, bow 0.7 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "6e9e734a196aa0604661763f18db1d79f1e46ad7c1db35d39224260da34bd529",
+      note: "coconut palm (palm.py's trunk curve: height 13.0 m, lean 1.6 m, bow 0.7 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "091ef0c9c523023f18f9eec280b896e349e595efb1ba15d094f2c166d25ebb1a",
       source: {
         baked: {
           atlas_px: [
@@ -12559,59 +17261,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "a5c7dfc4a58c1a229f4b0b2cff6462d49c93016f068413c75e7de287fe231140.glb",
+          from: "4402fc4cd345c744db6999028dc18d29ac5d743c5160180dec5a0b6ab48af58f.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall slender coconut palm tree, curved ringed trunk, crown of drooping green fronds",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -12628,7 +17342,7 @@
             seed: 11
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -12636,7 +17350,7 @@
         "destination-marina",
         "destination-oasis"
       ],
-      tris: 11922
+      tris: 14646
     },
     "model/palm-a/lod1": {
       bounds_m: [
@@ -12646,14 +17360,14 @@
           -4.0735033463325365
         ],
         [
-          6.103942371062303,
+          6.4099920528693275,
           14.428712399762881,
           5.718427089286362
         ]
       ],
-      bytes: 662248,
+      bytes: 1380252,
       emissive: [],
-      file: "653bebcedc0d86a04b161b9f7d0ee322f130943a04816f4fbf0a08fe665c6704.glb",
+      file: "ca9a61ecce47cd55ac9678611e2aa81c26c1a3b342d08c829b2441cb16a37a25.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -12670,8 +17384,8 @@
       nodes: [
         "palm-a"
       ],
-      note: "coconut palm (palm.py's trunk curve: height 13.0 m, lean 1.6 m, bow 0.7 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "653bebcedc0d86a04b161b9f7d0ee322f130943a04816f4fbf0a08fe665c6704",
+      note: "coconut palm (palm.py's trunk curve: height 13.0 m, lean 1.6 m, bow 0.7 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "ca9a61ecce47cd55ac9678611e2aa81c26c1a3b342d08c829b2441cb16a37a25",
       source: {
         baked: {
           atlas_px: [
@@ -12683,59 +17397,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "4c634716aafec3c344a89755ff70a4236f12e91047d04fae330b38db4c7e7a13.glb",
+          from: "634f2f967e40354cf2cd1b986389b5f92f465f1ce4b6fdc4ed595fde207159ba.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall slender coconut palm tree, curved ringed trunk, crown of drooping green fronds",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -12752,7 +17478,7 @@
             seed: 11
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -12760,7 +17486,7 @@
         "destination-marina",
         "destination-oasis"
       ],
-      tris: 3038
+      tris: 3342
     },
     "model/palm-a/lod2": {
       bounds_m: [
@@ -12775,9 +17501,9 @@
           5.5732656249600705
         ]
       ],
-      bytes: 125016,
+      bytes: 282920,
       emissive: [],
-      file: "d071e4977ce7d9a205e9f5cb5ed70eb92cfe12688ef06b9b44bbea86b3ef42a1.glb",
+      file: "2c688f0d76e679d36246bdff8028ea3b124a2849a88c9285d92c751f5cfce895.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -12792,8 +17518,8 @@
       nodes: [
         "palm-a"
       ],
-      note: "coconut palm (palm.py's trunk curve: height 13.0 m, lean 1.6 m, bow 0.7 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "d071e4977ce7d9a205e9f5cb5ed70eb92cfe12688ef06b9b44bbea86b3ef42a1",
+      note: "coconut palm (palm.py's trunk curve: height 13.0 m, lean 1.6 m, bow 0.7 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "2c688f0d76e679d36246bdff8028ea3b124a2849a88c9285d92c751f5cfce895",
       source: {
         baked: {
           atlas_px: [
@@ -12805,59 +17531,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
           from: "2874ab5540ff4d09c96cc02688729730107713fbadaf1cdbb5973da070cd5596.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall slender coconut palm tree, curved ringed trunk, crown of drooping green fronds",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -12874,7 +17612,7 @@
             seed: 11
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -12887,19 +17625,19 @@
     "model/palm-b/lod0": {
       bounds_m: [
         [
-          -5.857213670491403,
+          -5.857226756271202,
           -0.09502093908068888,
-          -6.982114287834151
+          -6.9821061547978625
         ],
         [
-          3.8271290156385867,
-          16.36509564170966,
-          2.38761727030227
+          4.060513773375595,
+          16.368825156138577,
+          2.387471630287837
         ]
       ],
-      bytes: 2173252,
+      bytes: 2912072,
       emissive: [],
-      file: "c7848135ada466bdb5ee475ae6a9bff028f98906bddf26cde5ad0133fb4e712f.glb",
+      file: "1c6a109bf77fd2c93c5772e7379fec67a13879ae0f7192ffb379a932ac94bf90.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -12916,8 +17654,8 @@
       nodes: [
         "palm-b"
       ],
-      note: "coconut palm (palm.py's trunk curve: height 15.0 m, lean 2.4 m, bow 1.1 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "c7848135ada466bdb5ee475ae6a9bff028f98906bddf26cde5ad0133fb4e712f",
+      note: "coconut palm (palm.py's trunk curve: height 15.0 m, lean 2.4 m, bow 1.1 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "1c6a109bf77fd2c93c5772e7379fec67a13879ae0f7192ffb379a932ac94bf90",
       source: {
         baked: {
           atlas_px: [
@@ -12929,59 +17667,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "945b5534b83be38970a435e464245bad97ad927c85f32271e09ae3d680266ba4.glb",
+          from: "8ce990f13eee229ecef7b40f3f0562e2ab82881372672d6b0ea5c0a0194f24dd.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall slender coconut palm tree, curved ringed trunk, crown of drooping green fronds",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -12998,7 +17748,7 @@
             seed: 23
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -13006,7 +17756,7 @@
         "destination-marina",
         "destination-oasis"
       ],
-      tris: 11300
+      tris: 13944
     },
     "model/palm-b/lod1": {
       bounds_m: [
@@ -13016,14 +17766,14 @@
           -7.1008648520516555
         ],
         [
-          3.9407223411450363,
+          4.196838880438798,
           16.361586003576665,
           2.5512794401105796
         ]
       ],
-      bytes: 647460,
+      bytes: 1375880,
       emissive: [],
-      file: "44f4f698179551aa8036aa24de43332624674f81fd3d8b43cd716b8dca8aa4cf.glb",
+      file: "8765e13d4ea9485e0af6418e8fb97489a2db7620c8deb18ab3c59578ff3d8c7d.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -13040,8 +17790,8 @@
       nodes: [
         "palm-b"
       ],
-      note: "coconut palm (palm.py's trunk curve: height 15.0 m, lean 2.4 m, bow 1.1 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "44f4f698179551aa8036aa24de43332624674f81fd3d8b43cd716b8dca8aa4cf",
+      note: "coconut palm (palm.py's trunk curve: height 15.0 m, lean 2.4 m, bow 1.1 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "8765e13d4ea9485e0af6418e8fb97489a2db7620c8deb18ab3c59578ff3d8c7d",
       source: {
         baked: {
           atlas_px: [
@@ -13053,59 +17803,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "8cf67582e3dc2ef88670b80febabf718ded9dad8e592cc5ce3f8e8696dfd1fbc.glb",
+          from: "24eb7879a08553ad8dca6e7957ffff9a706ff9613a30795d302bde522fdec654.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall slender coconut palm tree, curved ringed trunk, crown of drooping green fronds",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -13122,7 +17884,7 @@
             seed: 23
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -13130,7 +17892,7 @@
         "destination-marina",
         "destination-oasis"
       ],
-      tris: 2886
+      tris: 3190
     },
     "model/palm-b/lod2": {
       bounds_m: [
@@ -13145,9 +17907,9 @@
           2.3437972645503393
         ]
       ],
-      bytes: 120316,
+      bytes: 290332,
       emissive: [],
-      file: "1e59a29d5739b74cefb78a2aa9565b2a6ec5451a26208537bd7cc5a0956e1b54.glb",
+      file: "0b0ea469cf2cdb8d39fab74596d36ffe01ee6748d0c66979c89f7374caa57e38.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -13162,8 +17924,8 @@
       nodes: [
         "palm-b"
       ],
-      note: "coconut palm (palm.py's trunk curve: height 15.0 m, lean 2.4 m, bow 1.1 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "1e59a29d5739b74cefb78a2aa9565b2a6ec5451a26208537bd7cc5a0956e1b54",
+      note: "coconut palm (palm.py's trunk curve: height 15.0 m, lean 2.4 m, bow 1.1 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "0b0ea469cf2cdb8d39fab74596d36ffe01ee6748d0c66979c89f7374caa57e38",
       source: {
         baked: {
           atlas_px: [
@@ -13175,59 +17937,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
           from: "4f0361a55beb8b2d2589965e9ea2d3d1c76564f3da839495b3c931517fac02c1.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall slender coconut palm tree, curved ringed trunk, crown of drooping green fronds",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -13244,7 +18018,7 @@
             seed: 23
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -13257,19 +18031,19 @@
     "model/palm-c/lod0": {
       bounds_m: [
         [
-          -4.8362843934954,
+          -4.836311441515569,
           -0.087332780911422,
-          -5.677682467331793
+          -5.6777109280807645
         ],
         [
-          4.817486046097131,
-          12.432682530181635,
-          3.798580191761335
+          4.817481654312953,
+          12.435629776715277,
+          3.7985687209261347
         ]
       ],
-      bytes: 2255384,
+      bytes: 3031204,
       emissive: [],
-      file: "016880dc91da0e96f920651ea908062866d8447c88cb2403577349e0edf98684.glb",
+      file: "e301c529edc42a2c39c71e1270a83adf398e9ac5e7cb3b3d3fe487118bc3c9b0.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -13286,8 +18060,8 @@
       nodes: [
         "palm-c"
       ],
-      note: "coconut palm (palm.py's trunk curve: height 11.0 m, lean 0.9 m, bow 0.4 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "016880dc91da0e96f920651ea908062866d8447c88cb2403577349e0edf98684",
+      note: "coconut palm (palm.py's trunk curve: height 11.0 m, lean 0.9 m, bow 0.4 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "e301c529edc42a2c39c71e1270a83adf398e9ac5e7cb3b3d3fe487118bc3c9b0",
       source: {
         baked: {
           atlas_px: [
@@ -13299,59 +18073,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "c072bbff5e380d4b3f63c5749ea7edc5ff0084959e95d44d43a580b89de75642.glb",
+          from: "f53066fc4b431c0fc135c1ef30c6cd54d64f7754473d530665f10e125d6ce7f8.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall slender coconut palm tree, curved ringed trunk, crown of drooping green fronds",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -13368,7 +18154,7 @@
             seed: 37
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -13376,7 +18162,7 @@
         "destination-marina",
         "destination-oasis"
       ],
-      tris: 12022
+      tris: 14746
     },
     "model/palm-c/lod1": {
       bounds_m: [
@@ -13391,9 +18177,9 @@
           3.9340612855728945
         ]
       ],
-      bytes: 667504,
+      bytes: 1413084,
       emissive: [],
-      file: "bd5ee449dc2274990ae373b919c3b5fa795ba85ede84e93d0d943ace6a873579.glb",
+      file: "98b766d6f7ec0f573d0904673d8fd5102bc0ae0cd48912f489aac0047d2936f2.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -13410,8 +18196,8 @@
       nodes: [
         "palm-c"
       ],
-      note: "coconut palm (palm.py's trunk curve: height 11.0 m, lean 0.9 m, bow 0.4 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "bd5ee449dc2274990ae373b919c3b5fa795ba85ede84e93d0d943ace6a873579",
+      note: "coconut palm (palm.py's trunk curve: height 11.0 m, lean 0.9 m, bow 0.4 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "98b766d6f7ec0f573d0904673d8fd5102bc0ae0cd48912f489aac0047d2936f2",
       source: {
         baked: {
           atlas_px: [
@@ -13423,59 +18209,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "f649aa4f06370708ecc5af68bd864fcd555a471e6df6b11dd71d38951eef8055.glb",
+          from: "aa9a3a79b9cf32b0203981c425a4d40f1dcc6f4b2a822308238676d66ab16d43.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall slender coconut palm tree, curved ringed trunk, crown of drooping green fronds",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -13492,7 +18290,7 @@
             seed: 37
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -13500,7 +18298,7 @@
         "destination-marina",
         "destination-oasis"
       ],
-      tris: 3038
+      tris: 3342
     },
     "model/palm-c/lod2": {
       bounds_m: [
@@ -13515,9 +18313,9 @@
           3.7958741795152635
         ]
       ],
-      bytes: 126868,
+      bytes: 297944,
       emissive: [],
-      file: "12eb197705651b5cc54a6f68baf3b49483bacf2f6b37154203990db7463e32b7.glb",
+      file: "f8028b071e77c37e2cb2ed5f46b6b55547956d305cd82112a5e205517b192b52.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -13532,8 +18330,8 @@
       nodes: [
         "palm-c"
       ],
-      note: "coconut palm (palm.py's trunk curve: height 11.0 m, lean 0.9 m, bow 0.4 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "12eb197705651b5cc54a6f68baf3b49483bacf2f6b37154203990db7463e32b7",
+      note: "coconut palm (palm.py's trunk curve: height 11.0 m, lean 0.9 m, bow 0.4 m); origin at the trunk foot; double-sided `frond` / `frond_dry` (LOD2: 8 fronds, no coconuts or dry fronds); painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "f8028b071e77c37e2cb2ed5f46b6b55547956d305cd82112a5e205517b192b52",
       source: {
         baked: {
           atlas_px: [
@@ -13545,59 +18343,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
           from: "c4f778f7fc926d1ea2bafe04b6f0004b6225e5c649d3e8bc3a516ba668a33c93.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall slender coconut palm tree, curved ringed trunk, crown of drooping green fronds",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -13614,7 +18424,7 @@
             seed: 37
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -13637,9 +18447,9 @@
           0.18420553093315412
         ]
       ],
-      bytes: 68936,
+      bytes: 702128,
       emissive: [],
-      file: "d27f13c2a33d13aab55c7bffb45f4259dcda95dc6edfd586a197455267bbc33f.glb",
+      file: "b6d0dfb17baf4104bbea583023da0beca83824cfb705cdfd99842833fd1ef9b5.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -13655,9 +18465,87 @@
       nodes: [
         "power-pole"
       ],
-      note: "wooden utility pole, 7.2 m: tapered round pole with a domed top, a crossarm across +-x on the pole's +z face, two steel braces, three glass pin insulators (two on the arm, one on the pole top); separate closed shells per piece; materials wood, metal, glass; Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "d27f13c2a33d13aab55c7bffb45f4259dcda95dc6edfd586a197455267bbc33f",
+      note: "wooden utility pole, 7.2 m: tapered round pole with a domed top, a crossarm across +-x on the pole's +z face, two steel braces, three glass pin insulators (two on the arm, one on the pole top); separate closed shells per piece; materials wood, metal, glass; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "b6d0dfb17baf4104bbea583023da0beca83824cfb705cdfd99842833fd1ef9b5",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "d27f13c2a33d13aab55c7bffb45f4259dcda95dc6edfd586a197455267bbc33f.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered creosote timber utility pole with steel crossarms and ceramic insulators",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "power_pole",
           params: {
@@ -13690,9 +18578,9 @@
           0.18104053139358084
         ]
       ],
-      bytes: 22276,
+      bytes: 234576,
       emissive: [],
-      file: "1d67ac725cb8c7432fae447336514e0c2a2f79e7406081e416320f3cc3afe6e8.glb",
+      file: "c482ccdd6b69eefeee84dee7b747fc93ced7b7afe69c102e94fe65845f598b51.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -13708,9 +18596,87 @@
       nodes: [
         "power-pole"
       ],
-      note: "wooden utility pole, 7.2 m: tapered round pole with a domed top, a crossarm across +-x on the pole's +z face, two steel braces, three glass pin insulators (two on the arm, one on the pole top); separate closed shells per piece; materials wood, metal, glass; Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "1d67ac725cb8c7432fae447336514e0c2a2f79e7406081e416320f3cc3afe6e8",
+      note: "wooden utility pole, 7.2 m: tapered round pole with a domed top, a crossarm across +-x on the pole's +z face, two steel braces, three glass pin insulators (two on the arm, one on the pole top); separate closed shells per piece; materials wood, metal, glass; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "c482ccdd6b69eefeee84dee7b747fc93ced7b7afe69c102e94fe65845f598b51",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "1d67ac725cb8c7432fae447336514e0c2a2f79e7406081e416320f3cc3afe6e8.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered creosote timber utility pole with steel crossarms and ceramic insulators",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "power_pole",
           params: {
@@ -13743,9 +18709,9 @@
           0.17745357541251627
         ]
       ],
-      bytes: 8988,
+      bytes: 76704,
       emissive: [],
-      file: "92c5c65f9a329726f06caadf775a164bd7bf82117d977d6445afac8b75208c58.glb",
+      file: "5559ab759d2ad621a8eba0b3a369c319e041b24c28d79c681ea1f7d4bd1a4b5e.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -13761,9 +18727,87 @@
       nodes: [
         "power-pole"
       ],
-      note: "wooden utility pole, 7.2 m: tapered round pole with a domed top, a crossarm across +-x on the pole's +z face, two steel braces, three glass pin insulators (two on the arm, one on the pole top); separate closed shells per piece; materials wood, metal, glass; Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "92c5c65f9a329726f06caadf775a164bd7bf82117d977d6445afac8b75208c58",
+      note: "wooden utility pole, 7.2 m: tapered round pole with a domed top, a crossarm across +-x on the pole's +z face, two steel braces, three glass pin insulators (two on the arm, one on the pole top); separate closed shells per piece; materials wood, metal, glass; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "5559ab759d2ad621a8eba0b3a369c319e041b24c28d79c681ea1f7d4bd1a4b5e",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "92c5c65f9a329726f06caadf775a164bd7bf82117d977d6445afac8b75208c58.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered creosote timber utility pole with steel crossarms and ceramic insulators",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "power_pole",
           params: {
@@ -13796,8 +18840,8 @@
           0.001207428375707087
         ]
       ],
-      bytes: 844796,
-      file: "99095ccf4c6cae5e595cbb9991080b3040d3abb9700b0c093b5fe484dd8531d6.glb",
+      bytes: 2999272,
+      file: "5b690952b60898bf0861b709c65f0c9808af1df2142a8d6c626b17417c9e4b38.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -13828,7 +18872,7 @@
         "boy_rest",
         "boy_head"
       ],
-      note: "the hero car's two Ghibli riders: the girl driving from the left seat (auburn bob and long locks, red ribbon, yellow dress with a round white collar, both hands on the wheel) and the boy riding beside her (messy dark hair, blue jacket with a turned-up collar, red neckerchief, his outer arm on the door, waving at a moment); big low-set eyes, brows, a button nose, a small mouth, rosy cheeks",
+      note: "the hero car's two Ghibli riders: the girl driving from the left seat (auburn bob and long locks, red ribbon, yellow dress with a round white collar, both hands on the wheel) and the boy riding beside her (messy dark hair, blue jacket with a turned-up collar, red neckerchief, his outer arm on the door, waving at a moment); big low-set eyes, brows, a button nose, a small mouth, rosy cheeks; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       rig: {
         driver: "girl",
         flutter: "each node with flutter_axis turns about that local axis by up to flutter_rad, about its origin (the pivot)",
@@ -13918,8 +18962,86 @@
           ]
         }
       },
-      sha256: "99095ccf4c6cae5e595cbb9991080b3040d3abb9700b0c093b5fe484dd8531d6",
+      sha256: "5b690952b60898bf0861b709c65f0c9808af1df2142a8d6c626b17417c9e4b38",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "99095ccf4c6cae5e595cbb9991080b3040d3abb9700b0c093b5fe484dd8531d6.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, two stylized Studio Ghibli road-trip riders, girl with auburn hair and yellow dress beside boy in blue jacket and red neckerchief",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           script: "cartoon/riders/build.py",
           scripts_sha256: {
@@ -13949,8 +19071,8 @@
           0.001990214657113132
         ]
       ],
-      bytes: 265052,
-      file: "c58b27b97453b287000efd97849f88970c26ecc0e7dd110bce7a89d9a0997379.glb",
+      bytes: 1479908,
+      file: "f0a8d9a268ae331bad26a8204b87e2ed5e3ef7271f9802054a2b131c39e185ab.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -13981,7 +19103,7 @@
         "boy_rest",
         "boy_head"
       ],
-      note: "the hero car's two Ghibli riders: the girl driving from the left seat (auburn bob and long locks, red ribbon, yellow dress with a round white collar, both hands on the wheel) and the boy riding beside her (messy dark hair, blue jacket with a turned-up collar, red neckerchief, his outer arm on the door, waving at a moment); big low-set eyes, brows, a button nose, a small mouth, rosy cheeks",
+      note: "the hero car's two Ghibli riders: the girl driving from the left seat (auburn bob and long locks, red ribbon, yellow dress with a round white collar, both hands on the wheel) and the boy riding beside her (messy dark hair, blue jacket with a turned-up collar, red neckerchief, his outer arm on the door, waving at a moment); big low-set eyes, brows, a button nose, a small mouth, rosy cheeks; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       rig: {
         driver: "girl",
         flutter: "each node with flutter_axis turns about that local axis by up to flutter_rad, about its origin (the pivot)",
@@ -14071,8 +19193,86 @@
           ]
         }
       },
-      sha256: "c58b27b97453b287000efd97849f88970c26ecc0e7dd110bce7a89d9a0997379",
+      sha256: "f0a8d9a268ae331bad26a8204b87e2ed5e3ef7271f9802054a2b131c39e185ab",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "c58b27b97453b287000efd97849f88970c26ecc0e7dd110bce7a89d9a0997379.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, two stylized Studio Ghibli road-trip riders, girl with auburn hair and yellow dress beside boy in blue jacket and red neckerchief",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           script: "cartoon/riders/build.py",
           scripts_sha256: {
@@ -14258,9 +19458,9 @@
           10.967310954330244
         ]
       ],
-      bytes: 1521344,
+      bytes: 2748556,
       emissive: [],
-      file: "0cbdb1fe11152ec2c7a0ab896ec6887fa09c237ebc76984b4c549c8bd122bf79.glb",
+      file: "84f7ebd13cc9f1285062a12616d9dfb74a7b41ebbe807f0f8343b375db6d0bf4.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -14276,7 +19476,7 @@
         null
       ],
       note: "the desert's great rock arch, 41 m: a thin, uneven red sandstone span from a tall fluted butte to a lower one, scree at their feet; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "0cbdb1fe11152ec2c7a0ab896ec6887fa09c237ebc76984b4c549c8bd122bf79",
+      sha256: "84f7ebd13cc9f1285062a12616d9dfb74a7b41ebbe807f0f8343b375db6d0bf4",
       source: {
         baked: {
           atlas_px: [
@@ -14284,39 +19484,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "c4acc91af4e4e134d6b5865cc876b4a787efadf4bf2fa43123a008b47dd068e8.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a great natural red sandstone rock arch between two fluted buttes, warm red and orange faces, violet shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -14342,9 +19578,9 @@
           10.973013576669667
         ]
       ],
-      bytes: 487484,
+      bytes: 1341920,
       emissive: [],
-      file: "142632f5cc6025da45331c3fbddb80a6bd83c6c62c26f00f6f56bd58903d1f90.glb",
+      file: "68ffbf51db6bb968943ce268f321a5dda10c2ccfa87ab2a0d0c88d610a5a9454.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -14360,7 +19596,7 @@
         null
       ],
       note: "the desert's great rock arch, 41 m: a thin, uneven red sandstone span from a tall fluted butte to a lower one, scree at their feet; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "142632f5cc6025da45331c3fbddb80a6bd83c6c62c26f00f6f56bd58903d1f90",
+      sha256: "68ffbf51db6bb968943ce268f321a5dda10c2ccfa87ab2a0d0c88d610a5a9454",
       source: {
         baked: {
           atlas_px: [
@@ -14368,39 +19604,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "45082c5647f5f51646358a123aac1a12975119e213abead4ab7d7f5b1ceaefe8.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a great natural red sandstone rock arch between two fluted buttes, warm red and orange faces, violet shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -14426,9 +19698,9 @@
           10.91628351252556
         ]
       ],
-      bytes: 156148,
+      bytes: 408084,
       emissive: [],
-      file: "5e164ed6121a6b89115d3ab62ed3a91e04e8457e60e1f63f0a327332432d5068.glb",
+      file: "51ae9e24fa4da108e6cce7639bbd4f14905f446d0e2b6303a8b91fe7874aa24e.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -14444,7 +19716,7 @@
         null
       ],
       note: "the desert's great rock arch, 41 m: a thin, uneven red sandstone span from a tall fluted butte to a lower one, scree at their feet; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "5e164ed6121a6b89115d3ab62ed3a91e04e8457e60e1f63f0a327332432d5068",
+      sha256: "51ae9e24fa4da108e6cce7639bbd4f14905f446d0e2b6303a8b91fe7874aa24e",
       source: {
         baked: {
           atlas_px: [
@@ -14452,39 +19724,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "589ffc3e7b71e6ea0d3ee053b691e41f544ca473dcde5d594fb66aa955b08498.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a great natural red sandstone rock arch between two fluted buttes, warm red and orange faces, violet shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -14666,9 +19974,9 @@
           0.5432184774292523
         ]
       ],
-      bytes: 1013808,
+      bytes: 1430044,
       emissive: [],
-      file: "5d3c8a044ff639f292d906e29ae9816facf2e677fbdb483b5f9762ddc0f48219.glb",
+      file: "0c3a2ba10a93fd1fccf58f48b37bae0ed84fcb344fe3f7d389230156f27eb953.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -14683,9 +19991,87 @@
       nodes: [
         "rock-desert-a"
       ],
-      note: "sandstone tumble, 0.88 m: three blocks with battered planar sides, chamfered and rounded edges, tilted flat tops, the middle one tallest, a cream stratum across all three; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "5d3c8a044ff639f292d906e29ae9816facf2e677fbdb483b5f9762ddc0f48219",
+      note: "sandstone tumble, 0.88 m: three blocks with battered planar sides, chamfered and rounded edges, tilted flat tops, the middle one tallest, a cream stratum across all three; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "0c3a2ba10a93fd1fccf58f48b37bae0ed84fcb344fe3f7d389230156f27eb953",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "5d3c8a044ff639f292d906e29ae9816facf2e677fbdb483b5f9762ddc0f48219.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone outcrop rock with sharp horizontal strata and warm dusty ochre edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "rock_desert_a",
           params: {
@@ -14718,9 +20104,9 @@
           0.5438683003780687
         ]
       ],
-      bytes: 946028,
+      bytes: 414992,
       emissive: [],
-      file: "5f4681a44a717dedac4c67c502e9524130e6f8e0890623095b5a1f46676b3f32.glb",
+      file: "17de279c0691d6d8dacdc38678f9427b184c1ed4c5800682153c605688275870.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -14735,9 +20121,87 @@
       nodes: [
         "rock-desert-a"
       ],
-      note: "sandstone tumble, 0.88 m: three blocks with battered planar sides, chamfered and rounded edges, tilted flat tops, the middle one tallest, a cream stratum across all three; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "5f4681a44a717dedac4c67c502e9524130e6f8e0890623095b5a1f46676b3f32",
+      note: "sandstone tumble, 0.88 m: three blocks with battered planar sides, chamfered and rounded edges, tilted flat tops, the middle one tallest, a cream stratum across all three; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "17de279c0691d6d8dacdc38678f9427b184c1ed4c5800682153c605688275870",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "5f4681a44a717dedac4c67c502e9524130e6f8e0890623095b5a1f46676b3f32.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone outcrop rock with sharp horizontal strata and warm dusty ochre edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "rock_desert_a",
           params: {
@@ -14770,9 +20234,9 @@
           0.5401154596704045
         ]
       ],
-      bytes: 921176,
+      bytes: 113284,
       emissive: [],
-      file: "3ece653fa95eadb470db19bdfe059baab8b671e32c373422ec449241654ca7ce.glb",
+      file: "a7b48a5ad8ed54bf1d48c701cc584de07224f6537b7e39c86c799aa4734b964a.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -14787,9 +20251,87 @@
       nodes: [
         "rock-desert-a"
       ],
-      note: "sandstone tumble, 0.88 m: three blocks with battered planar sides, chamfered and rounded edges, tilted flat tops, the middle one tallest, a cream stratum across all three; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "3ece653fa95eadb470db19bdfe059baab8b671e32c373422ec449241654ca7ce",
+      note: "sandstone tumble, 0.88 m: three blocks with battered planar sides, chamfered and rounded edges, tilted flat tops, the middle one tallest, a cream stratum across all three; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "a7b48a5ad8ed54bf1d48c701cc584de07224f6537b7e39c86c799aa4734b964a",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "3ece653fa95eadb470db19bdfe059baab8b671e32c373422ec449241654ca7ce.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone outcrop rock with sharp horizontal strata and warm dusty ochre edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "rock_desert_a",
           params: {
@@ -14822,9 +20364,9 @@
           1.097015390462563
         ]
       ],
-      bytes: 1003468,
+      bytes: 1437028,
       emissive: [],
-      file: "c13970c6004acb84849feb555e2004e5886470ef695b8f6021161054f9f0bd08.glb",
+      file: "90f75d445396feffa9744bf4e282b4864205b79400347158ce7797a0f9955fec.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -14839,9 +20381,87 @@
       nodes: [
         "rock-desert-b"
       ],
-      note: "sandstone stack, 1.9 m: three strata with battered planar sides, chamfered and rounded edges, each stepping back at a flat ledge, a tilted cap block, cream bands through the lower two; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "c13970c6004acb84849feb555e2004e5886470ef695b8f6021161054f9f0bd08",
+      note: "sandstone stack, 1.9 m: three strata with battered planar sides, chamfered and rounded edges, each stepping back at a flat ledge, a tilted cap block, cream bands through the lower two; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "90f75d445396feffa9744bf4e282b4864205b79400347158ce7797a0f9955fec",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "c13970c6004acb84849feb555e2004e5886470ef695b8f6021161054f9f0bd08.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone outcrop rock with sharp horizontal strata and warm dusty ochre edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "rock_desert_b",
           params: {
@@ -14874,9 +20494,9 @@
           1.097015390462563
         ]
       ],
-      bytes: 943900,
+      bytes: 410568,
       emissive: [],
-      file: "7c11febbcb422e0de2c15e6da7847b9c2543d4093a924b12437cd8135f9ab515.glb",
+      file: "061ef0482a2fe318fcf8f46a014167eadf99d44f3950026c7d07c1355293437c.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -14891,9 +20511,87 @@
       nodes: [
         "rock-desert-b"
       ],
-      note: "sandstone stack, 1.9 m: three strata with battered planar sides, chamfered and rounded edges, each stepping back at a flat ledge, a tilted cap block, cream bands through the lower two; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "7c11febbcb422e0de2c15e6da7847b9c2543d4093a924b12437cd8135f9ab515",
+      note: "sandstone stack, 1.9 m: three strata with battered planar sides, chamfered and rounded edges, each stepping back at a flat ledge, a tilted cap block, cream bands through the lower two; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "061ef0482a2fe318fcf8f46a014167eadf99d44f3950026c7d07c1355293437c",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "7c11febbcb422e0de2c15e6da7847b9c2543d4093a924b12437cd8135f9ab515.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone outcrop rock with sharp horizontal strata and warm dusty ochre edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "rock_desert_b",
           params: {
@@ -14926,9 +20624,9 @@
           1.0991139734315638
         ]
       ],
-      bytes: 921088,
+      bytes: 109648,
       emissive: [],
-      file: "d3a8c8c21e1adae6047cfbda44fb1ff861e049805a29c70676f713abbd53028c.glb",
+      file: "d1813fcf518f595d9fb499f67bff7eedf5071c7a4f34d0ac7257479cd6a7871c.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -14943,9 +20641,87 @@
       nodes: [
         "rock-desert-b"
       ],
-      note: "sandstone stack, 1.9 m: three strata with battered planar sides, chamfered and rounded edges, each stepping back at a flat ledge, a tilted cap block, cream bands through the lower two; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "d3a8c8c21e1adae6047cfbda44fb1ff861e049805a29c70676f713abbd53028c",
+      note: "sandstone stack, 1.9 m: three strata with battered planar sides, chamfered and rounded edges, each stepping back at a flat ledge, a tilted cap block, cream bands through the lower two; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "d1813fcf518f595d9fb499f67bff7eedf5071c7a4f34d0ac7257479cd6a7871c",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "d3a8c8c21e1adae6047cfbda44fb1ff861e049805a29c70676f713abbd53028c.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone outcrop rock with sharp horizontal strata and warm dusty ochre edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "rock_desert_b",
           params: {
@@ -14978,9 +20754,9 @@
           0.3720134211998658
         ]
       ],
-      bytes: 1009240,
+      bytes: 1402488,
       emissive: [],
-      file: "e0a549a2054022bedba2e30c5a6c92b0cfb50736c30098f4b23d7124b8ca67c2.glb",
+      file: "7a61c6f3890408446631bfc8dac9b60ff92fc273c3058f69ef460676e4f5b339.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -14995,9 +20771,87 @@
       nodes: [
         "rock-desert-c"
       ],
-      note: "sandstone slab, 0.54 m: a flat-topped block with battered planar sides, chamfered and rounded edges, a lower block stepping down one end, a cream stratum low on its flanks; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "e0a549a2054022bedba2e30c5a6c92b0cfb50736c30098f4b23d7124b8ca67c2",
+      note: "sandstone slab, 0.54 m: a flat-topped block with battered planar sides, chamfered and rounded edges, a lower block stepping down one end, a cream stratum low on its flanks; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "7a61c6f3890408446631bfc8dac9b60ff92fc273c3058f69ef460676e4f5b339",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "e0a549a2054022bedba2e30c5a6c92b0cfb50736c30098f4b23d7124b8ca67c2.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone outcrop rock with sharp horizontal strata and warm dusty ochre edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "rock_desert_c",
           params: {
@@ -15030,9 +20884,9 @@
           0.37141985270968086
         ]
       ],
-      bytes: 944716,
+      bytes: 417304,
       emissive: [],
-      file: "e7be6fc61d335887003cf3d923af5de4da44edd1d50ef87d99bac78cd22d9f07.glb",
+      file: "381fc8bb90a094b3a29b2cdaea8133e94fa9ea194a343db220780dcf829b4b53.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15047,9 +20901,87 @@
       nodes: [
         "rock-desert-c"
       ],
-      note: "sandstone slab, 0.54 m: a flat-topped block with battered planar sides, chamfered and rounded edges, a lower block stepping down one end, a cream stratum low on its flanks; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "e7be6fc61d335887003cf3d923af5de4da44edd1d50ef87d99bac78cd22d9f07",
+      note: "sandstone slab, 0.54 m: a flat-topped block with battered planar sides, chamfered and rounded edges, a lower block stepping down one end, a cream stratum low on its flanks; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "381fc8bb90a094b3a29b2cdaea8133e94fa9ea194a343db220780dcf829b4b53",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "e7be6fc61d335887003cf3d923af5de4da44edd1d50ef87d99bac78cd22d9f07.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone outcrop rock with sharp horizontal strata and warm dusty ochre edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "rock_desert_c",
           params: {
@@ -15082,9 +21014,9 @@
           0.37289960959186114
         ]
       ],
-      bytes: 920348,
+      bytes: 107588,
       emissive: [],
-      file: "bbb94bd2854275a3778bef6ab3146b51fee96698bb897bc5b805088997765618.glb",
+      file: "286937c53c39c8feb8b1755a99548196314c677b129b17c3bf0bb5d74d35ca6c.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15099,9 +21031,87 @@
       nodes: [
         "rock-desert-c"
       ],
-      note: "sandstone slab, 0.54 m: a flat-topped block with battered planar sides, chamfered and rounded edges, a lower block stepping down one end, a cream stratum low on its flanks; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward",
-      sha256: "bbb94bd2854275a3778bef6ab3146b51fee96698bb897bc5b805088997765618",
+      note: "sandstone slab, 0.54 m: a flat-topped block with battered planar sides, chamfered and rounded edges, a lower block stepping down one end, a cream stratum low on its flanks; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "286937c53c39c8feb8b1755a99548196314c677b129b17c3bf0bb5d74d35ca6c",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "bbb94bd2854275a3778bef6ab3146b51fee96698bb897bc5b805088997765618.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone outcrop rock with sharp horizontal strata and warm dusty ochre edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "rock_desert_c",
           params: {
@@ -15134,9 +21144,9 @@
           1.2272369705691328
         ]
       ],
-      bytes: 1042592,
+      bytes: 1353860,
       emissive: [],
-      file: "639a888c2cb950b8ce5d30ad82426da9a6ccb3772126c35538030f6b9ace214c.glb",
+      file: "65cf14792a9e59b16667bbd37943b17b47e945e19765713a5838db68c716f031.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15151,10 +21161,88 @@
       nodes: [
         "rock-granite-a"
       ],
-      note: "granite boulder: a big lumpy dome with a lower lobe fused on, six chunky fracture planes, lichen on its top; materials granite (grey-blue), lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "granite boulder: a big lumpy dome with a lower lobe fused on, six chunky fracture planes, lichen on its top; materials granite (grey-blue), lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "639a888c2cb950b8ce5d30ad82426da9a6ccb3772126c35538030f6b9ace214c",
+      sha256: "65cf14792a9e59b16667bbd37943b17b47e945e19765713a5838db68c716f031",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "639a888c2cb950b8ce5d30ad82426da9a6ccb3772126c35538030f6b9ace214c.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_a",
           params: {
@@ -15189,9 +21277,9 @@
           1.2218423607083775
         ]
       ],
-      bytes: 974572,
+      bytes: 364300,
       emissive: [],
-      file: "770094fbca2f1afc895650ccf19c75c273e50dc3379cbee599510c9eec0ec14d.glb",
+      file: "eab8f7d10a1db9993432a71eaf1023fd64d98b10849e3b6c530cbf02c8fd23f6.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15206,10 +21294,88 @@
       nodes: [
         "rock-granite-a"
       ],
-      note: "granite boulder: a big lumpy dome with a lower lobe fused on, six chunky fracture planes, lichen on its top; materials granite (grey-blue), lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "granite boulder: a big lumpy dome with a lower lobe fused on, six chunky fracture planes, lichen on its top; materials granite (grey-blue), lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "770094fbca2f1afc895650ccf19c75c273e50dc3379cbee599510c9eec0ec14d",
+      sha256: "eab8f7d10a1db9993432a71eaf1023fd64d98b10849e3b6c530cbf02c8fd23f6",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "770094fbca2f1afc895650ccf19c75c273e50dc3379cbee599510c9eec0ec14d.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_a",
           params: {
@@ -15244,9 +21410,9 @@
           1.215060695913489
         ]
       ],
-      bytes: 953424,
+      bytes: 108616,
       emissive: [],
-      file: "a04dab3e2827719285b97fb2eb4e5dcb9ba48a293b29d26a47ea2d140c7e5306.glb",
+      file: "07923dd905479a2d8551ffdd135920b31b34751ff50d6ab471135495a3220fe3.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15261,10 +21427,88 @@
       nodes: [
         "rock-granite-a"
       ],
-      note: "granite boulder: a big lumpy dome with a lower lobe fused on, six chunky fracture planes, lichen on its top; materials granite (grey-blue), lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "granite boulder: a big lumpy dome with a lower lobe fused on, six chunky fracture planes, lichen on its top; materials granite (grey-blue), lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "a04dab3e2827719285b97fb2eb4e5dcb9ba48a293b29d26a47ea2d140c7e5306",
+      sha256: "07923dd905479a2d8551ffdd135920b31b34751ff50d6ab471135495a3220fe3",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "a04dab3e2827719285b97fb2eb4e5dcb9ba48a293b29d26a47ea2d140c7e5306.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_a",
           params: {
@@ -15299,9 +21543,9 @@
           1.0405592047920924
         ]
       ],
-      bytes: 1035392,
+      bytes: 1412592,
       emissive: [],
-      file: "3eee2fe0ed60652deec4f954e4a50ebcb4d12dfd24807464bec37fda78ab84cf.glb",
+      file: "c7cee58734bca3f0df07ed2126c4de425d05beb3109889c6cfb7ec0331a094ac.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15316,10 +21560,88 @@
       nodes: [
         "rock-granite-b"
       ],
-      note: "split granite boulder: a broken rounded boulder cracked in two along a jagged plane, the smaller half fallen away, lichen on top; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "split granite boulder: a broken rounded boulder cracked in two along a jagged plane, the smaller half fallen away, lichen on top; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "3eee2fe0ed60652deec4f954e4a50ebcb4d12dfd24807464bec37fda78ab84cf",
+      sha256: "c7cee58734bca3f0df07ed2126c4de425d05beb3109889c6cfb7ec0331a094ac",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "3eee2fe0ed60652deec4f954e4a50ebcb4d12dfd24807464bec37fda78ab84cf.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_b",
           params: {
@@ -15354,9 +21676,9 @@
           1.0421146684236837
         ]
       ],
-      bytes: 973432,
+      bytes: 409280,
       emissive: [],
-      file: "7ecaa64ffa5d4b4d7774e4e5e7c273a3d7a3f8dab7a1e8ffa844a24e3be8d4f3.glb",
+      file: "0bd792900f7d9b310fdcd8310c1a92e123a4b14296b09ba330e7dc51bb8e76a5.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15371,10 +21693,88 @@
       nodes: [
         "rock-granite-b"
       ],
-      note: "split granite boulder: a broken rounded boulder cracked in two along a jagged plane, the smaller half fallen away, lichen on top; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "split granite boulder: a broken rounded boulder cracked in two along a jagged plane, the smaller half fallen away, lichen on top; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "7ecaa64ffa5d4b4d7774e4e5e7c273a3d7a3f8dab7a1e8ffa844a24e3be8d4f3",
+      sha256: "0bd792900f7d9b310fdcd8310c1a92e123a4b14296b09ba330e7dc51bb8e76a5",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "7ecaa64ffa5d4b4d7774e4e5e7c273a3d7a3f8dab7a1e8ffa844a24e3be8d4f3.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_b",
           params: {
@@ -15409,9 +21809,9 @@
           1.0374034728110544
         ]
       ],
-      bytes: 953148,
+      bytes: 112060,
       emissive: [],
-      file: "e4651d093086f1d9d41a447ce338042d63fcea65c13587d45ec3c49f7d4d6532.glb",
+      file: "34d58220726865b8d097181d7d37d86e2f0bac6aead5c555e3694cadf709494e.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15426,10 +21826,88 @@
       nodes: [
         "rock-granite-b"
       ],
-      note: "split granite boulder: a broken rounded boulder cracked in two along a jagged plane, the smaller half fallen away, lichen on top; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "split granite boulder: a broken rounded boulder cracked in two along a jagged plane, the smaller half fallen away, lichen on top; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "e4651d093086f1d9d41a447ce338042d63fcea65c13587d45ec3c49f7d4d6532",
+      sha256: "34d58220726865b8d097181d7d37d86e2f0bac6aead5c555e3694cadf709494e",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "e4651d093086f1d9d41a447ce338042d63fcea65c13587d45ec3c49f7d4d6532.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_b",
           params: {
@@ -15464,9 +21942,9 @@
           0.9613962809620925
         ]
       ],
-      bytes: 1032472,
+      bytes: 1311028,
       emissive: [],
-      file: "c9f7c0093b4603c6af51ebc23eee85dc1273ae1d3d425d3be6e75a96e45fde62.glb",
+      file: "715335770b6528d33e6b15ad54003f9327f73f75dff240a2ddcd77fb2ac321ed.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15481,10 +21959,88 @@
       nodes: [
         "rock-granite-c"
       ],
-      note: "granite slab: a broad slab tipped up at one end, a stepped fracture across its top, broken edges all round, lichen; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "granite slab: a broad slab tipped up at one end, a stepped fracture across its top, broken edges all round, lichen; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "c9f7c0093b4603c6af51ebc23eee85dc1273ae1d3d425d3be6e75a96e45fde62",
+      sha256: "715335770b6528d33e6b15ad54003f9327f73f75dff240a2ddcd77fb2ac321ed",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "c9f7c0093b4603c6af51ebc23eee85dc1273ae1d3d425d3be6e75a96e45fde62.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_c",
           params: {
@@ -15519,9 +22075,9 @@
           0.9611360527481757
         ]
       ],
-      bytes: 976320,
+      bytes: 387032,
       emissive: [],
-      file: "4f8e231ed28df8e751cd2ad803d81c323d1b9d9530a0461607530c2b9f9d996f.glb",
+      file: "d6d8fc8aa10b29aedfb7fa01639654fd04d7bcfc599dd96848a27e1a473a2578.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15536,10 +22092,88 @@
       nodes: [
         "rock-granite-c"
       ],
-      note: "granite slab: a broad slab tipped up at one end, a stepped fracture across its top, broken edges all round, lichen; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "granite slab: a broad slab tipped up at one end, a stepped fracture across its top, broken edges all round, lichen; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "4f8e231ed28df8e751cd2ad803d81c323d1b9d9530a0461607530c2b9f9d996f",
+      sha256: "d6d8fc8aa10b29aedfb7fa01639654fd04d7bcfc599dd96848a27e1a473a2578",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "4f8e231ed28df8e751cd2ad803d81c323d1b9d9530a0461607530c2b9f9d996f.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_c",
           params: {
@@ -15574,9 +22208,9 @@
           0.9587105670600765
         ]
       ],
-      bytes: 954212,
+      bytes: 109960,
       emissive: [],
-      file: "64c4abb79777b08632bbaf8ecaf9f0e97bbed1391e839717249b9e18f2024bc1.glb",
+      file: "198d6d694ce14d529af0203ba9a2f8d0bd0bbfd3c5a4f895c8ab18c78de7e907.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15591,10 +22225,88 @@
       nodes: [
         "rock-granite-c"
       ],
-      note: "granite slab: a broad slab tipped up at one end, a stepped fracture across its top, broken edges all round, lichen; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "granite slab: a broad slab tipped up at one end, a stepped fracture across its top, broken edges all round, lichen; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "64c4abb79777b08632bbaf8ecaf9f0e97bbed1391e839717249b9e18f2024bc1",
+      sha256: "198d6d694ce14d529af0203ba9a2f8d0bd0bbfd3c5a4f895c8ab18c78de7e907",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "64c4abb79777b08632bbaf8ecaf9f0e97bbed1391e839717249b9e18f2024bc1.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_c",
           params: {
@@ -15629,9 +22341,9 @@
           0.9707171727248666
         ]
       ],
-      bytes: 1041412,
+      bytes: 1381524,
       emissive: [],
-      file: "6a5736398738ef588919171671191608a7a80bc9b0e04bc7d50296072c890a8e.glb",
+      file: "3458e57420540f18c5ea2283af77a67e34a6e0f2d2c43d32fbf0102c3c379b55.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15646,10 +22358,88 @@
       nodes: [
         "rock-granite-d"
       ],
-      note: "granite tor: four broad rounded blocks stacked off-centre, each smaller and turned its own way, the second overhanging, vertical joint faces, lichen on the ledges; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "granite tor: four broad rounded blocks stacked off-centre, each smaller and turned its own way, the second overhanging, vertical joint faces, lichen on the ledges; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "6a5736398738ef588919171671191608a7a80bc9b0e04bc7d50296072c890a8e",
+      sha256: "3458e57420540f18c5ea2283af77a67e34a6e0f2d2c43d32fbf0102c3c379b55",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "6a5736398738ef588919171671191608a7a80bc9b0e04bc7d50296072c890a8e.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_d",
           params: {
@@ -15684,9 +22474,9 @@
           0.9621543879132393
         ]
       ],
-      bytes: 974036,
+      bytes: 417244,
       emissive: [],
-      file: "df87bb013e9ddc61d595234679b928fb37e9b7d8ebbc4718e1d422074796aef7.glb",
+      file: "b6dedda9ab71dfcdfb9ee1c311d9ad05620e35c2d45d39c4fecb56bf21808227.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15701,10 +22491,88 @@
       nodes: [
         "rock-granite-d"
       ],
-      note: "granite tor: four broad rounded blocks stacked off-centre, each smaller and turned its own way, the second overhanging, vertical joint faces, lichen on the ledges; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "granite tor: four broad rounded blocks stacked off-centre, each smaller and turned its own way, the second overhanging, vertical joint faces, lichen on the ledges; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "df87bb013e9ddc61d595234679b928fb37e9b7d8ebbc4718e1d422074796aef7",
+      sha256: "b6dedda9ab71dfcdfb9ee1c311d9ad05620e35c2d45d39c4fecb56bf21808227",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "df87bb013e9ddc61d595234679b928fb37e9b7d8ebbc4718e1d422074796aef7.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_d",
           params: {
@@ -15739,9 +22607,9 @@
           0.9592765599631761
         ]
       ],
-      bytes: 953580,
+      bytes: 117096,
       emissive: [],
-      file: "01ad5b2540b6ddb405c00a497fd8b1dd33c62d4f62b1d3ce32c2a70a5ae822b6.glb",
+      file: "cf6749b3c4e0f3d45c683fb07f93ab2ebc40f6c75901454456f873525401ba29.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15756,10 +22624,88 @@
       nodes: [
         "rock-granite-d"
       ],
-      note: "granite tor: four broad rounded blocks stacked off-centre, each smaller and turned its own way, the second overhanging, vertical joint faces, lichen on the ledges; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "granite tor: four broad rounded blocks stacked off-centre, each smaller and turned its own way, the second overhanging, vertical joint faces, lichen on the ledges; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "01ad5b2540b6ddb405c00a497fd8b1dd33c62d4f62b1d3ce32c2a70a5ae822b6",
+      sha256: "cf6749b3c4e0f3d45c683fb07f93ab2ebc40f6c75901454456f873525401ba29",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "01ad5b2540b6ddb405c00a497fd8b1dd33c62d4f62b1d3ce32c2a70a5ae822b6.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_d",
           params: {
@@ -15794,9 +22740,9 @@
           1.2231078915773852
         ]
       ],
-      bytes: 1068688,
+      bytes: 1462880,
       emissive: [],
-      file: "504648fbe806270b568d37c2b418a10489beac585ba2b7c93f5d5ccb54b4eea1.glb",
+      file: "306f8d7c075fefa4b8b74e7cdf8086eeb46f81307817fb7bcdf8b15e439b2288.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15811,10 +22757,88 @@
       nodes: [
         "rock-granite-e"
       ],
-      note: "granite cluster: one big broken boulder and three small broken boulders fused at its foot, lichen; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "granite cluster: one big broken boulder and three small broken boulders fused at its foot, lichen; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "504648fbe806270b568d37c2b418a10489beac585ba2b7c93f5d5ccb54b4eea1",
+      sha256: "306f8d7c075fefa4b8b74e7cdf8086eeb46f81307817fb7bcdf8b15e439b2288",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "504648fbe806270b568d37c2b418a10489beac585ba2b7c93f5d5ccb54b4eea1.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_e",
           params: {
@@ -15849,9 +22873,9 @@
           1.2200525487954188
         ]
       ],
-      bytes: 989864,
+      bytes: 438636,
       emissive: [],
-      file: "5a1d3cb71f7fea36281ddd359129433813b3f3a48e09a56e03d6923ce2fa1976.glb",
+      file: "eab0e48fb3fc8647e20c9e796076fb35e935163d4940945333eccd1dba619faf.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15866,10 +22890,88 @@
       nodes: [
         "rock-granite-e"
       ],
-      note: "granite cluster: one big broken boulder and three small broken boulders fused at its foot, lichen; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "granite cluster: one big broken boulder and three small broken boulders fused at its foot, lichen; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "5a1d3cb71f7fea36281ddd359129433813b3f3a48e09a56e03d6923ce2fa1976",
+      sha256: "eab0e48fb3fc8647e20c9e796076fb35e935163d4940945333eccd1dba619faf",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "5a1d3cb71f7fea36281ddd359129433813b3f3a48e09a56e03d6923ce2fa1976.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_e",
           params: {
@@ -15904,9 +23006,9 @@
           1.2154361371459819
         ]
       ],
-      bytes: 958036,
+      bytes: 124328,
       emissive: [],
-      file: "34bba4e0af5263602b6200bf46f235660416c42dc5ae45a6cfb6127aab06b216.glb",
+      file: "95a59a6b5cbd227c87abb5079b1b84e7310039ed220d905ff7ae7b83a112bba5.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15921,10 +23023,88 @@
       nodes: [
         "rock-granite-e"
       ],
-      note: "granite cluster: one big broken boulder and three small broken boulders fused at its foot, lichen; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "granite cluster: one big broken boulder and three small broken boulders fused at its foot, lichen; materials granite, lichen; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "granite",
-      sha256: "34bba4e0af5263602b6200bf46f235660416c42dc5ae45a6cfb6127aab06b216",
+      sha256: "95a59a6b5cbd227c87abb5079b1b84e7310039ed220d905ff7ae7b83a112bba5",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "34bba4e0af5263602b6200bf46f235660416c42dc5ae45a6cfb6127aab06b216.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a chiseled grey-blue coastal granite boulder with sunlit mineral facets and olive moss patches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "granite_e",
           params: {
@@ -15959,9 +23139,9 @@
           0.8255029237747702
         ]
       ],
-      bytes: 1014756,
+      bytes: 1303396,
       emissive: [],
-      file: "d4e280e0f668a02b08f73d1fa168433d49411f12276fd78c13339fb486eeeb6c.glb",
+      file: "43d1f1195679a780c5d324995e0adc0062402cbb78f034b343ffd62b0dfe13b0.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -15975,10 +23155,88 @@
       nodes: [
         "rock-lime-a"
       ],
-      note: "weathered limestone block: a worn, slightly tapering block with a patchy bedding groove and six old breaks of mixed depth; material limestone (warm pale); Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "weathered limestone block: a worn, slightly tapering block with a patchy bedding groove and six old breaks of mixed depth; material limestone (warm pale); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "limestone",
-      sha256: "d4e280e0f668a02b08f73d1fa168433d49411f12276fd78c13339fb486eeeb6c",
+      sha256: "43d1f1195679a780c5d324995e0adc0062402cbb78f034b343ffd62b0dfe13b0",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "d4e280e0f668a02b08f73d1fa168433d49411f12276fd78c13339fb486eeeb6c.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered Mediterranean cream limestone boulder with stratified crevices and warm ochre highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lime_a",
           params: {
@@ -16013,9 +23271,9 @@
           0.8243259665155307
         ]
       ],
-      bytes: 966728,
+      bytes: 386756,
       emissive: [],
-      file: "5341605dafbc0f403378f7953a36769b2b7bca32d404d536de017edcfb10b7dc.glb",
+      file: "b6ca760fb9f26d99aee43655504d6020777dcd27de5b41c898169e55cf3036f0.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16029,10 +23287,88 @@
       nodes: [
         "rock-lime-a"
       ],
-      note: "weathered limestone block: a worn, slightly tapering block with a patchy bedding groove and six old breaks of mixed depth; material limestone (warm pale); Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "weathered limestone block: a worn, slightly tapering block with a patchy bedding groove and six old breaks of mixed depth; material limestone (warm pale); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "limestone",
-      sha256: "5341605dafbc0f403378f7953a36769b2b7bca32d404d536de017edcfb10b7dc",
+      sha256: "b6ca760fb9f26d99aee43655504d6020777dcd27de5b41c898169e55cf3036f0",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "5341605dafbc0f403378f7953a36769b2b7bca32d404d536de017edcfb10b7dc.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered Mediterranean cream limestone boulder with stratified crevices and warm ochre highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lime_a",
           params: {
@@ -16067,9 +23403,9 @@
           0.818330016316677
         ]
       ],
-      bytes: 948728,
+      bytes: 104560,
       emissive: [],
-      file: "5ee8b3fe13101265870cad710129fa971a81d2305bc53e026fd3698a6d1a10eb.glb",
+      file: "074ddc48497b058b4722e7357d07cf665e807604aa8939dd8e8e7c34c5a2bca5.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16083,10 +23419,88 @@
       nodes: [
         "rock-lime-a"
       ],
-      note: "weathered limestone block: a worn, slightly tapering block with a patchy bedding groove and six old breaks of mixed depth; material limestone (warm pale); Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "weathered limestone block: a worn, slightly tapering block with a patchy bedding groove and six old breaks of mixed depth; material limestone (warm pale); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "limestone",
-      sha256: "5ee8b3fe13101265870cad710129fa971a81d2305bc53e026fd3698a6d1a10eb",
+      sha256: "074ddc48497b058b4722e7357d07cf665e807604aa8939dd8e8e7c34c5a2bca5",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "5ee8b3fe13101265870cad710129fa971a81d2305bc53e026fd3698a6d1a10eb.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered Mediterranean cream limestone boulder with stratified crevices and warm ochre highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lime_a",
           params: {
@@ -16121,9 +23535,9 @@
           0.7105055428139582
         ]
       ],
-      bytes: 1009136,
+      bytes: 1400592,
       emissive: [],
-      file: "b807662531c7f200b7dcf77df98e1d2c201b3b846cf575aa375a5e2372fa4932.glb",
+      file: "e77567de2a7943e2c879a0472eb032ad3e6727024485b8bc638c45f7e57c6100.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16137,10 +23551,88 @@
       nodes: [
         "rock-lime-b"
       ],
-      note: "broken limestone slab: a bedded slab tipped up, its high end snapped off in three jagged faces, a thinner broken bed lying on it; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "broken limestone slab: a bedded slab tipped up, its high end snapped off in three jagged faces, a thinner broken bed lying on it; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "limestone",
-      sha256: "b807662531c7f200b7dcf77df98e1d2c201b3b846cf575aa375a5e2372fa4932",
+      sha256: "e77567de2a7943e2c879a0472eb032ad3e6727024485b8bc638c45f7e57c6100",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "b807662531c7f200b7dcf77df98e1d2c201b3b846cf575aa375a5e2372fa4932.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered Mediterranean cream limestone boulder with stratified crevices and warm ochre highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lime_b",
           params: {
@@ -16175,9 +23667,9 @@
           0.7099305589078285
         ]
       ],
-      bytes: 966772,
+      bytes: 412208,
       emissive: [],
-      file: "c71d8b5323744984de5269c2679c9caa8f68fe25087239450c57f33b605d2736.glb",
+      file: "43d5e9694da46b61b96cc403bb882becb5cd9c910d48a6d8fc562943d9586f2b.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16191,10 +23683,88 @@
       nodes: [
         "rock-lime-b"
       ],
-      note: "broken limestone slab: a bedded slab tipped up, its high end snapped off in three jagged faces, a thinner broken bed lying on it; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "broken limestone slab: a bedded slab tipped up, its high end snapped off in three jagged faces, a thinner broken bed lying on it; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "limestone",
-      sha256: "c71d8b5323744984de5269c2679c9caa8f68fe25087239450c57f33b605d2736",
+      sha256: "43d5e9694da46b61b96cc403bb882becb5cd9c910d48a6d8fc562943d9586f2b",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "c71d8b5323744984de5269c2679c9caa8f68fe25087239450c57f33b605d2736.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered Mediterranean cream limestone boulder with stratified crevices and warm ochre highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lime_b",
           params: {
@@ -16229,9 +23799,9 @@
           0.7068269791482366
         ]
       ],
-      bytes: 948864,
+      bytes: 111952,
       emissive: [],
-      file: "955b53aea9369f4d69e44af6eb645091192e31d6a88cabb919a271a6032a49d9.glb",
+      file: "5c1aba66e7009df6e86f459f72a48ea578eea4219fd856eb05d2901181c184c5.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16245,10 +23815,88 @@
       nodes: [
         "rock-lime-b"
       ],
-      note: "broken limestone slab: a bedded slab tipped up, its high end snapped off in three jagged faces, a thinner broken bed lying on it; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "broken limestone slab: a bedded slab tipped up, its high end snapped off in three jagged faces, a thinner broken bed lying on it; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "limestone",
-      sha256: "955b53aea9369f4d69e44af6eb645091192e31d6a88cabb919a271a6032a49d9",
+      sha256: "5c1aba66e7009df6e86f459f72a48ea578eea4219fd856eb05d2901181c184c5",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "955b53aea9369f4d69e44af6eb645091192e31d6a88cabb919a271a6032a49d9.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered Mediterranean cream limestone boulder with stratified crevices and warm ochre highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lime_b",
           params: {
@@ -16283,9 +23931,9 @@
           0.6254976983589441
         ]
       ],
-      bytes: 1047528,
+      bytes: 1485992,
       emissive: [],
-      file: "633d8442cb91aab90f143b3ce8be0a98c4952a9d2e48fddf987fa11d657a8e1f.glb",
+      file: "f6fa95f27c62a7a2977fd6a8ccb99ed5cb7db57a76a0fc9a6ec79af78365bf4f.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16299,10 +23947,88 @@
       nodes: [
         "rock-lime-c"
       ],
-      note: "limestone pile: six broken stones of mixed size heaped, the top one perched; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "limestone pile: six broken stones of mixed size heaped, the top one perched; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "limestone",
-      sha256: "633d8442cb91aab90f143b3ce8be0a98c4952a9d2e48fddf987fa11d657a8e1f",
+      sha256: "f6fa95f27c62a7a2977fd6a8ccb99ed5cb7db57a76a0fc9a6ec79af78365bf4f",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "633d8442cb91aab90f143b3ce8be0a98c4952a9d2e48fddf987fa11d657a8e1f.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered Mediterranean cream limestone boulder with stratified crevices and warm ochre highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lime_c",
           params: {
@@ -16337,9 +24063,9 @@
           0.6262231478642107
         ]
       ],
-      bytes: 980288,
+      bytes: 446660,
       emissive: [],
-      file: "a6bb26422b325fb14a0b2f74401647d8c0649f1b5c1de5e8d0dab96859fee041.glb",
+      file: "00afa514fa5cd9d1473a80538af5be07e26609f3857a6d567a86ab25140a887f.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16353,10 +24079,88 @@
       nodes: [
         "rock-lime-c"
       ],
-      note: "limestone pile: six broken stones of mixed size heaped, the top one perched; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "limestone pile: six broken stones of mixed size heaped, the top one perched; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "limestone",
-      sha256: "a6bb26422b325fb14a0b2f74401647d8c0649f1b5c1de5e8d0dab96859fee041",
+      sha256: "00afa514fa5cd9d1473a80538af5be07e26609f3857a6d567a86ab25140a887f",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "a6bb26422b325fb14a0b2f74401647d8c0649f1b5c1de5e8d0dab96859fee041.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered Mediterranean cream limestone boulder with stratified crevices and warm ochre highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lime_c",
           params: {
@@ -16391,9 +24195,9 @@
           0.6259247609806281
         ]
       ],
-      bytes: 952444,
+      bytes: 125160,
       emissive: [],
-      file: "9d0817f66ac789c6bbd9becb36ef4f40327e9ccb9630d8e087efbc5a33c05b8a.glb",
+      file: "3c4f0f11d9731849a1e19a95c2065f84ffccec40deb27b3e97c40e9b52d0f248.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16407,10 +24211,88 @@
       nodes: [
         "rock-lime-c"
       ],
-      note: "limestone pile: six broken stones of mixed size heaped, the top one perched; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "limestone pile: six broken stones of mixed size heaped, the top one perched; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "limestone",
-      sha256: "9d0817f66ac789c6bbd9becb36ef4f40327e9ccb9630d8e087efbc5a33c05b8a",
+      sha256: "3c4f0f11d9731849a1e19a95c2065f84ffccec40deb27b3e97c40e9b52d0f248",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "9d0817f66ac789c6bbd9becb36ef4f40327e9ccb9630d8e087efbc5a33c05b8a.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered Mediterranean cream limestone boulder with stratified crevices and warm ochre highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lime_c",
           params: {
@@ -16445,9 +24327,9 @@
           1.0238846013008158
         ]
       ],
-      bytes: 1056664,
+      bytes: 1448952,
       emissive: [],
-      file: "2943eef6b9dabd96532b0719b95b4a508c2cb04fa210a6d2a3cb586e9f91b738.glb",
+      file: "b70058248b27c48d80501f9e8b2a6be47c67e0f1a7953f311465a8f323bcba8d.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16461,10 +24343,88 @@
       nodes: [
         "rock-lime-d"
       ],
-      note: "limestone cluster: a tall weathered block with bedding grooves and broken faces, three smaller blocks fused round its foot; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "limestone cluster: a tall weathered block with bedding grooves and broken faces, three smaller blocks fused round its foot; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "limestone",
-      sha256: "2943eef6b9dabd96532b0719b95b4a508c2cb04fa210a6d2a3cb586e9f91b738",
+      sha256: "b70058248b27c48d80501f9e8b2a6be47c67e0f1a7953f311465a8f323bcba8d",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "2943eef6b9dabd96532b0719b95b4a508c2cb04fa210a6d2a3cb586e9f91b738.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered Mediterranean cream limestone boulder with stratified crevices and warm ochre highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lime_d",
           params: {
@@ -16499,9 +24459,9 @@
           1.0209893200237663
         ]
       ],
-      bytes: 978836,
+      bytes: 433348,
       emissive: [],
-      file: "3ffe87e03d908c9c3c3b92f643ac2f5af36a98602142de0cd6c2c0d864c87e58.glb",
+      file: "d0a5e54c6d7a676e7e34e16065f59742b65d96704e3a8bc1d57998bb8045bc68.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16515,10 +24475,88 @@
       nodes: [
         "rock-lime-d"
       ],
-      note: "limestone cluster: a tall weathered block with bedding grooves and broken faces, three smaller blocks fused round its foot; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "limestone cluster: a tall weathered block with bedding grooves and broken faces, three smaller blocks fused round its foot; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "limestone",
-      sha256: "3ffe87e03d908c9c3c3b92f643ac2f5af36a98602142de0cd6c2c0d864c87e58",
+      sha256: "d0a5e54c6d7a676e7e34e16065f59742b65d96704e3a8bc1d57998bb8045bc68",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "3ffe87e03d908c9c3c3b92f643ac2f5af36a98602142de0cd6c2c0d864c87e58.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered Mediterranean cream limestone boulder with stratified crevices and warm ochre highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lime_d",
           params: {
@@ -16553,9 +24591,9 @@
           1.0211683676154935
         ]
       ],
-      bytes: 952004,
+      bytes: 120692,
       emissive: [],
-      file: "dd1ffabe72062fff86c92e2b1c4448fe8bb1719b9e7b539dc7022afe7e91ec17.glb",
+      file: "44097365bb79d120cb6910706e3302e55dd1343ca3278e2339fb4414ac50f831.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16569,10 +24607,88 @@
       nodes: [
         "rock-lime-d"
       ],
-      note: "limestone cluster: a tall weathered block with bedding grooves and broken faces, three smaller blocks fused round its foot; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "limestone cluster: a tall weathered block with bedding grooves and broken faces, three smaller blocks fused round its foot; material limestone; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "limestone",
-      sha256: "dd1ffabe72062fff86c92e2b1c4448fe8bb1719b9e7b539dc7022afe7e91ec17",
+      sha256: "44097365bb79d120cb6910706e3302e55dd1343ca3278e2339fb4414ac50f831",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "dd1ffabe72062fff86c92e2b1c4448fe8bb1719b9e7b539dc7022afe7e91ec17.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered Mediterranean cream limestone boulder with stratified crevices and warm ochre highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "lime_d",
           params: {
@@ -16607,9 +24723,9 @@
           0.5021116240585519
         ]
       ],
-      bytes: 990324,
+      bytes: 1253168,
       emissive: [],
-      file: "c2a3dbcb95fe73c3e80a93927cfd915c5fcadc56969264b5305dc46b25192c4e.glb",
+      file: "42eca58289e7c6d7d53c08ecb5dda4ecb672f8356d873a7a0e3c626aeae9f18f.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16624,10 +24740,88 @@
       nodes: [
         "rock-sand-a"
       ],
-      note: "leaning sandstone pinnacle: a tapering column leaning well off the vertical, side fractures of mixed depth, a two-faced slanted crown, a proud cream ledge and patchy bedding grooves; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "leaning sandstone pinnacle: a tapering column leaning well off the vertical, side fractures of mixed depth, a two-faced slanted crown, a proud cream ledge and patchy bedding grooves; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "c2a3dbcb95fe73c3e80a93927cfd915c5fcadc56969264b5305dc46b25192c4e",
+      sha256: "42eca58289e7c6d7d53c08ecb5dda4ecb672f8356d873a7a0e3c626aeae9f18f",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "c2a3dbcb95fe73c3e80a93927cfd915c5fcadc56969264b5305dc46b25192c4e.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_a",
           params: {
@@ -16661,9 +24855,9 @@
           0.5008648908866015
         ]
       ],
-      bytes: 941228,
+      bytes: 385156,
       emissive: [],
-      file: "5b4d713fdac0b85c7b10f20c182ce36e27b2ac5bc169a81070317d80dfafd8ce.glb",
+      file: "5df84e846ec669fa4e0a1a426278b63724f50e2c39cb79293873b577c5b317ed.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16678,10 +24872,88 @@
       nodes: [
         "rock-sand-a"
       ],
-      note: "leaning sandstone pinnacle: a tapering column leaning well off the vertical, side fractures of mixed depth, a two-faced slanted crown, a proud cream ledge and patchy bedding grooves; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "leaning sandstone pinnacle: a tapering column leaning well off the vertical, side fractures of mixed depth, a two-faced slanted crown, a proud cream ledge and patchy bedding grooves; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "5b4d713fdac0b85c7b10f20c182ce36e27b2ac5bc169a81070317d80dfafd8ce",
+      sha256: "5df84e846ec669fa4e0a1a426278b63724f50e2c39cb79293873b577c5b317ed",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "5b4d713fdac0b85c7b10f20c182ce36e27b2ac5bc169a81070317d80dfafd8ce.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_a",
           params: {
@@ -16715,9 +24987,9 @@
           0.4955783586673419
         ]
       ],
-      bytes: 920704,
+      bytes: 109624,
       emissive: [],
-      file: "673eb53eaddcbfcb177ad02ef6b64681f8aa23d71cd5c5d397b2c9b9fbdc17d4.glb",
+      file: "a1d3df7e5ac3ed74bebc0b611e64310bddfc1bd57269bfd86e3594f6aeb83a7e.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16732,10 +25004,88 @@
       nodes: [
         "rock-sand-a"
       ],
-      note: "leaning sandstone pinnacle: a tapering column leaning well off the vertical, side fractures of mixed depth, a two-faced slanted crown, a proud cream ledge and patchy bedding grooves; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "leaning sandstone pinnacle: a tapering column leaning well off the vertical, side fractures of mixed depth, a two-faced slanted crown, a proud cream ledge and patchy bedding grooves; materials sandstone (red-orange), sandstone_band (cream); Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "673eb53eaddcbfcb177ad02ef6b64681f8aa23d71cd5c5d397b2c9b9fbdc17d4",
+      sha256: "a1d3df7e5ac3ed74bebc0b611e64310bddfc1bd57269bfd86e3594f6aeb83a7e",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "673eb53eaddcbfcb177ad02ef6b64681f8aa23d71cd5c5d397b2c9b9fbdc17d4.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_a",
           params: {
@@ -16769,9 +25119,9 @@
           0.9848699996592433
         ]
       ],
-      bytes: 1000328,
+      bytes: 1373452,
       emissive: [],
-      file: "86f617ff2a1bc833c7d746fba20cc01be19fb58fdf74edf3ff07d80d38ce3208.glb",
+      file: "77c7bf4dde7f371af2eafc7d51cdb827e614192501a6348d1cbd27895c6a4e2e.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16786,10 +25136,88 @@
       nodes: [
         "rock-sand-b"
       ],
-      note: "wind-worn sandstone boulder: three fused lobes, a wind-scooped hollow undercutting one side, one crisp broken face, steeply dipping bedding with a cream band; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "wind-worn sandstone boulder: three fused lobes, a wind-scooped hollow undercutting one side, one crisp broken face, steeply dipping bedding with a cream band; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "86f617ff2a1bc833c7d746fba20cc01be19fb58fdf74edf3ff07d80d38ce3208",
+      sha256: "77c7bf4dde7f371af2eafc7d51cdb827e614192501a6348d1cbd27895c6a4e2e",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "86f617ff2a1bc833c7d746fba20cc01be19fb58fdf74edf3ff07d80d38ce3208.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_b",
           params: {
@@ -16823,9 +25251,9 @@
           0.9824735782342845
         ]
       ],
-      bytes: 941332,
+      bytes: 381452,
       emissive: [],
-      file: "37692184cad4466791d447497c7019baccc3d06aa636707cf093a04e76af0905.glb",
+      file: "578dfff4fb2bff577dbaf68edb8a1c6b772fe5c133cf31c3f45e22d3ca9251b7.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16840,10 +25268,88 @@
       nodes: [
         "rock-sand-b"
       ],
-      note: "wind-worn sandstone boulder: three fused lobes, a wind-scooped hollow undercutting one side, one crisp broken face, steeply dipping bedding with a cream band; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "wind-worn sandstone boulder: three fused lobes, a wind-scooped hollow undercutting one side, one crisp broken face, steeply dipping bedding with a cream band; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "37692184cad4466791d447497c7019baccc3d06aa636707cf093a04e76af0905",
+      sha256: "578dfff4fb2bff577dbaf68edb8a1c6b772fe5c133cf31c3f45e22d3ca9251b7",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "37692184cad4466791d447497c7019baccc3d06aa636707cf093a04e76af0905.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_b",
           params: {
@@ -16877,9 +25383,9 @@
           0.9815125593895357
         ]
       ],
-      bytes: 920364,
+      bytes: 111692,
       emissive: [],
-      file: "90c9ac84c16ab82a4f863194a80ada40b05bdc5b1e4a3de33d712d53ede2f2b2.glb",
+      file: "160f3548e30826a28fbdd2606952afc0b19c58f5168ec86fb30c279f0f263448.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16894,10 +25400,88 @@
       nodes: [
         "rock-sand-b"
       ],
-      note: "wind-worn sandstone boulder: three fused lobes, a wind-scooped hollow undercutting one side, one crisp broken face, steeply dipping bedding with a cream band; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "wind-worn sandstone boulder: three fused lobes, a wind-scooped hollow undercutting one side, one crisp broken face, steeply dipping bedding with a cream band; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "90c9ac84c16ab82a4f863194a80ada40b05bdc5b1e4a3de33d712d53ede2f2b2",
+      sha256: "160f3548e30826a28fbdd2606952afc0b19c58f5168ec86fb30c279f0f263448",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "90c9ac84c16ab82a4f863194a80ada40b05bdc5b1e4a3de33d712d53ede2f2b2.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_b",
           params: {
@@ -16931,9 +25515,9 @@
           0.9957408201932204
         ]
       ],
-      bytes: 1006420,
+      bytes: 1427636,
       emissive: [],
-      file: "e7fa6a4059723c50565bf3206d0baa9067679b9189fe2068c72f5f94c9eaa2fb.glb",
+      file: "57e18a243a8949645a9a79d6734680375629a34dcde37196bfc2ae496e05b8b6.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -16948,10 +25532,88 @@
       nodes: [
         "rock-sand-c"
       ],
-      note: "sandstone ledge: an irregular flat caprock with overhanging cliffed sides over a narrower eroded base, a fallen block against one end, a cream band through the caprock; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "sandstone ledge: an irregular flat caprock with overhanging cliffed sides over a narrower eroded base, a fallen block against one end, a cream band through the caprock; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "e7fa6a4059723c50565bf3206d0baa9067679b9189fe2068c72f5f94c9eaa2fb",
+      sha256: "57e18a243a8949645a9a79d6734680375629a34dcde37196bfc2ae496e05b8b6",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "e7fa6a4059723c50565bf3206d0baa9067679b9189fe2068c72f5f94c9eaa2fb.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_c",
           params: {
@@ -16985,9 +25647,9 @@
           0.9930713325232626
         ]
       ],
-      bytes: 941576,
+      bytes: 419652,
       emissive: [],
-      file: "d0e2cd8f45efdb54e0e4c4da0e6f4e40d509ef0cbddd81c2b9c6cd7e7bd2d463.glb",
+      file: "3f623c61f271563f6931df0009f4d7caf40dbb6441f2aae90e194e51661d8bfb.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17002,10 +25664,88 @@
       nodes: [
         "rock-sand-c"
       ],
-      note: "sandstone ledge: an irregular flat caprock with overhanging cliffed sides over a narrower eroded base, a fallen block against one end, a cream band through the caprock; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "sandstone ledge: an irregular flat caprock with overhanging cliffed sides over a narrower eroded base, a fallen block against one end, a cream band through the caprock; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "d0e2cd8f45efdb54e0e4c4da0e6f4e40d509ef0cbddd81c2b9c6cd7e7bd2d463",
+      sha256: "3f623c61f271563f6931df0009f4d7caf40dbb6441f2aae90e194e51661d8bfb",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "d0e2cd8f45efdb54e0e4c4da0e6f4e40d509ef0cbddd81c2b9c6cd7e7bd2d463.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_c",
           params: {
@@ -17039,9 +25779,9 @@
           0.981690477593899
         ]
       ],
-      bytes: 92e4,
+      bytes: 116264,
       emissive: [],
-      file: "6d584a39f11819dca777d40343a56cbeac1c9e5d8318069e0e860a1e21f345c3.glb",
+      file: "0fd9142afb7b45bc00a83ff4cfb4e4aa5cfd2ecc6d19dd53b124d1d0ecf985d7.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17056,10 +25796,88 @@
       nodes: [
         "rock-sand-c"
       ],
-      note: "sandstone ledge: an irregular flat caprock with overhanging cliffed sides over a narrower eroded base, a fallen block against one end, a cream band through the caprock; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "sandstone ledge: an irregular flat caprock with overhanging cliffed sides over a narrower eroded base, a fallen block against one end, a cream band through the caprock; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "6d584a39f11819dca777d40343a56cbeac1c9e5d8318069e0e860a1e21f345c3",
+      sha256: "0fd9142afb7b45bc00a83ff4cfb4e4aa5cfd2ecc6d19dd53b124d1d0ecf985d7",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "6d584a39f11819dca777d40343a56cbeac1c9e5d8318069e0e860a1e21f345c3.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_c",
           params: {
@@ -17093,9 +25911,9 @@
           0.8215971731608795
         ]
       ],
-      bytes: 1011396,
+      bytes: 1379676,
       emissive: [],
-      file: "5be975c6a259fde5041834b1b14724dd57133427d0a996f4067b0cbf3a90b71e.glb",
+      file: "9196ad8d6d80c3cb0730f5d73ab5cd9addccd67590bc70a3c1cfbbae49a0715f.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17110,10 +25928,88 @@
       nodes: [
         "rock-sand-d"
       ],
-      note: "split sandstone block: a chunky block cracked clean through along a jagged plane, the smaller half leaning away, two cream bands; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "split sandstone block: a chunky block cracked clean through along a jagged plane, the smaller half leaning away, two cream bands; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "5be975c6a259fde5041834b1b14724dd57133427d0a996f4067b0cbf3a90b71e",
+      sha256: "9196ad8d6d80c3cb0730f5d73ab5cd9addccd67590bc70a3c1cfbbae49a0715f",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "5be975c6a259fde5041834b1b14724dd57133427d0a996f4067b0cbf3a90b71e.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_d",
           params: {
@@ -17147,9 +26043,9 @@
           0.8150569685397068
         ]
       ],
-      bytes: 945108,
+      bytes: 407264,
       emissive: [],
-      file: "db93ebf15b21396d8e1ca962e716533ed9d9cbf403404f2c91b06e23fb0b269d.glb",
+      file: "e67d99ca86f8994b8009f7bc3f21b6dbc14a5e28c7955ee2750293c8a0ce671d.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17164,10 +26060,88 @@
       nodes: [
         "rock-sand-d"
       ],
-      note: "split sandstone block: a chunky block cracked clean through along a jagged plane, the smaller half leaning away, two cream bands; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "split sandstone block: a chunky block cracked clean through along a jagged plane, the smaller half leaning away, two cream bands; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "db93ebf15b21396d8e1ca962e716533ed9d9cbf403404f2c91b06e23fb0b269d",
+      sha256: "e67d99ca86f8994b8009f7bc3f21b6dbc14a5e28c7955ee2750293c8a0ce671d",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "db93ebf15b21396d8e1ca962e716533ed9d9cbf403404f2c91b06e23fb0b269d.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_d",
           params: {
@@ -17201,9 +26175,9 @@
           0.8153843270299754
         ]
       ],
-      bytes: 920748,
+      bytes: 114280,
       emissive: [],
-      file: "f71eaa9409915775786dfd3af23756e706973964bd51782397c02b0bdb1407be.glb",
+      file: "b9373c9ef7d7c1ccd16a7d40687b7a85d7180264e1654a9e8cd54f368876f353.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17218,10 +26192,88 @@
       nodes: [
         "rock-sand-d"
       ],
-      note: "split sandstone block: a chunky block cracked clean through along a jagged plane, the smaller half leaning away, two cream bands; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "split sandstone block: a chunky block cracked clean through along a jagged plane, the smaller half leaning away, two cream bands; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "f71eaa9409915775786dfd3af23756e706973964bd51782397c02b0bdb1407be",
+      sha256: "b9373c9ef7d7c1ccd16a7d40687b7a85d7180264e1654a9e8cd54f368876f353",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "f71eaa9409915775786dfd3af23756e706973964bd51782397c02b0bdb1407be.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_d",
           params: {
@@ -17255,9 +26307,9 @@
           0.7385511597368937
         ]
       ],
-      bytes: 996e3,
+      bytes: 1426436,
       emissive: [],
-      file: "11b6cfcf4032f00f1a758cef7170c02d510f0068f088c371ca5e0581777e3d5f.glb",
+      file: "8d2d5c25eb75c68fa98e345c23df8021590713823cd5eff49dac32265f2344f2.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17272,10 +26324,88 @@
       nodes: [
         "rock-sand-e"
       ],
-      note: "sandstone hoodoo: a waisted, wind-eroded pedestal with bedding grooves under a wider, tilted caprock with broken edges, cream at its base; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "sandstone hoodoo: a waisted, wind-eroded pedestal with bedding grooves under a wider, tilted caprock with broken edges, cream at its base; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "11b6cfcf4032f00f1a758cef7170c02d510f0068f088c371ca5e0581777e3d5f",
+      sha256: "8d2d5c25eb75c68fa98e345c23df8021590713823cd5eff49dac32265f2344f2",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "11b6cfcf4032f00f1a758cef7170c02d510f0068f088c371ca5e0581777e3d5f.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_e",
           params: {
@@ -17309,9 +26439,9 @@
           0.73912607933645
         ]
       ],
-      bytes: 939532,
+      bytes: 423972,
       emissive: [],
-      file: "bc5a670c3ef45daed8b27e2d62bde0dd62384638c4c935ecb074cf9713ef5e39.glb",
+      file: "212a0a97944b6bb294b5b8c1e4adccfb1c5661943398c0c916249f5c7e90f7f7.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17326,10 +26456,88 @@
       nodes: [
         "rock-sand-e"
       ],
-      note: "sandstone hoodoo: a waisted, wind-eroded pedestal with bedding grooves under a wider, tilted caprock with broken edges, cream at its base; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "sandstone hoodoo: a waisted, wind-eroded pedestal with bedding grooves under a wider, tilted caprock with broken edges, cream at its base; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "bc5a670c3ef45daed8b27e2d62bde0dd62384638c4c935ecb074cf9713ef5e39",
+      sha256: "212a0a97944b6bb294b5b8c1e4adccfb1c5661943398c0c916249f5c7e90f7f7",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "bc5a670c3ef45daed8b27e2d62bde0dd62384638c4c935ecb074cf9713ef5e39.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_e",
           params: {
@@ -17363,9 +26571,9 @@
           0.7345217074056295
         ]
       ],
-      bytes: 919484,
+      bytes: 116076,
       emissive: [],
-      file: "0e99d01b2c9fcc294b27a0b4afd20889608f803559b2fb51649eb81981fcd37d.glb",
+      file: "cecb99ce375eecfc7e7ea276f6bef798ab56cd398306403d773094ba575f6fcd.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17380,10 +26588,88 @@
       nodes: [
         "rock-sand-e"
       ],
-      note: "sandstone hoodoo: a waisted, wind-eroded pedestal with bedding grooves under a wider, tilted caprock with broken edges, cream at its base; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "sandstone hoodoo: a waisted, wind-eroded pedestal with bedding grooves under a wider, tilted caprock with broken edges, cream at its base; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "0e99d01b2c9fcc294b27a0b4afd20889608f803559b2fb51649eb81981fcd37d",
+      sha256: "cecb99ce375eecfc7e7ea276f6bef798ab56cd398306403d773094ba575f6fcd",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "0e99d01b2c9fcc294b27a0b4afd20889608f803559b2fb51649eb81981fcd37d.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_e",
           params: {
@@ -17417,9 +26703,9 @@
           0.7529098742939434
         ]
       ],
-      bytes: 1012456,
+      bytes: 1475664,
       emissive: [],
-      file: "b23a3002d5d86045a454b43decb0b3fdc9ebb92ee15ae42ac1d9fa30623be938.glb",
+      file: "e6cdfbee2fe0895caca7b910dc61aa0d564d908b48a25a778863930de2e5293c.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17434,10 +26720,88 @@
       nodes: [
         "rock-sand-f"
       ],
-      note: "sandstone tumble: one big and three smaller angular blocks fused, each broken and tipped its own way, one resting across two, a cream band low through all; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "sandstone tumble: one big and three smaller angular blocks fused, each broken and tipped its own way, one resting across two, a cream band low through all; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "b23a3002d5d86045a454b43decb0b3fdc9ebb92ee15ae42ac1d9fa30623be938",
+      sha256: "e6cdfbee2fe0895caca7b910dc61aa0d564d908b48a25a778863930de2e5293c",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "b23a3002d5d86045a454b43decb0b3fdc9ebb92ee15ae42ac1d9fa30623be938.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_f",
           params: {
@@ -17471,9 +26835,9 @@
           0.7519942517099344
         ]
       ],
-      bytes: 945124,
+      bytes: 432908,
       emissive: [],
-      file: "8bd544bd42e31335972d1e37cf8481f302ec25b3412de773a23bdec9ee01eee6.glb",
+      file: "e07842895f381c242ada4ed4e4d8e0c32ad0aa447fad01f37f0f8663de88c8a5.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17488,10 +26852,88 @@
       nodes: [
         "rock-sand-f"
       ],
-      note: "sandstone tumble: one big and three smaller angular blocks fused, each broken and tipped its own way, one resting across two, a cream band low through all; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "sandstone tumble: one big and three smaller angular blocks fused, each broken and tipped its own way, one resting across two, a cream band low through all; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "8bd544bd42e31335972d1e37cf8481f302ec25b3412de773a23bdec9ee01eee6",
+      sha256: "e07842895f381c242ada4ed4e4d8e0c32ad0aa447fad01f37f0f8663de88c8a5",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "8bd544bd42e31335972d1e37cf8481f302ec25b3412de773a23bdec9ee01eee6.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_f",
           params: {
@@ -17525,9 +26967,9 @@
           0.7468208369522792
         ]
       ],
-      bytes: 921248,
+      bytes: 118096,
       emissive: [],
-      file: "1ec46cdb19ff1312b8dc76a61cb34f1826c51d0450eb95391367e87b0c11a68f.glb",
+      file: "24a9396d433bf1354c0850290d9bb37b38bc771103af3b5fcc09ef3f0506d899.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17542,10 +26984,88 @@
       nodes: [
         "rock-sand-f"
       ],
-      note: "sandstone tumble: one big and three smaller angular blocks fused, each broken and tipped its own way, one resting across two, a cream band low through all; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward",
+      note: "sandstone tumble: one big and three smaller angular blocks fused, each broken and tipped its own way, one resting across two, a cream band low through all; materials sandstone, sandstone_band; Y up, metres, origin on the ground at the footprint centre, +Z forward; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       set: "desert",
-      sha256: "1ec46cdb19ff1312b8dc76a61cb34f1826c51d0450eb95391367e87b0c11a68f",
+      sha256: "24a9396d433bf1354c0850290d9bb37b38bc771103af3b5fcc09ef3f0506d899",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "1ec46cdb19ff1312b8dc76a61cb34f1826c51d0450eb95391367e87b0c11a68f.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert red sandstone boulder with layered sedimentary strata and terracotta highlights",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sand_f",
           params: {
@@ -17579,9 +27099,9 @@
           4.816648847357466
         ]
       ],
-      bytes: 694104,
+      bytes: 2507308,
       emissive: [],
-      file: "32ea8a60bf4d776d79c2baa7e16ea2db3740f1fc450ba88f04380c461aed84df.glb",
+      file: "e56563f4b6b31c15c070d83197502aab5d7e80afe84f04c25211cc1502551f71.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17602,9 +27122,87 @@
       nodes: [
         "sailboat"
       ],
-      note: "waterline at y = 0 (keel and rudder below it); bow on +Z; sails are double-sided",
-      sha256: "32ea8a60bf4d776d79c2baa7e16ea2db3740f1fc450ba88f04380c461aed84df",
+      note: "waterline at y = 0 (keel and rudder below it); bow on +Z; sails are double-sided; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "e56563f4b6b31c15c070d83197502aab5d7e80afe84f04c25211cc1502551f71",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "32ea8a60bf4d776d79c2baa7e16ea2db3740f1fc450ba88f04380c461aed84df.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a coastal wooden-trimmed sailing sloop with cream hull, navy boot stripe, teak deck and crisp canvas sails",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sailboat",
           params: {},
@@ -17627,9 +27225,9 @@
           4.814251514996107
         ]
       ],
-      bytes: 39980,
+      bytes: 976468,
       emissive: [],
-      file: "65f4b7d579977eb67144ee4f120da09e35a3f847f9adc6ed7736a97a7e784dab.glb",
+      file: "5d72b1bcfd65ce91ebb836e0733a7275b7761fdd0b456029b8147eaa2a9f6e26.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17650,9 +27248,87 @@
       nodes: [
         "sailboat"
       ],
-      note: "waterline at y = 0 (keel and rudder below it); bow on +Z; sails are double-sided",
-      sha256: "65f4b7d579977eb67144ee4f120da09e35a3f847f9adc6ed7736a97a7e784dab",
+      note: "waterline at y = 0 (keel and rudder below it); bow on +Z; sails are double-sided; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "5d72b1bcfd65ce91ebb836e0733a7275b7761fdd0b456029b8147eaa2a9f6e26",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "65f4b7d579977eb67144ee4f120da09e35a3f847f9adc6ed7736a97a7e784dab.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a coastal wooden-trimmed sailing sloop with cream hull, navy boot stripe, teak deck and crisp canvas sails",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sailboat",
           params: {},
@@ -17675,9 +27351,9 @@
           4.795
         ]
       ],
-      bytes: 15912,
+      bytes: 248712,
       emissive: [],
-      file: "2f99d688e3b91cf455f640e6e20b89ec34b1f41e18311e28d134435ad8b7312f.glb",
+      file: "98bab278829523d19217b22b71e4afd4f901848db2dc37d99ff135b2d0c4ad02.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17696,9 +27372,87 @@
       nodes: [
         "sailboat"
       ],
-      note: "waterline at y = 0 (keel and rudder below it); bow on +Z; sails are double-sided",
-      sha256: "2f99d688e3b91cf455f640e6e20b89ec34b1f41e18311e28d134435ad8b7312f",
+      note: "waterline at y = 0 (keel and rudder below it); bow on +Z; sails are double-sided; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "98bab278829523d19217b22b71e4afd4f901848db2dc37d99ff135b2d0c4ad02",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "2f99d688e3b91cf455f640e6e20b89ec34b1f41e18311e28d134435ad8b7312f.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a coastal wooden-trimmed sailing sloop with cream hull, navy boot stripe, teak deck and crisp canvas sails",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "sailboat",
           params: {},
@@ -17721,9 +27475,9 @@
           10.404775595255467
         ]
       ],
-      bytes: 1639088,
+      bytes: 3140412,
       emissive: [],
-      file: "4ae1e5e4cfb73a91ce79f74358c21b8edba9778afa88d174cbe54bcb2da2557a.glb",
+      file: "a7c26eaa508e64b5f639983a16c63a06c714cfcf11dfad13003c425c85e75b69.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17739,7 +27493,7 @@
         null
       ],
       note: "the coast's sea arch, 25 m: a low fluted grey rock span between two thick stacks, a grass cap on its crest; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "4ae1e5e4cfb73a91ce79f74358c21b8edba9778afa88d174cbe54bcb2da2557a",
+      sha256: "a7c26eaa508e64b5f639983a16c63a06c714cfcf11dfad13003c425c85e75b69",
       source: {
         baked: {
           atlas_px: [
@@ -17747,39 +27501,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "4b909df44640deec38fc4b1548f9aeb599a3477adffe6d52a112f9c52e777f2c.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a grey coastal sea arch of fluted weathered rock under a grassy cap",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a grey coastal sea arch of fluted weathered rock under a lush grassy cap",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -17805,9 +27595,9 @@
           10.390983372977026
         ]
       ],
-      bytes: 523908,
+      bytes: 1490264,
       emissive: [],
-      file: "cd52a435d6eb1d0e5b1f7a71f16715ed47eadf4373a030b924f7d441d611360d.glb",
+      file: "13b24abd1f6c55019262e3b5d130befd74b442fb85a5fbb3f87523aa15b4c18d.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17823,7 +27613,7 @@
         null
       ],
       note: "the coast's sea arch, 25 m: a low fluted grey rock span between two thick stacks, a grass cap on its crest; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "cd52a435d6eb1d0e5b1f7a71f16715ed47eadf4373a030b924f7d441d611360d",
+      sha256: "13b24abd1f6c55019262e3b5d130befd74b442fb85a5fbb3f87523aa15b4c18d",
       source: {
         baked: {
           atlas_px: [
@@ -17831,39 +27621,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "fdb60dcd49456053bda1865b30e656659b08906f9e42cc4bc046e96357774278.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a grey coastal sea arch of fluted weathered rock under a grassy cap",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a grey coastal sea arch of fluted weathered rock under a lush grassy cap",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -17889,9 +27715,9 @@
           10.416303998539094
         ]
       ],
-      bytes: 162e3,
+      bytes: 444536,
       emissive: [],
-      file: "387429a6ce7da81195dc7390e61464adfc9c4f1a1f0ff6c0a021da086edfc963.glb",
+      file: "c0fd9990751f0bd4c4cca34f9b871610ef0aad5c7b2770b8883e7f128cad8d30.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17907,7 +27733,7 @@
         null
       ],
       note: "the coast's sea arch, 25 m: a low fluted grey rock span between two thick stacks, a grass cap on its crest; closed solid cut flat at y = -2 m, no UVs and no textures; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, no vertex colour",
-      sha256: "387429a6ce7da81195dc7390e61464adfc9c4f1a1f0ff6c0a021da086edfc963",
+      sha256: "c0fd9990751f0bd4c4cca34f9b871610ef0aad5c7b2770b8883e7f128cad8d30",
       source: {
         baked: {
           atlas_px: [
@@ -17915,39 +27741,75 @@
             1024,
             512
           ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
           from: "8851adcf431c6c276d4bfa0ada7d59e38cec4f9d95b1abec954cb35d5f87918d.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a grey coastal sea arch of fluted weathered rock under a grassy cap",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a grey coastal sea arch of fluted weathered rock under a lush grassy cap",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "1a73700db7694fdbe3b21f5082e97ed78548d5c459027bf70327e4a88a009203",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 32,
-          strength: 0.65,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.5708,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.7124,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.75
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -17973,9 +27835,9 @@
           0.9570058990420238
         ]
       ],
-      bytes: 2578692,
+      bytes: 933200,
       emissive: [],
-      file: "aa82f4485149045571fdde06408cc2a984ef3aaf130049ac6b3fe7469bfb4ddd.glb",
+      file: "d5344c98f3ebc2ebfe809baddadec6a6848047082dc30a45b74744f5fa1d8551.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -17989,8 +27851,8 @@
       nodes: [
         "shrub-b"
       ],
-      note: "temperate shrub, closed blob mound, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "aa82f4485149045571fdde06408cc2a984ef3aaf130049ac6b3fe7469bfb4ddd",
+      note: "temperate shrub, closed blob mound, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "d5344c98f3ebc2ebfe809baddadec6a6848047082dc30a45b74744f5fa1d8551",
       source: {
         baked: {
           atlas_px: [
@@ -18002,59 +27864,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "3986c1c29ca9ae01f55009f7fc1d4fb0e4184b03f84209f01748a71a67c1d724.glb",
+          from: "917f68c2df9fcd44c51cd33c349c6ad2366af2e3eeb3ddb5815370cdcaf6449a.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a lush rounded green woodland shrub with overlapping painted leaf clusters, warm sunlit highlights and cool blue-green shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -18094,14 +27968,14 @@
             seed: 41
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
         "wilderness-run",
         "tulip-gardens"
       ],
-      tris: 1946
+      tris: 2186
     },
     "model/shrub-b/lod1": {
       bounds_m: [
@@ -18116,9 +27990,9 @@
           0.9237297336794146
         ]
       ],
-      bytes: 2518612,
+      bytes: 539184,
       emissive: [],
-      file: "294c5c092adac83fa8e11efe2bc0ef2f66a122104637a88e6dfcbe649022952d.glb",
+      file: "27b4a28ee8af7edbfe0205a1d37344af9f0a0c7de1ab882043fbdec4b09e7c9a.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -18132,8 +28006,8 @@
       nodes: [
         "shrub-b"
       ],
-      note: "temperate shrub, closed blob mound, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "294c5c092adac83fa8e11efe2bc0ef2f66a122104637a88e6dfcbe649022952d",
+      note: "temperate shrub, closed blob mound, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "27b4a28ee8af7edbfe0205a1d37344af9f0a0c7de1ab882043fbdec4b09e7c9a",
       source: {
         baked: {
           atlas_px: [
@@ -18145,59 +28019,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "600444e4d9d94542fb001a19f787224f5136100c1f720f197e63b9dac1418df7.glb",
+          from: "33208ad3c1f37875ba22e9f5a0bf2912d304335f6e566a0001d9ae258b7586f8.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a lush rounded green woodland shrub with overlapping painted leaf clusters, warm sunlit highlights and cool blue-green shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -18237,14 +28123,14 @@
             seed: 41
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
         "wilderness-run",
         "tulip-gardens"
       ],
-      tris: 448
+      tris: 460
     },
     "model/shrub-b/lod2": {
       bounds_m: [
@@ -18259,9 +28145,9 @@
           0.8786702651990201
         ]
       ],
-      bytes: 2503336,
+      bytes: 149680,
       emissive: [],
-      file: "333f7acce2a7de2a6e72df353cd425521742fad153bdb831c1b4d923449875e8.glb",
+      file: "b07b882d18e9c9092f6ddd852a987250314ac7b436b03e6f0b64e6d64c71f5ac.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -18275,8 +28161,8 @@
       nodes: [
         "shrub-b"
       ],
-      note: "temperate shrub, closed blob mound, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "333f7acce2a7de2a6e72df353cd425521742fad153bdb831c1b4d923449875e8",
+      note: "temperate shrub, closed blob mound, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "b07b882d18e9c9092f6ddd852a987250314ac7b436b03e6f0b64e6d64c71f5ac",
       source: {
         baked: {
           atlas_px: [
@@ -18288,59 +28174,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
           from: "e0fa8d0624822f1b0831c5cb63a0c102d08ad98d5d56f4b5ac0ea15df68a385d.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a lush rounded green woodland shrub with overlapping painted leaf clusters, warm sunlit highlights and cool blue-green shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -18380,7 +28278,7 @@
             seed: 41
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -18392,19 +28290,19 @@
     "model/shrub-desert/lod0": {
       bounds_m: [
         [
-          -0.36553422116350787,
+          -0.3710213010919745,
           -0.06337829640679868,
           -0.375169691455971
         ],
         [
-          0.36553422116350787,
+          0.3710213010919745,
           0.48977283439963243,
           0.375169691455971
         ]
       ],
-      bytes: 2437624,
+      bytes: 812284,
       emissive: [],
-      file: "a526c682883683e06ae39820fd326bf5bcd8d0f8dfc9c1fa294cf982b27d560a.glb",
+      file: "6075ac99ec0b656a248fd9f9afd4266a788e803984ecc097f8c72db6290213a9.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -18418,8 +28316,8 @@
       nodes: [
         "shrub-desert"
       ],
-      note: "low sage-green desert scrub, closed blob mound, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "a526c682883683e06ae39820fd326bf5bcd8d0f8dfc9c1fa294cf982b27d560a",
+      note: "low sage-green desert scrub, closed blob mound, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "6075ac99ec0b656a248fd9f9afd4266a788e803984ecc097f8c72db6290213a9",
       source: {
         baked: {
           atlas_px: [
@@ -18431,59 +28329,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "7c7dc8b3a9bfadd36d8356f9266a46d88a5aeb78e6ce12f2722b990dda56a789.glb",
+          from: "ec66a340a5612f9ebeaa82f47cd816ae63017f60bae2ad9229e1cbb90e6abcdb.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a low sage-green desert scrub bush with clustered dry foliage tufts, warm ochre-green highlights and cool violet-grey shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -18517,31 +28427,31 @@
             seed: 47
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
         "desert-canyons",
         "sunset-highway"
       ],
-      tris: 1886
+      tris: 2066
     },
     "model/shrub-desert/lod1": {
       bounds_m: [
         [
-          -0.3540273630778801,
+          -0.3595144430063467,
           -0.06150185963359269,
           -0.3675273910648795
         ],
         [
-          0.36266757088338386,
-          0.5131943192076053,
+          0.35718049095491716,
+          0.5139309182669188,
           0.37953607020993385
         ]
       ],
-      bytes: 2379484,
+      bytes: 548732,
       emissive: [],
-      file: "dc8f9dbc28004b3edea191884461f8dd6d1ce1e72fe089ac5dc1c25850e8783b.glb",
+      file: "788844f57e3099f1da7bd38c9c6ce4a94c2fa350e43e508bd3463bfaa30fe8dd.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -18555,8 +28465,8 @@
       nodes: [
         "shrub-desert"
       ],
-      note: "low sage-green desert scrub, closed blob mound, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "dc8f9dbc28004b3edea191884461f8dd6d1ce1e72fe089ac5dc1c25850e8783b",
+      note: "low sage-green desert scrub, closed blob mound, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "788844f57e3099f1da7bd38c9c6ce4a94c2fa350e43e508bd3463bfaa30fe8dd",
       source: {
         baked: {
           atlas_px: [
@@ -18568,59 +28478,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "534ada7059ff0332c22266c0311b3747e00b187c708b49cb96a9017216864b6c.glb",
+          from: "5d2fe25750a594860caaa58ee2c1934647a6eb51e8d01c90e6a84d0cf18ee4fb.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a low sage-green desert scrub bush with clustered dry foliage tufts, warm ochre-green highlights and cool violet-grey shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -18654,31 +28576,31 @@
             seed: 47
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
         "desert-canyons",
         "sunset-highway"
       ],
-      tris: 442
+      tris: 448
     },
     "model/shrub-desert/lod2": {
       bounds_m: [
         [
-          -0.36834993601034505,
+          -0.3738370159388117,
           -0.052544781905535555,
           -0.37284369913552984
         ],
         [
-          0.3639872028359942,
+          0.35850012290752753,
           0.504672152471604,
           0.39737224976691166
         ]
       ],
-      bytes: 2364956,
+      bytes: 169692,
       emissive: [],
-      file: "69af3f090fe4ad2d880afa505b1dafcde9af249aca92942738714a4d3e9fd8e3.glb",
+      file: "328438ac3066fff3b2ee9e252972b7a1f75333c0b1cc7645c38fa250798825dc.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -18692,8 +28614,8 @@
       nodes: [
         "shrub-desert"
       ],
-      note: "low sage-green desert scrub, closed blob mound, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "69af3f090fe4ad2d880afa505b1dafcde9af249aca92942738714a4d3e9fd8e3",
+      note: "low sage-green desert scrub, closed blob mound, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "328438ac3066fff3b2ee9e252972b7a1f75333c0b1cc7645c38fa250798825dc",
       source: {
         baked: {
           atlas_px: [
@@ -18705,59 +28627,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "d115763787a485623738810d9569915af468c5945dce89523308863cf7f8fb67.glb",
+          from: "d9ae70199995601a5e73abca9fa6fbc75d79a6ca87080c0fe30f349bac750ccb.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a low sage-green desert scrub bush with clustered dry foliage tufts, warm ochre-green highlights and cool violet-grey shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -18791,7 +28725,7 @@
             seed: 47
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -18803,19 +28737,19 @@
     "model/shrub-tropical/lod0": {
       bounds_m: [
         [
-          -0.859831226876455,
+          -0.8421222161658359,
           -0.123398892102343,
-          -0.8544870087346059
+          -0.8566839940328044
         ],
         [
-          0.859831226876455,
-          0.9752328317839618,
-          0.8544870087346059
+          0.8421222161658359,
+          0.9818514127322447,
+          0.8566839940328044
         ]
       ],
-      bytes: 2700080,
+      bytes: 992284,
       emissive: [],
-      file: "7a6fc84a8f0434ce36eaa25870a3a38aa29a85c2f82208e05dc8ca989ea6f458.glb",
+      file: "69ad9b1dba04b705b525d36399efb3cf13887d8d2125a0424bef68c547f152c1.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -18830,8 +28764,8 @@
       nodes: [
         "shrub-tropical"
       ],
-      note: "tropical shrub, lobed mound under eight broad arching leaves (LOD2: mound only), closed blob mound, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "7a6fc84a8f0434ce36eaa25870a3a38aa29a85c2f82208e05dc8ca989ea6f458",
+      note: "tropical shrub, lobed mound under eight broad arching leaves (LOD2: mound only), closed blob mound, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "69ad9b1dba04b705b525d36399efb3cf13887d8d2125a0424bef68c547f152c1",
       source: {
         baked: {
           atlas_px: [
@@ -18843,59 +28777,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "0c183e723f6c9255b515328e4a0aa06906eed895f57f3572e5d7e8bc48319e1a.glb",
+          from: "dec67ca8becdd3f544093c2f42f1d2d524f1434dac4870c293b1433ef30ab342.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a lush tropical green shrub with broad arching palmate leaves and clustered foliage masses, warm sunlit highlights and deep cool shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -18929,30 +28875,30 @@
             seed: 43
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
         "coconut-beach"
       ],
-      tris: 3886
+      tris: 4126
     },
     "model/shrub-tropical/lod1": {
       bounds_m: [
         [
-          -0.6643471838172086,
+          -0.7919109981542325,
           -0.11483757969683775,
-          -0.8123482655764747
+          -0.7453208571050571
         ],
         [
-          0.8347226830784268,
+          0.7559771912640401,
           0.9711750814465914,
-          0.8795885190541257
+          0.780394039262057
         ]
       ],
-      bytes: 2532468,
+      bytes: 494648,
       emissive: [],
-      file: "7984d04b72b6d7e662e92d3f67542d1a95bba3cbccffa184392e9b432a273429.glb",
+      file: "3e647e0204e4386c79769c172b38557b38a60b9e75afa1987e95637fac071b8d.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -18967,8 +28913,8 @@
       nodes: [
         "shrub-tropical"
       ],
-      note: "tropical shrub, lobed mound under eight broad arching leaves (LOD2: mound only), closed blob mound, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "7984d04b72b6d7e662e92d3f67542d1a95bba3cbccffa184392e9b432a273429",
+      note: "tropical shrub, lobed mound under eight broad arching leaves (LOD2: mound only), closed blob mound, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "3e647e0204e4386c79769c172b38557b38a60b9e75afa1987e95637fac071b8d",
       source: {
         baked: {
           atlas_px: [
@@ -18980,59 +28926,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "571ab95fad0825f1b4285a029db7be76dfe61072fbbfd1084f438bc762c31b0a.glb",
+          from: "84b94f394c53c99c55aa626882692c19f9ca1111ecca6ddea1ecb891be90133f.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a lush tropical green shrub with broad arching palmate leaves and clustered foliage masses, warm sunlit highlights and deep cool shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -19066,30 +29024,30 @@
             seed: 43
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
         "coconut-beach"
       ],
-      tris: 504
+      tris: 516
     },
     "model/shrub-tropical/lod2": {
       bounds_m: [
         [
-          -0.5300813516250541,
+          -0.6013859288892456,
           -0.11097402948574181,
-          -0.6935470778629935
+          -0.7323054595514544
         ],
         [
-          0.7808186818072094,
+          0.7095141045430178,
           0.99751710225993,
-          0.7188544570206021
+          0.6800960753321412
         ]
       ],
-      bytes: 2509884,
+      bytes: 148372,
       emissive: [],
-      file: "db4765b5ebb9670e85fa001d7520872a0949246deae70855521311e0f0a8f984.glb",
+      file: "0775b1f7f8f0d1e885c0b89fe1c6ab387aaab798b359eac9343fdbe169c15622.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19103,8 +29061,8 @@
       nodes: [
         "shrub-tropical"
       ],
-      note: "tropical shrub, lobed mound under eight broad arching leaves (LOD2: mound only), closed blob mound, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "db4765b5ebb9670e85fa001d7520872a0949246deae70855521311e0f0a8f984",
+      note: "tropical shrub, lobed mound under eight broad arching leaves (LOD2: mound only), closed blob mound, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "0775b1f7f8f0d1e885c0b89fe1c6ab387aaab798b359eac9343fdbe169c15622",
       source: {
         baked: {
           atlas_px: [
@@ -19116,59 +29074,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "408da9784064600872e8a587dc91ea474ff9ac3080084d47efcdb55a63ccd92b.glb",
+          from: "41fc0c021f4391281cdd4d9492d9cfa5751131a4bdf1075d25dda7b19360a1f1.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a lush tropical green shrub with broad arching palmate leaves and clustered foliage masses, warm sunlit highlights and deep cool shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -19202,7 +29172,7 @@
             seed: 43
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -19223,11 +29193,11 @@
           0.24
         ]
       ],
-      bytes: 15568,
+      bytes: 596548,
       emissive: [
         "lamp"
       ],
-      file: "b4b8d7d8ad8a2d716d6781e34a88d8c5e334158e1a12ca97715dde1d48b542f9.glb",
+      file: "2a4b4f1f94282cb2c87f8110e8afe1ae29f13f819793830234e2ca48a64a10a8.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19243,9 +29213,87 @@
       nodes: [
         "street-lamp"
       ],
-      note: "pole axis at the origin; the arm and head overhang +X (lamp centre at x 2.15 m, 8.06 m up): yaw the lamp so +X points over the road",
-      sha256: "b4b8d7d8ad8a2d716d6781e34a88d8c5e334158e1a12ca97715dde1d48b542f9",
+      note: "pole axis at the origin; the arm and head overhang +X (lamp centre at x 2.15 m, 8.06 m up): yaw the lamp so +X points over the road; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "2a4b4f1f94282cb2c87f8110e8afe1ae29f13f819793830234e2ca48a64a10a8",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "b4b8d7d8ad8a2d716d6781e34a88d8c5e334158e1a12ca97715dde1d48b542f9.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a sleek dark painted steel highway street lamp post with curved overhang arm",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "street_lamp",
           params: {},
@@ -19268,11 +29316,11 @@
           0.24
         ]
       ],
-      bytes: 11224,
+      bytes: 202576,
       emissive: [
         "lamp"
       ],
-      file: "2327b8bee740b23f3e885944e8e6b5e34ec098f14c73d7b500385141d56aa9e2.glb",
+      file: "7c173b1bf58bc86133092dd7c9e9c12bdaa32dcf9dc34e300103bebd7bac09d6.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19287,9 +29335,87 @@
       nodes: [
         "street-lamp"
       ],
-      note: "pole axis at the origin; the arm and head overhang +X (lamp centre at x 2.15 m, 8.06 m up): yaw the lamp so +X points over the road",
-      sha256: "2327b8bee740b23f3e885944e8e6b5e34ec098f14c73d7b500385141d56aa9e2",
+      note: "pole axis at the origin; the arm and head overhang +X (lamp centre at x 2.15 m, 8.06 m up): yaw the lamp so +X points over the road; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "7c173b1bf58bc86133092dd7c9e9c12bdaa32dcf9dc34e300103bebd7bac09d6",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "2327b8bee740b23f3e885944e8e6b5e34ec098f14c73d7b500385141d56aa9e2.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a sleek dark painted steel highway street lamp post with curved overhang arm",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "street_lamp",
           params: {},
@@ -19312,11 +29438,11 @@
           0.24
         ]
       ],
-      bytes: 6616,
+      bytes: 68396,
       emissive: [
         "lamp"
       ],
-      file: "ff51aaf97b75ef1b1d658bbf138d125195f0edeb289a21274b3f20ceb3910eb8.glb",
+      file: "706939c11fe39d36245cd37d559e54de4f4550030712a7e39714181c5aefaa12.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19331,9 +29457,87 @@
       nodes: [
         "street-lamp"
       ],
-      note: "pole axis at the origin; the arm and head overhang +X (lamp centre at x 2.15 m, 8.06 m up): yaw the lamp so +X points over the road",
-      sha256: "ff51aaf97b75ef1b1d658bbf138d125195f0edeb289a21274b3f20ceb3910eb8",
+      note: "pole axis at the origin; the arm and head overhang +X (lamp centre at x 2.15 m, 8.06 m up): yaw the lamp so +X points over the road; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "706939c11fe39d36245cd37d559e54de4f4550030712a7e39714181c5aefaa12",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "ff51aaf97b75ef1b1d658bbf138d125195f0edeb289a21274b3f20ceb3910eb8.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a sleek dark painted steel highway street lamp post with curved overhang arm",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "street_lamp",
           params: {},
@@ -19364,8 +29568,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 1131068,
-      file: "ef35a40f509af37aa4539f109510a2b08fae4d961f3b0f9b9424017946bbe7b6.glb",
+      bytes: 1739972,
+      file: "227b5f30608851f22939c4449b81345ee2b5bbf679f796a6d3236868d0ccacf2.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19373,8 +29577,93 @@
         "model/stump/lod1",
         "model/stump/lod2"
       ],
-      sha256: "ef35a40f509af37aa4539f109510a2b08fae4d961f3b0f9b9424017946bbe7b6",
+      materials: [
+        "tree_stump_01"
+      ],
+      nodes: [
+        "stump_lod0"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "227b5f30608851f22939c4449b81345ee2b5bbf679f796a6d3236868d0ccacf2",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "ef35a40f509af37aa4539f109510a2b08fae4d961f3b0f9b9424017946bbe7b6.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered moss-dappled forest tree stump with textured bark and cut growth rings",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "tree_stump_01",
           res: "2k",
@@ -19416,8 +29705,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 332120,
-      file: "ea87fe6ea0ea6d36f2f1d6e0c843384a2d4edb568af643be118c6c5238e81d79.glb",
+      bytes: 452180,
+      file: "7d7cba0218faad65dc4fbfca9baa13ed522faa554cc4ee115c796ebea63851b7.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19425,8 +29714,93 @@
         "model/stump/lod1",
         "model/stump/lod2"
       ],
-      sha256: "ea87fe6ea0ea6d36f2f1d6e0c843384a2d4edb568af643be118c6c5238e81d79",
+      materials: [
+        "tree_stump_01"
+      ],
+      nodes: [
+        "stump_lod1"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "7d7cba0218faad65dc4fbfca9baa13ed522faa554cc4ee115c796ebea63851b7",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "ea87fe6ea0ea6d36f2f1d6e0c843384a2d4edb568af643be118c6c5238e81d79.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered moss-dappled forest tree stump with textured bark and cut growth rings",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "tree_stump_01",
           res: "2k",
@@ -19468,8 +29842,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 51044,
-      file: "151de1a5a42759a09b15046285c42f35fb69ced1134907519f3ec7dde1d6023d.glb",
+      bytes: 121476,
+      file: "4d66b014f172fb44233fc41f2480e7b02c29cfb40565046742af2bfbb44a106e.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19477,8 +29851,93 @@
         "model/stump/lod1",
         "model/stump/lod2"
       ],
-      sha256: "151de1a5a42759a09b15046285c42f35fb69ced1134907519f3ec7dde1d6023d",
+      materials: [
+        "tree_stump_01"
+      ],
+      nodes: [
+        "stump_lod2"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "4d66b014f172fb44233fc41f2480e7b02c29cfb40565046742af2bfbb44a106e",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "151de1a5a42759a09b15046285c42f35fb69ced1134907519f3ec7dde1d6023d.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered moss-dappled forest tree stump with textured bark and cut growth rings",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "tree_stump_01",
           res: "2k",
@@ -19512,11 +29971,11 @@
           14.2
         ]
       ],
-      bytes: 55392,
+      bytes: 1321352,
       emissive: [
         "window"
       ],
-      file: "f74702f7238934d89e4c588621fa85eb3dcdfffd6e1edab2ad1be554f8343e84.glb",
+      file: "be4b46d44f8c293c31954a310346e5e6e5b93f1ea4798cfef7e82ec964cc4bf3.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19532,9 +29991,87 @@
       nodes: [
         "tower-a"
       ],
-      note: "art-deco setbacks, stepped crown and spire, 80 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).",
-      sha256: "f74702f7238934d89e4c588621fa85eb3dcdfffd6e1edab2ad1be554f8343e84",
+      note: "art-deco setbacks, stepped crown and spire, 80 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "be4b46d44f8c293c31954a310346e5e6e5b93f1ea4798cfef7e82ec964cc4bf3",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "f74702f7238934d89e4c588621fa85eb3dcdfffd6e1edab2ad1be554f8343e84.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a modern dusk city skyscraper facade with warm architectural stone cladding and metal mullions",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "tower_a",
           params: {},
@@ -19557,11 +30094,11 @@
           14.2
         ]
       ],
-      bytes: 24776,
+      bytes: 675916,
       emissive: [
         "window"
       ],
-      file: "72e9b388011cbcaf0a03c33e2a40ba046df3aa696eda3f9e102eecf4e3591dc6.glb",
+      file: "c1571bff0bc32dc7ffe8dd11e5f8785e830dd42c49f711c7aafe03113c5a824b.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19577,9 +30114,87 @@
       nodes: [
         "tower-a"
       ],
-      note: "art-deco setbacks, stepped crown and spire, 80 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).",
-      sha256: "72e9b388011cbcaf0a03c33e2a40ba046df3aa696eda3f9e102eecf4e3591dc6",
+      note: "art-deco setbacks, stepped crown and spire, 80 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "c1571bff0bc32dc7ffe8dd11e5f8785e830dd42c49f711c7aafe03113c5a824b",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "72e9b388011cbcaf0a03c33e2a40ba046df3aa696eda3f9e102eecf4e3591dc6.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a modern dusk city skyscraper facade with warm architectural stone cladding and metal mullions",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "tower_a",
           params: {},
@@ -19602,11 +30217,11 @@
           14.2
         ]
       ],
-      bytes: 23036,
+      bytes: 225032,
       emissive: [
         "window"
       ],
-      file: "9fd9ae9e57f605803ed1a6748a8b0b9b72bfd6315da99161d83211b1015461d8.glb",
+      file: "f13bcea49762b09a6be4bc8ef696cfa940dacc25bb9beea0c962666a5591d1fb.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19622,9 +30237,87 @@
       nodes: [
         "tower-a"
       ],
-      note: "art-deco setbacks, stepped crown and spire, 80 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).",
-      sha256: "9fd9ae9e57f605803ed1a6748a8b0b9b72bfd6315da99161d83211b1015461d8",
+      note: "art-deco setbacks, stepped crown and spire, 80 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "f13bcea49762b09a6be4bc8ef696cfa940dacc25bb9beea0c962666a5591d1fb",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "9fd9ae9e57f605803ed1a6748a8b0b9b72bfd6315da99161d83211b1015461d8.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a modern dusk city skyscraper facade with warm architectural stone cladding and metal mullions",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "tower_a",
           params: {},
@@ -19647,11 +30340,11 @@
           7.3
         ]
       ],
-      bytes: 39756,
+      bytes: 919332,
       emissive: [
         "window"
       ],
-      file: "c24adebafc173ed6130709380e0d3cdccb6831169279570c7b687ded6c3656a7.glb",
+      file: "f2211ee1ef9ce40d79d848ef9509adf10e08fcf6b030f54a6ca85de6714ca8dc.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19667,9 +30360,87 @@
       nodes: [
         "tower-b"
       ],
-      note: "curtain-wall slab, 57.8 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).",
-      sha256: "c24adebafc173ed6130709380e0d3cdccb6831169279570c7b687ded6c3656a7",
+      note: "curtain-wall slab, 57.8 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "f2211ee1ef9ce40d79d848ef9509adf10e08fcf6b030f54a6ca85de6714ca8dc",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "c24adebafc173ed6130709380e0d3cdccb6831169279570c7b687ded6c3656a7.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a modern dusk city skyscraper facade with warm architectural stone cladding and metal mullions",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "tower_b",
           params: {},
@@ -19692,11 +30463,11 @@
           7.3
         ]
       ],
-      bytes: 17848,
+      bytes: 468988,
       emissive: [
         "window"
       ],
-      file: "1ff7665522ee526f3dc12876ba94ed7c6465edbf018934a2b1c00f2b37048085.glb",
+      file: "351dd723dbd8b6781afe356a59b1c4cff24a02d3c6dc5ac8f558e80542e5e0c4.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19712,9 +30483,87 @@
       nodes: [
         "tower-b"
       ],
-      note: "curtain-wall slab, 57.8 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).",
-      sha256: "1ff7665522ee526f3dc12876ba94ed7c6465edbf018934a2b1c00f2b37048085",
+      note: "curtain-wall slab, 57.8 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "351dd723dbd8b6781afe356a59b1c4cff24a02d3c6dc5ac8f558e80542e5e0c4",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "1ff7665522ee526f3dc12876ba94ed7c6465edbf018934a2b1c00f2b37048085.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a modern dusk city skyscraper facade with warm architectural stone cladding and metal mullions",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "tower_b",
           params: {},
@@ -19737,11 +30586,11 @@
           7.3
         ]
       ],
-      bytes: 11972,
+      bytes: 143244,
       emissive: [
         "window"
       ],
-      file: "1ce878bbf2c87067d9aa7e477278f7d1949948196865b2e5d53ec3ea0b002389.glb",
+      file: "739c795df0c9c76e01befd55858b44ebf75c706624cb61eb686527dbb6151cd4.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19756,9 +30605,87 @@
       nodes: [
         "tower-b"
       ],
-      note: "curtain-wall slab, 57.8 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).",
-      sha256: "1ce878bbf2c87067d9aa7e477278f7d1949948196865b2e5d53ec3ea0b002389",
+      note: "curtain-wall slab, 57.8 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "739c795df0c9c76e01befd55858b44ebf75c706624cb61eb686527dbb6151cd4",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "1ce878bbf2c87067d9aa7e477278f7d1949948196865b2e5d53ec3ea0b002389.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a modern dusk city skyscraper facade with warm architectural stone cladding and metal mullions",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "tower_b",
           params: {},
@@ -19781,11 +30708,11 @@
           9.540000000000001
         ]
       ],
-      bytes: 27384,
+      bytes: 717108,
       emissive: [
         "window"
       ],
-      file: "fd3b30fb75291c767928a28a01730b63347393cbb2caa3ec754b127c5b5c976a.glb",
+      file: "3a2ee49a283f7acf200d64138be4e2469705cdf2b4a6d5f41b72a6b6fcfc1860.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19801,9 +30728,87 @@
       nodes: [
         "tower-c"
       ],
-      note: "octagonal tower with a lit crown band and antenna, 46 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).",
-      sha256: "fd3b30fb75291c767928a28a01730b63347393cbb2caa3ec754b127c5b5c976a",
+      note: "octagonal tower with a lit crown band and antenna, 46 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "3a2ee49a283f7acf200d64138be4e2469705cdf2b4a6d5f41b72a6b6fcfc1860",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "fd3b30fb75291c767928a28a01730b63347393cbb2caa3ec754b127c5b5c976a.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a modern dusk city skyscraper facade with warm architectural stone cladding and metal mullions",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "tower_c",
           params: {},
@@ -19826,11 +30831,11 @@
           9.540000000000001
         ]
       ],
-      bytes: 21664,
+      bytes: 505912,
       emissive: [
         "window"
       ],
-      file: "747af978e97ffe68cf8d08d238a15ef09e562b547d30f9a07f120c31644deff6.glb",
+      file: "b20a138a87f66cf1debaea441c2950b093397158e6570b93247f3c3c76584ebd.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19846,9 +30851,87 @@
       nodes: [
         "tower-c"
       ],
-      note: "octagonal tower with a lit crown band and antenna, 46 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).",
-      sha256: "747af978e97ffe68cf8d08d238a15ef09e562b547d30f9a07f120c31644deff6",
+      note: "octagonal tower with a lit crown band and antenna, 46 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "b20a138a87f66cf1debaea441c2950b093397158e6570b93247f3c3c76584ebd",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "747af978e97ffe68cf8d08d238a15ef09e562b547d30f9a07f120c31644deff6.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a modern dusk city skyscraper facade with warm architectural stone cladding and metal mullions",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "tower_c",
           params: {},
@@ -19871,11 +30954,11 @@
           9.540000000000001
         ]
       ],
-      bytes: 19908,
+      bytes: 179376,
       emissive: [
         "window"
       ],
-      file: "186d7e449a7b75f08d301e3cb4cb7409fb41f53a2a41b280623ca677779462ff.glb",
+      file: "02ac908fd728cb20f51fdd03094b48b28cde69378c7f45b30170db9325747a4c.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19891,9 +30974,87 @@
       nodes: [
         "tower-c"
       ],
-      note: "octagonal tower with a lit crown band and antenna, 46 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).",
-      sha256: "186d7e449a7b75f08d301e3cb4cb7409fb41f53a2a41b280623ca677779462ff",
+      note: "octagonal tower with a lit crown band and antenna, 46 m. `window` is emissive (lit cells from its emissive texture, 16x16 cells of one bay x one floor, 1.6 x 3.6 m); `facade` body; `trim` dark metal. Row 0 of the texture is all lit (crown bands).; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "02ac908fd728cb20f51fdd03094b48b28cde69378c7f45b30170db9325747a4c",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "186d7e449a7b75f08d301e3cb4cb7409fb41f53a2a41b280623ca677779462ff.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a modern dusk city skyscraper facade with warm architectural stone cladding and metal mullions",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "tower_c",
           params: {},
@@ -19928,8 +31089,8 @@
         ],
         origin: "bbox"
       },
-      bytes: 239044,
-      file: "226e9e5a733f07c0db7f0b251acfd95b8e5a0432c4a493e2545f193a2889268f.glb",
+      bytes: 1065016,
+      file: "1c03d69a356763eb86b1bd4af92ec76238fcb2da349ce36fa28df4354395af35.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19937,8 +31098,93 @@
         "model/trash-can/lod1",
         "model/trash-can/lod2"
       ],
-      sha256: "226e9e5a733f07c0db7f0b251acfd95b8e5a0432c4a493e2545f193a2889268f",
+      materials: [
+        "metal_trash_can"
+      ],
+      nodes: [
+        "trash-can_lod0"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "1c03d69a356763eb86b1bd4af92ec76238fcb2da349ce36fa28df4354395af35",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "226e9e5a733f07c0db7f0b251acfd95b8e5a0432c4a493e2545f193a2889268f.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered brushed-metal roadside park waste bin with subtle dents",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "metal_trash_can",
           res: "2k",
@@ -19983,8 +31229,8 @@
         ],
         origin: "bbox"
       },
-      bytes: 76588,
-      file: "bb3b7e52a48983f7a594c26cde4f25e4e3bb31acfe8797546e1211a8a00212a9.glb",
+      bytes: 323788,
+      file: "4a898d1e30f00d8398e68b2da8301e499aa937674185256ff983d7781e00f91f.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -19992,8 +31238,93 @@
         "model/trash-can/lod1",
         "model/trash-can/lod2"
       ],
-      sha256: "bb3b7e52a48983f7a594c26cde4f25e4e3bb31acfe8797546e1211a8a00212a9",
+      materials: [
+        "metal_trash_can"
+      ],
+      nodes: [
+        "trash-can_lod1"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "4a898d1e30f00d8398e68b2da8301e499aa937674185256ff983d7781e00f91f",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "bb3b7e52a48983f7a594c26cde4f25e4e3bb31acfe8797546e1211a8a00212a9.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered brushed-metal roadside park waste bin with subtle dents",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "metal_trash_can",
           res: "2k",
@@ -20038,8 +31369,8 @@
         ],
         origin: "bbox"
       },
-      bytes: 18868,
-      file: "efb2404a406839262696389b4b5d09692346b470f3c4845aba983d988a99f118.glb",
+      bytes: 93300,
+      file: "f5bfff945f349141531a9273dd4dc51c5eb6b3424977a85102c10ff67eefa71f.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -20047,8 +31378,93 @@
         "model/trash-can/lod1",
         "model/trash-can/lod2"
       ],
-      sha256: "efb2404a406839262696389b4b5d09692346b470f3c4845aba983d988a99f118",
+      materials: [
+        "metal_trash_can"
+      ],
+      nodes: [
+        "trash-can_lod2"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "f5bfff945f349141531a9273dd4dc51c5eb6b3424977a85102c10ff67eefa71f",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "efb2404a406839262696389b4b5d09692346b470f3c4845aba983d988a99f118.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a weathered brushed-metal roadside park waste bin with subtle dents",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "metal_trash_can",
           res: "2k",
@@ -20077,13 +31493,13 @@
         ],
         [
           2.2433667663752477,
-          4.77273604472056,
+          4.7408975856297095,
           2.1661227010684043
         ]
       ],
-      bytes: 835724,
+      bytes: 1224712,
       emissive: [],
-      file: "0f5a222952e583f1f2536a60c928d08a9de6611c035fd5a4d3f3df67778d800c.glb",
+      file: "3732cdca16da321f8968460664a622f28b942671b72ed06bdf064bae492c5b77.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -20098,8 +31514,8 @@
       nodes: [
         "tree-broadleaf-a"
       ],
-      note: "deciduous tree, one closed canopy of smooth-blended puffs (soft crevices carry the AO), painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "0f5a222952e583f1f2536a60c928d08a9de6611c035fd5a4d3f3df67778d800c",
+      note: "deciduous tree, one closed canopy of smooth-blended puffs (soft crevices carry the AO), painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "3732cdca16da321f8968460664a622f28b942671b72ed06bdf064bae492c5b77",
       source: {
         baked: {
           atlas_px: [
@@ -20111,59 +31527,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "e8a930d26d03656c9115805f345af0543a49553fc08297f67eb6cf46d80fe6ec.glb",
+          from: "cb3832bb02d304de214f6735610062b2b3d3c64ab2f1193d796386e44cd3ef49.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a broadleaf tree with a rounded crown of clustered leaf masses, warm lit greens and cool shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -20252,30 +31680,30 @@
             ]
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
         "wilderness-run"
       ],
-      tris: 4302
+      tris: 4722
     },
     "model/tree-broadleaf-a/lod1": {
       bounds_m: [
         [
-          -2.1052901839166895,
+          -2.1301987049935796,
           -0.08524667424171672,
           -2.156755820606336
         ],
         [
           2.2177879400084386,
-          4.8065419112782255,
+          4.80798309464501,
           2.1522124082793685
         ]
       ],
-      bytes: 285472,
+      bytes: 724276,
       emissive: [],
-      file: "c6a675108a3cded25251f86533440fd2c2761a7c8e1445735b0f75d06d5d62d1.glb",
+      file: "2024c27624f94f5536aacb6cdae1c797125e685be49d72a222d245df8cf77e04.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -20290,8 +31718,8 @@
       nodes: [
         "tree-broadleaf-a"
       ],
-      note: "deciduous tree, one closed canopy of smooth-blended puffs (soft crevices carry the AO), painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "c6a675108a3cded25251f86533440fd2c2761a7c8e1445735b0f75d06d5d62d1",
+      note: "deciduous tree, one closed canopy of smooth-blended puffs (soft crevices carry the AO), painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "2024c27624f94f5536aacb6cdae1c797125e685be49d72a222d245df8cf77e04",
       source: {
         baked: {
           atlas_px: [
@@ -20303,59 +31731,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "37e95be8cfacab3d105ba26a99038cece4ef0d13954dca868a58c639e0ebb278.glb",
+          from: "d6ec4c517ce429f5bfb0be90fba2dc3a55ade9115c02fd07e1ad3bef9856cdb1.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a broadleaf tree with a rounded crown of clustered leaf masses, warm lit greens and cool shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -20444,13 +31884,13 @@
             ]
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
         "wilderness-run"
       ],
-      tris: 1178
+      tris: 1190
     },
     "model/tree-broadleaf-a/lod2": {
       bounds_m: [
@@ -20465,9 +31905,9 @@
           2.1443963375472075
         ]
       ],
-      bytes: 84784,
+      bytes: 201020,
       emissive: [],
-      file: "3f80f696befc0fb903cba45ff3e25e40bb2caedd013003133c186b5a4c69edbf.glb",
+      file: "f31a016af8cf683a686e2c82032d8af2a70e10988afe878074d96f87e314d74c.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -20482,8 +31922,8 @@
       nodes: [
         "tree-broadleaf-a"
       ],
-      note: "deciduous tree, one closed canopy of smooth-blended puffs (soft crevices carry the AO), painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "3f80f696befc0fb903cba45ff3e25e40bb2caedd013003133c186b5a4c69edbf",
+      note: "deciduous tree, one closed canopy of smooth-blended puffs (soft crevices carry the AO), painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "f31a016af8cf683a686e2c82032d8af2a70e10988afe878074d96f87e314d74c",
       source: {
         baked: {
           atlas_px: [
@@ -20495,59 +31935,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
           from: "bdcbf12494891cc4b318a7b58eb2e58d2b5dbc05d62207dd03209988409b0c3b.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a broadleaf tree with a rounded crown of clustered leaf masses, warm lit greens and cool shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -20636,7 +32088,7 @@
             ]
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -20649,7 +32101,7 @@
         [
           -1.4693183455847736,
           -0.14189232996695894,
-          -1.2886240364658408
+          -1.2829337614678584
         ],
         [
           1.8110248612015782,
@@ -20657,9 +32109,9 @@
           2.7360552344632034
         ]
       ],
-      bytes: 796280,
+      bytes: 1139320,
       emissive: [],
-      file: "dc67be6880cfe8994e7f95cbe63610b6b5a0add98f513cdf448ed501a54612e5.glb",
+      file: "f7a2a9fd265d508eba239b57d39a4e4c5af03402aa540adc5253bc75b037b8a1.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -20674,8 +32126,8 @@
       nodes: [
         "tree-broadleaf-b"
       ],
-      note: "deciduous tree, one closed canopy of smooth-blended puffs (soft crevices carry the AO), painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "dc67be6880cfe8994e7f95cbe63610b6b5a0add98f513cdf448ed501a54612e5",
+      note: "deciduous tree, one closed canopy of smooth-blended puffs (soft crevices carry the AO), painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "f7a2a9fd265d508eba239b57d39a4e4c5af03402aa540adc5253bc75b037b8a1",
       source: {
         baked: {
           atlas_px: [
@@ -20687,59 +32139,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "caf35df2b596516948e7335e2c03bea412322ee71f777f37af009da5b5871ae5.glb",
+          from: "4e8b905e7defeccef49e2b688c70dbdf8214b43eabcbf7ceb775eb11c8807cf1.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a broadleaf tree with a rounded crown of clustered leaf masses, warm lit greens and cool shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -20816,21 +32280,21 @@
             ]
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
         "wilderness-run",
         "tulip-gardens"
       ],
-      tris: 4190
+      tris: 4610
     },
     "model/tree-broadleaf-b/lod1": {
       bounds_m: [
         [
           -1.464590133844407,
           -0.15334565983204257,
-          -1.260171200171732
+          -1.2673912208445774
         ],
         [
           1.8181400157043766,
@@ -20838,9 +32302,9 @@
           2.707527119679642
         ]
       ],
-      bytes: 281568,
+      bytes: 708400,
       emissive: [],
-      file: "acdfbfb447c9b1ad95073e5a19e72d0bc9687d34034d83eb2da38e11bcd6715b.glb",
+      file: "bae5973b934a953c60eb8e8576d7823c8518407c69d2964898621dbe674b22bd.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -20855,8 +32319,8 @@
       nodes: [
         "tree-broadleaf-b"
       ],
-      note: "deciduous tree, one closed canopy of smooth-blended puffs (soft crevices carry the AO), painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "acdfbfb447c9b1ad95073e5a19e72d0bc9687d34034d83eb2da38e11bcd6715b",
+      note: "deciduous tree, one closed canopy of smooth-blended puffs (soft crevices carry the AO), painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "bae5973b934a953c60eb8e8576d7823c8518407c69d2964898621dbe674b22bd",
       source: {
         baked: {
           atlas_px: [
@@ -20868,59 +32332,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "7892eb83de11002ad26cca4f4341cbb41b07ddaf00eccced085979588f2495e7.glb",
+          from: "eaf613601172361e998239a921a15ed271e73e9a0b4d08fb0a24dff94d7acdb1.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a broadleaf tree with a rounded crown of clustered leaf masses, warm lit greens and cool shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -20997,14 +32473,14 @@
             ]
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
         "wilderness-run",
         "tulip-gardens"
       ],
-      tris: 1118
+      tris: 1130
     },
     "model/tree-broadleaf-b/lod2": {
       bounds_m: [
@@ -21019,9 +32495,9 @@
           2.63051464331668
         ]
       ],
-      bytes: 86116,
+      bytes: 200088,
       emissive: [],
-      file: "c50b516d39a3c0e48b04ad8fc828a1c1e4aee075741c522c62b6e7e3888b80a5.glb",
+      file: "40d6e183e0ae4310c3fe9863e57a0eeb0b34e787a8f1e871da11568dc2f55fb5.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -21036,8 +32512,8 @@
       nodes: [
         "tree-broadleaf-b"
       ],
-      note: "deciduous tree, one closed canopy of smooth-blended puffs (soft crevices carry the AO), painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "c50b516d39a3c0e48b04ad8fc828a1c1e4aee075741c522c62b6e7e3888b80a5",
+      note: "deciduous tree, one closed canopy of smooth-blended puffs (soft crevices carry the AO), painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "40d6e183e0ae4310c3fe9863e57a0eeb0b34e787a8f1e871da11568dc2f55fb5",
       source: {
         baked: {
           atlas_px: [
@@ -21049,59 +32525,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
           from: "ccbbe685243c7b17910aa76c4b466288f889284b1c192f16387af604b3c2be6a.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a broadleaf tree with a rounded crown of clustered leaf masses, warm lit greens and cool shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -21178,7 +32666,7 @@
             ]
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -21200,9 +32688,9 @@
           3.3107384885283437
         ]
       ],
-      bytes: 2736880,
+      bytes: 1389468,
       emissive: [],
-      file: "ffbadcde57391c1726f5f64147b396713b5fb51b42ed66e6eb6aa3e3b1b35e14.glb",
+      file: "66f7ceea70a9f45a6e1435a64345d62e787ba491461d693cab19627762bf5c9a.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -21217,8 +32705,8 @@
       nodes: [
         "tree-fir-a"
       ],
-      note: "alpine conifer, 7 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "ffbadcde57391c1726f5f64147b396713b5fb51b42ed66e6eb6aa3e3b1b35e14",
+      note: "alpine conifer, 7 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "66f7ceea70a9f45a6e1435a64345d62e787ba491461d693cab19627762bf5c9a",
       source: {
         baked: {
           atlas_px: [
@@ -21230,59 +32718,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "8a04e2363444f393071e9eba3c969312e3939f9de601617cd8bb0bff2aa30705.glb",
+          from: "8cb4030373106f45087a93174ad0f94d66f6a26f0784e295157dd9b85d242eaa.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall dark green fir tree in layered tiers of needles, warm lit edges, blue-green shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -21308,13 +32808,13 @@
             trunk_r: 0.32
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
         "alpine-peaks"
       ],
-      tris: 8506
+      tris: 9856
     },
     "model/tree-fir-a/lod1": {
       bounds_m: [
@@ -21329,9 +32829,9 @@
           2.963953191136342
         ]
       ],
-      bytes: 2473036,
+      bytes: 685856,
       emissive: [],
-      file: "157abb88e46fc35fb1d09b566061f5d0adc76907c9a0b882bb4a77f0c2a8c998.glb",
+      file: "ac759840357d6f36c2f11af58ee0215a1564c7de600ee95a1dfa84797e7f5502.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -21346,8 +32846,8 @@
       nodes: [
         "tree-fir-a"
       ],
-      note: "alpine conifer, 7 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "157abb88e46fc35fb1d09b566061f5d0adc76907c9a0b882bb4a77f0c2a8c998",
+      note: "alpine conifer, 7 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "ac759840357d6f36c2f11af58ee0215a1564c7de600ee95a1dfa84797e7f5502",
       source: {
         baked: {
           atlas_px: [
@@ -21359,59 +32859,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "90b83d5bb0f2db0508e12da3e9329bc9149fc150fde86988a31e8c4f4b5a9fdb.glb",
+          from: "c263db50c74c46b476464f8df4304a58862d0b615e479778b725afe22c2bb886.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall dark green fir tree in layered tiers of needles, warm lit edges, blue-green shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -21437,7 +32949,7 @@
             trunk_r: 0.32
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -21458,9 +32970,9 @@
           3.090190210365625
         ]
       ],
-      bytes: 2395160,
+      bytes: 187080,
       emissive: [],
-      file: "438b767072384a5760383cabb43c1143bf921c05327a69857b1dbe98d42b05c8.glb",
+      file: "86829f59096486cb8afa87d4194468de3e883d818e6ad5fb0050fc95a3e3e549.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -21475,8 +32987,8 @@
       nodes: [
         "tree-fir-a"
       ],
-      note: "alpine conifer, 7 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "438b767072384a5760383cabb43c1143bf921c05327a69857b1dbe98d42b05c8",
+      note: "alpine conifer, 7 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "86829f59096486cb8afa87d4194468de3e883d818e6ad5fb0050fc95a3e3e549",
       source: {
         baked: {
           atlas_px: [
@@ -21488,59 +33000,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
           from: "94647490922990fc1dbde03956d754146193155ca31da81afb797ec723eab926.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall dark green fir tree in layered tiers of needles, warm lit edges, blue-green shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -21566,7 +33090,7 @@
             trunk_r: 0.32
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -21587,9 +33111,9 @@
           2.94544852726871
         ]
       ],
-      bytes: 2682980,
+      bytes: 1321980,
       emissive: [],
-      file: "7ddaf60f27d118dcbdb01fefb3cad459f64574a5448eadbc945f69e439c73b20.glb",
+      file: "4f2a88efd4a2f199ec5e8aeab6f791cc9dde98845cb68f9c2559b869de90cb95.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -21604,8 +33128,8 @@
       nodes: [
         "tree-fir-b"
       ],
-      note: "alpine conifer, 6 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "7ddaf60f27d118dcbdb01fefb3cad459f64574a5448eadbc945f69e439c73b20",
+      note: "alpine conifer, 6 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "4f2a88efd4a2f199ec5e8aeab6f791cc9dde98845cb68f9c2559b869de90cb95",
       source: {
         baked: {
           atlas_px: [
@@ -21617,59 +33141,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "eb178ca91240d998b70aa180a00f2aff3b201cf6ee1c73e9264fa57973391824.glb",
+          from: "2f5913f9c1f0c43baaa4de8c7da3cfe854f914c9fd983eefe56f43a95d883152.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall dark green fir tree in layered tiers of needles, warm lit edges, blue-green shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -21694,13 +33230,13 @@
             trunk_r: 0.28
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
         "alpine-peaks"
       ],
-      tris: 7248
+      tris: 8328
     },
     "model/tree-fir-b/lod1": {
       bounds_m: [
@@ -21715,9 +33251,9 @@
           2.4513028977768947
         ]
       ],
-      bytes: 2460488,
+      bytes: 674884,
       emissive: [],
-      file: "0e26527424077eb637ab7048bc6d53758377845b7f273419238acc1412da5555.glb",
+      file: "921e138cc3f821a59eb02899a3fb2a4c132f2d749024af758ce1df2e15bc91fd.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -21732,8 +33268,8 @@
       nodes: [
         "tree-fir-b"
       ],
-      note: "alpine conifer, 6 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "0e26527424077eb637ab7048bc6d53758377845b7f273419238acc1412da5555",
+      note: "alpine conifer, 6 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "921e138cc3f821a59eb02899a3fb2a4c132f2d749024af758ce1df2e15bc91fd",
       source: {
         baked: {
           atlas_px: [
@@ -21745,59 +33281,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "dd4044e46af3b38ba91bb2e85eae4f9223de57bc048f669edfe7b5287bdd818f.glb",
+          from: "2ee0aa809b63852a82655cebe13a5cf5b41c9363c05b332e9a6ea04801f50d74.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall dark green fir tree in layered tiers of needles, warm lit edges, blue-green shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -21822,7 +33370,7 @@
             trunk_r: 0.28
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -21843,9 +33391,9 @@
           2.55911934269393
         ]
       ],
-      bytes: 2394132,
+      bytes: 176944,
       emissive: [],
-      file: "2a712f0adb2f29a98a2bd7e83369ed32a5003d1c5b4192f53c127ec76fff29ba.glb",
+      file: "d9033cc53d604796028b2352c8d10210e2ff6d1ec05d4930db3b7faab445f215.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -21860,8 +33408,8 @@
       nodes: [
         "tree-fir-b"
       ],
-      note: "alpine conifer, 6 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "2a712f0adb2f29a98a2bd7e83369ed32a5003d1c5b4192f53c127ec76fff29ba",
+      note: "alpine conifer, 6 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "d9033cc53d604796028b2352c8d10210e2ff6d1ec05d4930db3b7faab445f215",
       source: {
         baked: {
           atlas_px: [
@@ -21873,59 +33421,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
           from: "43e7494579e6b9f7bec258330e566f0d90d515f8467f5cb78fc3fca898fd6774.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
           prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a tall dark green fir tree in layered tiers of needles, warm lit edges, blue-green shade",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -21950,7 +33510,7 @@
             trunk_r: 0.28
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -22004,8 +33564,8 @@
         nodes: null,
         origin: "base"
       },
-      bytes: 6460184,
-      file: "8d4d4f2d74078098726c3a80a63ed2db5d9a40f0f759cfab931771518d9ca68a.glb",
+      bytes: 9281948,
+      file: "13377a1e39179043e3a2626a916a82bdbfede4fb9fd1f44ab6dc7097dcc7987f.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -22013,8 +33573,95 @@
         "model/tree-jacaranda/lod1",
         "model/tree-jacaranda/lod2"
       ],
-      sha256: "8d4d4f2d74078098726c3a80a63ed2db5d9a40f0f759cfab931771518d9ca68a",
+      materials: [
+        "jacaranda_tree_branches",
+        "jacaranda_tree_trunk",
+        "tree-jacaranda_cards"
+      ],
+      nodes: [
+        "tree-jacaranda_lod0"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "13377a1e39179043e3a2626a916a82bdbfede4fb9fd1f44ab6dc7097dcc7987f",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "8d4d4f2d74078098726c3a80a63ed2db5d9a40f0f759cfab931771518d9ca68a.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a flowering jacaranda tree with twisted grey-brown bark trunk and branches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "jacaranda_tree",
           res: "2k",
@@ -22081,8 +33728,8 @@
         nodes: null,
         origin: "base"
       },
-      bytes: 1342128,
-      file: "4bf739b00ddabb513a0c80fac2b78da5f44b3c2444cf47990dfef21a55cc18f8.glb",
+      bytes: 2756784,
+      file: "90c616585ec6973e70d0ac449a3599af880c6936b195cb5a4da36742f09267c0.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -22090,8 +33737,95 @@
         "model/tree-jacaranda/lod1",
         "model/tree-jacaranda/lod2"
       ],
-      sha256: "4bf739b00ddabb513a0c80fac2b78da5f44b3c2444cf47990dfef21a55cc18f8",
+      materials: [
+        "jacaranda_tree_branches",
+        "jacaranda_tree_trunk",
+        "tree-jacaranda_cards"
+      ],
+      nodes: [
+        "tree-jacaranda_lod1"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "90c616585ec6973e70d0ac449a3599af880c6936b195cb5a4da36742f09267c0",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "4bf739b00ddabb513a0c80fac2b78da5f44b3c2444cf47990dfef21a55cc18f8.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a flowering jacaranda tree with twisted grey-brown bark trunk and branches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "jacaranda_tree",
           res: "2k",
@@ -22158,8 +33892,8 @@
         nodes: null,
         origin: "base"
       },
-      bytes: 283208,
-      file: "22ef1b72c711cb666f664a64fa3bdf3ecb4024e50d33391e5d331e2f3f00e356.glb",
+      bytes: 715584,
+      file: "9361c2ce6c6495fb6c098f93a91891c093ebfef548c2ef60e72eccb8b2bdc77f.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -22167,8 +33901,95 @@
         "model/tree-jacaranda/lod1",
         "model/tree-jacaranda/lod2"
       ],
-      sha256: "22ef1b72c711cb666f664a64fa3bdf3ecb4024e50d33391e5d331e2f3f00e356",
+      materials: [
+        "jacaranda_tree_branches",
+        "jacaranda_tree_trunk",
+        "tree-jacaranda_cards"
+      ],
+      nodes: [
+        "tree-jacaranda_lod2"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "9361c2ce6c6495fb6c098f93a91891c093ebfef548c2ef60e72eccb8b2bdc77f",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "22ef1b72c711cb666f664a64fa3bdf3ecb4024e50d33391e5d331e2f3f00e356.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a flowering jacaranda tree with twisted grey-brown bark trunk and branches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "jacaranda_tree",
           res: "2k",
@@ -22202,9 +34023,9 @@
           0.3995752315328407
         ]
       ],
-      bytes: 2598252,
+      bytes: 1025060,
       emissive: [],
-      file: "829d38f613944a12a0fe34dc2b1b73a2f6c86fb6e70de78b11de21ebe0295ac2.glb",
+      file: "90f51989e8e03bd4361b7167b6236ea82655c55c269d099e1c6be49144221424.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -22219,8 +34040,8 @@
       nodes: [
         "tree-pine-young"
       ],
-      note: "alpine conifer, 3 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "829d38f613944a12a0fe34dc2b1b73a2f6c86fb6e70de78b11de21ebe0295ac2",
+      note: "alpine conifer, 3 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "90f51989e8e03bd4361b7167b6236ea82655c55c269d099e1c6be49144221424",
       source: {
         baked: {
           atlas_px: [
@@ -22232,59 +34053,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "50fbf860964356a96fd02773921995947716aa4d1ab0720f5708813770fbcdfb.glb",
+          from: "bc49695ed11469db6e279258a1eb22cc4b09c9a11496e4f64059fca70f152a8a.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a young green pine tree, layered tiers of needles",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a young green pine tree, layered tiers of needles, warm lit edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -22306,14 +34139,14 @@
             trunk_r: 0.035
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
         "alpine-peaks",
         "gateway-pass"
       ],
-      tris: 3564
+      tris: 3924
     },
     "model/tree-pine-young/lod1": {
       bounds_m: [
@@ -22328,9 +34161,9 @@
           0.38927615655538583
         ]
       ],
-      bytes: 2491052,
+      bytes: 579340,
       emissive: [],
-      file: "46870f7734e13bb9f67ea7abe8a20d05e62662c1488e7b0fffd601850dc287ca.glb",
+      file: "45c05f03cfda78c8532f4297397479aae4ee2a6e86d910722ca981b2dd68d82b.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -22345,8 +34178,8 @@
       nodes: [
         "tree-pine-young"
       ],
-      note: "alpine conifer, 3 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "46870f7734e13bb9f67ea7abe8a20d05e62662c1488e7b0fffd601850dc287ca",
+      note: "alpine conifer, 3 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "45c05f03cfda78c8532f4297397479aae4ee2a6e86d910722ca981b2dd68d82b",
       source: {
         baked: {
           atlas_px: [
@@ -22358,59 +34191,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
-          from: "6349e67a49ebeaeb8d9af5cc3ec45f1730105ed7d010e49df7b4c78309d52363.glb",
+          from: "878592111e76099fec06d622ae9402b558c1abf879bf0c6e46d74e9ab64cb3e2.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a young green pine tree, layered tiers of needles",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a young green pine tree, layered tiers of needles, warm lit edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -22432,7 +34277,7 @@
             trunk_r: 0.035
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -22454,9 +34299,9 @@
           0.37502001547090835
         ]
       ],
-      bytes: 2464116,
+      bytes: 165724,
       emissive: [],
-      file: "d27495493040ca5df5bcc7694db0abf4577864cdb8d684a0b57c3dca5dc60cc5.glb",
+      file: "47ff1af611d81d3e532f7f9f20dab3e57cd1edd95f233f2ab542ac90f4dd8d97.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -22471,8 +34316,8 @@
       nodes: [
         "tree-pine-young"
       ],
-      note: "alpine conifer, 3 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: one SDXL gouache atlas over UVs added by xatlas, ray-traced COLOR_0 AO and impasto normalTexture",
-      sha256: "d27495493040ca5df5bcc7694db0abf4577864cdb8d684a0b57c3dca5dc60cc5",
+      note: "alpine conifer, 3 rounded tiers (LOD2: 2), closed shells, painted leaf masses; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "47ff1af611d81d3e532f7f9f20dab3e57cd1edd95f233f2ab542ac90f4dd8d97",
       source: {
         baked: {
           atlas_px: [
@@ -22484,59 +34329,71 @@
             {
               model: "diffusers/controlnet-depth-sdxl-1.0",
               revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
-              scale: 0.8
-            },
-            {
-              model: "diffusers/controlnet-canny-sdxl-1.0",
-              revision: "eb115a19a10d14909256db740ed109532ab1483c",
-              scale: 0.5
+              scale: 0.85
             }
           ],
           from: "abf8e1c6d39446552313f2d075846d67d708e4d3372e59e6c763e20fae33ef5b.glb",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
-          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, frame, border, ground, sky",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a young green pine tree, layered tiers of needles",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a young green pine tree, layered tiers of needles, warm lit edges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           script: "tools/ghibli/bake/bake.py",
-          script_sha256: "068d1a48c75de215eee97c620455e5f2f519b582d0c5dfb28fb46ef9d6b0f4d6",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
           seed: 21,
-          steps: 34,
-          strength: 0.75,
+          steps: 38,
+          strength: 0.72,
           unwrap: "xatlas 0.0.10",
           vae: "madebyollin/sdxl-vae-fp16-fix",
           view_px: 1024,
           views: [
             [
               0,
-              0.18
-            ],
-            [
-              1.0472,
-              0.18
-            ],
-            [
-              2.0944,
-              0.18
-            ],
-            [
-              3.1416,
-              0.18
-            ],
-            [
-              4.1888,
-              0.18
-            ],
-            [
-              5.236,
-              0.18
+              0.16
             ],
             [
               0.7854,
-              0.68
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
             ],
             [
               3.927,
-              0.68
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
             ]
           ]
         },
@@ -22558,7 +34415,7 @@
             trunk_r: 0.035
           },
           script: "cartoon/plants/plants.py",
-          script_sha256: "5e70a34acfd4151085de39a987c9b7ba17bbac802ef6b01cc465dfb088f25042"
+          script_sha256: "c55570d5270a341450dfca097a7624e6fdf017e25550610cadfef271fb46ff9d"
         }
       },
       stages: [
@@ -22613,8 +34470,8 @@
         nodes: null,
         origin: "base"
       },
-      bytes: 3004608,
-      file: "25ed6c9ba56f17bce9c124c8726401fefff2a0cadb1cb7125e51d206ddd71c14.glb",
+      bytes: 4997340,
+      file: "e83313590a84a994638297d47641a3ebe0432370886fed599ff2592becfcd0b4.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -22622,8 +34479,94 @@
         "model/tree-quiver/lod1",
         "model/tree-quiver/lod2"
       ],
-      sha256: "25ed6c9ba56f17bce9c124c8726401fefff2a0cadb1cb7125e51d206ddd71c14",
+      materials: [
+        "quiver_tree_01_trunk",
+        "tree-quiver_cards"
+      ],
+      nodes: [
+        "tree-quiver_lod0"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "e83313590a84a994638297d47641a3ebe0432370886fed599ff2592becfcd0b4",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "25ed6c9ba56f17bce9c124c8726401fefff2a0cadb1cb7125e51d206ddd71c14.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert quiver tree with pale golden-ochre peeling fibrous bark trunk and forked branches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "quiver_tree_01",
           res: "2k",
@@ -22689,8 +34632,8 @@
         nodes: null,
         origin: "base"
       },
-      bytes: 575876,
-      file: "410abb3d8c84075e506c818eeb9d33441f879bee1a600944fca472552271de0f.glb",
+      bytes: 1690924,
+      file: "43d9d33058d24649efa761788fc8881c5793a6a2af919056766374e2a4feb6fd.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -22698,8 +34641,94 @@
         "model/tree-quiver/lod1",
         "model/tree-quiver/lod2"
       ],
-      sha256: "410abb3d8c84075e506c818eeb9d33441f879bee1a600944fca472552271de0f",
+      materials: [
+        "quiver_tree_01_trunk",
+        "tree-quiver_cards"
+      ],
+      nodes: [
+        "tree-quiver_lod1"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "43d9d33058d24649efa761788fc8881c5793a6a2af919056766374e2a4feb6fd",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "410abb3d8c84075e506c818eeb9d33441f879bee1a600944fca472552271de0f.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert quiver tree with pale golden-ochre peeling fibrous bark trunk and forked branches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "quiver_tree_01",
           res: "2k",
@@ -22765,8 +34794,8 @@
         nodes: null,
         origin: "base"
       },
-      bytes: 118124,
-      file: "58a30ca18287971422dcdf3e03ce19651d12aed7c3e5509ffa2aafcd72b662ab.glb",
+      bytes: 440884,
+      file: "1b53c956e9ae8b376f7d1476290dbb0b1710c5926650e071584e808ca9697ba8.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -22774,8 +34803,94 @@
         "model/tree-quiver/lod1",
         "model/tree-quiver/lod2"
       ],
-      sha256: "58a30ca18287971422dcdf3e03ce19651d12aed7c3e5509ffa2aafcd72b662ab",
+      materials: [
+        "quiver_tree_01_trunk",
+        "tree-quiver_cards"
+      ],
+      nodes: [
+        "tree-quiver_lod2"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "1b53c956e9ae8b376f7d1476290dbb0b1710c5926650e071584e808ca9697ba8",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "58a30ca18287971422dcdf3e03ce19651d12aed7c3e5509ffa2aafcd72b662ab.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a desert quiver tree with pale golden-ochre peeling fibrous bark trunk and forked branches",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "quiver_tree_01",
           res: "2k",
@@ -22816,8 +34931,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 172876,
-      file: "55e8da36874bcc397e3722147d57832166f5d906525c479a676564eea1733086.glb",
+      bytes: 888404,
+      file: "c5111ae33fac5ef6e91c877195b8c255e5aab604ef474bafcf8572db8eb28595.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -22825,8 +34940,93 @@
         "model/utility-box/lod1",
         "model/utility-box/lod2"
       ],
-      sha256: "55e8da36874bcc397e3722147d57832166f5d906525c479a676564eea1733086",
+      materials: [
+        "utility_box_02"
+      ],
+      nodes: [
+        "utility-box_lod0"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "c5111ae33fac5ef6e91c877195b8c255e5aab604ef474bafcf8572db8eb28595",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "55e8da36874bcc397e3722147d57832166f5d906525c479a676564eea1733086.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a painted metal roadside electrical utility cabinet with louvres and subtle weathering",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "utility_box_02",
           res: "2k",
@@ -22867,8 +35067,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 52172,
-      file: "7b32ca154d4e2dc79435577a56279817c86b21088c53200aace590e81ecebfa3.glb",
+      bytes: 232092,
+      file: "18c1ab636331e07bb0861931b25b9349144bdc12fc83fbb707e32b4e427eff2f.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -22876,8 +35076,93 @@
         "model/utility-box/lod1",
         "model/utility-box/lod2"
       ],
-      sha256: "7b32ca154d4e2dc79435577a56279817c86b21088c53200aace590e81ecebfa3",
+      materials: [
+        "utility_box_02"
+      ],
+      nodes: [
+        "utility-box_lod1"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "18c1ab636331e07bb0861931b25b9349144bdc12fc83fbb707e32b4e427eff2f",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "7b32ca154d4e2dc79435577a56279817c86b21088c53200aace590e81ecebfa3.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a painted metal roadside electrical utility cabinet with louvres and subtle weathering",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "utility_box_02",
           res: "2k",
@@ -22918,8 +35203,8 @@
         nodes: null,
         origin: "bbox"
       },
-      bytes: 13208,
-      file: "8db6be8f87b4c748376bf27515c71a67494f8aab1ad16eae0058a46d55cb9b4e.glb",
+      bytes: 62004,
+      file: "603e2ea2087aaa4e9b475f6a7336d2663ddc1a11e13ea6ed3ed540c7a5849363.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -22927,8 +35212,93 @@
         "model/utility-box/lod1",
         "model/utility-box/lod2"
       ],
-      sha256: "8db6be8f87b4c748376bf27515c71a67494f8aab1ad16eae0058a46d55cb9b4e",
+      materials: [
+        "utility_box_02"
+      ],
+      nodes: [
+        "utility-box_lod2"
+      ],
+      note: "; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
+      sha256: "603e2ea2087aaa4e9b475f6a7336d2663ddc1a11e13ea6ed3ed540c7a5849363",
       source: {
+        baked: {
+          atlas_px: [
+            1024,
+            512,
+            256
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "8db6be8f87b4c748376bf27515c71a67494f8aab1ad16eae0058a46d55cb9b4e.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a painted metal roadside electrical utility cabinet with louvres and subtle weathering",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         polyhaven: {
           id: "utility_box_02",
           res: "2k",
@@ -22961,9 +35331,9 @@
           5.309999999999999
         ]
       ],
-      bytes: 153600,
+      bytes: 1743232,
       emissive: [],
-      file: "ceb21a294a27891471dd468451b531efbf4d8a05321da63da7234b747891f345.glb",
+      file: "b64299df8418ac06c3f8e3998008795b9efa0fc1c118c2f546319da97db4876e.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -22985,7 +35355,7 @@
         "windmill",
         "sails"
       ],
-      note: "node `sails` is translated to the hub [0.0, 14.0, 3.9] and turns about its local +Z (the windshaft); sail tips sweep a 9.0 m radius (lowest tip 5.0 m, clear of the 4.6 m gallery rail); door faces +Z under the sails",
+      note: "node `sails` is translated to the hub [0.0, 14.0, 3.9] and turns about its local +Z (the windshaft); sail tips sweep a 9.0 m radius (lowest tip 5.0 m, clear of the 4.6 m gallery rail); door faces +Z under the sails; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       pivots: {
         sails: [
           0,
@@ -22993,8 +35363,86 @@
           3.9
         ]
       },
-      sha256: "ceb21a294a27891471dd468451b531efbf4d8a05321da63da7234b747891f345",
+      sha256: "b64299df8418ac06c3f8e3998008795b9efa0fc1c118c2f546319da97db4876e",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "ceb21a294a27891471dd468451b531efbf4d8a05321da63da7234b747891f345.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a traditional Dutch octagonal smock windmill with brick base, timber gallery, white painted boards, thatched cap and wooden lattice sails",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "windmill",
           params: {},
@@ -23017,9 +35465,9 @@
           5.309999999999999
         ]
       ],
-      bytes: 67956,
+      bytes: 1088160,
       emissive: [],
-      file: "65a6b425f9700185c666fbab3709da2a5d0b3f5947e1756ecf2d3b8ceddd292c.glb",
+      file: "8d8e2abae82cf726d51a3fae7e7f4785ab20aecf467675647c699a25b1ef3809.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -23041,7 +35489,7 @@
         "windmill",
         "sails"
       ],
-      note: "node `sails` is translated to the hub [0.0, 14.0, 3.9] and turns about its local +Z (the windshaft); sail tips sweep a 9.0 m radius (lowest tip 5.0 m, clear of the 4.6 m gallery rail); door faces +Z under the sails",
+      note: "node `sails` is translated to the hub [0.0, 14.0, 3.9] and turns about its local +Z (the windshaft); sail tips sweep a 9.0 m radius (lowest tip 5.0 m, clear of the 4.6 m gallery rail); door faces +Z under the sails; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       pivots: {
         sails: [
           0,
@@ -23049,8 +35497,86 @@
           3.9
         ]
       },
-      sha256: "65a6b425f9700185c666fbab3709da2a5d0b3f5947e1756ecf2d3b8ceddd292c",
+      sha256: "8d8e2abae82cf726d51a3fae7e7f4785ab20aecf467675647c699a25b1ef3809",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "65a6b425f9700185c666fbab3709da2a5d0b3f5947e1756ecf2d3b8ceddd292c.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a traditional Dutch octagonal smock windmill with brick base, timber gallery, white painted boards, thatched cap and wooden lattice sails",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "windmill",
           params: {},
@@ -23073,9 +35599,9 @@
           4.988949475560949
         ]
       ],
-      bytes: 22476,
+      bytes: 283496,
       emissive: [],
-      file: "7de2fe8e9dc42b6dd56e0d4346f861d8804c513c2226f5c375f2a1c27dde0b5c.glb",
+      file: "51f7631694701b6f205eb81c71021633e07ee89a758e19ddada856a94eb3fc1d.glb",
       kind: "model",
       license: "CC0",
       lods: [
@@ -23095,7 +35621,7 @@
         "windmill",
         "sails"
       ],
-      note: "node `sails` is translated to the hub [0.0, 14.0, 3.9] and turns about its local +Z (the windshaft); sail tips sweep a 9.0 m radius (lowest tip 5.0 m, clear of the 4.6 m gallery rail); door faces +Z under the sails",
+      note: "node `sails` is translated to the hub [0.0, 14.0, 3.9] and turns about its local +Z (the windshaft); sail tips sweep a 9.0 m radius (lowest tip 5.0 m, clear of the 4.6 m gallery rail); door faces +Z under the sails; painted surface baked by projection: 12-view SDXL Depth + Refiner gouache atlas over xatlas UVs, 256-ray COLOR_0 AO and impasto normalTexture",
       pivots: {
         sails: [
           0,
@@ -23103,8 +35629,86 @@
           3.9
         ]
       },
-      sha256: "7de2fe8e9dc42b6dd56e0d4346f861d8804c513c2226f5c375f2a1c27dde0b5c",
+      sha256: "51f7631694701b6f205eb81c71021633e07ee89a758e19ddada856a94eb3fc1d",
       source: {
+        baked: {
+          atlas_px: [
+            2048,
+            1024,
+            512
+          ],
+          controlnets: [
+            {
+              model: "diffusers/controlnet-depth-sdxl-1.0",
+              revision: "17bb97973f29801224cd66f192c5ffacf82648b4",
+              scale: 0.85
+            }
+          ],
+          from: "7de2fe8e9dc42b6dd56e0d4346f861d8804c513c2226f5c375f2a1c27dde0b5c.glb",
+          guidance: 7,
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          negative: "text, watermark, logo, people, animals, photo, photorealistic, 3d render, plastic, flat vector illustration, cel shading, wireframe, grid lines, diamond lines, frame, border, ground, sky",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli background art, opaque layered paint, soft visible brushwork, warm afternoon light, soft cool shadow, isolated on a plain pale background, a traditional Dutch octagonal smock windmill with brick base, timber gallery, white painted boards, thatched cap and wooden lattice sails",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          script: "tools/ghibli/bake/bake.py",
+          script_sha256: "c585daad2b81e704c5ff8a30153ff69068610584498810e7d1887bc1ae31b50c",
+          seed: 21,
+          steps: 38,
+          strength: 0.72,
+          unwrap: "xatlas 0.0.10",
+          vae: "madebyollin/sdxl-vae-fp16-fix",
+          view_px: 1024,
+          views: [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.7854,
+              0.16
+            ],
+            [
+              1.5708,
+              0.16
+            ],
+            [
+              2.3562,
+              0.16
+            ],
+            [
+              3.1416,
+              0.16
+            ],
+            [
+              3.927,
+              0.16
+            ],
+            [
+              4.7124,
+              0.16
+            ],
+            [
+              5.4978,
+              0.16
+            ],
+            [
+              0.3927,
+              0.65
+            ],
+            [
+              1.9635,
+              0.65
+            ],
+            [
+              3.5343,
+              0.65
+            ],
+            [
+              5.1051,
+              0.65
+            ]
+          ]
+        },
         procedural: {
           builder: "windmill",
           params: {},
@@ -23185,17 +35789,21 @@
       }
     },
     "sky/alpine-peaks.paint.jpg": {
-      bytes: 220888,
-      file: "40c97a9346cf06105aff560087a35801122c020c29da349e8a6dd55975a82d3d.jpg",
+      bytes: 514386,
+      file: "0cc647530405ba9940957c47664434edeed22b628a5429285ded7f4ad202b0e7.jpg",
       horizon_srgb: [
-        0.6708999872207642,
-        0.7886999845504761,
-        0.7954000234603882
+        0.6654999852180481,
+        0.7703999876976013,
+        0.775600016117096
       ],
       kind: "sky",
       license: "CC0",
       note: "painted sky dome: 2048x1024 equirect, horizon at the middle; the game undoes ACES and the exposure when drawing it",
-      sha256: "40c97a9346cf06105aff560087a35801122c020c29da349e8a6dd55975a82d3d",
+      sha256: "0cc647530405ba9940957c47664434edeed22b628a5429285ded7f4ad202b0e7",
+      size: [
+        4096,
+        2048
+      ],
       source: {
         generated: {
           afternoon: [
@@ -23220,11 +35828,12 @@
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           negative: "text, watermark, logo, people, trees, land, mountains, animals, photo, photorealistic, noisy, buildings, city",
           padding: "circular",
-          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering white cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, soft visible brushwork",
+          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering luminous cream cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, rich visible brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 11,
           source: "sky/alpine-peaks.jpg",
           steps: 40,
-          strength: 0.7,
+          strength: 0.68,
           vae: "madebyollin/sdxl-vae-fp16-fix"
         }
       }
@@ -23300,17 +35909,21 @@
       }
     },
     "sky/ancient-ruins.paint.jpg": {
-      bytes: 144057,
-      file: "3f88eb47bbb42463d50bafac30520ab025287b2ca5047ef12de0919d4d713d3d.jpg",
+      bytes: 402819,
+      file: "c78ed2cdb2dfcf8e6b8cac768f02437d136dc24a5ba61cdbb2dbd0784b95fb70.jpg",
       horizon_srgb: [
-        0.8726999759674072,
-        0.8810999989509583,
-        0.82669997215271
+        0.8651000261306763,
+        0.8711000084877014,
+        0.8015000224113464
       ],
       kind: "sky",
       license: "CC0",
       note: "painted sky dome: 2048x1024 equirect, horizon at the middle; the game undoes ACES and the exposure when drawing it",
-      sha256: "3f88eb47bbb42463d50bafac30520ab025287b2ca5047ef12de0919d4d713d3d",
+      sha256: "c78ed2cdb2dfcf8e6b8cac768f02437d136dc24a5ba61cdbb2dbd0784b95fb70",
+      size: [
+        4096,
+        2048
+      ],
       source: {
         generated: {
           afternoon: [
@@ -23335,11 +35948,12 @@
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           negative: "text, watermark, logo, people, trees, land, mountains, animals, photo, photorealistic, noisy, buildings, city",
           padding: "circular",
-          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering white cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, soft visible brushwork",
+          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering luminous cream cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, rich visible brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 11,
           source: "sky/ancient-ruins.jpg",
           steps: 40,
-          strength: 0.7,
+          strength: 0.68,
           vae: "madebyollin/sdxl-vae-fp16-fix"
         }
       }
@@ -23415,17 +36029,21 @@
       }
     },
     "sky/coconut-beach.paint.jpg": {
-      bytes: 136768,
-      file: "6bbca716a31420a2bb4799256ba6e7d288f51a1ecadb7a639fff08954f38b9bf.jpg",
+      bytes: 385942,
+      file: "ce011b394692806b9195716bdb5fa92d33eb2158cfb762f7edf4779df5d87d0f.jpg",
       horizon_srgb: [
-        0.8079000115394592,
-        0.8531000018119812,
-        0.8144000172615051
+        0.794700026512146,
+        0.8400999903678894,
+        0.7922000288963318
       ],
       kind: "sky",
       license: "CC0",
       note: "painted sky dome: 2048x1024 equirect, horizon at the middle; the game undoes ACES and the exposure when drawing it",
-      sha256: "6bbca716a31420a2bb4799256ba6e7d288f51a1ecadb7a639fff08954f38b9bf",
+      sha256: "ce011b394692806b9195716bdb5fa92d33eb2158cfb762f7edf4779df5d87d0f",
+      size: [
+        4096,
+        2048
+      ],
       source: {
         generated: {
           afternoon: [
@@ -23450,11 +36068,12 @@
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           negative: "text, watermark, logo, people, trees, land, mountains, animals, photo, photorealistic, noisy, buildings, city",
           padding: "circular",
-          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering white cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, soft visible brushwork",
+          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering luminous cream cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, rich visible brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 11,
           source: "sky/coconut-beach.jpg",
           steps: 40,
-          strength: 0.7,
+          strength: 0.68,
           vae: "madebyollin/sdxl-vae-fp16-fix"
         }
       }
@@ -23530,17 +36149,21 @@
       }
     },
     "sky/desert-canyons.paint.jpg": {
-      bytes: 136017,
-      file: "73d937e423002761e1f87cebe67004d54fbfe6d6a12ba7b959b54056e5576ff8.jpg",
+      bytes: 387690,
+      file: "f11675edcca67e2c54c3ef91814c689dbf400f92ea4ea3eee28beca14ea75b70.jpg",
       horizon_srgb: [
-        0.857699990272522,
-        0.8737000226974487,
-        0.8112000226974487
+        0.8493000268936157,
+        0.8629000186920166,
+        0.7901999950408936
       ],
       kind: "sky",
       license: "CC0",
       note: "painted sky dome: 2048x1024 equirect, horizon at the middle; the game undoes ACES and the exposure when drawing it",
-      sha256: "73d937e423002761e1f87cebe67004d54fbfe6d6a12ba7b959b54056e5576ff8",
+      sha256: "f11675edcca67e2c54c3ef91814c689dbf400f92ea4ea3eee28beca14ea75b70",
+      size: [
+        4096,
+        2048
+      ],
       source: {
         generated: {
           afternoon: [
@@ -23565,11 +36188,12 @@
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           negative: "text, watermark, logo, people, trees, land, mountains, animals, photo, photorealistic, noisy, buildings, city",
           padding: "circular",
-          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering white cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, soft visible brushwork",
+          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering luminous cream cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, rich visible brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 11,
           source: "sky/desert-canyons.jpg",
           steps: 40,
-          strength: 0.7,
+          strength: 0.68,
           vae: "madebyollin/sdxl-vae-fp16-fix"
         }
       }
@@ -23645,17 +36269,21 @@
       }
     },
     "sky/gateway-pass.paint.jpg": {
-      bytes: 129165,
-      file: "7460a72bc95926b00df47dee77eaa5864976336bb365927d5ac1f7207aca14ff.jpg",
+      bytes: 369370,
+      file: "08136a902a6a3f47dd4b13e33c6e9af777c383559df2677641949e2cc83475d3.jpg",
       horizon_srgb: [
-        0.6434000134468079,
-        0.7757999897003174,
-        0.7788000106811523
+        0.6347000002861023,
+        0.7590000033378601,
+        0.7573000192642212
       ],
       kind: "sky",
       license: "CC0",
       note: "painted sky dome: 2048x1024 equirect, horizon at the middle; the game undoes ACES and the exposure when drawing it",
-      sha256: "7460a72bc95926b00df47dee77eaa5864976336bb365927d5ac1f7207aca14ff",
+      sha256: "08136a902a6a3f47dd4b13e33c6e9af777c383559df2677641949e2cc83475d3",
+      size: [
+        4096,
+        2048
+      ],
       source: {
         generated: {
           afternoon: [
@@ -23680,11 +36308,12 @@
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           negative: "text, watermark, logo, people, trees, land, mountains, animals, photo, photorealistic, noisy, buildings, city",
           padding: "circular",
-          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering white cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, soft visible brushwork",
+          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering luminous cream cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, rich visible brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 11,
           source: "sky/gateway-pass.jpg",
           steps: 40,
-          strength: 0.7,
+          strength: 0.68,
           vae: "madebyollin/sdxl-vae-fp16-fix"
         }
       }
@@ -23760,29 +36389,34 @@
       }
     },
     "sky/metropolis-night.paint.jpg": {
-      bytes: 312435,
-      file: "1c350712dcde073e44dafeacfcc5bb9e327616766883cdaf1f78fe4ad71e69ac.jpg",
+      bytes: 733019,
+      file: "65724236014a05754a41413b5a13609453bb5bd066d333288fd12580013506fc.jpg",
       horizon_srgb: [
-        0.18199999630451202,
-        0.15629999339580536,
-        0.20900000631809235
+        0.22300000488758087,
+        0.21660000085830688,
+        0.2484000027179718
       ],
       kind: "sky",
       license: "CC0",
       note: "painted sky dome: 2048x1024 equirect, horizon at the middle; the game undoes ACES and the exposure when drawing it",
-      sha256: "1c350712dcde073e44dafeacfcc5bb9e327616766883cdaf1f78fe4ad71e69ac",
+      sha256: "65724236014a05754a41413b5a13609453bb5bd066d333288fd12580013506fc",
+      size: [
+        4096,
+        2048
+      ],
       source: {
         generated: {
-          from: "2022aad55d1ee6d6ac2a07e9e2d90f46a2de2d64aaa30d68f8d7c38e16dc49e5",
+          from: "1c350712dcde073e44dafeacfcc5bb9e327616766883cdaf1f78fe4ad71e69ac",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           negative: "text, watermark, logo, people, trees, animals, photo, photorealistic, noisy",
           padding: "circular",
-          prompt: "gouache painting by Kazuo Oga, Studio Ghibli night sky, deep navy sky with soft painted stars, a distant city skyline glowing on the horizon, opaque layered paint",
+          prompt: "gouache painting by Kazuo Oga, Studio Ghibli night sky, deep indigo navy sky with soft painted stars, a distant city skyline glowing warmly on the horizon, opaque layered paint",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 11,
           source: "sky/metropolis-night.paint.jpg",
           steps: 40,
-          strength: 0.5,
+          strength: 0.48,
           vae: "madebyollin/sdxl-vae-fp16-fix"
         }
       }
@@ -23858,17 +36492,21 @@
       }
     },
     "sky/sunset-highway.paint.jpg": {
-      bytes: 160147,
-      file: "26212f93648e0e3f25b6d6916b3c369e7f5acf40fdc067affcb7fb7aad94105d.jpg",
+      bytes: 421095,
+      file: "8165e0b7a4424235002b4cc6121ad6212149d713470ed65826cef1fed435b43c.jpg",
       horizon_srgb: [
-        0.8725000023841858,
-        0.7750999927520752,
-        0.6359000205993652
+        0.8582000136375427,
+        0.7646999955177307,
+        0.626800000667572
       ],
       kind: "sky",
       license: "CC0",
       note: "painted sky dome: 2048x1024 equirect, horizon at the middle; the game undoes ACES and the exposure when drawing it",
-      sha256: "26212f93648e0e3f25b6d6916b3c369e7f5acf40fdc067affcb7fb7aad94105d",
+      sha256: "8165e0b7a4424235002b4cc6121ad6212149d713470ed65826cef1fed435b43c",
+      size: [
+        4096,
+        2048
+      ],
       source: {
         generated: {
           afternoon: [
@@ -23893,11 +36531,12 @@
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           negative: "text, watermark, logo, people, trees, land, mountains, animals, photo, photorealistic, noisy, buildings, city",
           padding: "circular",
-          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering white cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, soft visible brushwork",
+          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering luminous cream cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, rich visible brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 11,
           source: "sky/sunset-highway.jpg",
           steps: 40,
-          strength: 0.7,
+          strength: 0.68,
           vae: "madebyollin/sdxl-vae-fp16-fix"
         }
       }
@@ -23973,17 +36612,21 @@
       }
     },
     "sky/tulip-gardens.paint.jpg": {
-      bytes: 192758,
-      file: "e538b9c9250df083417a2ba189d17613288c38c6465f1d9028af7fd8486f0595.jpg",
+      bytes: 474548,
+      file: "869ae6f9d85c2aafa5f47242867373bc7b6b955ad3f1638e1104016c72a1f8bd.jpg",
       horizon_srgb: [
-        0.6805999875068665,
-        0.7730000019073486,
-        0.7893000245094299
+        0.6632000207901001,
+        0.755299985408783,
+        0.7681999802589417
       ],
       kind: "sky",
       license: "CC0",
       note: "painted sky dome: 2048x1024 equirect, horizon at the middle; the game undoes ACES and the exposure when drawing it",
-      sha256: "e538b9c9250df083417a2ba189d17613288c38c6465f1d9028af7fd8486f0595",
+      sha256: "869ae6f9d85c2aafa5f47242867373bc7b6b955ad3f1638e1104016c72a1f8bd",
+      size: [
+        4096,
+        2048
+      ],
       source: {
         generated: {
           afternoon: [
@@ -24008,11 +36651,12 @@
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           negative: "text, watermark, logo, people, trees, land, mountains, animals, photo, photorealistic, noisy, buildings, city",
           padding: "circular",
-          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering white cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, soft visible brushwork",
+          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering luminous cream cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, rich visible brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 11,
           source: "sky/tulip-gardens.jpg",
           steps: 40,
-          strength: 0.7,
+          strength: 0.68,
           vae: "madebyollin/sdxl-vae-fp16-fix"
         }
       }
@@ -24088,17 +36732,21 @@
       }
     },
     "sky/wilderness-run.paint.jpg": {
-      bytes: 169822,
-      file: "fe59d3228173e52a6e6153f6f07b6be4db2463713ca83d693ae42520e267b10d.jpg",
+      bytes: 430978,
+      file: "ac464e3050c747e3a5e5c4555f5da48ee9212712555253d1d9c5a0bac4d9759e.jpg",
       horizon_srgb: [
-        0.6050999760627747,
-        0.7527999877929688,
-        0.7610999941825867
+        0.5978000164031982,
+        0.7347000241279602,
+        0.7382000088691711
       ],
       kind: "sky",
       license: "CC0",
       note: "painted sky dome: 2048x1024 equirect, horizon at the middle; the game undoes ACES and the exposure when drawing it",
-      sha256: "fe59d3228173e52a6e6153f6f07b6be4db2463713ca83d693ae42520e267b10d",
+      sha256: "ac464e3050c747e3a5e5c4555f5da48ee9212712555253d1d9c5a0bac4d9759e",
+      size: [
+        4096,
+        2048
+      ],
       source: {
         generated: {
           afternoon: [
@@ -24123,17 +36771,18 @@
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           negative: "text, watermark, logo, people, trees, land, mountains, animals, photo, photorealistic, noisy, buildings, city",
           padding: "circular",
-          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering white cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, soft visible brushwork",
+          prompt: "gouache sky painting by Kazuo Oga, Studio Ghibli background art, towering luminous cream cumulus clouds with warm sunlit tops and soft blue-grey shaded bellies, deep clear sky, opaque layered paint, rich visible brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 11,
           source: "sky/wilderness-run.jpg",
           steps: 40,
-          strength: 0.7,
+          strength: 0.68,
           vae: "madebyollin/sdxl-vae-fp16-fix"
         }
       }
     },
     "tex/asphalt/albedo": {
-      bytes: 63320,
+      bytes: 45596,
       channels: "RGB",
       colorspace: "srgb",
       encode: {
@@ -24142,11 +36791,17 @@
         quality: 85,
         size: 2048
       },
-      file: "ab542a65cb57acef4088f594ee131c034e7ccba8a91d3e863efab3d666253d3c.webp",
+      file: "883e218d46b32812518cea7820bf96012ae6e8811f9ec1fbe22a559cd3e0f345.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "ab542a65cb57acef4088f594ee131c034e7ccba8a91d3e863efab3d666253d3c",
+      sha256: "883e218d46b32812518cea7820bf96012ae6e8811f9ec1fbe22a559cd3e0f345",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "dark charcoal highway tarmac road surface seen from above in Kazuo Oga gouache, fine mineral asphalt aggregate and subtle tire wear brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.36
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -24179,7 +36834,7 @@
       }
     },
     "tex/asphalt/arm": {
-      bytes: 7546,
+      bytes: 28580,
       channels: "R=ambient occlusion, G=roughness, B=metallic",
       colorspace: "linear",
       encode: {
@@ -24188,11 +36843,17 @@
         quality: 85,
         size: 2048
       },
-      file: "13065f84ddefb44435fa046a7d5d12f8bb4bd423d0b54ab3bec0dec0c6ae1a5f.webp",
+      file: "ede19fce365a1e14c84a06a50a95a033977c55496bd465c3592b8a653f1600ce.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "13065f84ddefb44435fa046a7d5d12f8bb4bd423d0b54ab3bec0dec0c6ae1a5f",
+      sha256: "ede19fce365a1e14c84a06a50a95a033977c55496bd465c3592b8a653f1600ce",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "dark charcoal highway tarmac road surface seen from above in Kazuo Oga gouache, fine mineral asphalt aggregate and subtle tire wear brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.36
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -24225,7 +36886,7 @@
       }
     },
     "tex/asphalt/normal": {
-      bytes: 1292560,
+      bytes: 1716316,
       channels: "OpenGL (+Y) tangent-space",
       colorspace: "linear",
       encode: {
@@ -24234,11 +36895,17 @@
         method: 6,
         size: 2048
       },
-      file: "94ba499c2ba7af6a4620e35da0200ae22c31b4d6b1d96e78d4ba4cc7f6bf95c9.webp",
+      file: "d5ae80b5e4c48383eb582be2b056653e9d6fc14a72a155ab9c2762ae7d3b5e3d.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "94ba499c2ba7af6a4620e35da0200ae22c31b4d6b1d96e78d4ba4cc7f6bf95c9",
+      sha256: "d5ae80b5e4c48383eb582be2b056653e9d6fc14a72a155ab9c2762ae7d3b5e3d",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "dark charcoal highway tarmac road surface seen from above in Kazuo Oga gouache, fine mineral asphalt aggregate and subtle tire wear brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.36
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -24271,7 +36938,7 @@
       }
     },
     "tex/cobble/albedo": {
-      bytes: 322368,
+      bytes: 293296,
       channels: "RGB",
       colorspace: "srgb",
       encode: {
@@ -24280,17 +36947,17 @@
         quality: 85,
         size: 2048
       },
-      file: "6bb068b5697eeb7c32c74d97f73ea0ca04f7398c08381f937031863cf8b649d5.webp",
+      file: "f6de285d74a8bc9613e209df269413355aae8b56c52688c2d512fc82c1fe451b.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "6bb068b5697eeb7c32c74d97f73ea0ca04f7398c08381f937031863cf8b649d5",
+      sha256: "f6de285d74a8bc9613e209df269413355aae8b56c52688c2d512fc82c1fe451b",
       source: {
         generated: {
-          from: "6491c89ecf2349aabf197d6ee9dc7aa0e8f576c6b626837a29a284aa5837fc77",
+          from: "6bb068b5697eeb7c32c74d97f73ea0ca04f7398c08381f937031863cf8b649d5",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           model_revision: "462165984030d82259a11f4367a4eed129e94a7b",
-          negative: "flowers, blossoms, petals, leaves, branches, twigs, plants, objects, photo, photorealistic, noise, grain, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, 3d render, plastic, miniature, model railway, pattern, wallpaper, decorative, gaps, loose stones",
+          negative: "photo, photorealistic, noise, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, blocky, pixels, 3d render",
           padding: "circular",
           post: [
             "lanczos 1024",
@@ -24302,17 +36969,18 @@
             "sRGB per-channel mean to the source's, spread 0.9x the source's std",
             "linear per-channel mean scaled to the source's"
           ],
-          prompt: "flat seamless ground texture seen from directly above, painted in opaque gouache in the style of Studio Ghibli background art, soft visible brush strokes, uniform coverage, no objects, painted cobblestone street, rounded setts in warm greys with soft painted joints",
+          prompt: "city cobblestone street seen from above in Kazuo Oga gouache, dark slate rounded setts with soft painted mortar joints",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 3,
-          steps: 40,
-          strength: 0.55,
+          steps: 38,
+          strength: 0.45,
           vae: "madebyollin/sdxl-vae-fp16-fix",
           vae_revision: "207b116dae70ace3637169f1ddd2434b91b3a8cd"
         }
       }
     },
     "tex/cobble/arm": {
-      bytes: 70896,
+      bytes: 184308,
       channels: "R=ambient occlusion, G=roughness, B=metallic",
       colorspace: "linear",
       encode: {
@@ -24321,18 +36989,18 @@
         quality: 85,
         size: 2048
       },
-      file: "e7c926670f7c33fe84a1535f7867263eda3a31f96b8eaa7261472d04e336a865.webp",
+      file: "54816b407c69ef607c9991e31141b5d1a3a35f42f299c4bccfa50925391cd5ab.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "e7c926670f7c33fe84a1535f7867263eda3a31f96b8eaa7261472d04e336a865",
+      sha256: "54816b407c69ef607c9991e31141b5d1a3a35f42f299c4bccfa50925391cd5ab",
       source: {
         generated: {
-          from: "6491c89ecf2349aabf197d6ee9dc7aa0e8f576c6b626837a29a284aa5837fc77",
+          from: "6bb068b5697eeb7c32c74d97f73ea0ca04f7398c08381f937031863cf8b649d5",
           from_albedo: "3ed407a1e037cbe523b00e2b19face7e0a4e3c449409a29f6dda546911da18cd",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           model_revision: "462165984030d82259a11f4367a4eed129e94a7b",
-          negative: "flowers, blossoms, petals, leaves, branches, twigs, plants, objects, photo, photorealistic, noise, grain, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, 3d render, plastic, miniature, model railway, pattern, wallpaper, decorative, gaps, loose stones",
+          negative: "photo, photorealistic, noise, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, blocky, pixels, 3d render",
           padding: "circular",
           post: [
             "lanczos 1024",
@@ -24347,17 +37015,18 @@
             "R: AO = 1 - 0.12 x cavity (wrapped gaussian 24 px minus height), clamped to [0.82, 1]",
             "G: roughness 0.85 - 0.02 x height, B: metallic 0"
           ],
-          prompt: "flat seamless ground texture seen from directly above, painted in opaque gouache in the style of Studio Ghibli background art, soft visible brush strokes, uniform coverage, no objects, painted cobblestone street, rounded setts in warm greys with soft painted joints",
+          prompt: "city cobblestone street seen from above in Kazuo Oga gouache, dark slate rounded setts with soft painted mortar joints",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 3,
-          steps: 40,
-          strength: 0.55,
+          steps: 38,
+          strength: 0.45,
           vae: "madebyollin/sdxl-vae-fp16-fix",
           vae_revision: "207b116dae70ace3637169f1ddd2434b91b3a8cd"
         }
       }
     },
     "tex/cobble/normal": {
-      bytes: 482658,
+      bytes: 1301484,
       channels: "OpenGL (+Y) tangent-space",
       colorspace: "linear",
       encode: {
@@ -24366,18 +37035,18 @@
         method: 6,
         size: 1024
       },
-      file: "8026ca34eb7feae971ae561fdcb7255da2430c85ccce427acdb082caf2bc7c1f.webp",
+      file: "859e6e10340f83ba6b510bc6be6667cf24de663f11b3a7d1b62eb3f91cbf8477.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "8026ca34eb7feae971ae561fdcb7255da2430c85ccce427acdb082caf2bc7c1f",
+      sha256: "859e6e10340f83ba6b510bc6be6667cf24de663f11b3a7d1b62eb3f91cbf8477",
       source: {
         generated: {
-          from: "6491c89ecf2349aabf197d6ee9dc7aa0e8f576c6b626837a29a284aa5837fc77",
+          from: "6bb068b5697eeb7c32c74d97f73ea0ca04f7398c08381f937031863cf8b649d5",
           from_albedo: "3ed407a1e037cbe523b00e2b19face7e0a4e3c449409a29f6dda546911da18cd",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           model_revision: "462165984030d82259a11f4367a4eed129e94a7b",
-          negative: "flowers, blossoms, petals, leaves, branches, twigs, plants, objects, photo, photorealistic, noise, grain, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, 3d render, plastic, miniature, model railway, pattern, wallpaper, decorative, gaps, loose stones",
+          negative: "photo, photorealistic, noise, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, blocky, pixels, 3d render",
           padding: "circular",
           post: [
             "lanczos 1024",
@@ -24391,17 +37060,18 @@
             "height: albedo luminance at 1024, wrapped gaussian band-pass (sigma 2 minus 96 px)",
             "OpenGL (+Y) normal by central differences, rms slope 0.1"
           ],
-          prompt: "flat seamless ground texture seen from directly above, painted in opaque gouache in the style of Studio Ghibli background art, soft visible brush strokes, uniform coverage, no objects, painted cobblestone street, rounded setts in warm greys with soft painted joints",
+          prompt: "city cobblestone street seen from above in Kazuo Oga gouache, dark slate rounded setts with soft painted mortar joints",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 3,
-          steps: 40,
-          strength: 0.55,
+          steps: 38,
+          strength: 0.45,
           vae: "madebyollin/sdxl-vae-fp16-fix",
           vae_revision: "207b116dae70ace3637169f1ddd2434b91b3a8cd"
         }
       }
     },
     "tex/field-soil/albedo": {
-      bytes: 177956,
+      bytes: 118094,
       channels: "RGB",
       colorspace: "srgb",
       encode: {
@@ -24410,11 +37080,17 @@
         quality: 85,
         size: 2048
       },
-      file: "c2d8706513c49ef13912b7d3a55012841913a986a1091749816b965f977c82d4.webp",
+      file: "44596a41825ec6374ba5742de7c77f6cb6954d2201b1a4bad35321dd976c2c75.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "c2d8706513c49ef13912b7d3a55012841913a986a1091749816b965f977c82d4",
+      sha256: "44596a41825ec6374ba5742de7c77f6cb6954d2201b1a4bad35321dd976c2c75",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "warm tilled countryside earth seen from above in Kazuo Oga gouache, soft parallel soil furrows and rich loam brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.45
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -24447,7 +37123,7 @@
       }
     },
     "tex/field-soil/arm": {
-      bytes: 7544,
+      bytes: 52598,
       channels: "R=ambient occlusion, G=roughness, B=metallic",
       colorspace: "linear",
       encode: {
@@ -24456,11 +37132,17 @@
         quality: 85,
         size: 2048
       },
-      file: "f3d212df076f19816132120e762826329a0fe343795e5f3c4f21cfabf4afc4e6.webp",
+      file: "2b38a7dbff4f3cdd4847c6b0e96ea70980f9c15c14658e81e1332722c4af82d6.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "f3d212df076f19816132120e762826329a0fe343795e5f3c4f21cfabf4afc4e6",
+      sha256: "2b38a7dbff4f3cdd4847c6b0e96ea70980f9c15c14658e81e1332722c4af82d6",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "warm tilled countryside earth seen from above in Kazuo Oga gouache, soft parallel soil furrows and rich loam brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.45
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -24493,7 +37175,7 @@
       }
     },
     "tex/field-soil/normal": {
-      bytes: 494720,
+      bytes: 654080,
       channels: "OpenGL (+Y) tangent-space",
       colorspace: "linear",
       encode: {
@@ -24502,11 +37184,17 @@
         method: 6,
         size: 1024
       },
-      file: "51de8798336d5d09488e74283ba395da8d4d7ccd798bd674c27ef8ba18abc216.webp",
+      file: "a3296f179cb54ce60198708c2785f1de5ca479cd6852711fa2c7558895be395a.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "51de8798336d5d09488e74283ba395da8d4d7ccd798bd674c27ef8ba18abc216",
+      sha256: "a3296f179cb54ce60198708c2785f1de5ca479cd6852711fa2c7558895be395a",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "warm tilled countryside earth seen from above in Kazuo Oga gouache, soft parallel soil furrows and rich loam brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.45
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -24539,7 +37227,7 @@
       }
     },
     "tex/forest-floor/albedo": {
-      bytes: 148218,
+      bytes: 99726,
       channels: "RGB",
       colorspace: "srgb",
       encode: {
@@ -24548,11 +37236,17 @@
         quality: 85,
         size: 2048
       },
-      file: "630e1633221ccb10b320b1e76e5553a0c61197e7726a58cefdd3fd1f707ed2f9.webp",
+      file: "61a898c4a531d2aba9230adcdb526dfcccddc3539a21a6993feb74abd9b80461.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "630e1633221ccb10b320b1e76e5553a0c61197e7726a58cefdd3fd1f707ed2f9",
+      sha256: "61a898c4a531d2aba9230adcdb526dfcccddc3539a21a6993feb74abd9b80461",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "deep mossy forest floor seen from above in Kazuo Oga gouache, soft layered moss cushions, clover patches and fallen leaves",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.45
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -24585,7 +37279,7 @@
       }
     },
     "tex/forest-floor/arm": {
-      bytes: 7544,
+      bytes: 40242,
       channels: "R=ambient occlusion, G=roughness, B=metallic",
       colorspace: "linear",
       encode: {
@@ -24594,11 +37288,17 @@
         quality: 85,
         size: 2048
       },
-      file: "03f3a55f58fa4f3123d5b0e15302855bb9739252144298bfbaf31a7d19aabcb1.webp",
+      file: "86a8cef3938aaa115ba9ddede311d5974df10761894f453a6efdb2b0e262ede0.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "03f3a55f58fa4f3123d5b0e15302855bb9739252144298bfbaf31a7d19aabcb1",
+      sha256: "86a8cef3938aaa115ba9ddede311d5974df10761894f453a6efdb2b0e262ede0",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "deep mossy forest floor seen from above in Kazuo Oga gouache, soft layered moss cushions, clover patches and fallen leaves",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.45
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -24631,7 +37331,7 @@
       }
     },
     "tex/forest-floor/normal": {
-      bytes: 498754,
+      bytes: 560330,
       channels: "OpenGL (+Y) tangent-space",
       colorspace: "linear",
       encode: {
@@ -24640,11 +37340,17 @@
         method: 6,
         size: 1024
       },
-      file: "903f217d31c52d973d99c9e18de234b80f5fa7beda88a2ba3d393ed98324eeb9.webp",
+      file: "9e6a033d9e5b7b7842d133852af5c4b37f0c6dc28459897a2e1a23a217fb555f.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "903f217d31c52d973d99c9e18de234b80f5fa7beda88a2ba3d393ed98324eeb9",
+      sha256: "9e6a033d9e5b7b7842d133852af5c4b37f0c6dc28459897a2e1a23a217fb555f",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "deep mossy forest floor seen from above in Kazuo Oga gouache, soft layered moss cushions, clover patches and fallen leaves",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.45
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -24677,7 +37383,7 @@
       }
     },
     "tex/grass/albedo": {
-      bytes: 175590,
+      bytes: 119032,
       channels: "RGB",
       colorspace: "srgb",
       encode: {
@@ -24686,11 +37392,17 @@
         quality: 85,
         size: 2048
       },
-      file: "5d682223ac682c3ca2d757d30a42301ebd3d8b4379a3c35b47ac27b9acbe8027.webp",
+      file: "362b12c08e0018d84028fd0960bf792a994ced3870f6bb221ffa8d55e1c5ea27.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "5d682223ac682c3ca2d757d30a42301ebd3d8b4379a3c35b47ac27b9acbe8027",
+      sha256: "362b12c08e0018d84028fd0960bf792a994ced3870f6bb221ffa8d55e1c5ea27",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "lush Kazuo Oga gouache meadow grass seen from above, layered olive-green and sunlit chartreuse brush strokes, rich foliage texture",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.44
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -24727,7 +37439,7 @@
       }
     },
     "tex/grass/arm": {
-      bytes: 7544,
+      bytes: 60634,
       channels: "R=ambient occlusion, G=roughness, B=metallic",
       colorspace: "linear",
       encode: {
@@ -24736,11 +37448,17 @@
         quality: 85,
         size: 2048
       },
-      file: "03f3a55f58fa4f3123d5b0e15302855bb9739252144298bfbaf31a7d19aabcb1.webp",
+      file: "02b56739a9c7174fb20782d1bcf2ca5b280c178e85146bd5c611988f8e6fc830.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "03f3a55f58fa4f3123d5b0e15302855bb9739252144298bfbaf31a7d19aabcb1",
+      sha256: "02b56739a9c7174fb20782d1bcf2ca5b280c178e85146bd5c611988f8e6fc830",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "lush Kazuo Oga gouache meadow grass seen from above, layered olive-green and sunlit chartreuse brush strokes, rich foliage texture",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.44
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -24777,7 +37495,7 @@
       }
     },
     "tex/grass/normal": {
-      bytes: 498594,
+      bytes: 669680,
       channels: "OpenGL (+Y) tangent-space",
       colorspace: "linear",
       encode: {
@@ -24786,11 +37504,17 @@
         method: 6,
         size: 1024
       },
-      file: "97a455f7281b41b34727bd896d466f4c639a18074cfbf660fe83b9a3cbea60a1.webp",
+      file: "1cff2f828517312898e59bfa76e5df5093fb60f9ae044a4e765a5dcd9bb93b21.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "97a455f7281b41b34727bd896d466f4c639a18074cfbf660fe83b9a3cbea60a1",
+      sha256: "1cff2f828517312898e59bfa76e5df5093fb60f9ae044a4e765a5dcd9bb93b21",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "lush Kazuo Oga gouache meadow grass seen from above, layered olive-green and sunlit chartreuse brush strokes, rich foliage texture",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.44
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -24827,7 +37551,7 @@
       }
     },
     "tex/palm-bark/albedo": {
-      bytes: 89540,
+      bytes: 70406,
       channels: "RGB",
       colorspace: "srgb",
       encode: {
@@ -24836,17 +37560,17 @@
         quality: 85,
         size: 2048
       },
-      file: "d41572ebcc16b7a03f8bec616c4ba0f150fbc8cff9baa00c112996bc4dcb09bd.webp",
+      file: "8da259efdafdc884e9c71af4e21d44aaf8f297b30a999d7f898de92a469d15d0.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "d41572ebcc16b7a03f8bec616c4ba0f150fbc8cff9baa00c112996bc4dcb09bd",
+      sha256: "8da259efdafdc884e9c71af4e21d44aaf8f297b30a999d7f898de92a469d15d0",
       source: {
         generated: {
-          from: "c6538d21efed06c49144ef44f316e3049c1e470aab8b12d921cf05bc461002d2",
+          from: "d41572ebcc16b7a03f8bec616c4ba0f150fbc8cff9baa00c112996bc4dcb09bd",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           model_revision: "462165984030d82259a11f4367a4eed129e94a7b",
-          negative: "photo, photorealistic, noise, grain, speckles, film grain, jpeg artifacts, text, watermark, logo, perspective, horizon, sky, aerial landscape, diorama, miniature, trees, shadows of objects, people, animals, blurry, lowres, tree, trunk, column, pillar, spiral, rope, background, frame, border, stones, pebbles, holes, spots",
+          negative: "photo, photorealistic, noise, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, blocky, pixels, 3d render",
           padding: "circular",
           post: [
             "lanczos 1024",
@@ -24857,17 +37581,18 @@
             "sRGB per-channel mean to the source's, spread 1.0x the source's std",
             "linear per-channel mean scaled to the source's"
           ],
-          prompt: "stylized hand-painted game texture, seamless top-down view, clean painterly shapes, soft gradients, smooth rounded forms, cartoon, Breath of the Wild style, Mario Kart 8 style, flat bark texture filling the frame, brown palm bark surface with fibrous bands and soft ridges",
+          prompt: "flat brown coconut palm bark texture in Kazuo Oga gouache, ringed fibrous bark bands and warm ridges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 19,
-          steps: 40,
-          strength: 0.35,
+          steps: 38,
+          strength: 0.38,
           vae: "madebyollin/sdxl-vae-fp16-fix",
           vae_revision: "207b116dae70ace3637169f1ddd2434b91b3a8cd"
         }
       }
     },
     "tex/palm-bark/arm": {
-      bytes: 39738,
+      bytes: 30124,
       channels: "R=ambient occlusion, G=roughness, B=metallic",
       colorspace: "linear",
       encode: {
@@ -24876,18 +37601,18 @@
         quality: 85,
         size: 2048
       },
-      file: "13aa7d18f30e05a5d101db2a7baa90e181221a21560b8cf83b127914d7bfd6fa.webp",
+      file: "d55dfe376869f4265537ceecc10114bc7cbfe8d636ccb4eacf6d7ef45b11f2ef.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "13aa7d18f30e05a5d101db2a7baa90e181221a21560b8cf83b127914d7bfd6fa",
+      sha256: "d55dfe376869f4265537ceecc10114bc7cbfe8d636ccb4eacf6d7ef45b11f2ef",
       source: {
         generated: {
-          from: "c6538d21efed06c49144ef44f316e3049c1e470aab8b12d921cf05bc461002d2",
+          from: "d41572ebcc16b7a03f8bec616c4ba0f150fbc8cff9baa00c112996bc4dcb09bd",
           from_albedo: "358861837569fcde24b90c685396df794a9ea297e538cc4b94070f0dcc98b71e",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           model_revision: "462165984030d82259a11f4367a4eed129e94a7b",
-          negative: "photo, photorealistic, noise, grain, speckles, film grain, jpeg artifacts, text, watermark, logo, perspective, horizon, sky, aerial landscape, diorama, miniature, trees, shadows of objects, people, animals, blurry, lowres, tree, trunk, column, pillar, spiral, rope, background, frame, border, stones, pebbles, holes, spots",
+          negative: "photo, photorealistic, noise, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, blocky, pixels, 3d render",
           padding: "circular",
           post: [
             "lanczos 1024",
@@ -24901,17 +37626,18 @@
             "R: AO = 1 - 0.12 x cavity (wrapped gaussian 24 px minus height), clamped to [0.82, 1]",
             "G: roughness 0.85 - 0.02 x height, B: metallic 0"
           ],
-          prompt: "stylized hand-painted game texture, seamless top-down view, clean painterly shapes, soft gradients, smooth rounded forms, cartoon, Breath of the Wild style, Mario Kart 8 style, flat bark texture filling the frame, brown palm bark surface with fibrous bands and soft ridges",
+          prompt: "flat brown coconut palm bark texture in Kazuo Oga gouache, ringed fibrous bark bands and warm ridges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 19,
-          steps: 40,
-          strength: 0.35,
+          steps: 38,
+          strength: 0.38,
           vae: "madebyollin/sdxl-vae-fp16-fix",
           vae_revision: "207b116dae70ace3637169f1ddd2434b91b3a8cd"
         }
       }
     },
     "tex/palm-bark/normal": {
-      bytes: 547166,
+      bytes: 502046,
       channels: "OpenGL (+Y) tangent-space",
       colorspace: "linear",
       encode: {
@@ -24920,18 +37646,18 @@
         method: 6,
         size: 1024
       },
-      file: "a837def93fb2b2f410a4437d46d2e499ce024e78d186cd05e84711d2b72f4e0a.webp",
+      file: "a33eb5cef2cbc643a0cbf5a4d1ebaf5c4adda481bcbd03d616cdc9f901350ef5.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "a837def93fb2b2f410a4437d46d2e499ce024e78d186cd05e84711d2b72f4e0a",
+      sha256: "a33eb5cef2cbc643a0cbf5a4d1ebaf5c4adda481bcbd03d616cdc9f901350ef5",
       source: {
         generated: {
-          from: "c6538d21efed06c49144ef44f316e3049c1e470aab8b12d921cf05bc461002d2",
+          from: "d41572ebcc16b7a03f8bec616c4ba0f150fbc8cff9baa00c112996bc4dcb09bd",
           from_albedo: "358861837569fcde24b90c685396df794a9ea297e538cc4b94070f0dcc98b71e",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           model_revision: "462165984030d82259a11f4367a4eed129e94a7b",
-          negative: "photo, photorealistic, noise, grain, speckles, film grain, jpeg artifacts, text, watermark, logo, perspective, horizon, sky, aerial landscape, diorama, miniature, trees, shadows of objects, people, animals, blurry, lowres, tree, trunk, column, pillar, spiral, rope, background, frame, border, stones, pebbles, holes, spots",
+          negative: "photo, photorealistic, noise, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, blocky, pixels, 3d render",
           padding: "circular",
           post: [
             "lanczos 1024",
@@ -24944,17 +37670,18 @@
             "height: albedo luminance at 1024, wrapped gaussian band-pass (sigma 2 minus 96 px)",
             "OpenGL (+Y) normal by central differences, rms slope 0.14"
           ],
-          prompt: "stylized hand-painted game texture, seamless top-down view, clean painterly shapes, soft gradients, smooth rounded forms, cartoon, Breath of the Wild style, Mario Kart 8 style, flat bark texture filling the frame, brown palm bark surface with fibrous bands and soft ridges",
+          prompt: "flat brown coconut palm bark texture in Kazuo Oga gouache, ringed fibrous bark bands and warm ridges",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 19,
-          steps: 40,
-          strength: 0.35,
+          steps: 38,
+          strength: 0.38,
           vae: "madebyollin/sdxl-vae-fp16-fix",
           vae_revision: "207b116dae70ace3637169f1ddd2434b91b3a8cd"
         }
       }
     },
     "tex/rock-canyon/albedo": {
-      bytes: 138316,
+      bytes: 118366,
       channels: "RGB",
       colorspace: "srgb",
       encode: {
@@ -24963,17 +37690,17 @@
         quality: 85,
         size: 2048
       },
-      file: "2e8a621462b68ec48c677d0b72a1d38ad85c532a8ece64d489d56df4184d3fd7.webp",
+      file: "e3be27b5cc87957758df599236686a76ef557baf09c31602b8ee0157254624a3.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "2e8a621462b68ec48c677d0b72a1d38ad85c532a8ece64d489d56df4184d3fd7",
+      sha256: "e3be27b5cc87957758df599236686a76ef557baf09c31602b8ee0157254624a3",
       source: {
         generated: {
-          from: "b74cacc16c869f65ae1913f5da8f4e793131d6020ad06c66014d32c3ba8de025",
+          from: "2e8a621462b68ec48c677d0b72a1d38ad85c532a8ece64d489d56df4184d3fd7",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           model_revision: "462165984030d82259a11f4367a4eed129e94a7b",
-          negative: "flowers, blossoms, petals, leaves, branches, twigs, plants, objects, photo, photorealistic, noise, grain, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, 3d render, plastic, miniature, model railway, pattern, wallpaper, decorative, plants",
+          negative: "photo, photorealistic, noise, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, blocky, pixels, 3d render",
           padding: "circular",
           post: [
             "lanczos 1024",
@@ -24985,9 +37712,10 @@
             "sRGB per-channel mean to the source's, spread 1.0x the source's std",
             "linear per-channel mean scaled to the source's"
           ],
-          prompt: "flat seamless ground texture seen from directly above, painted in opaque gouache in the style of Studio Ghibli background art, soft visible brush strokes, uniform coverage, no objects, painted red sandstone rock face, soft horizontal strata in warm opaque gouache",
+          prompt: "warm red sandstone canyon ground seen from above in Kazuo Oga gouache, layered terracotta sedimentary strata and crisp brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 21,
-          steps: 40,
+          steps: 38,
           strength: 0.45,
           vae: "madebyollin/sdxl-vae-fp16-fix",
           vae_revision: "207b116dae70ace3637169f1ddd2434b91b3a8cd"
@@ -24995,7 +37723,7 @@
       }
     },
     "tex/rock-canyon/arm": {
-      bytes: 50580,
+      bytes: 67484,
       channels: "R=ambient occlusion, G=roughness, B=metallic",
       colorspace: "linear",
       encode: {
@@ -25004,18 +37732,18 @@
         quality: 85,
         size: 2048
       },
-      file: "9c1ef9ba5e0f4a1fed4698c6dc85e780c3bfa9e0ac7af02ed89b226f937a206a.webp",
+      file: "380e86e07f2020e6ee2e3a7fb89871b390860b08109e767fcd95cca37d7f84c0.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "9c1ef9ba5e0f4a1fed4698c6dc85e780c3bfa9e0ac7af02ed89b226f937a206a",
+      sha256: "380e86e07f2020e6ee2e3a7fb89871b390860b08109e767fcd95cca37d7f84c0",
       source: {
         generated: {
-          from: "b74cacc16c869f65ae1913f5da8f4e793131d6020ad06c66014d32c3ba8de025",
+          from: "2e8a621462b68ec48c677d0b72a1d38ad85c532a8ece64d489d56df4184d3fd7",
           from_albedo: "769a26836b31e9580aab6414b4d3db15e51318e0074075768397cd5947312ffa",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           model_revision: "462165984030d82259a11f4367a4eed129e94a7b",
-          negative: "flowers, blossoms, petals, leaves, branches, twigs, plants, objects, photo, photorealistic, noise, grain, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, 3d render, plastic, miniature, model railway, pattern, wallpaper, decorative, plants",
+          negative: "photo, photorealistic, noise, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, blocky, pixels, 3d render",
           padding: "circular",
           post: [
             "lanczos 1024",
@@ -25030,9 +37758,10 @@
             "R: AO = 1 - 0.12 x cavity (wrapped gaussian 24 px minus height), clamped to [0.82, 1]",
             "G: roughness 0.9 - 0.02 x height, B: metallic 0"
           ],
-          prompt: "flat seamless ground texture seen from directly above, painted in opaque gouache in the style of Studio Ghibli background art, soft visible brush strokes, uniform coverage, no objects, painted red sandstone rock face, soft horizontal strata in warm opaque gouache",
+          prompt: "warm red sandstone canyon ground seen from above in Kazuo Oga gouache, layered terracotta sedimentary strata and crisp brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 21,
-          steps: 40,
+          steps: 38,
           strength: 0.45,
           vae: "madebyollin/sdxl-vae-fp16-fix",
           vae_revision: "207b116dae70ace3637169f1ddd2434b91b3a8cd"
@@ -25040,7 +37769,7 @@
       }
     },
     "tex/rock-canyon/normal": {
-      bytes: 384650,
+      bytes: 714724,
       channels: "OpenGL (+Y) tangent-space",
       colorspace: "linear",
       encode: {
@@ -25049,18 +37778,18 @@
         method: 6,
         size: 1024
       },
-      file: "4329c2b6cc9a98e88f5e48ad5b4f58250442e11cc10635102582b09350142445.webp",
+      file: "f7743a957c773b834adfba5d282ce46c81a292a353abd46cf45d30939646e79a.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "4329c2b6cc9a98e88f5e48ad5b4f58250442e11cc10635102582b09350142445",
+      sha256: "f7743a957c773b834adfba5d282ce46c81a292a353abd46cf45d30939646e79a",
       source: {
         generated: {
-          from: "b74cacc16c869f65ae1913f5da8f4e793131d6020ad06c66014d32c3ba8de025",
+          from: "2e8a621462b68ec48c677d0b72a1d38ad85c532a8ece64d489d56df4184d3fd7",
           from_albedo: "769a26836b31e9580aab6414b4d3db15e51318e0074075768397cd5947312ffa",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           model_revision: "462165984030d82259a11f4367a4eed129e94a7b",
-          negative: "flowers, blossoms, petals, leaves, branches, twigs, plants, objects, photo, photorealistic, noise, grain, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, 3d render, plastic, miniature, model railway, pattern, wallpaper, decorative, plants",
+          negative: "photo, photorealistic, noise, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, blocky, pixels, 3d render",
           padding: "circular",
           post: [
             "lanczos 1024",
@@ -25074,9 +37803,10 @@
             "height: albedo luminance at 1024, wrapped gaussian band-pass (sigma 2 minus 96 px)",
             "OpenGL (+Y) normal by central differences, rms slope 0.1"
           ],
-          prompt: "flat seamless ground texture seen from directly above, painted in opaque gouache in the style of Studio Ghibli background art, soft visible brush strokes, uniform coverage, no objects, painted red sandstone rock face, soft horizontal strata in warm opaque gouache",
+          prompt: "warm red sandstone canyon ground seen from above in Kazuo Oga gouache, layered terracotta sedimentary strata and crisp brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 21,
-          steps: 40,
+          steps: 38,
           strength: 0.45,
           vae: "madebyollin/sdxl-vae-fp16-fix",
           vae_revision: "207b116dae70ace3637169f1ddd2434b91b3a8cd"
@@ -25084,7 +37814,7 @@
       }
     },
     "tex/rock-granite/albedo": {
-      bytes: 155454,
+      bytes: 95648,
       channels: "RGB",
       colorspace: "srgb",
       encode: {
@@ -25093,11 +37823,17 @@
         quality: 85,
         size: 2048
       },
-      file: "e39c9f2e75e114425f1cea9e065816ec056e668177e397e5af5649dd16113a25.webp",
+      file: "e6e9303f587c8260f1853a186ebf57b87f22ad035157b6e198cffa37a9c61921.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "e39c9f2e75e114425f1cea9e065816ec056e668177e397e5af5649dd16113a25",
+      sha256: "e6e9303f587c8260f1853a186ebf57b87f22ad035157b6e198cffa37a9c61921",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "cool grey-blue alpine granite ground seen from above in Kazuo Oga gouache, chiseled mineral facets and subtle lichen dabs",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.46
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -25130,7 +37866,7 @@
       }
     },
     "tex/rock-granite/arm": {
-      bytes: 7546,
+      bytes: 55204,
       channels: "R=ambient occlusion, G=roughness, B=metallic",
       colorspace: "linear",
       encode: {
@@ -25139,11 +37875,17 @@
         quality: 85,
         size: 2048
       },
-      file: "13065f84ddefb44435fa046a7d5d12f8bb4bd423d0b54ab3bec0dec0c6ae1a5f.webp",
+      file: "19ff461551558c3a17aa89cc2fc0428d28478e16b0471d5a8c69906b622093a7.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "13065f84ddefb44435fa046a7d5d12f8bb4bd423d0b54ab3bec0dec0c6ae1a5f",
+      sha256: "19ff461551558c3a17aa89cc2fc0428d28478e16b0471d5a8c69906b622093a7",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "cool grey-blue alpine granite ground seen from above in Kazuo Oga gouache, chiseled mineral facets and subtle lichen dabs",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.46
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -25176,7 +37918,7 @@
       }
     },
     "tex/rock-granite/normal": {
-      bytes: 497920,
+      bytes: 689338,
       channels: "OpenGL (+Y) tangent-space",
       colorspace: "linear",
       encode: {
@@ -25185,11 +37927,17 @@
         method: 6,
         size: 1024
       },
-      file: "5c67aaf21df0cd3b296a3bae6e22050b0052823f6354fef59f9e30ff8778c6d5.webp",
+      file: "910bc4f421bf84272c638352097284f4db3e9a0b7a636b69281e5aba3814ea34.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "5c67aaf21df0cd3b296a3bae6e22050b0052823f6354fef59f9e30ff8778c6d5",
+      sha256: "910bc4f421bf84272c638352097284f4db3e9a0b7a636b69281e5aba3814ea34",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "cool grey-blue alpine granite ground seen from above in Kazuo Oga gouache, chiseled mineral facets and subtle lichen dabs",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.46
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -25222,7 +37970,7 @@
       }
     },
     "tex/ruins-stone/albedo": {
-      bytes: 142296,
+      bytes: 89420,
       channels: "RGB",
       colorspace: "srgb",
       encode: {
@@ -25231,11 +37979,17 @@
         quality: 85,
         size: 2048
       },
-      file: "001b95bfef76933555be3173d7d9af93a43b2d8dc79de37037614925d75c4cf3.webp",
+      file: "6799b24d3907655affc928db9e4359a28eb6a64f9c2e91db4ccffd6c2eaf1bb8.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "001b95bfef76933555be3173d7d9af93a43b2d8dc79de37037614925d75c4cf3",
+      sha256: "6799b24d3907655affc928db9e4359a28eb6a64f9c2e91db4ccffd6c2eaf1bb8",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "warm ancient Roman limestone paving seen from above in Kazuo Oga gouache, weathered stone slabs with mossy mortar joints",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.45
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -25268,7 +38022,7 @@
       }
     },
     "tex/ruins-stone/arm": {
-      bytes: 7546,
+      bytes: 47482,
       channels: "R=ambient occlusion, G=roughness, B=metallic",
       colorspace: "linear",
       encode: {
@@ -25277,11 +38031,17 @@
         quality: 85,
         size: 2048
       },
-      file: "13065f84ddefb44435fa046a7d5d12f8bb4bd423d0b54ab3bec0dec0c6ae1a5f.webp",
+      file: "8a4272f5ee5a6c04f9d3586cba4e0f4739ac47a116d84e00c0c1c9b48cb1d48c.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "13065f84ddefb44435fa046a7d5d12f8bb4bd423d0b54ab3bec0dec0c6ae1a5f",
+      sha256: "8a4272f5ee5a6c04f9d3586cba4e0f4739ac47a116d84e00c0c1c9b48cb1d48c",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "warm ancient Roman limestone paving seen from above in Kazuo Oga gouache, weathered stone slabs with mossy mortar joints",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.45
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -25314,7 +38074,7 @@
       }
     },
     "tex/ruins-stone/normal": {
-      bytes: 501284,
+      bytes: 675082,
       channels: "OpenGL (+Y) tangent-space",
       colorspace: "linear",
       encode: {
@@ -25323,11 +38083,17 @@
         method: 6,
         size: 1024
       },
-      file: "5ab547bfea4bcf5a5b06a0cb8c672365bfb55a63b52632d5f718b012d1adbaab.webp",
+      file: "6527c15e7cba8cdb034b5e41e77254d044fc5ee5c83abe68167aa22b11dacc4a.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "5ab547bfea4bcf5a5b06a0cb8c672365bfb55a63b52632d5f718b012d1adbaab",
+      sha256: "6527c15e7cba8cdb034b5e41e77254d044fc5ee5c83abe68167aa22b11dacc4a",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "warm ancient Roman limestone paving seen from above in Kazuo Oga gouache, weathered stone slabs with mossy mortar joints",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.45
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -25360,7 +38126,7 @@
       }
     },
     "tex/sand-beach/albedo": {
-      bytes: 111210,
+      bytes: 88374,
       channels: "RGB",
       colorspace: "srgb",
       encode: {
@@ -25369,11 +38135,17 @@
         quality: 85,
         size: 2048
       },
-      file: "df8936d19d6bef17c283d346d385b296a75271425a89ff1c8185e6ba15f924cd.webp",
+      file: "03ebbebe0a749df1c8c94e101a6b8a9ebc125857a9c8950bd2ca2b304bfd8f96.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "df8936d19d6bef17c283d346d385b296a75271425a89ff1c8185e6ba15f924cd",
+      sha256: "03ebbebe0a749df1c8c94e101a6b8a9ebc125857a9c8950bd2ca2b304bfd8f96",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "pale golden beach sand seen from above in Kazuo Oga gouache, soft warm wind-sculpted sand ripples and fine shell grit brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.42
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -25406,7 +38178,7 @@
       }
     },
     "tex/sand-beach/arm": {
-      bytes: 7544,
+      bytes: 42796,
       channels: "R=ambient occlusion, G=roughness, B=metallic",
       colorspace: "linear",
       encode: {
@@ -25415,11 +38187,17 @@
         quality: 85,
         size: 2048
       },
-      file: "03f3a55f58fa4f3123d5b0e15302855bb9739252144298bfbaf31a7d19aabcb1.webp",
+      file: "a6c3370b2dc10000edc269d7b2a819ddd9c0e5d12535c005fe83a822fd32ab61.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "03f3a55f58fa4f3123d5b0e15302855bb9739252144298bfbaf31a7d19aabcb1",
+      sha256: "a6c3370b2dc10000edc269d7b2a819ddd9c0e5d12535c005fe83a822fd32ab61",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "pale golden beach sand seen from above in Kazuo Oga gouache, soft warm wind-sculpted sand ripples and fine shell grit brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.42
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -25452,7 +38230,7 @@
       }
     },
     "tex/sand-beach/normal": {
-      bytes: 492446,
+      bytes: 527436,
       channels: "OpenGL (+Y) tangent-space",
       colorspace: "linear",
       encode: {
@@ -25461,11 +38239,17 @@
         method: 6,
         size: 1024
       },
-      file: "0d1c1af14132e42ab12a2c4957d17dd4dc1bf8e222826f542efda28dcd45ff39.webp",
+      file: "7e9f1043a4d1af274512a612c4f67a71c250fb34bc53908eaad1bd8e68d41d04.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "0d1c1af14132e42ab12a2c4957d17dd4dc1bf8e222826f542efda28dcd45ff39",
+      sha256: "7e9f1043a4d1af274512a612c4f67a71c250fb34bc53908eaad1bd8e68d41d04",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "pale golden beach sand seen from above in Kazuo Oga gouache, soft warm wind-sculpted sand ripples and fine shell grit brushwork",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.42
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -25498,7 +38282,7 @@
       }
     },
     "tex/sand-desert/albedo": {
-      bytes: 181020,
+      bytes: 116344,
       channels: "RGB",
       colorspace: "srgb",
       encode: {
@@ -25507,11 +38291,17 @@
         quality: 85,
         size: 2048
       },
-      file: "5f6c2dbc4d2d231856cc9ddd8884fa7fbb42d1e4feb482df0eeef7e2ebaac85d.webp",
+      file: "424d974f60c30798f5d3a8ff3f7dd327c165faf70aa697ece5740ffd0757f8f4.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "5f6c2dbc4d2d231856cc9ddd8884fa7fbb42d1e4feb482df0eeef7e2ebaac85d",
+      sha256: "424d974f60c30798f5d3a8ff3f7dd327c165faf70aa697ece5740ffd0757f8f4",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "warm red-ochre desert earth seen from above in Kazuo Oga gouache, broad dry brush washes with wind-rippled sand and subtle scrub earth",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.44
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -25548,7 +38338,7 @@
       }
     },
     "tex/sand-desert/arm": {
-      bytes: 7544,
+      bytes: 59878,
       channels: "R=ambient occlusion, G=roughness, B=metallic",
       colorspace: "linear",
       encode: {
@@ -25557,11 +38347,17 @@
         quality: 85,
         size: 2048
       },
-      file: "03f3a55f58fa4f3123d5b0e15302855bb9739252144298bfbaf31a7d19aabcb1.webp",
+      file: "8205487907b618ea07d25e03a543bc64f231cb1031aea60141b16129a7bc0394.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "03f3a55f58fa4f3123d5b0e15302855bb9739252144298bfbaf31a7d19aabcb1",
+      sha256: "8205487907b618ea07d25e03a543bc64f231cb1031aea60141b16129a7bc0394",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "warm red-ochre desert earth seen from above in Kazuo Oga gouache, broad dry brush washes with wind-rippled sand and subtle scrub earth",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.44
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -25598,7 +38394,7 @@
       }
     },
     "tex/sand-desert/normal": {
-      bytes: 509450,
+      bytes: 620098,
       channels: "OpenGL (+Y) tangent-space",
       colorspace: "linear",
       encode: {
@@ -25607,11 +38403,17 @@
         method: 6,
         size: 1024
       },
-      file: "f42e463790e3755391c5d09c290dd02387d7f5465687e9e5a00512a687cf90ad.webp",
+      file: "d4e8f01d4cd29ff8aca87408677379602c665aec2515935e3c45dbbcb35675ef.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "f42e463790e3755391c5d09c290dd02387d7f5465687e9e5a00512a687cf90ad",
+      sha256: "d4e8f01d4cd29ff8aca87408677379602c665aec2515935e3c45dbbcb35675ef",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "warm red-ochre desert earth seen from above in Kazuo Oga gouache, broad dry brush washes with wind-rippled sand and subtle scrub earth",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.44
+        },
         procedural: {
           builder: "flat",
           params: {
@@ -25648,7 +38450,7 @@
       }
     },
     "tex/snow/albedo": {
-      bytes: 60446,
+      bytes: 52648,
       channels: "RGB",
       colorspace: "srgb",
       encode: {
@@ -25657,17 +38459,17 @@
         quality: 85,
         size: 2048
       },
-      file: "d21e6d8fef0e922499a5229dc1dfe0648466a43e4d20493d311073f3db4dadd8.webp",
+      file: "6580562fc59536204b15407b7b45d6a63aca6a9fcb7d04590dffa288ade4d679.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "d21e6d8fef0e922499a5229dc1dfe0648466a43e4d20493d311073f3db4dadd8",
+      sha256: "6580562fc59536204b15407b7b45d6a63aca6a9fcb7d04590dffa288ade4d679",
       source: {
         generated: {
-          from: "5a72cfaa616309704a3531ac4018c5dc732a2e4eb4c21a05989c0f5ba2fa93a5",
+          from: "d21e6d8fef0e922499a5229dc1dfe0648466a43e4d20493d311073f3db4dadd8",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           model_revision: "462165984030d82259a11f4367a4eed129e94a7b",
-          negative: "flowers, blossoms, petals, leaves, branches, twigs, plants, objects, photo, photorealistic, noise, grain, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, 3d render, plastic, miniature, model railway, pattern, wallpaper, decorative, rocks, footprints",
+          negative: "photo, photorealistic, noise, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, blocky, pixels, 3d render",
           padding: "circular",
           post: [
             "lanczos 1024",
@@ -25679,17 +38481,18 @@
             "sRGB per-channel mean to the source's, spread 0.9x the source's std",
             "linear per-channel mean scaled to the source's"
           ],
-          prompt: "flat seamless ground texture seen from directly above, painted in opaque gouache in the style of Studio Ghibli background art, soft visible brush strokes, uniform coverage, no objects, painted fresh snow, soft white with pale blue shade strokes",
+          prompt: "fresh alpine snow seen from above in Kazuo Oga gouache, soft sunlit cream-white drifts with cool pale-blue wind shadows",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 3,
-          steps: 40,
-          strength: 0.55,
+          steps: 38,
+          strength: 0.45,
           vae: "madebyollin/sdxl-vae-fp16-fix",
           vae_revision: "207b116dae70ace3637169f1ddd2434b91b3a8cd"
         }
       }
     },
     "tex/snow/arm": {
-      bytes: 34128,
+      bytes: 12480,
       channels: "R=ambient occlusion, G=roughness, B=metallic",
       colorspace: "linear",
       encode: {
@@ -25698,18 +38501,18 @@
         quality: 85,
         size: 2048
       },
-      file: "873615583c9ea4abe2df7ea717e179883cac9a1703ee0389491523e9946b1abe.webp",
+      file: "81da6ba500ec2dc95757545811a79a9a08d66fae262fc96b2df00ad9b4c37e8a.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "873615583c9ea4abe2df7ea717e179883cac9a1703ee0389491523e9946b1abe",
+      sha256: "81da6ba500ec2dc95757545811a79a9a08d66fae262fc96b2df00ad9b4c37e8a",
       source: {
         generated: {
-          from: "5a72cfaa616309704a3531ac4018c5dc732a2e4eb4c21a05989c0f5ba2fa93a5",
+          from: "d21e6d8fef0e922499a5229dc1dfe0648466a43e4d20493d311073f3db4dadd8",
           from_albedo: "5c5af7592fe8fa34d5944417fd8de46926364c8fe095130ba65c0bea7bebde95",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           model_revision: "462165984030d82259a11f4367a4eed129e94a7b",
-          negative: "flowers, blossoms, petals, leaves, branches, twigs, plants, objects, photo, photorealistic, noise, grain, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, 3d render, plastic, miniature, model railway, pattern, wallpaper, decorative, rocks, footprints",
+          negative: "photo, photorealistic, noise, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, blocky, pixels, 3d render",
           padding: "circular",
           post: [
             "lanczos 1024",
@@ -25724,17 +38527,18 @@
             "R: AO = 1 - 0.12 x cavity (wrapped gaussian 24 px minus height), clamped to [0.82, 1]",
             "G: roughness 0.8 - 0.02 x height, B: metallic 0"
           ],
-          prompt: "flat seamless ground texture seen from directly above, painted in opaque gouache in the style of Studio Ghibli background art, soft visible brush strokes, uniform coverage, no objects, painted fresh snow, soft white with pale blue shade strokes",
+          prompt: "fresh alpine snow seen from above in Kazuo Oga gouache, soft sunlit cream-white drifts with cool pale-blue wind shadows",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 3,
-          steps: 40,
-          strength: 0.55,
+          steps: 38,
+          strength: 0.45,
           vae: "madebyollin/sdxl-vae-fp16-fix",
           vae_revision: "207b116dae70ace3637169f1ddd2434b91b3a8cd"
         }
       }
     },
     "tex/snow/normal": {
-      bytes: 293428,
+      bytes: 391640,
       channels: "OpenGL (+Y) tangent-space",
       colorspace: "linear",
       encode: {
@@ -25743,18 +38547,18 @@
         method: 6,
         size: 1024
       },
-      file: "ae72305005565e9b812900f27382c098d0b2e8f6b7de578740575194176c45be.webp",
+      file: "30047d1a98858a017c1f0e26339354296313ec2fc661a5ad2780f1a7129c3ac9.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "ae72305005565e9b812900f27382c098d0b2e8f6b7de578740575194176c45be",
+      sha256: "30047d1a98858a017c1f0e26339354296313ec2fc661a5ad2780f1a7129c3ac9",
       source: {
         generated: {
-          from: "5a72cfaa616309704a3531ac4018c5dc732a2e4eb4c21a05989c0f5ba2fa93a5",
+          from: "d21e6d8fef0e922499a5229dc1dfe0648466a43e4d20493d311073f3db4dadd8",
           from_albedo: "5c5af7592fe8fa34d5944417fd8de46926364c8fe095130ba65c0bea7bebde95",
           guidance: 7,
           model: "stabilityai/stable-diffusion-xl-base-1.0",
           model_revision: "462165984030d82259a11f4367a4eed129e94a7b",
-          negative: "flowers, blossoms, petals, leaves, branches, twigs, plants, objects, photo, photorealistic, noise, grain, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, 3d render, plastic, miniature, model railway, pattern, wallpaper, decorative, rocks, footprints",
+          negative: "photo, photorealistic, noise, speckles, film grain, text, watermark, logo, perspective, horizon, sky, people, animals, blurry, lowres, blocky, pixels, 3d render",
           padding: "circular",
           post: [
             "lanczos 1024",
@@ -25768,17 +38572,18 @@
             "height: albedo luminance at 1024, wrapped gaussian band-pass (sigma 2 minus 96 px)",
             "OpenGL (+Y) normal by central differences, rms slope 0.06"
           ],
-          prompt: "flat seamless ground texture seen from directly above, painted in opaque gouache in the style of Studio Ghibli background art, soft visible brush strokes, uniform coverage, no objects, painted fresh snow, soft white with pale blue shade strokes",
+          prompt: "fresh alpine snow seen from above in Kazuo Oga gouache, soft sunlit cream-white drifts with cool pale-blue wind shadows",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
           seed: 3,
-          steps: 40,
-          strength: 0.55,
+          steps: 38,
+          strength: 0.45,
           vae: "madebyollin/sdxl-vae-fp16-fix",
           vae_revision: "207b116dae70ace3637169f1ddd2434b91b3a8cd"
         }
       }
     },
     "tex/tulip-field/albedo": {
-      bytes: 173978,
+      bytes: 154138,
       channels: "RGB",
       colorspace: "srgb",
       encode: {
@@ -25787,11 +38592,17 @@
         quality: 85,
         size: 2048
       },
-      file: "d403a629743aa2f93b741ffc484e9c450503144584e99f3f8c0e4452653521c3.webp",
+      file: "8acaa8654148616677073ef15768ae65507db89cc426cf2ae642849fd9cfe5ff.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "d403a629743aa2f93b741ffc484e9c450503144584e99f3f8c0e4452653521c3",
+      sha256: "8acaa8654148616677073ef15768ae65507db89cc426cf2ae642849fd9cfe5ff",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "striped Dutch tulip field seen from above in Kazuo Oga gouache, vivid bands of red, pink, coral tulip blossoms between green leaf rows and dark soil furrows",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.34
+        },
         procedural: {
           furrow_m: 1,
           script: "tools/fields/tulip_field.py",
@@ -25808,7 +38619,7 @@
       }
     },
     "tex/tulip-field/arm": {
-      bytes: 285018,
+      bytes: 64576,
       channels: "R=ambient occlusion, G=roughness, B=metallic",
       colorspace: "linear",
       encode: {
@@ -25817,11 +38628,17 @@
         quality: 85,
         size: 2048
       },
-      file: "89b693f68dbb30ac5755439d611351f34b66b56c4c56fcbd9b6bbe3b61b0478c.webp",
+      file: "7d9818e749079ff7dd8076a70f6495221ce50d09359199a665c90ecd114b8dc7.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "89b693f68dbb30ac5755439d611351f34b66b56c4c56fcbd9b6bbe3b61b0478c",
+      sha256: "7d9818e749079ff7dd8076a70f6495221ce50d09359199a665c90ecd114b8dc7",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "striped Dutch tulip field seen from above in Kazuo Oga gouache, vivid bands of red, pink, coral tulip blossoms between green leaf rows and dark soil furrows",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.34
+        },
         procedural: {
           furrow_m: 1,
           script: "tools/fields/tulip_field.py",
@@ -25838,7 +38655,7 @@
       }
     },
     "tex/tulip-field/normal": {
-      bytes: 1348476,
+      bytes: 716324,
       channels: "OpenGL (+Y) tangent-space",
       colorspace: "linear",
       encode: {
@@ -25847,11 +38664,17 @@
         method: 6,
         size: 1024
       },
-      file: "c193c527194c04d2ab1557a5fd717ef4c3f5eddfeea082ce6c11ce620829f80d.webp",
+      file: "139927f400be2e0945ab906b043949a4827568cda11414eb84fe6fd418f2b7e3.webp",
       kind: "texture",
       license: "CC0",
-      sha256: "c193c527194c04d2ab1557a5fd717ef4c3f5eddfeea082ce6c11ce620829f80d",
+      sha256: "139927f400be2e0945ab906b043949a4827568cda11414eb84fe6fd418f2b7e3",
       source: {
+        painted_4090: {
+          model: "stabilityai/stable-diffusion-xl-base-1.0",
+          prompt: "striped Dutch tulip field seen from above in Kazuo Oga gouache, vivid bands of red, pink, coral tulip blossoms between green leaf rows and dark soil furrows",
+          refiner: "stabilityai/stable-diffusion-xl-refiner-1.0",
+          strength: 0.34
+        },
         procedural: {
           furrow_m: 1,
           script: "tools/fields/tulip_field.py",
@@ -25869,7 +38692,7 @@
     }
   };
 
-  // plugins/omnishell/interpreter/kinetic.js
+  // ../../plugins/omnishell/interpreter/kinetic.js
   function lerp(a, b, alpha) {
     return a + (b - a) * alpha;
   }
@@ -25882,7 +38705,7 @@
   var TOUCH_ZONE = "data-touch-zone";
   var ZONE_CSS = `[${TOUCH_ZONE}] { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }`;
 
-  // apps/apexrun/shell/engine/renderer.js
+  // shell/engine/renderer.js
   var STYLE = {
     outline: 0.12,
     saturation: 1
@@ -26478,7 +39301,7 @@ fn stkCells(p: vec3f) -> f32 {
     return aspect >= wide ? lens : 2 * Math.atan(Math.tan(lens / 2) * wide / aspect);
   }
 
-  // plugins/omnishell/interpreter/gltf.js
+  // ../../plugins/omnishell/interpreter/gltf.js
   var GLB_MAGIC = 1179937895;
   var GLB_VERSION = 2;
   var CHUNK_JSON = 1313821514;
@@ -26700,7 +39523,7 @@ fn stkCells(p: vec3f) -> f32 {
     return out;
   }
 
-  // apps/apexrun/shell/engine/stage_gltf.js
+  // shell/engine/stage_gltf.js
   var SCATTER_CHUNK = 25;
   var SCATTER_BEHIND = 30;
   var SCATTER_AHEAD = 360;
@@ -27941,7 +40764,7 @@ fn stkCells(p: vec3f) -> f32 {
     };
   }
 
-  // apps/apexrun/shell/engine/pose_buffer.js
+  // shell/engine/pose_buffer.js
   var BODY_PIVOT_Y = 0.32;
   var HAZE_DENSITY = 0.012;
   var MAX_TRAFFIC_CARS = 12;
@@ -28336,7 +41159,7 @@ fn stkCells(p: vec3f) -> f32 {
     return out;
   }
 
-  // apps/apexrun/shell/engine/native_runtime_entry.js
+  // shell/engine/native_runtime_entry.js
   var poseArray = new Float32Array(POSE_BUFFER_FLOATS);
   var currentState = apexrunEngine.initState(4919, {
     stageId: "coconut-beach",
