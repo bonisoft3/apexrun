@@ -71,13 +71,16 @@ await Deno.copyFile(path.join(appDir, "assets/manifest.json"), path.join(fixture
 await Deno.writeTextFile(path.join(fixturesDir, "arena_winio.json"), JSON.stringify(arena.winio, null, 2) + "\n");
 await Deno.writeTextFile(path.join(fixturesDir, "arena_divkit.json"), JSON.stringify(arena.divkit, null, 2) + "\n");
 
+const omnishellUrl = pathToFileURL(omnishellDir + path.sep).href;
+const appRootOmnishell = new URL("/omnishell/", pathToFileURL(appDir + path.sep)).href;
 const tempDenoConfig = await Deno.makeTempFile({ prefix: "apexrun-bundle-", suffix: ".json" });
 try {
   await Deno.writeTextFile(
     tempDenoConfig,
     JSON.stringify({
       imports: {
-        "/omnishell/": pathToFileURL(omnishellDir + "/").href,
+        "/omnishell/": omnishellUrl,
+        [appRootOmnishell]: omnishellUrl,
       },
     }),
   );
