@@ -39,7 +39,7 @@ finalColor = vec4f(toonCol, finalColor.a);
 #endif
 "#;
 
-const ART_MANIFEST_JSON: &str = include_str!("../../assets/manifest.json");
+const ART_MANIFEST_JSON: &str = include_str!("../fixtures/art_manifest.json");
 
 #[derive(Clone)]
 struct ParsedGlbPrimitive {

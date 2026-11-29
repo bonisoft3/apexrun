@@ -67,6 +67,7 @@ if (!arena) {
 }
 const fixturesDir = path.join(appDir, "desktop/fixtures");
 await Deno.mkdir(fixturesDir, { recursive: true });
+await Deno.copyFile(path.join(appDir, "assets/manifest.json"), path.join(fixturesDir, "art_manifest.json"));
 await Deno.writeTextFile(path.join(fixturesDir, "arena_winio.json"), JSON.stringify(arena.winio, null, 2) + "\n");
 await Deno.writeTextFile(path.join(fixturesDir, "arena_divkit.json"), JSON.stringify(arena.divkit, null, 2) + "\n");
 
