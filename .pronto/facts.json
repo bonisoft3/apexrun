@@ -1003,7 +1003,7 @@
     {"path":"program_cel.cue","sha256":"35d5515042c00357adae1c05f30edd3f80269d87666a7cb40ee5b3c9de439830","derived":true},
     {"path":"program_derived.cue","sha256":"5183361bc9fe4701b8c21b3ef2880bda314edb7e5202d1cfc887b7f1b4a8f425","derived":true},
     {"path":"shell/screens/arena.css","sha256":"ee78408d173fe9964925215685f81ccd817598b8dc7e6a42c4202c09830478a1","derived":false},
-    {"path":"shell/design.css","sha256":"8db79e7c8fbf71efe68090dd3f85fcf1e93df879264e300665c9cfe7184e3169","derived":true}
+    {"path":"shell/design.css","sha256":"273a8831c8ac41d3b055cbff94d13de0f1363f7ce3fa1d251a4d2a994eec2a4c","derived":true}
   ],
   "cel_ir": [
     {"cel":"(this.outcome in ['A', 'B', 'C', 'D', 'E'] && this.stage == 5 && this.run_ms < 255000) || (this.outcome == 'time_over' && ((this.stage == 1 && this.run_ms == 75000) || (this.stage == 2 && this.run_ms == 120000) || (this.stage == 3 && this.run_ms == 165000) || (this.stage == 4 && this.run_ms == 210000) || (this.stage == 5 && this.run_ms == 255000)))"},

@@ -9,7 +9,8 @@
 #
 # Pages bundles use the repository's path prefix and a 404 document
 # for deep links. Cloudflare publishes its Worker and verifies the
-# deployed origin.
+# deployed origin. Native builds and GitHub releases run on major
+# version tags (`v*.0.0`) or workflow_dispatch with `native=true`.
 
 name: cd
 
@@ -18,6 +19,11 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      native:
+        description: "Build native installers and mobile assets"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -52,6 +58,7 @@ jobs:
       - run: sayt verify@cloudflare --target="$(cat dist/cloudflare/origin.txt)"
         working-directory: .
   build-macos:
+    if: (startsWith(github.ref, 'refs/tags/v') && endsWith(github.ref, '.0.0') && github.ref != 'refs/tags/v0.0.0') || (github.event_name == 'workflow_dispatch' && inputs.native == true)
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
@@ -73,6 +80,7 @@ jobs:
           name: release-macos
           path: ./dist/release/*
   build-ios:
+    if: (startsWith(github.ref, 'refs/tags/v') && endsWith(github.ref, '.0.0') && github.ref != 'refs/tags/v0.0.0') || (github.event_name == 'workflow_dispatch' && inputs.native == true)
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
@@ -102,6 +110,7 @@ jobs:
           name: release-ios
           path: ./dist/release/*
   build-windows:
+    if: (startsWith(github.ref, 'refs/tags/v') && endsWith(github.ref, '.0.0') && github.ref != 'refs/tags/v0.0.0') || (github.event_name == 'workflow_dispatch' && inputs.native == true)
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -182,6 +191,7 @@ jobs:
           name: release-windows-bin
           path: ./dist/windows
   build-linux:
+    if: (startsWith(github.ref, 'refs/tags/v') && endsWith(github.ref, '.0.0') && github.ref != 'refs/tags/v0.0.0') || (github.event_name == 'workflow_dispatch' && inputs.native == true)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -222,6 +232,7 @@ jobs:
           name: release-desktop-share
           path: ./dist/share
   build-android:
+    if: (startsWith(github.ref, 'refs/tags/v') && endsWith(github.ref, '.0.0') && github.ref != 'refs/tags/v0.0.0') || (github.event_name == 'workflow_dispatch' && inputs.native == true)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -252,7 +263,7 @@ jobs:
           path: ./dist/release/*
   github-release:
     needs: [build-macos, build-ios, build-windows, build-linux, build-android]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') && ((endsWith(github.ref, '.0.0') && github.ref != 'refs/tags/v0.0.0') || (github.event_name == 'workflow_dispatch' && inputs.native == true))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7

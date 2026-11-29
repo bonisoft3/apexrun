@@ -493,6 +493,7 @@ processes:
       max_restarts: 15
     environment:
     - DOOR=http://127.0.0.1:${CADDY_HTTP_PORT:-15355}
+    - DOOR_START_MS=90000
     - DOOR_TIMEOUT_MS=41000
     - ORIGIN=${ORIGIN:-https://localhost:${CADDY_TLS_HOST_PORT:-23221}}
     - PORT=${RENDER_HTTP_PORT:-13388}
