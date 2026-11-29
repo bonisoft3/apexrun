@@ -107,7 +107,7 @@ cd "${BUILD_DESKTOP_DIR}"
 
 # 1. iOS Simulator bundle (aarch64-apple-ios-sim)
 SIM_SDK="$(xcrun --sdk iphonesimulator --show-sdk-path)"
-PATH="${RUSTUP_BIN}:${PATH}" SDKROOT="${SIM_SDK}" \
+PATH="${RUSTUP_BIN}:${PATH}" SDKROOT="${SIM_SDK}" IPHONEOS_DEPLOYMENT_TARGET=17.0 \
   cargo build --release --target aarch64-apple-ios-sim --bin apexrun
 
 SIM_APP="${APP_DIR_ROOT}/ApexRun-iOS.app"
@@ -126,7 +126,7 @@ echo "==> Built iOS Simulator bundle: ${SIM_ZIP}"
 
 # 2. Unsigned iOS Device IPA for Developer Mode sideloading (aarch64-apple-ios)
 IOS_SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
-PATH="${RUSTUP_BIN}:${PATH}" SDKROOT="${IOS_SDK}" \
+PATH="${RUSTUP_BIN}:${PATH}" SDKROOT="${IOS_SDK}" IPHONEOS_DEPLOYMENT_TARGET=17.0 \
   cargo build --release --target aarch64-apple-ios --bin apexrun
 
 IPA_STAGE="$(mktemp -d)"
