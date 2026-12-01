@@ -26,6 +26,9 @@ _transitionEngines: _ @embed(file="services/database/sql/020_transition_engines.
 // their instances moved off the deadlines the ticker followed; 016 and 020
 // keep the bytes a database ran.
 _afterTimers: _ @embed(file="services/database/sql/021_after_timers.sql", type=text)
+_strictEngines: _ @embed(file="services/database/sql/022_strict_engines.sql", type=text)
+// The engines over SES 2.3.0; 022 keeps the bytes a database ran.
+_sesEngines: _ @embed(file="services/database/sql/023_ses_engines.sql", type=text)
 
 _milestoneText: {type: "string", maxLength: 64}
 _milestoneInt: {type: "integer", min: -2147483648, max: 2147483647}
@@ -841,8 +844,11 @@ code: pronto.#App & {
 	state: migrations: "019_rule_argument_engines": {operations: [{sql: {up: _ruleArgumentEngines, onComplete: true}}]}
 	state: migrations: "020_transition_engines": {operations: [{sql: {up: _transitionEngines, onComplete: true}}]}
 	state: migrations: "021_after_timers": {operations: [{sql: {up: _afterTimers, onComplete: true}}]}
+	state: migrations: "022_strict_engines": {operations: [{sql: {up: _strictEngines, onComplete: true}}]}
+	state: migrations: "023_ses_engines": {operations: [{sql: {up: _sesEngines, onComplete: true}}]}
 	state: rawMigrations: [
 		{name: "003_rls.sql", src: "services/database/baseline/003_rls.txt"},
+		{name: "004_types.sql", src: "services/database/baseline/004_types.txt"},
 		// As deployed before atomic RLS DDL (#2444); live directories check its digest.
 		{name: "005_create_tables.sql", src: "services/database/baseline/005_create_tables.sql"},
 		{name: "016_mecha_actors.sql", src: "services/database/baseline/016_mecha_actors.sql"},
@@ -1178,7 +1184,7 @@ build: project: targets: {
 build: checks: "finish": {
 	browser:  true
 	database: true
-	cmds: ["\(pronto.#Harness.check); deno run \(pronto.#Harness.flags) --unstable-raw-imports --allow-read --allow-write --allow-net --allow-env --allow-run --allow-sys --unsafely-ignore-certificate-errors=caddy tests/finish.ts ."]
+	cmds: ["\(pronto.#Harness.check); deno run \(pronto.#Harness.flags) --unstable-raw-imports --allow-all --unsafely-ignore-certificate-errors=caddy tests/finish.ts ."]
 	note: "end of a run in the browser: a goal plays its set piece and Enter skips its road trip, run-ended fills the form, the save reaches a second player's live board, a refused save and denied initials are said on the form"
 }
 
@@ -1186,7 +1192,7 @@ out: pronto.#emit & {"code": code, "cluster": cluster, "terminal": terminal, "lo
 
 build: checks: "boot": {
 	browser: true
-	cmds: ["\(pronto.#Harness.check); deno run \(pronto.#Harness.flags) --unstable-raw-imports --allow-read --allow-write --allow-net --allow-env --allow-run --allow-sys --unsafely-ignore-certificate-errors=caddy tests/boot.ts ."]
+	cmds: ["\(pronto.#Harness.check); deno run \(pronto.#Harness.flags) --unstable-raw-imports --allow-all --unsafely-ignore-certificate-errors=caddy tests/boot.ts ."]
 	note: "the game boots in the browser: the engine module loads, the scene builds and draws frames, no page error"
 }
 
@@ -1199,14 +1205,14 @@ build: checks: "online": {
 build: checks: "duel": {
 	browser:  true
 	database: true
-	cmds: ["\(pronto.#Harness.check); deno run \(pronto.#Harness.flags) --unstable-raw-imports --allow-read --allow-write --allow-net --allow-env --allow-run --allow-sys --unsafely-ignore-certificate-errors=caddy tests/duel.ts ."]
+	cmds: ["\(pronto.#Harness.check); deno run \(pronto.#Harness.flags) --unstable-raw-imports --allow-all --unsafely-ignore-certificate-errors=caddy tests/duel.ts ."]
 	note: "two racers in the lobby, a challenge accepted, the duel raced over a real data channel the duel machine signalled, to an end card both read from its result, with the same milestones and checksums"
 }
 
 build: checks: "touch": {
 	browser:  true
 	database: true
-	cmds: ["\(pronto.#Harness.check); deno run \(pronto.#Harness.flags) --unstable-raw-imports --allow-read --allow-write --allow-net --allow-env --allow-run --allow-sys --unsafely-ignore-certificate-errors=caddy tests/touch.ts ."]
+	cmds: ["\(pronto.#Harness.check); deno run \(pronto.#Harness.flags) --unstable-raw-imports --allow-all --unsafely-ignore-certificate-errors=caddy tests/touch.ts ."]
 	note: "Apex Run by touch alone on an emulated phone held flat and upright and a tablet: a run driven on the pad and pedals, paused and resumed, ended, its initials edited on the keypad and saved to the board; a desktop shows none of it"
 }
 

@@ -15,7 +15,7 @@ import { openArena, start } from "./arena.ts";
 const APP = Deno.args[0] ?? ".";
 
 async function main(): Promise<number> {
-  const engines = await import("npm:playwright@1.61.1");
+  const engines = await import("npm:playwright@1.65.1");
   // PW_BROWSER picks the engine (chromium by default); headless Firefox has no
   // GPU adapter on macOS, so PW_HEADED=1 opens a window.
   const name = Deno.env.get("PW_BROWSER") ?? "chromium";

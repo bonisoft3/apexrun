@@ -57,6 +57,13 @@ Deno.test({ name: "retained native actors and engine behavior survive the runtim
     assertEquals(moved.schedules.map((s) => [s.due_at, s.emits_values]), [[kept.schedules[0].due_at, { machine: "apexrun_presence", row: { id }, state: "visible", delay: "30000" }]]);
     const hidden = JSON.parse(await sql(`SELECT hybrid_apexrun_presence.engine('${JSON.stringify({ ...input, state: rest })}'::jsonb)::text`));
     assertEquals([hidden.kind, hidden.state.phase, hidden.actions], ["accepted", "hidden", [{ type: "xstate.cancel", params: { sendId: "xstate.after.30000.visible" } }]]);
+    const timedSnapshot = await snapshot();
+    await sql(await Deno.readTextFile(new URL("../services/database/sql/022_strict_engines.sql", import.meta.url)));
+    assertEquals(await snapshot(), timedSnapshot);
+    assertEquals(JSON.parse(await sql(`SELECT hybrid_apexrun_presence.engine('${JSON.stringify({ ...input, state: rest })}'::jsonb)::text`)), hidden);
+    await sql(await Deno.readTextFile(new URL("../services/database/sql/023_ses_engines.sql", import.meta.url)));
+    assertEquals(await snapshot(), timedSnapshot);
+    assertEquals(JSON.parse(await sql(`SELECT hybrid_apexrun_presence.engine('${JSON.stringify({ ...input, state: rest })}'::jsonb)::text`)), hidden);
   } finally {
     const stopped = await run("docker", ["stop", container]);
     if (!stopped.ok) throw new Error(stopped.err);

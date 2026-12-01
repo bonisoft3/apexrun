@@ -152,7 +152,7 @@ Deno.test("either racer can release a duel after connection failure, before its 
 });
 
 Deno.test("the retained runtime upgrade contains the current engine for every mecha", async () => {
-  const upgrade = await Deno.readTextFile(new URL("../services/database/sql/021_after_timers.sql", import.meta.url));
+  const upgrade = await Deno.readTextFile(new URL("../services/database/sql/023_ses_engines.sql", import.meta.url));
   assert(upgrade.includes("-- tier: container\n"));
   assert(upgrade.endsWith("-- tier: any\n"));
   for (const name of ["challenge", "duel", "presence"]) {

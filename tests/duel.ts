@@ -24,7 +24,7 @@ const assert = (ok: boolean, msg: string) => {
 const attr = (page: Page, name: string) => page.evaluate((n: string) => document.querySelector(".arena-run")!.getAttribute(n), name);
 
 async function main(): Promise<number> {
-  const engines = await import("npm:playwright@1.61.1");
+  const engines = await import("npm:playwright@1.65.1");
   const name = Deno.env.get("PW_BROWSER") ?? "chromium";
   if (name === "webkit") {
     console.log("SKIP  duel: WebKit's host candidates are mDNS names another context resolves only through STUN");

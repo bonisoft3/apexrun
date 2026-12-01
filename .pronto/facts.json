@@ -995,15 +995,15 @@
     {"path":"shell/screens/arena.css","token":"--touch-gap"}
   ],
   "artifact": [
-    {"path":"program.cue","sha256":"0931ed72674a7292fadcea27686e5a84fef01a173aebfe95f610b22e71ab9737","derived":false},
+    {"path":"program.cue","sha256":"10f7d58eddf5336b36f90fe79374fd21d90a94af5b84a9de823e1151599fc561","derived":false},
     {"path":"DESIGN.md","sha256":"38cdf8a2a815e5535f30e9c9361e95b9a5ab4c4aac7b8c0d18ef02aea22ecc34","derived":false},
     {"path":"ir.html","sha256":"ad14cff9e985a5d8062acd12c960948fbff26aac7afcb128f8493274442a512c","derived":false},
     {"path":"acceptance.md","sha256":"0e126bc9793c506f6696c23d2d12bd83d93994cf32e86776666d6a82c14dc35c","derived":false},
     {"path":".pronto/cel.json","sha256":"38a4a55b1ccd6dd5a6702fefa66c001b6dabe8c0583ac54fb80c4938c0d39b67","derived":true},
-    {"path":"program_cel.cue","sha256":"35d5515042c00357adae1c05f30edd3f80269d87666a7cb40ee5b3c9de439830","derived":true},
-    {"path":"program_derived.cue","sha256":"5183361bc9fe4701b8c21b3ef2880bda314edb7e5202d1cfc887b7f1b4a8f425","derived":true},
+    {"path":"program_cel.cue","sha256":"521e67d3746955a265464be21368e1e5e0b69a947f46e87f841d7bd670d827d2","derived":true},
+    {"path":"program_derived.cue","sha256":"3536eb23cc84e4a3f6000cf9c9212334e052d0b79be40d02edf7901a21696d25","derived":true},
     {"path":"shell/screens/arena.css","sha256":"ee78408d173fe9964925215685f81ccd817598b8dc7e6a42c4202c09830478a1","derived":false},
-    {"path":"shell/design.css","sha256":"273a8831c8ac41d3b055cbff94d13de0f1363f7ce3fa1d251a4d2a994eec2a4c","derived":true}
+    {"path":"shell/design.css","sha256":"b800664cfc0c23ad1b1a447912fb1dece9332264695b87e30e20485495e61be3","derived":true}
   ],
   "cel_ir": [
     {"cel":"(this.outcome in ['A', 'B', 'C', 'D', 'E'] && this.stage == 5 && this.run_ms < 255000) || (this.outcome == 'time_over' && ((this.stage == 1 && this.run_ms == 75000) || (this.stage == 2 && this.run_ms == 120000) || (this.stage == 3 && this.run_ms == 165000) || (this.stage == 4 && this.run_ms == 210000) || (this.stage == 5 && this.run_ms == 255000)))"},
@@ -1242,6 +1242,7 @@
     {"name":"Intl","reason":"only an adapter or a module granted Intl via manifest endowments is endowed with Intl","except_role":"adapter"},
     {"name":"Crypto","reason":"safe platform primitives require opt-in via manifest endowments","except_role":""},
     {"name":"Cheerio","reason":"safe platform primitives require opt-in via manifest endowments","except_role":""},
+    {"name":"Xml","reason":"safe platform primitives require opt-in via manifest endowments","except_role":""},
     {"name":"Pdf","reason":"safe platform primitives require opt-in via manifest endowments","except_role":""},
     {"name":"Xlsx","reason":"safe platform primitives require opt-in via manifest endowments","except_role":""},
     {"name":"TextEncoder","reason":"safe platform primitives require opt-in via manifest endowments","except_role":""},

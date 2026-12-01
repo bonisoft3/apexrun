@@ -189,7 +189,7 @@ async function initials(page: Page, device: string, f: Awaited<ReturnType<typeof
 }
 
 async function main(): Promise<number> {
-  const { chromium, devices } = await import("npm:playwright@1.61.1");
+  const { chromium, devices } = await import("npm:playwright@1.65.1");
   const base = await baseUrl(APP);
   const browser = await chromium.launch({
     args: ["--ignore-certificate-errors", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--disable-background-timer-throttling"],

@@ -37,7 +37,7 @@ async function again(page: Page) {
 }
 
 async function main(): Promise<number> {
-  const { chromium } = await import("npm:playwright@1.61.1");
+  const { chromium } = await import("npm:playwright@1.65.1");
   const base = await baseUrl(APP);
   // Both players' races draw: a page in the background would get no
   // animation frames, and its race would never reach the board.
