@@ -4844,10 +4844,6 @@
       "src": "services/database/baseline/003_rls.txt"
     },
     {
-      "name": "004_types.sql",
-      "src": "services/database/baseline/004_types.txt"
-    },
-    {
       "name": "005_create_tables.sql",
       "src": "services/database/baseline/005_create_tables.sql"
     },

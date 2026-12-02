@@ -35,6 +35,7 @@
     "services/database/migrations/008_publication.sql",
     "services/database/migrations/010_high_score_writes.sql",
     "services/database/migrations/016_mecha_actors.sql",
+    "services/database/migrations/805_type_aggregates.sql",
     "services/database/pgroll/017_xstate_engines.json",
     "services/database/pgroll/018_mecha_engines.json",
     "services/database/pgroll/019_rule_argument_engines.json",

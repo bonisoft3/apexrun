@@ -995,7 +995,7 @@
     {"path":"shell/screens/arena.css","token":"--touch-gap"}
   ],
   "artifact": [
-    {"path":"program.cue","sha256":"10f7d58eddf5336b36f90fe79374fd21d90a94af5b84a9de823e1151599fc561","derived":false},
+    {"path":"program.cue","sha256":"8b4d997316e2d6634099f3d1c9b8361a50ddfec5047827de3733bf577146bb17","derived":false},
     {"path":"DESIGN.md","sha256":"38cdf8a2a815e5535f30e9c9361e95b9a5ab4c4aac7b8c0d18ef02aea22ecc34","derived":false},
     {"path":"ir.html","sha256":"ad14cff9e985a5d8062acd12c960948fbff26aac7afcb128f8493274442a512c","derived":false},
     {"path":"acceptance.md","sha256":"0e126bc9793c506f6696c23d2d12bd83d93994cf32e86776666d6a82c14dc35c","derived":false},
