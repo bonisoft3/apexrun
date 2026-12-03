@@ -4,7 +4,7 @@ services:
     build:
       additional_contexts:
         apexrun-build: service:apexrun-build
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.test
       target: test
       tags:
@@ -22,7 +22,7 @@ services:
         apexrun-build_bayt: service:apexrun-build_bayt
         apexrun-generate_bayt: service:apexrun-generate_bayt
         apexrun-setup_bayt: service:apexrun-setup_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.test
       target: test_bayt
       args:
@@ -37,7 +37,7 @@ services:
         apexrun-build_srcs: service:apexrun-build_srcs
         apexrun-generate_srcs: service:apexrun-generate_srcs
         apexrun-setup_srcs: service:apexrun-setup_srcs
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.test
       target: test_srcs
       args:

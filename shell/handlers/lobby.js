@@ -134,6 +134,9 @@ const app = // lobby — the title card's online lobby: your presence among the 
     return {updates: []};
   }
 
+  // The renderer is no tab: a document drawn on the server leases nothing and
+  // lists no one, and its reads hold no subject to own a lease row.
+  if (context.ssr) return {updates: []};
   if (tab === undefined || tab.lease === "") return {updates: [], then: {type: "lease", seed: true}};
   const joining = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.exec(txt(tab.join ?? ""))?.[0]?.toLowerCase();
   if (joining !== undefined) {

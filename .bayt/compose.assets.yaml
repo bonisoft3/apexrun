@@ -2,7 +2,7 @@
 services:
   apexrun-assets:
     build:
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.assets
       target: assets
       tags:
@@ -33,7 +33,7 @@ services:
         - assets
   apexrun-assets_bayt:
     build:
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.assets
       target: assets_bayt
       args:
@@ -44,7 +44,7 @@ services:
     scale: 0
   apexrun-assets_srcs:
     build:
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.assets
       target: assets_srcs
       args:

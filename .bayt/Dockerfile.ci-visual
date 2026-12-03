@@ -113,6 +113,7 @@ COPY --from=apexrun-render_srcs --parents /monorepo/${BAYT_DIR:+${BAYT_DIR}/}she
 COPY --from=apexrun-assets_srcs --parents /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/assets/seed.ts /monorepo/${BAYT_DIR:+${BAYT_DIR}/}assets/manifest.json /
 COPY --from=apexrun-database_srcs --parents /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/migrations/000_extensions.sql /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/migrations/001_roles.sql /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/migrations/002_grants.sql /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/migrations/004_types.sql /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/migrations/006_policies.sql /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/migrations/007_txid.sql /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/migrations/008_publication.sql /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/migrations/805_type_aggregates.sql /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/migrations/003_rls.sql /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/migrations/005_create_tables.sql /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/migrations/016_mecha_actors.sql /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/migrations/010_high_score_writes.sql /
 COPY --from=apexrun-migrate_srcs --parents /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/pgroll/017_xstate_engines.json /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/pgroll/018_mecha_engines.json /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/pgroll/019_rule_argument_engines.json /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/pgroll/020_transition_engines.json /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/pgroll/021_after_timers.json /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/pgroll/022_strict_engines.json /monorepo/${BAYT_DIR:+${BAYT_DIR}/}services/database/pgroll/023_ses_engines.json /
+COPY --from=apexrun-auth_srcs --parents /monorepo/${BAYT_DIR:+${BAYT_DIR}/}config.json /
 COPY .bayt/Taskfile.yml .bayt/Taskfile.bayt.yml .bayt/Taskfile.ci-visual.yaml .bayt/bayt.ci-visual.json ./.bayt/
 ENV BUILDX_BAKE_ENTITLEMENTS_FS=0
 ENV COMPOSE_BAKE=true
@@ -173,3 +174,4 @@ COPY --from=apexrun-render_bayt /monorepo /monorepo
 COPY --from=apexrun-assets_bayt /monorepo /monorepo
 COPY --from=apexrun-database_bayt /monorepo /monorepo
 COPY --from=apexrun-migrate_bayt /monorepo /monorepo
+COPY --from=apexrun-auth_bayt /monorepo /monorepo

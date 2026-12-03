@@ -58,7 +58,7 @@
     "preambleCopyContexts": [
       {
         "name": "bayt",
-        "image": "bonitao/bayt-runtime:1.5.4@sha256:5bda4d9d7a43bdeca9ccaa0597eaf542f1a14d7f55c84e8cd79cbf19a40cffdd"
+        "image": "bonitao/bayt-runtime:1.5.5@sha256:62216c5abe99583fccaf1976446ba6cb59619fea047b6109a72dc7195a8e62fe"
       },
       {
         "name": "alpine/socat:1.8.0.0@sha256:a6be4c0262b339c53ddad723cdd178a1a13271e1137c65e27f90a08c16de02b8"
@@ -622,6 +622,7 @@
         "assets_srcs",
         "database_srcs",
         "migrate_srcs",
+        "auth_srcs",
         "setup_srcs",
         "check-boot_srcs",
         "browser_srcs",
@@ -890,6 +891,17 @@
         },
         {
           "project": "apexrun",
+          "name": "auth_srcs",
+          "dir": ".",
+          "outs": {
+            "globs": [
+              "config.json"
+            ],
+            "exclude": []
+          }
+        },
+        {
+          "project": "apexrun",
           "name": "setup_srcs",
           "dir": ".",
           "outs": {
@@ -909,7 +921,8 @@
           "dir": ".",
           "outs": {
             "globs": [
-              "tests/**"
+              "tests/**",
+              ".pronto/cluster.json"
             ],
             "exclude": []
           }
@@ -935,7 +948,8 @@
           "dir": ".",
           "outs": {
             "globs": [
-              "tests/**"
+              "tests/**",
+              ".pronto/cluster.json"
             ],
             "exclude": []
           }
@@ -946,7 +960,8 @@
           "dir": ".",
           "outs": {
             "globs": [
-              "tests/**"
+              "tests/**",
+              ".pronto/cluster.json"
             ],
             "exclude": []
           }
@@ -957,7 +972,8 @@
           "dir": ".",
           "outs": {
             "globs": [
-              "tests/**"
+              "tests/**",
+              ".pronto/cluster.json"
             ],
             "exclude": []
           }
@@ -968,7 +984,8 @@
           "dir": ".",
           "outs": {
             "globs": [
-              "tests/**"
+              "tests/**",
+              ".pronto/cluster.json"
             ],
             "exclude": []
           }
@@ -979,7 +996,8 @@
           "dir": ".",
           "outs": {
             "globs": [
-              "tests/**"
+              "tests/**",
+              ".pronto/cluster.json"
             ],
             "exclude": []
           }
@@ -1110,6 +1128,7 @@
     "assets_srcs",
     "database_srcs",
     "migrate_srcs",
+    "auth_srcs",
     "setup_srcs",
     "check-boot_srcs",
     "browser_srcs",
@@ -1649,6 +1668,17 @@
       }
     },
     {
+      "name": "auth_srcs",
+      "project": "apexrun",
+      "dir": ".",
+      "outs": {
+        "globs": [
+          "config.json"
+        ],
+        "exclude": []
+      }
+    },
+    {
       "name": "setup_srcs",
       "project": "apexrun",
       "dir": ".",
@@ -1669,7 +1699,8 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "tests/**"
+          "tests/**",
+          ".pronto/cluster.json"
         ],
         "exclude": []
       }
@@ -1695,7 +1726,8 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "tests/**"
+          "tests/**",
+          ".pronto/cluster.json"
         ],
         "exclude": []
       }
@@ -1706,7 +1738,8 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "tests/**"
+          "tests/**",
+          ".pronto/cluster.json"
         ],
         "exclude": []
       }
@@ -1717,7 +1750,8 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "tests/**"
+          "tests/**",
+          ".pronto/cluster.json"
         ],
         "exclude": []
       }
@@ -1728,7 +1762,8 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "tests/**"
+          "tests/**",
+          ".pronto/cluster.json"
         ],
         "exclude": []
       }
@@ -1739,7 +1774,8 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "tests/**"
+          "tests/**",
+          ".pronto/cluster.json"
         ],
         "exclude": []
       }

@@ -7,8 +7,8 @@ services:
         apexrun-migrate: service:apexrun-migrate
         apexrun-timer-check: service:apexrun-timer-check
         libraries_mecha-auth-image: >-
-          ${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-auth:0.42.0@sha256:681437bca4f195ab38bf741f6f930bc517fc0675f84b34b4fe980cd18016e601}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-auth-image}
-      context: ..
+          ${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-auth:0.44.0@sha256:5549a6c8015380e3b2b72e436f92bf9a29b42aa0d3c31f8f18656976491ef01e}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-auth-image}
+      context: ".."
       dockerfile: .bayt/Dockerfile.auth
       target: auth
       tags:
@@ -26,8 +26,14 @@ services:
         condition: service_completed_successfully
       apexrun-timer-check:
         condition: service_completed_successfully
+    develop:
+      watch:
+      - action: sync+restart
+        path: ../config.json
+        target: /auth/config.json
     environment:
       PORT: "9999"
+      PRONTO_CONFIG: /auth/config.json
       DATABASE_URL: >-
         postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@database:5432/${POSTGRES_DB:-apexrun}
       AUTH_STATEMENT_TIMEOUT_MS: "5000"
@@ -36,7 +42,7 @@ services:
       WEBAUTHN_ORIGIN: ${WEBAUTHN_ORIGIN:-https://localhost:*}
       ANDROID_APK_KEY_HASHES: ${ANDROID_APK_KEY_HASHES:-}
       NATIVE_SCHEMES: ${NATIVE_SCHEMES:-}
-      OIDC_PROVIDERS: ${OIDC_PROVIDERS:-}
+      PRONTO_DEPLOYMENT: dev
     image: bayt-apexrun-auth:${BAYT_IMAGE_TAG:-${COMPOSE_PROJECT_NAME}}
     networks:
       default:
@@ -48,7 +54,7 @@ services:
         apexrun-database_bayt: service:apexrun-database_bayt
         apexrun-migrate_bayt: service:apexrun-migrate_bayt
         apexrun-timer-check_bayt: service:apexrun-timer-check_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.auth
       target: auth_bayt
       args:
@@ -56,4 +62,15 @@ services:
         BUILDKIT_SYNTAX: >-
           docker/dockerfile:1.27@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
     image: bayt-apexrun-auth_bayt:latest
+    scale: 0
+  apexrun-auth_srcs:
+    build:
+      context: ".."
+      dockerfile: .bayt/Dockerfile.auth
+      target: auth_srcs
+      args:
+        BAYT_DIR: ${MONOREPO_COMPOSE_MODE:+apps/apexrun}
+        BUILDKIT_SYNTAX: >-
+          docker/dockerfile:1.27@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+    image: bayt-apexrun-auth_srcs:latest
     scale: 0

@@ -6,7 +6,7 @@ services:
         apexrun-database: service:apexrun-database
         apexrun-migrate: service:apexrun-migrate
         apexrun-timer-check: service:apexrun-timer-check
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.crud
       target: crud
       tags:
@@ -57,7 +57,7 @@ services:
         apexrun-database_bayt: service:apexrun-database_bayt
         apexrun-migrate_bayt: service:apexrun-migrate_bayt
         apexrun-timer-check_bayt: service:apexrun-timer-check_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.crud
       target: crud_bayt
       args:

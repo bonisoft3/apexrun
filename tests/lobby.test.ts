@@ -20,7 +20,7 @@ type Update = { op: string; entity: string; id: string; row?: any };
 
 /** The lobby as the terminal runs it: the tables its fold reads, and the seat
  * that applies what it returns, with the draws it asks for. */
-export function lobbyOf(tables: Record<string, Row[]> = {}) {
+export function lobbyOf(tables: Record<string, Row[]> = {}, ssr = false) {
   const store: Record<string, Row[]> = {
     lobby_tab: [], apexrun_presence_lease: [], apexrun_presence_seat: [], apexrun_presence_command: [], apexrun_challenge_seat: [], apexrun_challenge_open: [],
     apexrun_challenge_command: [], apexrun_duel_seat: [], apexrun_duel_command: [], apexrun_duel_open: [], run: [], run_signal: [], run_milestone: [], ...tables,
@@ -39,7 +39,7 @@ export function lobbyOf(tables: Record<string, Row[]> = {}) {
   const raise = (event: any) => {
     for (let depth = 0; event !== undefined; depth++) {
       assert(depth < 12, "the chain settles");
-      const result = lobby({ items: [store.lobby_tab[0] ?? empty], rows: structuredClone(store) }, event);
+      const result = lobby({ items: [store.lobby_tab[0] ?? empty], rows: structuredClone(store), ssr }, event);
       apply(result.updates);
       event = result.then && { type: result.then.type, ...(result.then.seed ? { seed: 0x1234567 + draws++ } : {}), ...(result.then.with ? { with: result.then.with } : {}) };
     }
@@ -50,6 +50,15 @@ export function lobbyOf(tables: Record<string, Row[]> = {}) {
 }
 
 const seat = (phase = "hidden", revision = 3) => ({ id: "p/owner", instance_id: "me-0000", seat: "owner", revision, phase, name: "" });
+
+// The subjectless renderer ran this fold and put a lease it could not own:
+// the private shape refused it (401) and the render worker died.
+Deno.test("lobby: a document rendered on the server leases nothing", () => {
+  const l = lobbyOf({ apexrun_presence_seat: [seat()] }, true);
+  l.raise({ type: "mutation" });
+  assertEquals(l.store.apexrun_presence_lease, []);
+  assertEquals(l.store.apexrun_presence_command, []);
+});
 
 Deno.test("lobby: a tab draws one lease, and is known by a callsign from it", () => {
   const l = lobbyOf({ apexrun_presence_seat: [seat()] });

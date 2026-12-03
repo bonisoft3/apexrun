@@ -5,8 +5,8 @@ services:
       additional_contexts:
         apexrun-crud: service:apexrun-crud
         apexrun-served: service:apexrun-served
-        root: ..
-      context: ..
+        root: ".."
+      context: ".."
       dockerfile: .bayt/Dockerfile.caddy
       target: caddy
       tags:
@@ -301,7 +301,7 @@ services:
       additional_contexts:
         apexrun-crud_bayt: service:apexrun-crud_bayt
         apexrun-served_bayt: service:apexrun-served_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.caddy
       target: caddy_bayt
       args:
@@ -312,7 +312,7 @@ services:
     scale: 0
   apexrun-caddy_srcs:
     build:
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.caddy
       target: caddy_srcs
       args:

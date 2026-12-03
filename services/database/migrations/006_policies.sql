@@ -15,6 +15,8 @@ CALL rls_protect('high_score');
 ALTER TABLE high_score ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS high_score_app_user_select ON high_score;
 CREATE POLICY high_score_app_user_select ON high_score FOR SELECT TO app_user USING (true);
+DROP POLICY IF EXISTS high_score_anon_select ON high_score;
+CREATE POLICY high_score_anon_select ON high_score FOR SELECT TO anon USING (true);
 DROP POLICY IF EXISTS high_score_service_all ON high_score;
 CREATE POLICY high_score_service_all ON high_score FOR ALL TO service USING (true) WITH CHECK (true);
 
@@ -48,6 +50,8 @@ CALL rls_protect('apexrun_presence_public');
 ALTER TABLE apexrun_presence_public ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS apexrun_presence_public_app_user_select ON apexrun_presence_public;
 CREATE POLICY apexrun_presence_public_app_user_select ON apexrun_presence_public FOR SELECT TO app_user USING (true);
+DROP POLICY IF EXISTS apexrun_presence_public_anon_select ON apexrun_presence_public;
+CREATE POLICY apexrun_presence_public_anon_select ON apexrun_presence_public FOR SELECT TO anon USING (true);
 DROP POLICY IF EXISTS apexrun_presence_public_service_all ON apexrun_presence_public;
 CREATE POLICY apexrun_presence_public_service_all ON apexrun_presence_public FOR ALL TO service USING (true) WITH CHECK (true);
 

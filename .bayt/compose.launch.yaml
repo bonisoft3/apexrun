@@ -11,7 +11,7 @@ services:
         apexrun-electric: service:apexrun-electric
         apexrun-auth: service:apexrun-auth
         apexrun-clock: service:apexrun-clock
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.launch
       target: launch
       tags:
@@ -69,7 +69,7 @@ services:
         apexrun-electric_bayt: service:apexrun-electric_bayt
         apexrun-auth_bayt: service:apexrun-auth_bayt
         apexrun-clock_bayt: service:apexrun-clock_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.launch
       target: launch_bayt
       args:
