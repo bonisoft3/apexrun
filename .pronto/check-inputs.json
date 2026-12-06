@@ -2038,7 +2038,7 @@
       "seed": [],
       "table": "apexrun_presence_seat",
       "level": "compensable",
-      "read": "eager",
+      "read": "lazy",
       "server": true,
       "writers": [
         {
@@ -2185,7 +2185,7 @@
       "seed": [],
       "table": "apexrun_presence_command",
       "level": "compensable",
-      "read": "eager",
+      "read": "lazy",
       "server": true,
       "writers": [
         {
@@ -2384,7 +2384,7 @@
           }
         }
       },
-      "read": "eager",
+      "read": "lazy",
       "uniques": [],
       "validations": {}
     },
@@ -2498,7 +2498,7 @@
       "seed": [],
       "table": "apexrun_challenge_seat",
       "level": "compensable",
-      "read": "eager",
+      "read": "lazy",
       "server": true,
       "writers": [
         {
@@ -2812,7 +2812,7 @@
       "seed": [],
       "table": "apexrun_challenge_open",
       "level": "compensable",
-      "read": "eager",
+      "read": "lazy",
       "server": true,
       "writers": [
         {
@@ -2945,7 +2945,7 @@
       "seed": [],
       "table": "apexrun_duel_seat",
       "level": "compensable",
-      "read": "eager",
+      "read": "lazy",
       "server": true,
       "writers": [
         {
@@ -3175,7 +3175,7 @@
       "seed": [],
       "table": "apexrun_duel_command",
       "level": "compensable",
-      "read": "eager",
+      "read": "lazy",
       "server": true,
       "writers": [
         {
@@ -3317,7 +3317,7 @@
       "seed": [],
       "table": "apexrun_duel_open",
       "level": "compensable",
-      "read": "eager",
+      "read": "lazy",
       "server": true,
       "writers": [
         {

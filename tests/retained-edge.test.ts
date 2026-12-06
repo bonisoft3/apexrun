@@ -13,7 +13,8 @@ Deno.test("a retained edge directory carries its baseline and actors through the
   const transition = { name: "020_transition_engines", sql: await Deno.readTextFile(new URL("../services/database/sql/020_transition_engines.sql", import.meta.url)) };
   const afterTimers = { name: "021_after_timers", sql: await Deno.readTextFile(new URL("../services/database/sql/021_after_timers.sql", import.meta.url)) };
   const strict = { name: "022_strict_engines", sql: await Deno.readTextFile(new URL("../services/database/sql/022_strict_engines.sql", import.meta.url)) };
-  const current = { name: "023_ses_engines", sql: await Deno.readTextFile(new URL("../services/database/sql/023_ses_engines.sql", import.meta.url)) };
+  const sesEngines = { name: "023_ses_engines", sql: await Deno.readTextFile(new URL("../services/database/sql/023_ses_engines.sql", import.meta.url)) };
+  const current = { name: "024_cached_engines", sql: await Deno.readTextFile(new URL("../services/database/sql/024_cached_engines.sql", import.meta.url)) };
   const db = await PGlite.create();
   try {
     const names: string[] = [];
@@ -41,9 +42,11 @@ Deno.test("a retained edge directory carries its baseline and actors through the
     assert.deepEqual((await snapshot()).rows, before);
     assert.deepEqual(await applyScripts(db, [...baseline, upgrade, mecha, rule, transition, afterTimers, strict], () => {}), [strict.name]);
     assert.deepEqual((await snapshot()).rows, before);
-    assert.deepEqual(await applyScripts(db, [...baseline, upgrade, mecha, rule, transition, afterTimers, strict, current], () => {}), [current.name]);
+    assert.deepEqual(await applyScripts(db, [...baseline, upgrade, mecha, rule, transition, afterTimers, strict, sesEngines], () => {}), [sesEngines.name]);
     assert.deepEqual((await snapshot()).rows, before);
-    assert.deepEqual(await applyScripts(db, [...baseline, upgrade, mecha, rule, transition, afterTimers, strict, current], () => {}), []);
+    assert.deepEqual(await applyScripts(db, [...baseline, upgrade, mecha, rule, transition, afterTimers, strict, sesEngines, current], () => {}), [current.name]);
+    assert.deepEqual((await snapshot()).rows, before);
+    assert.deepEqual(await applyScripts(db, [...baseline, upgrade, mecha, rule, transition, afterTimers, strict, sesEngines, current], () => {}), []);
     assert.deepEqual((await db.query("SELECT to_regprocedure('hybrid_apexrun_presence.engine(jsonb)') AS engine")).rows, [{ engine: null }]);
   } finally { await db.close(); }
 });

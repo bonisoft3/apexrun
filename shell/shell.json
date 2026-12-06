@@ -286,7 +286,15 @@
   },
   "read": {
     "high_score": "lazy",
-    "apexrun_presence_public": "lazy"
+    "apexrun_presence_seat": "lazy",
+    "apexrun_presence_command": "lazy",
+    "apexrun_presence_public": "lazy",
+    "apexrun_presence_lease": "lazy",
+    "apexrun_challenge_seat": "lazy",
+    "apexrun_challenge_open": "lazy",
+    "apexrun_duel_seat": "lazy",
+    "apexrun_duel_command": "lazy",
+    "apexrun_duel_open": "lazy"
   },
   "server": true,
   "routes": [
@@ -1037,6 +1045,7 @@
           "defaulted": true,
           "name": "player_id",
           "ref": "app_user",
+          "subject": true,
           "type": "uuid",
           "required": true
         },
@@ -1208,6 +1217,7 @@
         {
           "defaulted": true,
           "name": "actor",
+          "subject": true,
           "type": "uuid",
           "required": true
         },
@@ -1308,6 +1318,7 @@
         {
           "defaulted": true,
           "name": "actor",
+          "subject": true,
           "type": "uuid",
           "required": true
         },
@@ -1478,6 +1489,7 @@
         {
           "defaulted": true,
           "name": "actor",
+          "subject": true,
           "type": "uuid",
           "required": true
         },
@@ -1561,6 +1573,7 @@
         {
           "defaulted": true,
           "name": "actor",
+          "subject": true,
           "type": "uuid",
           "required": true
         },
@@ -1797,6 +1810,7 @@
         {
           "defaulted": true,
           "name": "actor",
+          "subject": true,
           "type": "uuid",
           "required": true
         },
@@ -1880,6 +1894,7 @@
         {
           "defaulted": true,
           "name": "actor",
+          "subject": true,
           "type": "uuid",
           "required": true
         },

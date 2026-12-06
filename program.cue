@@ -29,6 +29,9 @@ _afterTimers: _ @embed(file="services/database/sql/021_after_timers.sql", type=t
 _strictEngines: _ @embed(file="services/database/sql/022_strict_engines.sql", type=text)
 // The engines over SES 2.3.0; 022 keeps the bytes a database ran.
 _sesEngines: _ @embed(file="services/database/sql/023_ses_engines.sql", type=text)
+// The engines that build their compartment once a connection; 023 keeps the
+// bytes a database ran.
+_cachedEngines: _ @embed(file="services/database/sql/024_cached_engines.sql", type=text)
 
 _milestoneText: {type: "string", maxLength: 64}
 _milestoneInt: {type: "integer", min: -2147483648, max: 2147483647}
@@ -846,6 +849,7 @@ code: pronto.#App & {
 	state: migrations: "021_after_timers": {operations: [{sql: {up: _afterTimers, onComplete: true}}]}
 	state: migrations: "022_strict_engines": {operations: [{sql: {up: _strictEngines, onComplete: true}}]}
 	state: migrations: "023_ses_engines": {operations: [{sql: {up: _sesEngines, onComplete: true}}]}
+	state: migrations: "024_cached_engines": {operations: [{sql: {up: _cachedEngines, onComplete: true}}]}
 	state: rawMigrations: [
 		{name: "003_rls.sql", src: "services/database/baseline/003_rls.txt"},
 		// As deployed before atomic RLS DDL (#2444); live directories check its digest.

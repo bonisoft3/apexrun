@@ -995,15 +995,15 @@
     {"path":"shell/screens/arena.css","token":"--touch-gap"}
   ],
   "artifact": [
-    {"path":"program.cue","sha256":"8b4d997316e2d6634099f3d1c9b8361a50ddfec5047827de3733bf577146bb17","derived":false},
+    {"path":"program.cue","sha256":"278833b163762e931c992fa6a6b10f8d4196abb6d88494958d2e75bc26469016","derived":false},
     {"path":"DESIGN.md","sha256":"38cdf8a2a815e5535f30e9c9361e95b9a5ab4c4aac7b8c0d18ef02aea22ecc34","derived":false},
-    {"path":"ir.html","sha256":"ad14cff9e985a5d8062acd12c960948fbff26aac7afcb128f8493274442a512c","derived":false},
+    {"path":"ir.html","sha256":"9165deab11af9261557feb506fbb24c3da31b3d1a8da2de0319c6c096cca98b3","derived":false},
     {"path":"acceptance.md","sha256":"0e126bc9793c506f6696c23d2d12bd83d93994cf32e86776666d6a82c14dc35c","derived":false},
     {"path":".pronto/cel.json","sha256":"38a4a55b1ccd6dd5a6702fefa66c001b6dabe8c0583ac54fb80c4938c0d39b67","derived":true},
     {"path":"program_cel.cue","sha256":"521e67d3746955a265464be21368e1e5e0b69a947f46e87f841d7bd670d827d2","derived":true},
-    {"path":"program_derived.cue","sha256":"3536eb23cc84e4a3f6000cf9c9212334e052d0b79be40d02edf7901a21696d25","derived":true},
+    {"path":"program_derived.cue","sha256":"75f6bdbfe806be16e151ded3288b98b32fa032605089222c1d82ca8512af9ef2","derived":true},
     {"path":"shell/screens/arena.css","sha256":"ee78408d173fe9964925215685f81ccd817598b8dc7e6a42c4202c09830478a1","derived":false},
-    {"path":"shell/design.css","sha256":"b800664cfc0c23ad1b1a447912fb1dece9332264695b87e30e20485495e61be3","derived":true}
+    {"path":"shell/design.css","sha256":"16e4b8ea017ff2efef1196ff86a6c1013861a876d1f96a0473531519967e5de9","derived":true}
   ],
   "cel_ir": [
     {"cel":"(this.outcome in ['A', 'B', 'C', 'D', 'E'] && this.stage == 5 && this.run_ms < 255000) || (this.outcome == 'time_over' && ((this.stage == 1 && this.run_ms == 75000) || (this.stage == 2 && this.run_ms == 120000) || (this.stage == 3 && this.run_ms == 165000) || (this.stage == 4 && this.run_ms == 210000) || (this.stage == 5 && this.run_ms == 255000)))"},
@@ -1998,18 +1998,18 @@
     {"id":"arena","route":"/","where":"screens.arena"}
   ],
   "read_mode": [
-    {"entity":"AppUser","table":"app_user","mode":"eager","reason":"AppUser is internal, and a view cannot restate its visibility"},
+    {"entity":"AppUser","table":"app_user","mode":"eager","reason":"no screen reads it"},
     {"entity":"HighScore","table":"high_score","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"},
-    {"entity":"ApexrunPresenceSeat","table":"apexrun_presence_seat","mode":"eager","reason":"ApexrunPresenceSeat is private, and a view cannot restate its visibility"},
-    {"entity":"ApexrunPresenceCommand","table":"apexrun_presence_command","mode":"eager","reason":"ApexrunPresenceCommand is private, and a view cannot restate its visibility"},
+    {"entity":"ApexrunPresenceSeat","table":"apexrun_presence_seat","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"},
+    {"entity":"ApexrunPresenceCommand","table":"apexrun_presence_command","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"},
     {"entity":"ApexrunPresencePublic","table":"apexrun_presence_public","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"},
-    {"entity":"ApexrunPresenceLease","table":"apexrun_presence_lease","mode":"eager","reason":"ApexrunPresenceLease is private, and a view cannot restate its visibility"},
-    {"entity":"ApexrunChallengeSeat","table":"apexrun_challenge_seat","mode":"eager","reason":"ApexrunChallengeSeat is private, and a view cannot restate its visibility"},
-    {"entity":"ApexrunChallengeCommand","table":"apexrun_challenge_command","mode":"eager","reason":"ApexrunChallengeCommand is private, and a view cannot restate its visibility"},
-    {"entity":"ApexrunChallengeOpen","table":"apexrun_challenge_open","mode":"eager","reason":"ApexrunChallengeOpen is private, and a view cannot restate its visibility"},
-    {"entity":"ApexrunDuelSeat","table":"apexrun_duel_seat","mode":"eager","reason":"ApexrunDuelSeat is private, and a view cannot restate its visibility"},
-    {"entity":"ApexrunDuelCommand","table":"apexrun_duel_command","mode":"eager","reason":"ApexrunDuelCommand is private, and a view cannot restate its visibility"},
-    {"entity":"ApexrunDuelOpen","table":"apexrun_duel_open","mode":"eager","reason":"ApexrunDuelOpen is private, and a view cannot restate its visibility"}
+    {"entity":"ApexrunPresenceLease","table":"apexrun_presence_lease","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"},
+    {"entity":"ApexrunChallengeSeat","table":"apexrun_challenge_seat","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"},
+    {"entity":"ApexrunChallengeCommand","table":"apexrun_challenge_command","mode":"eager","reason":"no screen reads it"},
+    {"entity":"ApexrunChallengeOpen","table":"apexrun_challenge_open","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"},
+    {"entity":"ApexrunDuelSeat","table":"apexrun_duel_seat","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"},
+    {"entity":"ApexrunDuelCommand","table":"apexrun_duel_command","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"},
+    {"entity":"ApexrunDuelOpen","table":"apexrun_duel_open","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
   ],
   "reads": [
     {"screen":"arena","entity":"ApexrunChallengeOpen"},

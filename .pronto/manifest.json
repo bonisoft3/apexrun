@@ -44,6 +44,7 @@
     "services/database/pgroll/021_after_timers.json",
     "services/database/pgroll/022_strict_engines.json",
     "services/database/pgroll/023_ses_engines.json",
+    "services/database/pgroll/024_cached_engines.json",
     "shell/boot.js",
     "shell/design.css",
     "shell/handlers/lobby.js",

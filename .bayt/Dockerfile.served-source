@@ -12,7 +12,8 @@ COPY --from=served-source_build /omnishell /omnishell
 
 FROM busybox:musl@sha256:03db190ed4c1ceb1c55d179a0940e2d71d42130636a780272629735893292223 AS served-source_ctxs
 ARG BAYT_DIR
-WORKDIR /monorepo/${BAYT_DIR}
+WORKDIR /monorepo
+WORKDIR ./${BAYT_DIR}
 COPY --parents shell/index.html shell/shell.css shell/boot.js offline-first-sw.js shell/shell.yaml shell/shell.json shell/design.css shell/screens/arena.html shell/screens/arena.css shell/handlers/lease.js shell/handlers/lobby.js shell/handlers/run.js shell/renderers/ending.js shell/renderers/run_time.js shell/renderers/stage.js shell/engines/apexrun.json shell/engines/sound.json assets/manifest.json shell/engine/art.js shell/engine/effects.js shell/engine/hud.js shell/engine/present.js shell/engine/prng.js shell/engine/renderer.js shell/engine/scatter.js shell/engine/scenery.js shell/engine/simulation.js shell/engine/stage_look.js brief.md brief.html journal.html ir.html ir/card.css acceptance.md DESIGN.md ir/neighbourhood-app.svg ir/neighbourhood-arena.svg journal/2026-10-16-stitch-hud-telemetry.png journal/2026-10-16-stitch-outrun-vision.png journal/2026-10-23-t40-challenged.jpg journal/2026-10-23-t40-lobby.jpg journal/2026-10-23-t40-racing-a.jpg journal/2026-10-23-t40-racing-b.jpg journal/2026-10-23-t40-result-a.jpg journal/2026-10-23-t40-result-b.jpg journal/2026-10-24-t41-aerodrome-arrival.jpg journal/2026-10-24-t41-castle-arrival.jpg journal/2026-10-24-t41-goal.jpg journal/2026-10-24-t41-oasis-arrival.jpg journal/2026-10-24-t41-trip-helicopter.jpg journal/2026-10-24-t41-trip-pull.jpg journal/2026-10-24-t41-trip-roadside.jpg journal/2026-10-25-t42-phone-initials.jpg journal/2026-10-25-t42-phone-race.jpg journal/2026-10-25-t42-phone-title.jpg journal/2026-10-25-t42-portrait-race.jpg journal/2026-10-25-t42-tablet-duel.jpg journal/2026-10-25-t42-tablet-paused.jpg journal/2026-10-25-t42-tablet-race.jpg journal/2026-11-05-t43-car-hero-cockpit.jpg journal/2026-11-05-t43-horizon-fix.jpg journal/2026-11-05-t43-landmarks-gouache.jpg journal/2026-11-05-t43-prop-mega-atlas.jpg journal/2026-11-05-t43-riders-flagman.jpg journal/2026-11-05-t43-sky-backdrop-gouache.jpg journal/2026-11-05-t44-coconut-beach-fork.jpg journal/2026-11-05-t44-coconut-beach-hood.jpg journal/2026-11-05-t44-coconut-beach-nitro.jpg journal/2026-11-05-t44-gateway-pass-hill.jpg journal/2026-11-05-t44-metropolis-night.jpg journal/2026-11-05-t44-start-grounded-swoop.jpg journal/2026-11-05-t44-tulip-gardens.jpg journal/2026-11-28-t45-alpine-peaks.jpg journal/2026-11-28-t45-coconut-beach-fork.jpg journal/2026-11-28-t45-coconut-beach-nitro.jpg journal/2026-11-28-t45-coconut-beach.jpg journal/2026-11-28-t45-desert-canyons.jpg journal/2026-11-28-t45-gateway-pass.jpg journal/2026-11-28-t45-metropolis-night.jpg journal/2026-11-28-t45-start-swoop.jpg journal/2026-11-28-t45-tulip-gardens.jpg robots.txt sitemap.xml ./
 ARG SOURCE_DATE_EPOCH
 ARG BAYT_CLAMP=1
@@ -22,7 +23,8 @@ COPY --from=served-source_ctxs /monorepo /monorepo
 
 FROM busybox:musl@sha256:03db190ed4c1ceb1c55d179a0940e2d71d42130636a780272629735893292223 AS served-source_bayt_ctxs
 ARG BAYT_DIR
-WORKDIR /monorepo/${BAYT_DIR}
+WORKDIR /monorepo
+WORKDIR ./${BAYT_DIR}
 COPY --parents .bayt/compose.served-source.yaml .bayt/Dockerfile.served-source .bayt/bayt.served-source.json .bayt/Taskfile.yml .bayt/Taskfile.bayt.yml .bayt/process-compose.yaml ./
 ARG SOURCE_DATE_EPOCH
 ARG BAYT_CLAMP=1

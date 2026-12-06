@@ -67,6 +67,10 @@ code: surface: screens: {
 			{table: "apexrun_duel_open", op: "reduce"},
 		]
 		charts: []
+		controls: [
+			{table: "run", name: "volume", type: "range", required: false, min: 0, max: 100},
+			{table: "lobby_tab", name: "join", type: "text", required: true, maxlength: 128},
+		]
 		files: {handlers: ["shell/handlers/lease.js", "shell/handlers/lobby.js", "shell/handlers/run.js"], adapters: []}
 	}
 }

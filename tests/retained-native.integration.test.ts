@@ -64,6 +64,9 @@ Deno.test({ name: "retained native actors and engine behavior survive the runtim
     await sql(await Deno.readTextFile(new URL("../services/database/sql/023_ses_engines.sql", import.meta.url)));
     assertEquals(await snapshot(), timedSnapshot);
     assertEquals(JSON.parse(await sql(`SELECT hybrid_apexrun_presence.engine('${JSON.stringify({ ...input, state: rest })}'::jsonb)::text`)), hidden);
+    await sql(await Deno.readTextFile(new URL("../services/database/sql/024_cached_engines.sql", import.meta.url)));
+    assertEquals(await snapshot(), timedSnapshot);
+    assertEquals(JSON.parse(await sql(`SELECT hybrid_apexrun_presence.engine('${JSON.stringify({ ...input, state: rest })}'::jsonb)::text`)), hidden);
   } finally {
     const stopped = await run("docker", ["stop", container]);
     if (!stopped.ok) throw new Error(stopped.err);
