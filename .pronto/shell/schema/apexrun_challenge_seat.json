@@ -1,0 +1,137 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "instance_id",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "name": "actor",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "seat",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "revision",
+      "type": "bigint",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "phase",
+      "type": "text",
+      "required": true
+    },
+    {
+      "bounds": {
+        "kind": "object",
+        "fields": {
+          "duel": {
+            "kind": "string",
+            "sizeMax": 36
+          },
+          "inviter": {
+            "kind": "string",
+            "sizeMax": 36
+          },
+          "inviter_name": {
+            "kind": "string",
+            "sizeMax": 16
+          },
+          "phase": {
+            "kind": "string",
+            "enumValues": [
+              "offered",
+              "accepted",
+              "declined",
+              "cancelled",
+              "expired"
+            ]
+          },
+          "seed": {
+            "kind": "integer",
+            "intMin": 0,
+            "intMax": 2147483647
+          },
+          "stage": {
+            "kind": "string",
+            "enumValues": [
+              "coconut-beach",
+              "desert-canyons",
+              "gateway-pass",
+              "alpine-peaks",
+              "wilderness-run",
+              "tulip-gardens",
+              "sunset-highway",
+              "ancient-ruins",
+              "metropolis-night",
+              "coastal-cliffs"
+            ]
+          },
+          "target": {
+            "kind": "string",
+            "sizeMax": 36
+          },
+          "target_name": {
+            "kind": "string",
+            "sizeMax": 16
+          }
+        }
+      },
+      "name": "view",
+      "type": "json",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "inviter_name",
+      "type": "text",
+      "required": false
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "target_name",
+      "type": "text",
+      "required": false
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "stage",
+      "type": "text",
+      "required": false
+    },
+    {
+      "bounds": {
+        "sizeMax": 36
+      },
+      "name": "duel",
+      "type": "text",
+      "required": false
+    }
+  ]
+}

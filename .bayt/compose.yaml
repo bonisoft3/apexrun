@@ -5,6 +5,20 @@ include:
   - ./compose.bayt.ports.yaml
   required: false
 services:
+  assets:
+    extends:
+      file: ./compose.assets.yaml
+      service: apexrun-assets
+    profiles:
+    - assets
+    scale: 1
+  auth:
+    extends:
+      file: ./compose.auth.yaml
+      service: apexrun-auth
+    profiles:
+    - auth
+    scale: 1
   browser:
     extends:
       file: ./compose.browser.yaml
@@ -12,56 +26,122 @@ services:
     profiles:
     - browser
     scale: 1
-  ci-replay:
-    extends:
-      file: ./compose.ci-replay.yaml
-      service: apexrun-ci-replay
-    profiles:
-    - ci-replay
-  setup:
-    extends:
-      file: ./compose.setup.yaml
-      service: apexrun-setup
-    profiles:
-    - setup
-    scale: 1
-  lint:
-    extends:
-      file: ./compose.lint.yaml
-      service: apexrun-lint
-    profiles:
-    - lint
-  generate:
-    extends:
-      file: ./compose.generate.yaml
-      service: apexrun-generate
-    profiles:
-    - generate
   build:
     extends:
       file: ./compose.build.yaml
       service: apexrun-build
     profiles:
     - build
-  test:
+  caddy:
     extends:
-      file: ./compose.test.yaml
-      service: apexrun-test
+      file: ./compose.caddy.yaml
+      service: apexrun-caddy
     profiles:
-    - test
-  launch:
-    extends:
-      file: ./compose.launch.yaml
-      service: apexrun-launch
-    profiles:
-    - launch
+    - caddy
     scale: 1
-  integrate:
+  check-boot:
     extends:
-      file: ./compose.integrate.yaml
-      service: apexrun-integrate
+      file: ./compose.check-boot.yaml
+      service: apexrun-check-boot
     profiles:
-    - integrate
+    - check-boot
+    scale: 1
+  check-duel:
+    extends:
+      file: ./compose.check-duel.yaml
+      service: apexrun-check-duel
+    profiles:
+    - check-duel
+    scale: 1
+  check-finish:
+    extends:
+      file: ./compose.check-finish.yaml
+      service: apexrun-check-finish
+    profiles:
+    - check-finish
+    scale: 1
+  check-leaderboard-access:
+    extends:
+      file: ./compose.check-leaderboard-access.yaml
+      service: apexrun-check-leaderboard-access
+    profiles:
+    - check-leaderboard-access
+    scale: 1
+  check-online:
+    extends:
+      file: ./compose.check-online.yaml
+      service: apexrun-check-online
+    profiles:
+    - check-online
+    scale: 1
+  check-touch:
+    extends:
+      file: ./compose.check-touch.yaml
+      service: apexrun-check-touch
+    profiles:
+    - check-touch
+    scale: 1
+  ci-android:
+    extends:
+      file: ./compose.ci-android.yaml
+      service: apexrun-ci-android
+    profiles:
+    - ci-android
+    scale: 1
+  ci-boot:
+    extends:
+      file: ./compose.ci-boot.yaml
+      service: apexrun-ci-boot
+    profiles:
+    - ci-boot
+    scale: 1
+  ci-desktop:
+    extends:
+      file: ./compose.ci-desktop.yaml
+      service: apexrun-ci-desktop
+    profiles:
+    - ci-desktop
+    scale: 1
+  ci-duel:
+    extends:
+      file: ./compose.ci-duel.yaml
+      service: apexrun-ci-duel
+    profiles:
+    - ci-duel
+    scale: 1
+  ci-finish:
+    extends:
+      file: ./compose.ci-finish.yaml
+      service: apexrun-ci-finish
+    profiles:
+    - ci-finish
+    scale: 1
+  ci-leaderboard-access:
+    extends:
+      file: ./compose.ci-leaderboard-access.yaml
+      service: apexrun-ci-leaderboard-access
+    profiles:
+    - ci-leaderboard-access
+    scale: 1
+  ci-online:
+    extends:
+      file: ./compose.ci-online.yaml
+      service: apexrun-ci-online
+    profiles:
+    - ci-online
+    scale: 1
+  ci-replay:
+    extends:
+      file: ./compose.ci-replay.yaml
+      service: apexrun-ci-replay
+    profiles:
+    - ci-replay
+  ci-touch:
+    extends:
+      file: ./compose.ci-touch.yaml
+      service: apexrun-ci-touch
+    profiles:
+    - ci-touch
     scale: 1
   ci-visual:
     extends:
@@ -77,41 +157,6 @@ services:
     profiles:
     - ci
     scale: 1
-  database:
-    extends:
-      file: ./compose.database.yaml
-      service: apexrun-database
-    profiles:
-    - database
-    scale: 1
-  migrate:
-    extends:
-      file: ./compose.migrate.yaml
-      service: apexrun-migrate
-    profiles:
-    - migrate
-    scale: 1
-  timer-check:
-    extends:
-      file: ./compose.timer-check.yaml
-      service: apexrun-timer-check
-    profiles:
-    - timer-check
-    scale: 1
-  auth:
-    extends:
-      file: ./compose.auth.yaml
-      service: apexrun-auth
-    profiles:
-    - auth
-    scale: 1
-  ticker:
-    extends:
-      file: ./compose.ticker.yaml
-      service: apexrun-ticker
-    profiles:
-    - ticker
-    scale: 1
   clock:
     extends:
       file: ./compose.clock.yaml
@@ -119,96 +164,66 @@ services:
     profiles:
     - clock
     scale: 1
-  check-boot:
+  crud:
     extends:
-      file: ./compose.check-boot.yaml
-      service: apexrun-check-boot
+      file: ./compose.crud.yaml
+      service: apexrun-crud
     profiles:
-    - check-boot
+    - crud
     scale: 1
-  ci-boot:
+  database:
     extends:
-      file: ./compose.ci-boot.yaml
-      service: apexrun-ci-boot
+      file: ./compose.database.yaml
+      service: apexrun-database
     profiles:
-    - ci-boot
+    - database
     scale: 1
-  check-duel:
+  electric:
     extends:
-      file: ./compose.check-duel.yaml
-      service: apexrun-check-duel
+      file: ./compose.electric.yaml
+      service: apexrun-electric
     profiles:
-    - check-duel
+    - electric
     scale: 1
-  ci-duel:
+  generate:
     extends:
-      file: ./compose.ci-duel.yaml
-      service: apexrun-ci-duel
+      file: ./compose.generate.yaml
+      service: apexrun-generate
     profiles:
-    - ci-duel
+    - generate
+  integrate:
+    extends:
+      file: ./compose.integrate.yaml
+      service: apexrun-integrate
+    profiles:
+    - integrate
     scale: 1
-  check-finish:
+  launch:
     extends:
-      file: ./compose.check-finish.yaml
-      service: apexrun-check-finish
+      file: ./compose.launch.yaml
+      service: apexrun-launch
     profiles:
-    - check-finish
+    - launch
     scale: 1
-  ci-finish:
+  lint:
     extends:
-      file: ./compose.ci-finish.yaml
-      service: apexrun-ci-finish
+      file: ./compose.lint.yaml
+      service: apexrun-lint
     profiles:
-    - ci-finish
+    - lint
+  migrate:
+    extends:
+      file: ./compose.migrate.yaml
+      service: apexrun-migrate
+    profiles:
+    - migrate
     scale: 1
-  check-leaderboard-access:
+  render:
     extends:
-      file: ./compose.check-leaderboard-access.yaml
-      service: apexrun-check-leaderboard-access
+      file: ./compose.render.yaml
+      service: apexrun-render
     profiles:
-    - check-leaderboard-access
-    scale: 1
-  ci-leaderboard-access:
-    extends:
-      file: ./compose.ci-leaderboard-access.yaml
-      service: apexrun-ci-leaderboard-access
-    profiles:
-    - ci-leaderboard-access
-    scale: 1
-  check-online:
-    extends:
-      file: ./compose.check-online.yaml
-      service: apexrun-check-online
-    profiles:
-    - check-online
-    scale: 1
-  ci-online:
-    extends:
-      file: ./compose.ci-online.yaml
-      service: apexrun-ci-online
-    profiles:
-    - ci-online
-    scale: 1
-  check-touch:
-    extends:
-      file: ./compose.check-touch.yaml
-      service: apexrun-check-touch
-    profiles:
-    - check-touch
-    scale: 1
-  ci-touch:
-    extends:
-      file: ./compose.ci-touch.yaml
-      service: apexrun-ci-touch
-    profiles:
-    - ci-touch
-    scale: 1
-  caddy:
-    extends:
-      file: ./compose.caddy.yaml
-      service: apexrun-caddy
-    profiles:
-    - caddy
+    - render
     scale: 1
   served-source:
     extends:
@@ -224,45 +239,30 @@ services:
     profiles:
     - served
     scale: 1
-  render:
+  setup:
     extends:
-      file: ./compose.render.yaml
-      service: apexrun-render
+      file: ./compose.setup.yaml
+      service: apexrun-setup
     profiles:
-    - render
+    - setup
     scale: 1
-  assets:
+  test:
     extends:
-      file: ./compose.assets.yaml
-      service: apexrun-assets
+      file: ./compose.test.yaml
+      service: apexrun-test
     profiles:
-    - assets
+    - test
+  ticker:
+    extends:
+      file: ./compose.ticker.yaml
+      service: apexrun-ticker
+    profiles:
+    - ticker
     scale: 1
-  crud:
+  timer-check:
     extends:
-      file: ./compose.crud.yaml
-      service: apexrun-crud
+      file: ./compose.timer-check.yaml
+      service: apexrun-timer-check
     profiles:
-    - crud
-    scale: 1
-  electric:
-    extends:
-      file: ./compose.electric.yaml
-      service: apexrun-electric
-    profiles:
-    - electric
-    scale: 1
-  ci-desktop:
-    extends:
-      file: ./compose.ci-desktop.yaml
-      service: apexrun-ci-desktop
-    profiles:
-    - ci-desktop
-    scale: 1
-  ci-android:
-    extends:
-      file: ./compose.ci-android.yaml
-      service: apexrun-ci-android
-    profiles:
-    - ci-android
+    - timer-check
     scale: 1

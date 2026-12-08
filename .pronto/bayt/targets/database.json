@@ -1,0 +1,281 @@
+{
+  "name": "database",
+  "project": "apexrun",
+  "dir": ".",
+  "srcs": {
+    "globs": [
+      ".pronto/database/migrations/000_extensions.sql",
+      ".pronto/database/migrations/001_roles.sql",
+      ".pronto/database/migrations/002_grants.sql",
+      ".pronto/database/migrations/004_types.sql",
+      ".pronto/database/migrations/007_txid.sql",
+      ".pronto/database/migrations/805_type_aggregates.sql",
+      "services/database/baseline/003_rls.sql",
+      "services/database/baseline/005_create_tables.sql",
+      "services/database/baseline/006_policies.sql",
+      "services/database/baseline/008_publication.sql",
+      "services/database/baseline/016_mecha_actors.sql",
+      "services/database/sql/010_high_score_writes.sql"
+    ],
+    "defaultGlobs": null,
+    "exclude": [],
+    "defaultExclude": null
+  },
+  "outs": {
+    "globs": [],
+    "exclude": []
+  },
+  "state": {
+    "globs": []
+  },
+  "visibility": "internal",
+  "activate": "",
+  "cmd": {
+    "builtin": null
+  },
+  "env": {},
+  "deps": [],
+  "dockerfile": {
+    "from": {
+      "name": "libraries_mecha-database-image"
+    },
+    "preamble": [],
+    "defaultPreamble": null,
+    "add": [],
+    "mounts": [],
+    "secrets": {},
+    "extra_hosts": [],
+    "epilogue": [],
+    "copy": [
+      {
+        "from": null,
+        "srcs": [
+          ".pronto/database/migrations/000_extensions.sql",
+          ".pronto/database/migrations/001_roles.sql",
+          ".pronto/database/migrations/002_grants.sql",
+          ".pronto/database/migrations/004_types.sql",
+          ".pronto/database/migrations/007_txid.sql",
+          ".pronto/database/migrations/805_type_aggregates.sql",
+          "services/database/baseline/003_rls.sql",
+          "services/database/baseline/005_create_tables.sql",
+          "services/database/baseline/006_policies.sql",
+          "services/database/baseline/008_publication.sql",
+          "services/database/baseline/016_mecha_actors.sql",
+          "services/database/sql/010_high_score_writes.sql"
+        ],
+        "dst": "/docker-entrypoint-initdb.d/",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      {
+        "from": {
+          "name": "libraries_mecha-database-image"
+        },
+        "srcs": [
+          "/usr/share/mecha/initdb/899_role_passwords.sh"
+        ],
+        "dst": "/docker-entrypoint-initdb.d/899_role_passwords.sh",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      }
+    ],
+    "defaultCopy": null,
+    "healthcheck": {
+      "test": [
+        "CMD",
+        "pg_isready",
+        "-h",
+        "localhost",
+        "-p",
+        "5432",
+        "-d",
+        "${POSTGRES_DB:-apexrun}",
+        "-U",
+        "${POSTGRES_USER:-postgres}"
+      ],
+      "interval": "1s",
+      "timeout": "5s",
+      "retries": 30,
+      "start_period": "5m"
+    },
+    "expose": [],
+    "entrypoint": null,
+    "incremental": false,
+    "cmd": null
+  },
+  "compose": {
+    "up": false,
+    "manual": false,
+    "build": {
+      "additional_contexts": {
+        "libraries_mecha-database-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-database:0.51.0@sha256:d07c2397d48d828f73f19688ed73f7b52e08c240959e18b8733686e6f2315cd2}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-database-image}"
+      },
+      "secrets": [],
+      "args": {}
+    },
+    "environment": {
+      "POSTGRES_USER": "${POSTGRES_USER:-postgres}",
+      "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD:-postgres}",
+      "POSTGRES_DB": "${POSTGRES_DB:-apexrun}",
+      "ELECTRIC_PASSWORD": "${ELECTRIC_PASSWORD:-dev-electric-password}",
+      "AUTHENTICATOR_PASSWORD": "${AUTHENTICATOR_PASSWORD:-dev-authenticator-password}",
+      "PGRST_JWT_SECRET": "${PGRST_JWT_SECRET:-mecha-dev-secret-please-override-32ch}",
+      "POSTGRES_INITDB_ARGS": "--no-sync --encoding=UTF8 --auth=trust --locale-provider=icu --icu-locale=und --locale=C"
+    },
+    "ports": [
+      "127.0.0.1::5432"
+    ],
+    "volumes": [],
+    "depends_on": {},
+    "networks": {
+      "default": {
+        "aliases": [
+          "database"
+        ]
+      }
+    },
+    "healthcheck": {
+      "test": [
+        "CMD",
+        "pg_isready",
+        "-h",
+        "localhost",
+        "-p",
+        "5432",
+        "-d",
+        "${POSTGRES_DB:-apexrun}",
+        "-U",
+        "${POSTGRES_USER:-postgres}"
+      ],
+      "interval": "1s",
+      "timeout": "5s",
+      "retries": 30,
+      "start_period": "5m",
+      "start_interval": "100ms"
+    },
+    "develop": {
+      "watch": [
+        {
+          "action": "rebuild",
+          "path": "../.pronto/database/migrations/000_extensions.sql",
+          "target": "/docker-entrypoint-initdb.d"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/database/migrations/001_roles.sql",
+          "target": "/docker-entrypoint-initdb.d"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/database/migrations/002_grants.sql",
+          "target": "/docker-entrypoint-initdb.d"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/database/migrations/004_types.sql",
+          "target": "/docker-entrypoint-initdb.d"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/database/migrations/007_txid.sql",
+          "target": "/docker-entrypoint-initdb.d"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/database/migrations/805_type_aggregates.sql",
+          "target": "/docker-entrypoint-initdb.d"
+        },
+        {
+          "action": "rebuild",
+          "path": "../services/database/baseline/003_rls.sql",
+          "target": "/docker-entrypoint-initdb.d"
+        },
+        {
+          "action": "rebuild",
+          "path": "../services/database/baseline/005_create_tables.sql",
+          "target": "/docker-entrypoint-initdb.d"
+        },
+        {
+          "action": "rebuild",
+          "path": "../services/database/baseline/006_policies.sql",
+          "target": "/docker-entrypoint-initdb.d"
+        },
+        {
+          "action": "rebuild",
+          "path": "../services/database/baseline/008_publication.sql",
+          "target": "/docker-entrypoint-initdb.d"
+        },
+        {
+          "action": "rebuild",
+          "path": "../services/database/baseline/016_mecha_actors.sql",
+          "target": "/docker-entrypoint-initdb.d"
+        },
+        {
+          "action": "rebuild",
+          "path": "../services/database/sql/010_high_score_writes.sql",
+          "target": "/docker-entrypoint-initdb.d"
+        }
+      ]
+    }
+  },
+  "process-compose": {
+    "activate": "mise x --",
+    "shutdown": {
+      "signal": 2,
+      "timeout_seconds": 5
+    }
+  },
+  "healthcheck": {
+    "template": "postgres",
+    "db": "${POSTGRES_DB:-apexrun}",
+    "user": "${POSTGRES_USER:-postgres}",
+    "port": 5432,
+    "host": "localhost",
+    "start_interval": "100ms",
+    "interval": "1s",
+    "timeout": "5s",
+    "retries": 30,
+    "start_period": "5m"
+  },
+  "entrypoint": {
+    "name": "entrypoint",
+    "do": "if ('/docker-entrypoint-initdb.d' | path exists) { exec docker-entrypoint.sh postgres -c session_preload_libraries=pg_ivm -c wal_level=logical -c max_replication_slots=128 -c max_wal_senders=128 -c max_slot_wal_keep_size=1GB -c fsync=off -c synchronous_commit=off -c full_page_writes=off -c shared_buffers=32MB -c max_connections=200 }\nlet mecha = (if (($env.PRONTO_INITDB_SRC_DIR? | default '') != '') { $env.PRONTO_INITDB_SRC_DIR } else if ('services/database/rls/rls.sql' | path exists) { $env.PWD } else { (^mise where github:bonisoft3/mecha | str trim) })\nlet initdb = (($env.BAYT_LOCAL_WORK_DIR? | default $nu.temp-dir) | path join 'initdb.d')\nrm -rf $initdb; mkdir $initdb\ncp -f ($mecha | path join 'services/database/rls/rls.sql') ($initdb | path join '003_rls.sql')\ncp -f ($mecha | path join 'services/database/role_passwords.sh') ($initdb | path join '899_role_passwords.sh')\nopen .bayt/bayt.database.json | get dockerfile.copy.0.srcs | each {|s| cp -f $s ($initdb | path join ($s | path basename)) } | ignore\nexec nu ($mecha | path join 'services/database/entrypoint.nu') $initdb postgres -c session_preload_libraries=pg_ivm -c wal_level=logical -c max_replication_slots=128 -c max_wal_senders=128 -c max_slot_wal_keep_size=1GB -c fsync=off -c synchronous_commit=off -c full_page_writes=off -c shared_buffers=32MB -c max_connections=200",
+    "priority": 0,
+    "shell": "nu",
+    "stop": false,
+    "srcs": {
+      "globs": [],
+      "defaultGlobs": null,
+      "exclude": [],
+      "defaultExclude": null
+    },
+    "env": {
+      "POSTGRES_USER": "${POSTGRES_USER:-postgres}",
+      "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD:-postgres}",
+      "POSTGRES_DB": "${POSTGRES_DB:-apexrun}",
+      "ELECTRIC_PASSWORD": "${ELECTRIC_PASSWORD:-dev-electric-password}",
+      "AUTHENTICATOR_PASSWORD": "${AUTHENTICATOR_PASSWORD:-dev-authenticator-password}",
+      "PGRST_JWT_SECRET": "${PGRST_JWT_SECRET:-mecha-dev-secret-please-override-32ch}",
+      "POSTGRES_INITDB_ARGS": "--no-sync --encoding=UTF8 --auth=trust --locale-provider=icu --icu-locale=und --locale=C"
+    },
+    "after": {},
+    "host": true,
+    "dockerfile": {
+      "do": "docker-entrypoint.sh postgres -c session_preload_libraries=pg_ivm -c wal_level=logical -c max_replication_slots=128 -c max_wal_senders=128 -c max_slot_wal_keep_size=1GB -c fsync=off -c synchronous_commit=off -c full_page_writes=off -c shared_buffers=32MB -c max_connections=200",
+      "shell": "exec"
+    }
+  },
+  "expose": {
+    "pg": {
+      "port": 5432,
+      "env": "PGPORT"
+    }
+  },
+  "cmds": [],
+  "cache": {
+    "full": false,
+    "similar": false
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "race",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "frame",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "enum": [
+        "grid",
+        "start",
+        "landmark",
+        "checkpoint",
+        "time-over",
+        "finish",
+        "duel-finish"
+      ],
+      "name": "kind",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "checksum",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "from",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "width",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "inputs",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "kind": "object",
+        "fields": {
+          "close_passes": {
+            "kind": "integer",
+            "intMin": -2147483648,
+            "intMax": 2147483647
+          },
+          "close_points": {
+            "kind": "integer",
+            "intMin": -2147483648,
+            "intMax": 2147483647
+          },
+          "distance_points": {
+            "kind": "integer",
+            "intMin": -2147483648,
+            "intMax": 2147483647
+          },
+          "duel": {
+            "kind": "boolean"
+          },
+          "entry_stage": {
+            "kind": "integer",
+            "intMin": -2147483648,
+            "intMax": 2147483647
+          },
+          "final_stage": {
+            "kind": "integer",
+            "intMin": -2147483648,
+            "intMax": 2147483647
+          },
+          "goal_a": {
+            "kind": "integer",
+            "intMin": -1,
+            "intMax": 1000000
+          },
+          "goal_b": {
+            "kind": "integer",
+            "intMin": -1,
+            "intMax": 1000000
+          },
+          "hold": {
+            "kind": "integer",
+            "intMin": 0,
+            "intMax": 8000
+          },
+          "metres": {
+            "kind": "integer",
+            "intMin": -2147483648,
+            "intMax": 2147483647
+          },
+          "next": {
+            "kind": "object",
+            "fields": {
+              "final": {
+                "kind": "boolean"
+              },
+              "id": {
+                "kind": "string",
+                "sizeMax": 64
+              },
+              "left": {
+                "kind": "string",
+                "sizeMax": 64
+              },
+              "name": {
+                "kind": "string",
+                "sizeMax": 64
+              },
+              "num": {
+                "kind": "integer",
+                "intMin": 0,
+                "intMax": 5
+              },
+              "right": {
+                "kind": "string",
+                "sizeMax": 64
+              }
+            }
+          },
+          "outcome": {
+            "kind": "string",
+            "sizeMax": 64
+          },
+          "per_close_pass": {
+            "kind": "integer",
+            "intMin": -2147483648,
+            "intMax": 2147483647
+          },
+          "per_rival": {
+            "kind": "integer",
+            "intMin": -2147483648,
+            "intMax": 2147483647
+          },
+          "rival_points": {
+            "kind": "integer",
+            "intMin": -2147483648,
+            "intMax": 2147483647
+          },
+          "rivals_beaten": {
+            "kind": "integer",
+            "intMin": -2147483648,
+            "intMax": 2147483647
+          },
+          "run_ms": {
+            "kind": "integer",
+            "intMin": -2147483648,
+            "intMax": 2147483647
+          },
+          "score": {
+            "kind": "integer",
+            "intMin": -2147483648,
+            "intMax": 2147483647
+          },
+          "stage": {
+            "kind": "object",
+            "fields": {
+              "final": {
+                "kind": "boolean"
+              },
+              "id": {
+                "kind": "string",
+                "sizeMax": 64
+              },
+              "left": {
+                "kind": "string",
+                "sizeMax": 64
+              },
+              "name": {
+                "kind": "string",
+                "sizeMax": 64
+              },
+              "num": {
+                "kind": "integer",
+                "intMin": 0,
+                "intMax": 5
+              },
+              "right": {
+                "kind": "string",
+                "sizeMax": 64
+              }
+            }
+          },
+          "time_points": {
+            "kind": "integer",
+            "intMin": -2147483648,
+            "intMax": 2147483647
+          },
+          "winner": {
+            "kind": "integer",
+            "intMin": -1,
+            "intMax": 1
+          }
+        }
+      },
+      "name": "detail_value",
+      "type": "json",
+      "required": true
+    },
+    {
+      "name": "snapshot_value",
+      "type": "json",
+      "required": true
+    }
+  ]
+}

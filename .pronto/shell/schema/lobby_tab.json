@@ -1,0 +1,97 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "enum": [
+        "the"
+      ],
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 36
+      },
+      "name": "lease",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 36
+      },
+      "name": "me",
+      "type": "string",
+      "required": false
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "note",
+      "type": "string",
+      "required": false
+    },
+    {
+      "enum": [
+        "",
+        "show",
+        "hide"
+      ],
+      "name": "shown",
+      "type": "string",
+      "required": false
+    },
+    {
+      "enum": [
+        "no",
+        "yes"
+      ],
+      "name": "open",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 36
+      },
+      "name": "offer",
+      "type": "string",
+      "required": false
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "stage",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "link",
+      "type": "string",
+      "required": false
+    },
+    {
+      "bounds": {
+        "sizeMax": 128
+      },
+      "name": "join",
+      "type": "string",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{"screen":"arena","entity":"ApexrunChallengeOpen"}
+{"screen":"arena","entity":"ApexrunChallengeSeat"}
+{"screen":"arena","entity":"ApexrunDuelCommand"}
+{"screen":"arena","entity":"ApexrunDuelOpen"}
+{"screen":"arena","entity":"ApexrunDuelSeat"}
+{"screen":"arena","entity":"ApexrunPresenceCommand"}
+{"screen":"arena","entity":"ApexrunPresenceLease"}
+{"screen":"arena","entity":"ApexrunPresencePublic"}
+{"screen":"arena","entity":"ApexrunPresenceSeat"}
+{"screen":"arena","entity":"HighScore"}
+{"screen":"arena","entity":"LobbyTab"}
+{"screen":"arena","entity":"Run"}
+{"screen":"arena","entity":"RunInput"}
+{"screen":"arena","entity":"RunMilestone"}
+{"screen":"arena","entity":"RunSignal"}

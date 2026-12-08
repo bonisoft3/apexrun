@@ -1,0 +1,30 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMin": 36,
+        "sizeMax": 36
+      },
+      "name": "id",
+      "pk": true,
+      "type": "text",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "actor",
+      "subject": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0
+      },
+      "name": "beat",
+      "type": "int",
+      "required": true
+    }
+  ]
+}

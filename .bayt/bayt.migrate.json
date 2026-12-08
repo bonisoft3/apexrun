@@ -5,7 +5,7 @@
     "manual": false,
     "build": {
       "additional_contexts": {
-        "libraries_mecha-database-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-database:0.47.0@sha256:b3f42791f415a83142f226212c2e60da826601a392b59b79a826e7437f1b20df}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-database-image}"
+        "libraries_mecha-database-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-database:0.51.0@sha256:d07c2397d48d828f73f19688ed73f7b52e08c240959e18b8733686e6f2315cd2}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-database-image}"
       },
       "secrets": [],
       "args": {}
@@ -46,7 +46,7 @@
       {
         "from": null,
         "srcs": [
-          "services/database/pgroll/017_xstate_engines.json"
+          ".pronto/database/pgroll/017_xstate_engines.json"
         ],
         "dst": "/pgroll/017_xstate_engines.json",
         "link": true,
@@ -56,7 +56,7 @@
       {
         "from": null,
         "srcs": [
-          "services/database/pgroll/018_mecha_engines.json"
+          ".pronto/database/pgroll/018_mecha_engines.json"
         ],
         "dst": "/pgroll/018_mecha_engines.json",
         "link": true,
@@ -66,7 +66,7 @@
       {
         "from": null,
         "srcs": [
-          "services/database/pgroll/019_rule_argument_engines.json"
+          ".pronto/database/pgroll/019_rule_argument_engines.json"
         ],
         "dst": "/pgroll/019_rule_argument_engines.json",
         "link": true,
@@ -76,7 +76,7 @@
       {
         "from": null,
         "srcs": [
-          "services/database/pgroll/020_transition_engines.json"
+          ".pronto/database/pgroll/020_transition_engines.json"
         ],
         "dst": "/pgroll/020_transition_engines.json",
         "link": true,
@@ -86,7 +86,7 @@
       {
         "from": null,
         "srcs": [
-          "services/database/pgroll/021_after_timers.json"
+          ".pronto/database/pgroll/021_after_timers.json"
         ],
         "dst": "/pgroll/021_after_timers.json",
         "link": true,
@@ -96,7 +96,7 @@
       {
         "from": null,
         "srcs": [
-          "services/database/pgroll/022_strict_engines.json"
+          ".pronto/database/pgroll/022_strict_engines.json"
         ],
         "dst": "/pgroll/022_strict_engines.json",
         "link": true,
@@ -106,7 +106,7 @@
       {
         "from": null,
         "srcs": [
-          "services/database/pgroll/023_ses_engines.json"
+          ".pronto/database/pgroll/023_ses_engines.json"
         ],
         "dst": "/pgroll/023_ses_engines.json",
         "link": true,
@@ -116,9 +116,29 @@
       {
         "from": null,
         "srcs": [
-          "services/database/pgroll/024_cached_engines.json"
+          ".pronto/database/pgroll/20261202_anon_public_select.json"
+        ],
+        "dst": "/pgroll/20261202_anon_public_select.json",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      {
+        "from": null,
+        "srcs": [
+          ".pronto/database/pgroll/024_cached_engines.json"
         ],
         "dst": "/pgroll/024_cached_engines.json",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      {
+        "from": null,
+        "srcs": [
+          ".pronto/database/pgroll/engines.sql"
+        ],
+        "dst": "/pgroll/engines.sql",
         "link": true,
         "parents": false,
         "exclude": []
@@ -165,14 +185,16 @@
   "activate": "",
   "srcs": {
     "globs": [
-      "services/database/pgroll/017_xstate_engines.json",
-      "services/database/pgroll/018_mecha_engines.json",
-      "services/database/pgroll/019_rule_argument_engines.json",
-      "services/database/pgroll/020_transition_engines.json",
-      "services/database/pgroll/021_after_timers.json",
-      "services/database/pgroll/022_strict_engines.json",
-      "services/database/pgroll/023_ses_engines.json",
-      "services/database/pgroll/024_cached_engines.json"
+      ".pronto/database/pgroll/017_xstate_engines.json",
+      ".pronto/database/pgroll/018_mecha_engines.json",
+      ".pronto/database/pgroll/019_rule_argument_engines.json",
+      ".pronto/database/pgroll/020_transition_engines.json",
+      ".pronto/database/pgroll/021_after_timers.json",
+      ".pronto/database/pgroll/022_strict_engines.json",
+      ".pronto/database/pgroll/023_ses_engines.json",
+      ".pronto/database/pgroll/20261202_anon_public_select.json",
+      ".pronto/database/pgroll/024_cached_engines.json",
+      ".pronto/database/pgroll/engines.sql"
     ],
     "exclude": []
   },
@@ -261,14 +283,16 @@
       },
       "outs": {
         "globs": [
-          "services/database/pgroll/017_xstate_engines.json",
-          "services/database/pgroll/018_mecha_engines.json",
-          "services/database/pgroll/019_rule_argument_engines.json",
-          "services/database/pgroll/020_transition_engines.json",
-          "services/database/pgroll/021_after_timers.json",
-          "services/database/pgroll/022_strict_engines.json",
-          "services/database/pgroll/023_ses_engines.json",
-          "services/database/pgroll/024_cached_engines.json"
+          ".pronto/database/pgroll/017_xstate_engines.json",
+          ".pronto/database/pgroll/018_mecha_engines.json",
+          ".pronto/database/pgroll/019_rule_argument_engines.json",
+          ".pronto/database/pgroll/020_transition_engines.json",
+          ".pronto/database/pgroll/021_after_timers.json",
+          ".pronto/database/pgroll/022_strict_engines.json",
+          ".pronto/database/pgroll/023_ses_engines.json",
+          ".pronto/database/pgroll/20261202_anon_public_select.json",
+          ".pronto/database/pgroll/024_cached_engines.json",
+          ".pronto/database/pgroll/engines.sql"
         ],
         "exclude": []
       },

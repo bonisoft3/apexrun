@@ -29,6 +29,23 @@ _afterTimers: _ @embed(file="services/database/sql/021_after_timers.sql", type=t
 _strictEngines: _ @embed(file="services/database/sql/022_strict_engines.sql", type=text)
 // The engines over SES 2.3.0; 022 keeps the bytes a database ran.
 _sesEngines: _ @embed(file="services/database/sql/023_ses_engines.sql", type=text)
+_anonPublicSelectSql: """
+	DO $$ DECLARE target text; rel char; BEGIN
+	  FOREACH target IN ARRAY ARRAY['high_score','apexrun_presence_public'] LOOP
+	    SELECT c.relkind INTO rel FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+	      WHERE n.nspname = 'public' AND c.relname = target;
+	    IF rel IN ('r', 'p') THEN
+	      EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', target || '_anon_select', target);
+	      EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO anon USING (true)', target || '_anon_select', target);
+	    END IF;
+	    IF rel IN ('r', 'p', 'v', 'm') THEN
+	      EXECUTE format('GRANT SELECT ON public.%I TO anon', target);
+	    END IF;
+	  END LOOP;
+	END $$;
+	REVOKE INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public FROM anon;
+	NOTIFY pgrst, 'reload schema';
+	"""
 // The engines that build their compartment once a connection; 023 keeps the
 // bytes a database ran.
 _cachedEngines: _ @embed(file="services/database/sql/024_cached_engines.sql", type=text)
@@ -849,11 +866,14 @@ code: pronto.#App & {
 	state: migrations: "021_after_timers": {operations: [{sql: {up: _afterTimers, onComplete: true}}]}
 	state: migrations: "022_strict_engines": {operations: [{sql: {up: _strictEngines, onComplete: true}}]}
 	state: migrations: "023_ses_engines": {operations: [{sql: {up: _sesEngines, onComplete: true}}]}
+	state: migrations: "20261202_anon_public_select": {operations: [{sql: {up: _anonPublicSelectSql, onComplete: true}}]}
 	state: migrations: "024_cached_engines": {operations: [{sql: {up: _cachedEngines, onComplete: true}}]}
 	state: rawMigrations: [
-		{name: "003_rls.sql", src: "services/database/baseline/003_rls.txt"},
+		{name: "003_rls.sql", src: "services/database/baseline/003_rls.sql"},
 		// As deployed before atomic RLS DDL (#2444); live directories check its digest.
 		{name: "005_create_tables.sql", src: "services/database/baseline/005_create_tables.sql"},
+		{name: "006_policies.sql", src: "services/database/baseline/006_policies.sql"},
+		{name: "008_publication.sql", src: "services/database/baseline/008_publication.sql"},
 		{name: "016_mecha_actors.sql", src: "services/database/baseline/016_mecha_actors.sql"},
 		{name: "010_high_score_writes.sql", src: "services/database/sql/010_high_score_writes.sql"},
 	]
@@ -1090,16 +1110,17 @@ loop: surface: checks: "run": {
 loop: surface: checks: "online_machine": {
 	verb: "test"
 	cmds: [
-		"\(pronto.#Harness.rule); deno test \(pronto.#Harness.flags) --unstable-raw-imports --allow-read --allow-env tests/online-machine.test.ts tests/lobby.test.ts",
-		"\((pronto.#Platform & {tree: "mecha"}).rule); deno test --no-config --import-map ($mecha | path join packages mecha-browser cluster.deno.json) --lock ($mecha | path join packages mecha-browser deno.lock) --frozen --allow-read --allow-env tests/retained-edge.test.ts",
+		"\(pronto.#Platforms.rule); deno test \(_platformFlags) --unstable-raw-imports --allow-read --allow-env tests/online-machine.test.ts tests/lobby.test.ts",
+		"\(pronto.#Platforms.rule); deno test \(_platformFlags) --allow-read --allow-env tests/retained-edge.test.ts",
 	]
 	note: "the lobby's presence and challenges and the duel machine through their rules: admissions, answers, timers, the desync dispute and the result; the lobby's fold over its rows"
 }
 
 loop: surface: checks: "retained_native": {
-	verb: "integrate"
+	verb:     "integrate"
+	priority: -1
 	cmds: [
-		"deno test --config tests/deno.json --lock tests/deno.lock --frozen --unstable-raw-imports --allow-read --allow-env --allow-run=docker tests/retained-native.integration.test.ts",
+		"\(pronto.#Platforms.rule); with-env {BATTERY_REPORT_DIR: '.pronto/development/batteries'} { deno test \(_platformFlags) --unstable-raw-imports --allow-read --allow-env --allow-run=docker --allow-write=.pronto/development/batteries tests/retained-native.integration.test.ts }",
 	]
 	note: "retained actors, timers and machine behavior survive the engine upgrade"
 }

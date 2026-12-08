@@ -1,0 +1,6 @@
+{"screen":"arena","name":"instant_arena","accept":"accept-instant-arena"}
+{"screen":"arena","name":"instant_arena","accept":"accept-speedometer"}
+{"screen":"arena","name":"race_finish","accept":"accept-instant-arena"}
+{"screen":"arena","name":"post_high_score","accept":"accept-high-score"}
+{"screen":"arena","name":"denied_initials","accept":"accept-score-refused"}
+{"screen":"arena","name":"refused_save","accept":"accept-score-refused"}

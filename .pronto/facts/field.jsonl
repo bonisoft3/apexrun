@@ -1,0 +1,179 @@
+{"entity":"Match","name":"id","type":"string","cel":"this.size() <= 64"}
+{"entity":"Match","name":"track_id","type":"string","cel":null}
+{"entity":"Match","name":"status","type":"string","cel":null}
+{"entity":"Match","name":"laps_total","type":"int32","cel":null}
+{"entity":"Match","name":"current_lap","type":"int32","cel":null}
+{"entity":"Match","name":"player_position","type":"int32","cel":null}
+{"entity":"Match","name":"winner_id","type":"string","cel":null}
+{"entity":"Match","name":"time_elapsed_s","type":"int32","cel":null}
+{"entity":"Kart","name":"id","type":"string","cel":"this.size() <= 64"}
+{"entity":"Kart","name":"character","type":"string","cel":null}
+{"entity":"Kart","name":"is_player","type":"string","cel":null}
+{"entity":"Kart","name":"speed_kmh","type":"int32","cel":null}
+{"entity":"Kart","name":"position","type":"int32","cel":null}
+{"entity":"Kart","name":"current_lap","type":"int32","cel":null}
+{"entity":"Kart","name":"nitro_fuel","type":"int32","cel":null}
+{"entity":"Kart","name":"item","type":"string","cel":null}
+{"entity":"LapRecord","name":"id","type":"string","cel":"this.size() <= 64"}
+{"entity":"LapRecord","name":"track_id","type":"string","cel":null}
+{"entity":"LapRecord","name":"holder_name","type":"string","cel":null}
+{"entity":"LapRecord","name":"lap_time_ms","type":"int32","cel":null}
+{"entity":"LapRecord","name":"tick","type":"int32","cel":null}
+{"entity":"Run","name":"id","type":"string","cel":"this == 'run'"}
+{"entity":"Run","name":"phase","type":"string","cel":"this in ['title', 'race', 'paused', 'ended', 'arrival', 'replay', 'result', 'initials', 'saved']"}
+{"entity":"Run","name":"seed","type":"int32","cel":null}
+{"entity":"Run","name":"race","type":"int32","cel":null}
+{"entity":"Run","name":"mode","type":"string","cel":"this in ['', 'online']"}
+{"entity":"Run","name":"input","type":"string","cel":"this in ['car', 'menu']"}
+{"entity":"Run","name":"clock","type":"string","cel":"this in ['play', 'hold']"}
+{"entity":"Run","name":"lifted","type":"int32","cel":null}
+{"entity":"Run","name":"stage_id","type":"string","cel":null}
+{"entity":"Run","name":"stage_num","type":"int32","cel":null}
+{"entity":"Run","name":"next_num","type":"int32","cel":null}
+{"entity":"Run","name":"stage_name","type":"string","cel":null}
+{"entity":"Run","name":"final","type":"string","cel":null}
+{"entity":"Run","name":"fork_left","type":"string","cel":null}
+{"entity":"Run","name":"fork_right","type":"string","cel":null}
+{"entity":"Run","name":"route","type":"string","cel":null}
+{"entity":"Run","name":"racing","type":"string","cel":null}
+{"entity":"Run","name":"rival_label","type":"string","cel":null}
+{"entity":"Run","name":"res_title","type":"string","cel":null}
+{"entity":"Run","name":"res_over","type":"string","cel":null}
+{"entity":"Run","name":"res_kicker","type":"string","cel":null}
+{"entity":"Run","name":"line1_label","type":"string","cel":null}
+{"entity":"Run","name":"line1_value","type":"string","cel":null}
+{"entity":"Run","name":"line2_label","type":"string","cel":null}
+{"entity":"Run","name":"line2_value","type":"string","cel":null}
+{"entity":"Run","name":"line3_label","type":"string","cel":null}
+{"entity":"Run","name":"line3_value","type":"string","cel":null}
+{"entity":"Run","name":"line4_label","type":"string","cel":null}
+{"entity":"Run","name":"line4_value","type":"string","cel":null}
+{"entity":"Run","name":"total","type":"string","cel":null}
+{"entity":"Run","name":"outcome","type":"string","cel":null}
+{"entity":"Run","name":"score","type":"int32","cel":null}
+{"entity":"Run","name":"stage","type":"int32","cel":null}
+{"entity":"Run","name":"run_ms","type":"int32","cel":null}
+{"entity":"Run","name":"initial_0","type":"string","cel":null}
+{"entity":"Run","name":"initial_1","type":"string","cel":null}
+{"entity":"Run","name":"initial_2","type":"string","cel":null}
+{"entity":"Run","name":"cursor","type":"int32","cel":null}
+{"entity":"Run","name":"denied","type":"string","cel":null}
+{"entity":"Run","name":"saved","type":"string","cel":"this in ['no', 'yes', 'refused']"}
+{"entity":"Run","name":"saved_score","type":"int32","cel":null}
+{"entity":"Run","name":"saved_initials","type":"string","cel":null}
+{"entity":"Run","name":"station","type":"int32","cel":"this >= -1 && this <= 2"}
+{"entity":"Run","name":"muted","type":"string","cel":null}
+{"entity":"Run","name":"volume","type":"int32","cel":"this >= 0 && this <= 100"}
+{"entity":"Run","name":"pitlane","type":"string","cel":null}
+{"entity":"Run","name":"duel","type":"string","cel":"this.size() <= 36"}
+{"entity":"Run","name":"seat","type":"int32","cel":"this >= 0 && this <= 1"}
+{"entity":"Run","name":"duel_stage","type":"string","cel":"this.size() <= 16"}
+{"entity":"Run","name":"peer","type":"string","cel":"this.size() <= 8192"}
+{"entity":"Run","name":"verdict","type":"string","cel":"this in ['', 'pending', 'won', 'lost', 'draw', 'disputed', 'abandoned']"}
+{"entity":"Run","name":"replay","type":"string","cel":null}
+{"entity":"RunSignal","name":"id","type":"string","cel":null}
+{"entity":"RunSignal","name":"description","type":"string","cel":"this.size() <= 8192"}
+{"entity":"RunInput","name":"id","type":"string","cel":null}
+{"entity":"RunInput","name":"n","type":"int32","cel":null}
+{"entity":"RunInput","name":"action","type":"string","cel":null}
+{"entity":"RunMilestone","name":"id","type":"string","cel":null}
+{"entity":"RunMilestone","name":"race","type":"int32","cel":null}
+{"entity":"RunMilestone","name":"frame","type":"int32","cel":null}
+{"entity":"RunMilestone","name":"kind","type":"string","cel":"this in ['grid', 'start', 'landmark', 'checkpoint', 'time-over', 'finish', 'duel-finish']"}
+{"entity":"RunMilestone","name":"checksum","type":"string","cel":null}
+{"entity":"RunMilestone","name":"from","type":"int32","cel":null}
+{"entity":"RunMilestone","name":"width","type":"int32","cel":null}
+{"entity":"RunMilestone","name":"inputs","type":"string","cel":null}
+{"entity":"RunMilestone","name":"detail","type":"string","cel":null}
+{"entity":"RunMilestone","name":"snapshot","type":"string","cel":null}
+{"entity":"RunMilestone","name":"detail_value","type":"json","cel":"type(this) == map && size(this) == 21 && has(this.close_passes) && this.close_passes == int(this.close_passes) && this.close_passes >= -2147483648 && this.close_passes <= 2147483647 && has(this.close_points) && this.close_points == int(this.close_points) && this.close_points >= -2147483648 && this.close_points <= 2147483647 && has(this.distance_points) && this.distance_points == int(this.distance_points) && this.distance_points >= -2147483648 && this.distance_points <= 2147483647 && has(this.duel) && type(this.duel) == bool && has(this.entry_stage) && this.entry_stage == int(this.entry_stage) && this.entry_stage >= -2147483648 && this.entry_stage <= 2147483647 && has(this.final_stage) && this.final_stage == int(this.final_stage) && this.final_stage >= -2147483648 && this.final_stage <= 2147483647 && has(this.goal_a) && this.goal_a == int(this.goal_a) && this.goal_a >= -1 && this.goal_a <= 1000000 && has(this.goal_b) && this.goal_b == int(this.goal_b) && this.goal_b >= -1 && this.goal_b <= 1000000 && has(this.hold) && this.hold == int(this.hold) && this.hold >= 0 && this.hold <= 8000 && has(this.metres) && this.metres == int(this.metres) && this.metres >= -2147483648 && this.metres <= 2147483647 && has(this.next) && type(this.next) == map && size(this.next) == 6 && has(this.next.final) && type(this.next.final) == bool && has(this.next.id) && type(this.next.id) == string && this.next.id.size() <= 64 && has(this.next.left) && type(this.next.left) == string && this.next.left.size() <= 64 && has(this.next.name) && type(this.next.name) == string && this.next.name.size() <= 64 && has(this.next.num) && this.next.num == int(this.next.num) && this.next.num >= 0 && this.next.num <= 5 && has(this.next.right) && type(this.next.right) == string && this.next.right.size() <= 64 && has(this.outcome) && type(this.outcome) == string && this.outcome.size() <= 64 && has(this.per_close_pass) && this.per_close_pass == int(this.per_close_pass) && this.per_close_pass >= -2147483648 && this.per_close_pass <= 2147483647 && has(this.per_rival) && this.per_rival == int(this.per_rival) && this.per_rival >= -2147483648 && this.per_rival <= 2147483647 && has(this.rival_points) && this.rival_points == int(this.rival_points) && this.rival_points >= -2147483648 && this.rival_points <= 2147483647 && has(this.rivals_beaten) && this.rivals_beaten == int(this.rivals_beaten) && this.rivals_beaten >= -2147483648 && this.rivals_beaten <= 2147483647 && has(this.run_ms) && this.run_ms == int(this.run_ms) && this.run_ms >= -2147483648 && this.run_ms <= 2147483647 && has(this.score) && this.score == int(this.score) && this.score >= -2147483648 && this.score <= 2147483647 && has(this.stage) && type(this.stage) == map && size(this.stage) == 6 && has(this.stage.final) && type(this.stage.final) == bool && has(this.stage.id) && type(this.stage.id) == string && this.stage.id.size() <= 64 && has(this.stage.left) && type(this.stage.left) == string && this.stage.left.size() <= 64 && has(this.stage.name) && type(this.stage.name) == string && this.stage.name.size() <= 64 && has(this.stage.num) && this.stage.num == int(this.stage.num) && this.stage.num >= 0 && this.stage.num <= 5 && has(this.stage.right) && type(this.stage.right) == string && this.stage.right.size() <= 64 && has(this.time_points) && this.time_points == int(this.time_points) && this.time_points >= -2147483648 && this.time_points <= 2147483647 && has(this.winner) && this.winner == int(this.winner) && this.winner >= -1 && this.winner <= 1"}
+{"entity":"RunMilestone","name":"snapshot_value","type":"json","cel":null}
+{"entity":"LobbyTab","name":"id","type":"string","cel":"this == 'the'"}
+{"entity":"LobbyTab","name":"lease","type":"string","cel":"this.size() <= 36"}
+{"entity":"LobbyTab","name":"me","type":"string","cel":"this.size() <= 36"}
+{"entity":"LobbyTab","name":"note","type":"string","cel":"this.size() <= 64"}
+{"entity":"LobbyTab","name":"shown","type":"string","cel":"this in ['', 'show', 'hide']"}
+{"entity":"LobbyTab","name":"open","type":"string","cel":"this in ['no', 'yes']"}
+{"entity":"LobbyTab","name":"offer","type":"string","cel":"this.size() <= 36"}
+{"entity":"LobbyTab","name":"stage","type":"string","cel":"this.size() <= 16"}
+{"entity":"LobbyTab","name":"name","type":"string","cel":"this.size() <= 16"}
+{"entity":"LobbyTab","name":"link","type":"string","cel":"this.size() <= 64"}
+{"entity":"LobbyTab","name":"join","type":"string","cel":"this.size() <= 128"}
+{"entity":"AppUser","name":"id","type":"uuid","cel":null}
+{"entity":"AppUser","name":"handle","type":"string","cel":"this.size() > 0"}
+{"entity":"HighScore","name":"id","type":"uuid","cel":null}
+{"entity":"HighScore","name":"player_id","type":"uuid","cel":null}
+{"entity":"HighScore","name":"initials","type":"string","cel":"this.matches('^[A-Z]{3}$') && this != 'ASS' && this != 'CUM' && this != 'FAG' && this != 'FCK' && this != 'FUC' && this != 'FUK' && this != 'KKK' && this != 'NIG' && this != 'SEX' && this != 'TIT'"}
+{"entity":"HighScore","name":"score","type":"int32","cel":"this >= 0 && this <= 7422146"}
+{"entity":"HighScore","name":"outcome","type":"string","cel":"this in ['A', 'B', 'C', 'D', 'E', 'time_over']"}
+{"entity":"HighScore","name":"stage","type":"int32","cel":"this >= 1 && this <= 5"}
+{"entity":"HighScore","name":"run_ms","type":"int32","cel":"this > 0 && this <= 255000"}
+{"entity":"HighScore","name":"created_at","type":"timestamp","cel":null}
+{"entity":"ApexrunPresenceSeat","name":"id","type":"text","cel":"this.size() <= 64"}
+{"entity":"ApexrunPresenceSeat","name":"instance_id","type":"uuid","cel":null}
+{"entity":"ApexrunPresenceSeat","name":"actor","type":"uuid","cel":null}
+{"entity":"ApexrunPresenceSeat","name":"seat","type":"text","cel":"this.size() <= 16"}
+{"entity":"ApexrunPresenceSeat","name":"revision","type":"bigint","cel":null}
+{"entity":"ApexrunPresenceSeat","name":"phase","type":"text","cel":"this.size() <= 16"}
+{"entity":"ApexrunPresenceSeat","name":"view","type":"json","cel":"type(this) == map && size(this) == 3 && has(this.leases) && type(this.leases) == list && size(this.leases) <= 16 && this.leases.all(e1, type(e1) == map && size(e1) == 2 && has(e1.id) && type(e1.id) == string && e1.id.size() <= 36 && has(e1.until) && e1.until == int(e1.until) && e1.until >= 0 && e1.until <= 9007199254740991) && has(this.name) && type(this.name) == string && this.name.size() <= 16 && has(this.phase) && type(this.phase) == string && this.phase in [\"hidden\", \"visible\"]"}
+{"entity":"ApexrunPresenceSeat","name":"name","type":"text","cel":"this.size() <= 16"}
+{"entity":"ApexrunPresenceCommand","name":"id","type":"text","cel":"this.size() <= 128"}
+{"entity":"ApexrunPresenceCommand","name":"instance_id","type":"uuid","cel":null}
+{"entity":"ApexrunPresenceCommand","name":"actor","type":"uuid","cel":null}
+{"entity":"ApexrunPresenceCommand","name":"request","type":"json","cel":"type(this) == map && size(this) == 3 && has(this.event) && type(this.event) == map && size(this.event) == 2 && has(this.event.kind) && type(this.event.kind) == string && this.event.kind in [\"hide\", \"show\"] && has(this.event.payload) && type(this.event.payload) == map && has(this.expected_revision) && type(this.expected_revision) == string && this.expected_revision.size() <= 20 && has(this.version) && this.version == int(this.version) && this.version >= 1 && this.version <= 9007199254740991"}
+{"entity":"ApexrunPresenceCommand","name":"revision","type":"bigint","cel":null}
+{"entity":"ApexrunPresenceCommand","name":"outcome","type":"text","cel":"this in ['', 'accepted', 'rejected']"}
+{"entity":"ApexrunPresenceCommand","name":"reason","type":"text","cel":"this.size() <= 64"}
+{"entity":"ApexrunPresencePublic","name":"id","type":"text","cel":"this.size() <= 36"}
+{"entity":"ApexrunPresencePublic","name":"name","type":"text","cel":"this.size() <= 16"}
+{"entity":"ApexrunPresenceLease","name":"id","type":"text","cel":"this.size() == 36"}
+{"entity":"ApexrunPresenceLease","name":"actor","type":"uuid","cel":null}
+{"entity":"ApexrunPresenceLease","name":"beat","type":"int","cel":"this >= 0"}
+{"entity":"ApexrunChallengeSeat","name":"id","type":"text","cel":"this.size() <= 64"}
+{"entity":"ApexrunChallengeSeat","name":"instance_id","type":"uuid","cel":null}
+{"entity":"ApexrunChallengeSeat","name":"actor","type":"uuid","cel":null}
+{"entity":"ApexrunChallengeSeat","name":"seat","type":"text","cel":"this.size() <= 16"}
+{"entity":"ApexrunChallengeSeat","name":"revision","type":"bigint","cel":null}
+{"entity":"ApexrunChallengeSeat","name":"phase","type":"text","cel":"this.size() <= 16"}
+{"entity":"ApexrunChallengeSeat","name":"view","type":"json","cel":"type(this) == map && size(this) == 8 && has(this.duel) && type(this.duel) == string && this.duel.size() <= 36 && has(this.inviter) && type(this.inviter) == string && this.inviter.size() <= 36 && has(this.inviter_name) && type(this.inviter_name) == string && this.inviter_name.size() <= 16 && has(this.phase) && type(this.phase) == string && this.phase in [\"offered\", \"accepted\", \"declined\", \"cancelled\", \"expired\"] && has(this.seed) && this.seed == int(this.seed) && this.seed >= 0 && this.seed <= 2147483647 && has(this.stage) && type(this.stage) == string && this.stage in [\"coconut-beach\", \"desert-canyons\", \"gateway-pass\", \"alpine-peaks\", \"wilderness-run\", \"tulip-gardens\", \"sunset-highway\", \"ancient-ruins\", \"metropolis-night\", \"coastal-cliffs\"] && has(this.target) && type(this.target) == string && this.target.size() <= 36 && has(this.target_name) && type(this.target_name) == string && this.target_name.size() <= 16"}
+{"entity":"ApexrunChallengeSeat","name":"inviter_name","type":"text","cel":"this.size() <= 16"}
+{"entity":"ApexrunChallengeSeat","name":"target_name","type":"text","cel":"this.size() <= 16"}
+{"entity":"ApexrunChallengeSeat","name":"stage","type":"text","cel":"this.size() <= 16"}
+{"entity":"ApexrunChallengeSeat","name":"duel","type":"text","cel":"this.size() <= 36"}
+{"entity":"ApexrunChallengeCommand","name":"id","type":"text","cel":"this.size() <= 128"}
+{"entity":"ApexrunChallengeCommand","name":"instance_id","type":"uuid","cel":null}
+{"entity":"ApexrunChallengeCommand","name":"actor","type":"uuid","cel":null}
+{"entity":"ApexrunChallengeCommand","name":"request","type":"json","cel":"type(this) == map && size(this) == 3 && has(this.event) && type(this.event) == map && size(this.event) == 2 && has(this.event.kind) && type(this.event.kind) == string && this.event.kind in [\"accept\", \"cancel\", \"decline\"] && has(this.event.payload) && type(this.event.payload) == map && has(this.expected_revision) && type(this.expected_revision) == string && this.expected_revision.size() <= 20 && has(this.version) && this.version == int(this.version) && this.version >= 1 && this.version <= 9007199254740991"}
+{"entity":"ApexrunChallengeCommand","name":"revision","type":"bigint","cel":null}
+{"entity":"ApexrunChallengeCommand","name":"outcome","type":"text","cel":"this in ['', 'accepted', 'rejected']"}
+{"entity":"ApexrunChallengeCommand","name":"reason","type":"text","cel":"this.size() <= 64"}
+{"entity":"ApexrunChallengeOpen","name":"id","type":"text","cel":"this.size() <= 128"}
+{"entity":"ApexrunChallengeOpen","name":"instance_id","type":"uuid","cel":null}
+{"entity":"ApexrunChallengeOpen","name":"actor","type":"uuid","cel":null}
+{"entity":"ApexrunChallengeOpen","name":"kind","type":"text","cel":"this in ['create', 'join']"}
+{"entity":"ApexrunChallengeOpen","name":"input","type":"json","cel":null}
+{"entity":"ApexrunChallengeOpen","name":"outcome","type":"text","cel":"this in ['', 'accepted', 'rejected']"}
+{"entity":"ApexrunChallengeOpen","name":"reason","type":"text","cel":"this.size() <= 64"}
+{"entity":"ApexrunDuelSeat","name":"id","type":"text","cel":"this.size() <= 64"}
+{"entity":"ApexrunDuelSeat","name":"instance_id","type":"uuid","cel":null}
+{"entity":"ApexrunDuelSeat","name":"actor","type":"uuid","cel":null}
+{"entity":"ApexrunDuelSeat","name":"seat","type":"text","cel":"this.size() <= 16"}
+{"entity":"ApexrunDuelSeat","name":"revision","type":"bigint","cel":null}
+{"entity":"ApexrunDuelSeat","name":"phase","type":"text","cel":"this.size() <= 16"}
+{"entity":"ApexrunDuelSeat","name":"view","type":"json","cel":"type(this) == map && size(this) == 11 && has(this.described) && type(this.described) == bool && has(this.dispute) && type(this.dispute) == string && this.dispute.size() <= 24 && has(this.goal_a) && this.goal_a == int(this.goal_a) && this.goal_a >= -1 && this.goal_a <= 1000000 && has(this.goal_b) && this.goal_b == int(this.goal_b) && this.goal_b >= -1 && this.goal_b <= 1000000 && has(this.lifted) && type(this.lifted) == list && size(this.lifted) <= 8 && this.lifted.all(e1, type(e1) == map && size(e1) == 3 && has(e1.by) && type(e1.by) == list && size(e1.by) <= 2 && e1.by.all(e2, type(e2) == string && e2 in [\"a\", \"b\"]) && has(e1.frame) && e1.frame == int(e1.frame) && e1.frame >= 0 && e1.frame <= 1000000 && has(e1.kind) && type(e1.kind) == string && e1.kind in [\"grid\", \"start\", \"checkpoint\", \"time-over\", \"duel-finish\"]) && has(this.peer) && type(this.peer) == string && this.peer.size() <= 8192 && has(this.phase) && type(this.phase) == string && this.phase in [\"waiting\", \"signalling\", \"racing.open\", \"racing.closing\", \"finished\", \"disputed\", \"abandoned\"] && has(this.seed) && this.seed == int(this.seed) && this.seed >= 0 && this.seed <= 2147483647 && has(this.silent) && type(this.silent) == list && size(this.silent) <= 2 && this.silent.all(e1, type(e1) == string && e1 in [\"a\", \"b\"]) && has(this.stage) && type(this.stage) == string && this.stage in [\"coconut-beach\", \"desert-canyons\", \"gateway-pass\", \"alpine-peaks\", \"wilderness-run\", \"tulip-gardens\", \"sunset-highway\", \"ancient-ruins\", \"metropolis-night\", \"coastal-cliffs\"] && has(this.winner) && type(this.winner) == string && this.winner in [\"\", \"a\", \"b\", \"draw\"]"}
+{"entity":"ApexrunDuelSeat","name":"stage","type":"text","cel":"this.size() <= 16"}
+{"entity":"ApexrunDuelSeat","name":"winner","type":"text","cel":"this.size() <= 4"}
+{"entity":"ApexrunDuelCommand","name":"id","type":"text","cel":"this.size() <= 128"}
+{"entity":"ApexrunDuelCommand","name":"instance_id","type":"uuid","cel":null}
+{"entity":"ApexrunDuelCommand","name":"actor","type":"uuid","cel":null}
+{"entity":"ApexrunDuelCommand","name":"request","type":"json","cel":"type(this) == map && size(this) == 3 && has(this.event) && type(this.event) == map && size(this.event) == 2 && has(this.event.kind) && type(this.event.kind) == string && this.event.kind in [\"cancel\", \"describe\", \"lift\"] && has(this.event.payload) && type(this.event.payload) == map && has(this.expected_revision) && type(this.expected_revision) == string && this.expected_revision.size() <= 20 && has(this.version) && this.version == int(this.version) && this.version >= 1 && this.version <= 9007199254740991"}
+{"entity":"ApexrunDuelCommand","name":"revision","type":"bigint","cel":null}
+{"entity":"ApexrunDuelCommand","name":"outcome","type":"text","cel":"this in ['', 'accepted', 'rejected']"}
+{"entity":"ApexrunDuelCommand","name":"reason","type":"text","cel":"this.size() <= 64"}
+{"entity":"ApexrunDuelOpen","name":"id","type":"text","cel":"this.size() <= 128"}
+{"entity":"ApexrunDuelOpen","name":"instance_id","type":"uuid","cel":null}
+{"entity":"ApexrunDuelOpen","name":"actor","type":"uuid","cel":null}
+{"entity":"ApexrunDuelOpen","name":"kind","type":"text","cel":"this in ['create', 'join']"}
+{"entity":"ApexrunDuelOpen","name":"input","type":"json","cel":null}
+{"entity":"ApexrunDuelOpen","name":"outcome","type":"text","cel":"this in ['', 'accepted', 'rejected']"}
+{"entity":"ApexrunDuelOpen","name":"reason","type":"text","cel":"this.size() <= 64"}

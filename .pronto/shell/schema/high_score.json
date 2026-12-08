@@ -1,0 +1,74 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "defaulted": true,
+      "name": "id",
+      "pk": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "player_id",
+      "ref": "app_user",
+      "subject": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "regex": "^[A-Z]{3}$"
+      },
+      "name": "initials",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0,
+        "intMax": 7422146
+      },
+      "name": "score",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "time_over"
+      ],
+      "name": "outcome",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 1,
+        "intMax": 5
+      },
+      "name": "stage",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 1,
+        "intMax": 255000
+      },
+      "name": "run_ms",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "created_at",
+      "type": "timestamp",
+      "required": true
+    }
+  ]
+}

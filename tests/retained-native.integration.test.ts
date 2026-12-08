@@ -1,7 +1,10 @@
-import { assertEquals } from "jsr:@std/assert@1.0.11";
+import { suite } from "./battery.ts";
+const testCase = suite({ id: "retained-native.integration", host: "postgres-docker", origin: "authored", isolation: "shared" });
+
+import { assertEquals } from "@std/assert";
 import { DATABASE, run, uuid } from "./mecha-database.ts";
 
-Deno.test({ name: "retained native actors and engine behavior survive the runtime upgrade", sanitizeOps: false, sanitizeResources: false, fn: async () => {
+testCase({ name: "retained native actors and engine behavior survive the runtime upgrade", sanitizeOps: false, sanitizeResources: false, fn: async () => {
   const container = `apexrun-upgrade-${crypto.randomUUID().slice(0, 8)}`;
   const started = await run("docker", ["run", "-d", "--rm", "--name", container, "-e", "POSTGRES_PASSWORD=proof", DATABASE]);
   if (!started.ok) throw new Error(started.err);
@@ -10,16 +13,21 @@ Deno.test({ name: "retained native actors and engine behavior survive the runtim
     if (!result.ok) throw new Error(result.err);
     return result.out;
   };
+  let bodyError: unknown;
+  let hasBodyError = false;
+  let stopError: unknown;
   try {
     for (let i = 0; ; i++) {
       if ((await run("docker", ["exec", container, "pg_isready", "-h", "127.0.0.1", "-qU", "postgres"])).ok) break;
       if (i >= 60) throw new Error("PostgreSQL did not start");
       await new Promise((resolve) => setTimeout(resolve, 250));
     }
-    const dir = new URL("../services/database/migrations/", import.meta.url);
-    const names: string[] = [];
-    for await (const file of Deno.readDir(dir)) if (file.isFile && file.name.endsWith(".sql")) names.push(file.name);
-    for (const name of names.sort()) await sql(await Deno.readTextFile(new URL(name, dir)));
+    const { migrations } = JSON.parse(await Deno.readTextFile(new URL("../.pronto/shell/index.json", import.meta.url))) as { migrations: string[] };
+    const root = new URL("../", import.meta.url);
+    const scripts = migrations
+      .map((rel) => ({ name: rel.split("/").pop()!, url: new URL(rel, root) }))
+      .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    for (const s of scripts) await sql(await Deno.readTextFile(s.url));
     const id = uuid(96);
     const state = {phase: "visible", name: "RACER", leases: [{id, until: 40000}], until: 40000};
     await sql(`INSERT INTO hybrid_apexrun_presence.instance (id, version, revision, state) VALUES ('${id}', 1, 4, '${JSON.stringify(state)}');
@@ -67,8 +75,20 @@ Deno.test({ name: "retained native actors and engine behavior survive the runtim
     await sql(await Deno.readTextFile(new URL("../services/database/sql/024_cached_engines.sql", import.meta.url)));
     assertEquals(await snapshot(), timedSnapshot);
     assertEquals(JSON.parse(await sql(`SELECT hybrid_apexrun_presence.engine('${JSON.stringify({ ...input, state: rest })}'::jsonb)::text`)), hidden);
-  } finally {
-    const stopped = await run("docker", ["stop", container]);
-    if (!stopped.ok) throw new Error(stopped.err);
+    // The migrate step ends with the emitted engines, whichever upgrade ran last.
+    await sql(await Deno.readTextFile(new URL("../.pronto/database/pgroll/engines.sql", import.meta.url)));
+    assertEquals(JSON.parse(await snapshot()), moved);
+    const tracedHidden = JSON.parse(await sql(`SELECT hybrid_apexrun_presence.engine('${JSON.stringify({ ...input, state: rest })}'::jsonb)::text`));
+    assertEquals([tracedHidden.kind, tracedHidden.state.phase, tracedHidden.actions], ["accepted", "hidden", [{ type: "xstate.cancel", params: { sendId: "xstate.after.30000.visible" } }]]);
+  } catch (err) {
+    bodyError = err;
+    hasBodyError = true;
   }
+  const stopped = await run("docker", ["stop", container]);
+  if (!stopped.ok) stopError = new Error(stopped.err);
+  if (hasBodyError && stopError !== undefined) {
+    throw new AggregateError([bodyError, stopError], "retained native check and container stop both failed");
+  }
+  if (hasBodyError) throw bodyError;
+  if (stopError !== undefined) throw stopError;
 }});

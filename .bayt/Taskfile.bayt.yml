@@ -4,60 +4,20 @@ includes:
     taskfile: ./Taskfile.browser.yaml
     dir: ../
     optional: true
-  ci-replay:
-    taskfile: ./Taskfile.ci-replay.yaml
-    dir: ../
-    optional: true
-  setup:
-    taskfile: ./Taskfile.setup.yaml
-    dir: ../
-    optional: true
-  lint-inputs:
-    taskfile: ./Taskfile.lint-inputs.yaml
-    dir: ../
-    optional: true
-  lint:
-    taskfile: ./Taskfile.lint.yaml
-    dir: ../
-    optional: true
-  generate:
-    taskfile: ./Taskfile.generate.yaml
-    dir: ../
-    optional: true
   build:
     taskfile: ./Taskfile.build.yaml
     dir: ../
     optional: true
-  test:
-    taskfile: ./Taskfile.test.yaml
-    dir: ../
-    optional: true
-  launch:
-    taskfile: ./Taskfile.launch.yaml
-    dir: ../
-    optional: true
-  integrate:
-    taskfile: ./Taskfile.integrate.yaml
-    dir: ../
-    optional: true
-  ci-visual:
-    taskfile: ./Taskfile.ci-visual.yaml
-    dir: ../
-    optional: true
-  ci:
-    taskfile: ./Taskfile.ci.yaml
-    dir: ../
-    optional: true
-  launch-action:
-    taskfile: ./Taskfile.launch-action.yaml
-    dir: ../
-    optional: true
-  integrate-action:
-    taskfile: ./Taskfile.integrate-action.yaml
+  ci-android:
+    taskfile: ./Taskfile.ci-android.yaml
     dir: ../
     optional: true
   ci-boot:
     taskfile: ./Taskfile.ci-boot.yaml
+    dir: ../
+    optional: true
+  ci-desktop:
+    taskfile: ./Taskfile.ci-desktop.yaml
     dir: ../
     optional: true
   ci-duel:
@@ -76,16 +36,56 @@ includes:
     taskfile: ./Taskfile.ci-online.yaml
     dir: ../
     optional: true
+  ci-replay:
+    taskfile: ./Taskfile.ci-replay.yaml
+    dir: ../
+    optional: true
   ci-touch:
     taskfile: ./Taskfile.ci-touch.yaml
     dir: ../
     optional: true
-  ci-desktop:
-    taskfile: ./Taskfile.ci-desktop.yaml
+  ci-visual:
+    taskfile: ./Taskfile.ci-visual.yaml
     dir: ../
     optional: true
-  ci-android:
-    taskfile: ./Taskfile.ci-android.yaml
+  ci:
+    taskfile: ./Taskfile.ci.yaml
+    dir: ../
+    optional: true
+  generate:
+    taskfile: ./Taskfile.generate.yaml
+    dir: ../
+    optional: true
+  integrate-action:
+    taskfile: ./Taskfile.integrate-action.yaml
+    dir: ../
+    optional: true
+  integrate:
+    taskfile: ./Taskfile.integrate.yaml
+    dir: ../
+    optional: true
+  launch-action:
+    taskfile: ./Taskfile.launch-action.yaml
+    dir: ../
+    optional: true
+  launch:
+    taskfile: ./Taskfile.launch.yaml
+    dir: ../
+    optional: true
+  lint-inputs:
+    taskfile: ./Taskfile.lint-inputs.yaml
+    dir: ../
+    optional: true
+  lint:
+    taskfile: ./Taskfile.lint.yaml
+    dir: ../
+    optional: true
+  setup:
+    taskfile: ./Taskfile.setup.yaml
+    dir: ../
+    optional: true
+  test:
+    taskfile: ./Taskfile.test.yaml
     dir: ../
     optional: true
 version: "3"

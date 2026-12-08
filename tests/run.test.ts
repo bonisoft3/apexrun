@@ -15,7 +15,7 @@ const positional = (leaf: any) => (state: any, event?: any, ...rest: any[]) => l
 const read = (path: string) => Deno.readTextFile(new URL(path, import.meta.url));
 const run = positional(await evaluateHandler(await read("../shell/handlers/run.js")));
 const engine = await evaluateEngine(JSON.parse(await read("../shell/engines/apexrun.json")));
-const shell = JSON.parse(await read("../shell/shell.json"));
+const shell = JSON.parse(await read("../.pronto/shell/index.json"));
 const program = await read("../program.cue");
 // The run slot's empty row, as the screen's markup states it.
 const empty = JSON.parse(/data-empty-row='([^']*)'/.exec(await read("../shell/screens/arena.html"))![1]);

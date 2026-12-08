@@ -11,7 +11,21 @@
     "target": "database",
     "initdb": "/docker-entrypoint-initdb.d"
   },
-  "database": "bonitao/mecha-database:0.47.0@sha256:b3f42791f415a83142f226212c2e60da826601a392b59b79a826e7437f1b20df",
+  "database": "bonitao/mecha-database:0.51.0@sha256:d07c2397d48d828f73f19688ed73f7b52e08c240959e18b8733686e6f2315cd2",
+  "migrations": [
+    ".pronto/database/migrations/000_extensions.sql",
+    ".pronto/database/migrations/001_roles.sql",
+    ".pronto/database/migrations/002_grants.sql",
+    ".pronto/database/migrations/004_types.sql",
+    ".pronto/database/migrations/007_txid.sql",
+    ".pronto/database/migrations/805_type_aggregates.sql",
+    "services/database/baseline/003_rls.sql",
+    "services/database/baseline/005_create_tables.sql",
+    "services/database/baseline/006_policies.sql",
+    "services/database/baseline/008_publication.sql",
+    "services/database/baseline/016_mecha_actors.sql",
+    "services/database/sql/010_high_score_writes.sql"
+  ],
   "server": true,
   "tokenRoles": [
     "anon",

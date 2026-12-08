@@ -1,0 +1,31 @@
+{
+  "apexrun_presence": [
+    {
+      "payload": {},
+      "seats": ["owner"]
+    }
+  ],
+  "apexrun_challenge": [
+    {
+      "payload": {
+        "inviter": "00000000-0000-0000-0000-000000000001",
+        "target": "00000000-0000-0000-0000-000000000002",
+        "duel": "00000000-0000-0000-0000-000000000003",
+        "inviter_name": "RACER A",
+        "target_name": "RACER B",
+        "stage": "alpine-peaks",
+        "seed": 77
+      },
+      "seats": ["inviter", "target"]
+    }
+  ],
+  "apexrun_duel": [
+    {
+      "payload": {
+        "stage": "alpine-peaks",
+        "seed": 77
+      },
+      "seats": ["a", "b"]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "path": "/",
+  "screen": "arena",
+  "nav": {
+    "label": "Arena",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/lease.js",
+      "shell/handlers/lobby.js",
+      "shell/handlers/run.js"
+    ],
+    "shared": [],
+    "renderers": [
+      "shell/renderers/ending.js",
+      "shell/renderers/run_time.js",
+      "shell/renderers/stage.js"
+    ],
+    "html": "shell/screens/arena.html",
+    "css": "shell/screens/arena.css"
+  },
+  "ssr": "ssr",
+  "states": [
+    "warmup",
+    "racing",
+    "finished",
+    "paused",
+    "form-submit",
+    "success",
+    "validation-error"
+  ]
+}

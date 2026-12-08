@@ -1,0 +1,179 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "instance_id",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "name": "actor",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "seat",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "revision",
+      "type": "bigint",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "phase",
+      "type": "text",
+      "required": true
+    },
+    {
+      "bounds": {
+        "kind": "object",
+        "fields": {
+          "described": {
+            "kind": "boolean"
+          },
+          "dispute": {
+            "kind": "string",
+            "sizeMax": 24
+          },
+          "goal_a": {
+            "kind": "integer",
+            "intMin": -1,
+            "intMax": 1000000
+          },
+          "goal_b": {
+            "kind": "integer",
+            "intMin": -1,
+            "intMax": 1000000
+          },
+          "lifted": {
+            "kind": "array",
+            "maxItems": 8,
+            "items": {
+              "kind": "object",
+              "fields": {
+                "by": {
+                  "kind": "array",
+                  "maxItems": 2,
+                  "items": {
+                    "kind": "string",
+                    "enumValues": [
+                      "a",
+                      "b"
+                    ]
+                  }
+                },
+                "frame": {
+                  "kind": "integer",
+                  "intMin": 0,
+                  "intMax": 1000000
+                },
+                "kind": {
+                  "kind": "string",
+                  "enumValues": [
+                    "grid",
+                    "start",
+                    "checkpoint",
+                    "time-over",
+                    "duel-finish"
+                  ]
+                }
+              }
+            }
+          },
+          "peer": {
+            "kind": "string",
+            "sizeMax": 8192
+          },
+          "phase": {
+            "kind": "string",
+            "enumValues": [
+              "waiting",
+              "signalling",
+              "racing.open",
+              "racing.closing",
+              "finished",
+              "disputed",
+              "abandoned"
+            ]
+          },
+          "seed": {
+            "kind": "integer",
+            "intMin": 0,
+            "intMax": 2147483647
+          },
+          "silent": {
+            "kind": "array",
+            "maxItems": 2,
+            "items": {
+              "kind": "string",
+              "enumValues": [
+                "a",
+                "b"
+              ]
+            }
+          },
+          "stage": {
+            "kind": "string",
+            "enumValues": [
+              "coconut-beach",
+              "desert-canyons",
+              "gateway-pass",
+              "alpine-peaks",
+              "wilderness-run",
+              "tulip-gardens",
+              "sunset-highway",
+              "ancient-ruins",
+              "metropolis-night",
+              "coastal-cliffs"
+            ]
+          },
+          "winner": {
+            "kind": "string",
+            "enumValues": [
+              "",
+              "a",
+              "b",
+              "draw"
+            ]
+          }
+        }
+      },
+      "name": "view",
+      "type": "json",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "stage",
+      "type": "text",
+      "required": false
+    },
+    {
+      "bounds": {
+        "sizeMax": 4
+      },
+      "name": "winner",
+      "type": "text",
+      "required": false
+    }
+  ]
+}

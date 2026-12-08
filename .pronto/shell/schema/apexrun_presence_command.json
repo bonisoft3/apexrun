@@ -1,0 +1,83 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 128
+      },
+      "name": "id",
+      "pk": true,
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "instance_id",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "actor",
+      "subject": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "kind": "object",
+        "fields": {
+          "event": {
+            "kind": "object",
+            "fields": {
+              "kind": {
+                "kind": "string",
+                "enumValues": [
+                  "hide",
+                  "show"
+                ]
+              },
+              "payload": {
+                "kind": "object"
+              }
+            }
+          },
+          "expected_revision": {
+            "kind": "string",
+            "sizeMax": 20
+          },
+          "version": {
+            "kind": "integer",
+            "intMin": 1,
+            "intMax": 9007199254740991
+          }
+        }
+      },
+      "name": "request",
+      "type": "json",
+      "required": true
+    },
+    {
+      "name": "revision",
+      "type": "bigint",
+      "required": false
+    },
+    {
+      "enum": [
+        "",
+        "accepted",
+        "rejected"
+      ],
+      "name": "outcome",
+      "type": "text",
+      "required": false
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "reason",
+      "type": "text",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "instance_id",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "name": "actor",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "seat",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "revision",
+      "type": "bigint",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "phase",
+      "type": "text",
+      "required": true
+    },
+    {
+      "bounds": {
+        "kind": "object",
+        "fields": {
+          "leases": {
+            "kind": "array",
+            "maxItems": 16,
+            "items": {
+              "kind": "object",
+              "fields": {
+                "id": {
+                  "kind": "string",
+                  "sizeMax": 36
+                },
+                "until": {
+                  "kind": "integer",
+                  "intMin": 0,
+                  "intMax": 9007199254740991
+                }
+              }
+            }
+          },
+          "name": {
+            "kind": "string",
+            "sizeMax": 16
+          },
+          "phase": {
+            "kind": "string",
+            "enumValues": [
+              "hidden",
+              "visible"
+            ]
+          }
+        }
+      },
+      "name": "view",
+      "type": "json",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "name",
+      "type": "text",
+      "required": false
+    }
+  ]
+}

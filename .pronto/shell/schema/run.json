@@ -1,0 +1,327 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "enum": [
+        "run"
+      ],
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "title",
+        "race",
+        "paused",
+        "ended",
+        "arrival",
+        "replay",
+        "result",
+        "initials",
+        "saved"
+      ],
+      "name": "phase",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "seed",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "race",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "enum": [
+        "",
+        "online"
+      ],
+      "name": "mode",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "car",
+        "menu"
+      ],
+      "name": "input",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "play",
+        "hold"
+      ],
+      "name": "clock",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "lifted",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "stage_id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "stage_num",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "next_num",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "stage_name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "final",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "fork_left",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "fork_right",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "route",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "racing",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "rival_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "res_title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "res_over",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "res_kicker",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "line1_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "line1_value",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "line2_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "line2_value",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "line3_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "line3_value",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "line4_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "line4_value",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "total",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "outcome",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "score",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "stage",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "run_ms",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "initial_0",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "initial_1",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "initial_2",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "cursor",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "denied",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "no",
+        "yes",
+        "refused"
+      ],
+      "name": "saved",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "saved_score",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "saved_initials",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": -1,
+        "intMax": 2
+      },
+      "name": "station",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "muted",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0,
+        "intMax": 100
+      },
+      "name": "volume",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "pitlane",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 36
+      },
+      "name": "duel",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0,
+        "intMax": 1
+      },
+      "name": "seat",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "duel_stage",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 8192
+      },
+      "name": "peer",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "",
+        "pending",
+        "won",
+        "lost",
+        "draw",
+        "disputed",
+        "abandoned"
+      ],
+      "name": "verdict",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "replay",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

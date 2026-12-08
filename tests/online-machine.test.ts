@@ -2,10 +2,13 @@
 // runs: presence leases, the challenge's answers and timer, the duel's
 // signalling, its joined milestones, the desync dispute, the result and the
 // timers that time a silent racer out.
-import { assert, assertEquals } from "jsr:@std/assert@1.0.11";
-import { engine, machine, sha256, uuid } from "./online-fixture.ts";
+import { suite } from "./battery.ts";
+const testCase = suite({ id: "online-machine", host: "reducer", origin: "authored" });
 
-Deno.test("presence separates a racer's visibility from its tabs' expiring leases", async () => {
+import { assertEquals } from "@std/assert";
+import { machine, uuid } from "./online-fixture.ts";
+
+testCase("presence separates a racer's visibility from its tabs' expiring leases", async () => {
   type Presence = { phase: string; name: string; leases: { id: string; until: number }[] };
   const { step } = await machine<Presence>("presence", ["owner"]);
   let state: Presence = { phase: "hidden", name: "", leases: [] };
@@ -29,7 +32,7 @@ const offered = (): Challenge => ({
   phase: "offered", inviter: uuid(1), target: uuid(2), inviter_name: "RACER A", target_name: "RACER B", stage: "alpine-peaks", seed: 77, duel: uuid(3),
 });
 
-Deno.test("a challenge carries the challenger's stage and seed, and only its target answers it before its timer", async () => {
+testCase("a challenge carries the challenger's stage and seed, and only its target answers it before its timer", async () => {
   const { step, init } = await machine<Challenge>("challenge", ["inviter", "target"]);
   const { phase: _, ...input } = offered();
   const opened = await init(input, 500);
@@ -75,7 +78,7 @@ async function racing() {
   return { step, answered };
 }
 
-Deno.test("a challenge link opens a duel in waiting until seat b joins, and only seat a can cancel it", async () => {
+testCase("a challenge link opens a duel in waiting until seat b joins, and only seat a can cancel it", async () => {
   const { step, waiting } = await started();
   assertEquals((await step(waiting, "start", { seats: ["a"] }, 1000)).reason, "waiting_for_players");
   assertEquals((await step(waiting, "cancel", {}, 1000, "b")).reason, "not_inviter");
@@ -85,7 +88,7 @@ Deno.test("a challenge link opens a duel in waiting until seat b joins, and only
   assertEquals([timedOut.state.phase, timedOut.state.silent], ["abandoned", []]);
 });
 
-Deno.test("a duel carries each side's description to the other, the challenger's first, then races", async () => {
+testCase("a duel carries each side's description to the other, the challenger's first, then races", async () => {
   const { step, opened: { state: opened } } = await started();
   assertEquals((await step(opened, "describe", { description: "answer-sdp" }, 1100, "b")).reason, "no_offer", "the target answers an offer");
   const offered = await step(opened, "describe", { description: "offer-sdp" }, 1100, "a");
@@ -97,7 +100,7 @@ Deno.test("a duel carries each side's description to the other, the challenger's
   assertEquals(answered.views.find((v) => v.viewer === "a")!.value.peer, "answer-sdp");
 });
 
-Deno.test("both racers' rows of one milestone join under its frame and kind, and the finish both lifted is the result", async () => {
+testCase("both racers' rows of one milestone join under its frame and kind, and the finish both lifted is the result", async () => {
   const { step, answered } = await racing();
   let state = answered.state;
   for (const seat of ["a", "b"]) state = (await step(state, "lift", lift(1, "grid"), 2000, seat)).state;
@@ -113,7 +116,7 @@ Deno.test("both racers' rows of one milestone join under its frame and kind, and
   assertEquals((await step(done.state, "lift", lift(5000, "grid"), 62000, "a")).reason, "illegal_event", "a finished duel takes nothing");
 });
 
-Deno.test("two rows of one milestone that disagree are the duel's dispute, whichever field differs", async () => {
+testCase("two rows of one milestone that disagree are the duel's dispute, whichever field differs", async () => {
   const { step, answered } = await racing();
   for (const differs of [{ checksum: "other" }, { inputs: "BBBB" }, { winner: "b" }, { goal_a: 3790 }]) {
     const held = (await step(answered.state, "lift", finish(), 60000, "a")).state;
@@ -122,7 +125,7 @@ Deno.test("two rows of one milestone that disagree are the duel's dispute, which
   }
 });
 
-Deno.test("the ticker times out a duel whose racer fell silent, naming them", async () => {
+testCase("the ticker times out a duel whose racer fell silent, naming them", async () => {
   const { step, opened: { state: opened } } = await started();
   const offered = (await step(opened, "describe", { description: "offer-sdp" }, 1100, "a")).state;
   const unanswered = await step(offered, "xstate.after.30000.signalling", {}, 31000);
@@ -139,7 +142,7 @@ Deno.test("the ticker times out a duel whose racer fell silent, naming them", as
   assertEquals([silent.state.phase, silent.state.silent], ["abandoned", ["a", "b"]]);
 });
 
-Deno.test("either racer can release a duel after connection failure, before its timer", async () => {
+testCase("either racer can release a duel after connection failure, before its timer", async () => {
   const { step, opened } = await started();
   const { answered } = await racing();
   for (const state of [opened.state, answered.state]) {
@@ -148,16 +151,5 @@ Deno.test("either racer can release a duel after connection failure, before its 
       assertEquals(cancelled.state.phase, "abandoned");
       assertEquals((await step(cancelled.state, "describe", { description: "late" }, 1400, actor)).reason, "illegal_event");
     }
-  }
-});
-
-Deno.test("the retained runtime upgrade contains the current engine for every mecha", async () => {
-  const upgrade = await Deno.readTextFile(new URL("../services/database/sql/024_cached_engines.sql", import.meta.url));
-  assert(upgrade.includes("-- tier: container\n"));
-  assert(upgrade.endsWith("-- tier: any\n"));
-  for (const name of ["challenge", "duel", "presence"]) {
-    const installed = upgrade.match(new RegExp(`CREATE OR REPLACE FUNCTION hybrid_apexrun_${name}\\.engine\\(input jsonb\\) RETURNS jsonb LANGUAGE plv8 AS \\$mecha\\$[\\s\\S]*?\\$mecha\\$;`))?.[0];
-    assert(installed, `the upgrade installs no engine for ${name}`);
-    assertEquals(await sha256(installed), await engine(name), `the upgrade has a stale engine for ${name}`);
   }
 });

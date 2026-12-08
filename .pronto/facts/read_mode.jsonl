@@ -1,0 +1,12 @@
+{"entity":"AppUser","table":"app_user","mode":"eager","reason":"no screen reads it"}
+{"entity":"HighScore","table":"high_score","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"ApexrunPresenceSeat","table":"apexrun_presence_seat","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"ApexrunPresenceCommand","table":"apexrun_presence_command","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"ApexrunPresencePublic","table":"apexrun_presence_public","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"ApexrunPresenceLease","table":"apexrun_presence_lease","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"ApexrunChallengeSeat","table":"apexrun_challenge_seat","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"ApexrunChallengeCommand","table":"apexrun_challenge_command","mode":"eager","reason":"no screen reads it"}
+{"entity":"ApexrunChallengeOpen","table":"apexrun_challenge_open","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"ApexrunDuelSeat","table":"apexrun_duel_seat","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"ApexrunDuelCommand","table":"apexrun_duel_command","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"ApexrunDuelOpen","table":"apexrun_duel_open","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}

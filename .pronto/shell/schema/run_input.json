@@ -1,0 +1,21 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "n",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

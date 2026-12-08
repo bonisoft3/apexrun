@@ -1,0 +1,147 @@
+{
+  "name": "assets",
+  "project": "apexrun",
+  "dir": ".",
+  "srcs": {
+    "globs": [
+      "services/assets/seed.ts",
+      "assets/manifest.json"
+    ],
+    "defaultGlobs": null,
+    "exclude": [],
+    "defaultExclude": null
+  },
+  "outs": {
+    "globs": [],
+    "exclude": []
+  },
+  "state": {
+    "globs": []
+  },
+  "visibility": "internal",
+  "activate": "",
+  "cmd": {
+    "builtin": null
+  },
+  "env": {},
+  "deps": [],
+  "dockerfile": {
+    "from": {
+      "name": "denoland/deno:debian-2.9.7@sha256:fa335acdf6b72106eda2cb6a8cb5f4187e7630e357467489db4b2e7352d5e432"
+    },
+    "workdir": "/app",
+    "preamble": [],
+    "defaultPreamble": null,
+    "add": [],
+    "mounts": [],
+    "secrets": {},
+    "extra_hosts": [],
+    "copy": [
+      {
+        "from": null,
+        "srcs": [
+          "services/assets/seed.ts",
+          "assets/manifest.json"
+        ],
+        "dst": "/app/",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      }
+    ],
+    "epilogue": [
+      "RUN deno cache seed.ts"
+    ],
+    "defaultCopy": null,
+    "healthcheck": null,
+    "expose": [],
+    "entrypoint": null,
+    "incremental": false,
+    "cmd": [
+      "run",
+      "--cached-only",
+      "--allow-read=/app,/data",
+      "--allow-write=/data",
+      "--allow-env",
+      "--allow-net=storage.googleapis.com,0.0.0.0:8787",
+      "seed.ts"
+    ]
+  },
+  "compose": {
+    "up": false,
+    "manual": false,
+    "environment": {
+      "ASSET_MANIFEST": "/app/manifest.json",
+      "ASSET_ORIGIN": "https://storage.googleapis.com/trash-362115-supertuxkart-assets",
+      "ASSET_DIR": "/data"
+    },
+    "ports": [],
+    "volumes": [],
+    "depends_on": {},
+    "networks": {
+      "default": {
+        "aliases": [
+          "assets"
+        ]
+      }
+    },
+    "healthcheck": {
+      "test": [
+        "CMD",
+        "deno",
+        "eval",
+        "const r = await fetch('http://127.0.0.1:8787/health'); Deno.exit(r.ok ? 0 : 1)"
+      ],
+      "interval": "2s",
+      "retries": 150,
+      "start_period": "60s"
+    }
+  },
+  "process-compose": {
+    "activate": "mise x --"
+  },
+  "healthcheck": {
+    "template": "http",
+    "scheme": "http",
+    "host": "127.0.0.1",
+    "port": 8787,
+    "path": "/health",
+    "url": "http://127.0.0.1:8787/health",
+    "authorization": null,
+    "headers": [],
+    "start_interval": "200ms",
+    "interval": "2s",
+    "timeout": "5s",
+    "retries": 150,
+    "start_period": "0s"
+  },
+  "entrypoint": {
+    "name": "entrypoint",
+    "do": "with-env { ASSET_DIR: '.data/assets', ASSET_MANIFEST: 'assets/manifest.json' } { ^deno run --allow-read --allow-write --allow-env --allow-net services/assets/seed.ts }",
+    "priority": 0,
+    "shell": "nu",
+    "stop": false,
+    "srcs": {
+      "globs": [],
+      "defaultGlobs": null,
+      "exclude": [],
+      "defaultExclude": null
+    },
+    "env": {
+      "ASSET_ORIGIN": "https://storage.googleapis.com/trash-362115-supertuxkart-assets"
+    },
+    "after": {},
+    "host": true
+  },
+  "expose": {
+    "http": {
+      "port": 8787,
+      "env": "PORT"
+    }
+  },
+  "cmds": [],
+  "cache": {
+    "full": false,
+    "similar": false
+  }
+}

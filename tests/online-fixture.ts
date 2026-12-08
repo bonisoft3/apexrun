@@ -34,15 +34,3 @@ export async function machine<T>(name: string, viewers: string[]) {
   };
 }
 
-/** The sha256 of `apexrun_<name>`'s engine statement as pronto compiles it today. */
-export async function engine(name: string): Promise<string> {
-  const found = (await compiled)[`apexrun_${name}`]?.engine.sha256;
-  if (!found) throw new Error(`no compiled engine for apexrun_${name}`);
-  return found;
-}
-
-/** The sha256 of `text` as lowercase hex, as .pronto/mecha-reducers.json spells an engine's. */
-export async function sha256(text: string): Promise<string> {
-  return [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-

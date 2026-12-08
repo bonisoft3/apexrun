@@ -1,0 +1,11 @@
+{"path":"shell/engine/present.js"}
+{"path":"shell/engine/renderer.js"}
+{"path":"shell/engine/hud.js"}
+{"path":"shell/engine/effects.js"}
+{"path":"shell/engine/art.js"}
+{"path":"shell/engine/scenery.js"}
+{"path":"shell/engine/scatter.js"}
+{"path":"shell/engine/stage_look.js"}
+{"path":"shell/engine/simulation.js"}
+{"path":"shell/engine/prng.js"}
+{"path":"assets/manifest.json"}

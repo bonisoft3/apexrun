@@ -1,0 +1,175 @@
+{
+  "name": "ci-android",
+  "project": "apexrun",
+  "dir": ".",
+  "srcs": {
+    "globs": [
+      "[.]mise.toml",
+      "[m]ise.lock",
+      "[m]ise.local.toml"
+    ],
+    "defaultGlobs": {
+      "test-kotlin": {
+        "name": "test-kotlin",
+        "glob": "src/test/**/*.kt"
+      },
+      "test-java": {
+        "name": "test-java",
+        "glob": "src/test/**/*.java"
+      },
+      "test-sql": {
+        "name": "test-sql",
+        "glob": "src/test/**/*.sql"
+      },
+      "test-resources": {
+        "name": "test-resources",
+        "glob": "src/test/resources/**/*"
+      }
+    },
+    "exclude": [],
+    "defaultExclude": null
+  },
+  "activate": "",
+  "cmd": {
+    "builtin": {
+      "name": "builtin",
+      "priority": 0,
+      "shell": "sh",
+      "do": "mise x github:bonisoft3/omnishell -- mise --version >/dev/null && omnishell=\"$(mise where github:bonisoft3/omnishell)\" && cd \"$omnishell/android\" && ./gradlew test --build-cache --no-daemon",
+      "stop": false,
+      "srcs": {
+        "globs": [],
+        "defaultGlobs": null,
+        "exclude": [],
+        "defaultExclude": null
+      },
+      "windows": {
+        "do": "mise x github:bonisoft3/omnishell -- mise --version | Out-Null; if ($LASTEXITCODE) { exit $LASTEXITCODE }; $omnishell = mise where github:bonisoft3/omnishell; if ($LASTEXITCODE) { exit $LASTEXITCODE }; Set-Location \"$omnishell\\android\"; .\\gradlew.bat test --build-cache --no-daemon",
+        "shell": "pwsh"
+      },
+      "dockerfile": {
+        "mounts": [
+          {
+            "type": "cache",
+            "target": "/root/.gradle",
+            "scope": "project",
+            "required": false
+          },
+          {
+            "type": "cache",
+            "target": ".gradle/configuration-cache",
+            "scope": "target",
+            "required": false
+          }
+        ]
+      }
+    }
+  },
+  "compose": {
+    "up": false,
+    "manual": false,
+    "build": {
+      "additional_contexts": {
+        "workspaceroot-pronto-sources_srcs": "${MONOREPO_COMPOSE_MODE:-docker-image://busybox:musl@sha256:03db190ed4c1ceb1c55d179a0940e2d71d42130636a780272629735893292223}${MONOREPO_COMPOSE_MODE:+:workspaceroot-pronto-sources_srcs}"
+      },
+      "secrets": [],
+      "args": {}
+    },
+    "environment": {},
+    "ports": [],
+    "volumes": [],
+    "depends_on": {}
+  },
+  "deps": [],
+  "dockerfile": {
+    "from": {
+      "name": "eclipse-temurin:21.0.13_9-jdk-noble@sha256:114cabb73033ca4ce7ceec3deb62396bc1b716282bae051ed3c1d82e38fcab2d"
+    },
+    "preamble": [
+      "COPY --from=bonitao/lazybox:0.8.7@sha256:8d791aa3c9b6ee912aac18af698703a899dc007d677fa193489959c55c592bf4 /lazybox/ /root/.local/share/lazybox/",
+      "ENV PATH=/root/.local/bin:/root/.local/share/lazybox/bin:$PATH",
+      "ENV MISE_TRUSTED_CONFIG_PATHS=/monorepo"
+    ],
+    "defaultPreamble": null,
+    "add": [],
+    "mounts": [],
+    "secrets": {},
+    "extra_hosts": [],
+    "epilogue": [],
+    "copy": [
+      {
+        "from": {
+          "name": "workspaceroot-pronto-sources_srcs"
+        },
+        "srcs": [
+          "/monorep[o]"
+        ],
+        "dst": "/monorepo/",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      }
+    ],
+    "defaultCopy": null,
+    "healthcheck": null,
+    "expose": [],
+    "entrypoint": null,
+    "incremental": false,
+    "cmd": null
+  },
+  "env": {},
+  "outs": {
+    "globs": [
+      "build/test-results/test/**/*.xml",
+      "build/reports/tests/test/**/*"
+    ],
+    "exclude": []
+  },
+  "state": {
+    "globs": []
+  },
+  "taskfile": {
+    "run": "once",
+    "incremental": false,
+    "preconditions": []
+  },
+  "visibility": "internal",
+  "cmds": [
+    {
+      "name": "builtin",
+      "shell": "sh",
+      "do": "mise x github:bonisoft3/omnishell -- mise --version >/dev/null && omnishell=\"$(mise where github:bonisoft3/omnishell)\" && cd \"$omnishell/android\" && ./gradlew test --build-cache --no-daemon",
+      "windows": {
+        "do": "mise x github:bonisoft3/omnishell -- mise --version | Out-Null; if ($LASTEXITCODE) { exit $LASTEXITCODE }; $omnishell = mise where github:bonisoft3/omnishell; if ($LASTEXITCODE) { exit $LASTEXITCODE }; Set-Location \"$omnishell\\android\"; .\\gradlew.bat test --build-cache --no-daemon",
+        "shell": "pwsh"
+      },
+      "dockerfile": {
+        "mounts": [
+          {
+            "type": "cache",
+            "target": "/root/.gradle",
+            "scope": "project",
+            "required": false
+          },
+          {
+            "type": "cache",
+            "target": ".gradle/configuration-cache",
+            "scope": "target",
+            "required": false
+          }
+        ]
+      },
+      "stop": false,
+      "srcs": {
+        "globs": [],
+        "defaultGlobs": null,
+        "exclude": [],
+        "defaultExclude": null
+      }
+    }
+  ],
+  "cache": {
+    "full": false,
+    "similar": false
+  }
+}

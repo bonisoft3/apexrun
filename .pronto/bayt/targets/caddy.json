@@ -1,0 +1,832 @@
+{
+  "name": "caddy",
+  "project": "apexrun",
+  "dir": ".",
+  "srcs": {
+    "globs": [
+      ".pronto/docker/Caddyfile"
+    ],
+    "defaultGlobs": null,
+    "exclude": [],
+    "defaultExclude": null
+  },
+  "outs": {
+    "globs": [],
+    "exclude": []
+  },
+  "state": {
+    "globs": []
+  },
+  "visibility": "internal",
+  "activate": "",
+  "cmd": {
+    "builtin": null
+  },
+  "env": {},
+  "deps": [
+    ":crud:outs",
+    ":served:outs"
+  ],
+  "dockerfile": {
+    "from": {
+      "name": "caddy:2.11.7-alpine@sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f"
+    },
+    "preamble": [],
+    "defaultPreamble": null,
+    "add": [],
+    "mounts": [],
+    "secrets": {},
+    "extra_hosts": [],
+    "epilogue": [],
+    "copy": [
+      {
+        "from": null,
+        "srcs": [
+          ".pronto/docker/Caddyfile"
+        ],
+        "dst": "/etc/caddy/Caddyfile",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      {
+        "from": null,
+        "srcs": [
+          ".cert[s]"
+        ],
+        "dst": "/certs/",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      {
+        "from": {
+          "ref": ":served",
+          "name": "apexrun-served"
+        },
+        "srcs": [
+          "/served/omnishell/"
+        ],
+        "dst": "/omnishell/",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      {
+        "from": {
+          "ref": ":served",
+          "name": "apexrun-served"
+        },
+        "srcs": [
+          "/served/"
+        ],
+        "dst": "/srv/",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      {
+        "from": {
+          "ref": ":served",
+          "name": "apexrun-served"
+        },
+        "srcs": [
+          "/served.scripts"
+        ],
+        "dst": "/etc/caddy/release-scripts",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      }
+    ],
+    "defaultCopy": {
+      "http200-curl": {
+        "from": {
+          "name": "bonitao/lazybox:0.8.7@sha256:8d791aa3c9b6ee912aac18af698703a899dc007d677fa193489959c55c592bf4"
+        },
+        "name": "http200-curl",
+        "srcs": [
+          "/lazybox/libexec/static-curl"
+        ],
+        "dst": "/usr/local/lib/bayt/http200/curl",
+        "chmod": "755",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      "http200-ca": {
+        "from": {
+          "name": "bonitao/lazybox:0.8.7@sha256:8d791aa3c9b6ee912aac18af698703a899dc007d677fa193489959c55c592bf4"
+        },
+        "name": "http200-ca",
+        "srcs": [
+          "/lazybox/share/ca-certificates/ca-certificates.crt"
+        ],
+        "dst": "/usr/local/lib/bayt/http200/ca.pem",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      "http200-shell": {
+        "from": {
+          "name": "busybox:musl@sha256:03db190ed4c1ceb1c55d179a0940e2d71d42130636a780272629735893292223"
+        },
+        "name": "http200-shell",
+        "srcs": [
+          "/bin/busybox"
+        ],
+        "dst": "/usr/local/lib/bayt/http200/busybox",
+        "chmod": "755",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      }
+    },
+    "healthcheck": {
+      "test": [
+        "CMD",
+        "/usr/local/lib/bayt/http200/busybox",
+        "sh",
+        "-ec",
+        "export CURL_CA_BUNDLE=\"${SSL_CERT_FILE:-/usr/local/lib/bayt/http200/ca.pem}\"; status=$(\"$@\"); [ \"$status\" = 200 ] || { printf 'HTTP status %s, expected 200\\n' \"$status\" >&2; exit 1; }",
+        "http200",
+        "/usr/local/lib/bayt/http200/curl",
+        "--disable",
+        "--silent",
+        "--show-error",
+        "--head",
+        "--request",
+        "GET",
+        "--location",
+        "--max-redirs",
+        "9",
+        "--max-time",
+        "5",
+        "--proto",
+        "=http,https",
+        "--proto-redir",
+        "=http,https",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "http://127.0.0.1:8080/health"
+      ],
+      "interval": "5s",
+      "timeout": "5s",
+      "retries": 30,
+      "start_period": "10s"
+    },
+    "expose": [],
+    "entrypoint": null,
+    "incremental": false,
+    "cmd": null
+  },
+  "compose": {
+    "up": false,
+    "manual": false,
+    "build": {
+      "additional_contexts": {
+        "root": ".."
+      },
+      "secrets": [],
+      "args": {}
+    },
+    "environment": {
+      "ORIGIN": "${ORIGIN:-https://localhost:${CADDY_TLS_HOST_PORT}}",
+      "PRONTO_UPSTREAM_RENDER": "render:8090",
+      "PRONTO_UPSTREAM_ASSETS": "assets:8787",
+      "ELECTRIC_SECRET": "${ELECTRIC_SECRET:-dev-electric-secret}",
+      "PRONTO_UPSTREAM_CRUD": "crud:3000",
+      "PRONTO_UPSTREAM_ELECTRIC": "electric:3000",
+      "PRONTO_UPSTREAM_AUTH": "auth:9999",
+      "PRONTO_UPSTREAM_TICKER": "ticker:9998"
+    },
+    "ports": [],
+    "volumes": [],
+    "depends_on": {
+      "apexrun-crud": {
+        "condition": "service_healthy"
+      }
+    },
+    "networks": {
+      "default": {
+        "aliases": [
+          "caddy"
+        ]
+      }
+    },
+    "healthcheck": {
+      "test": [
+        "CMD",
+        "/usr/local/lib/bayt/http200/busybox",
+        "sh",
+        "-ec",
+        "export CURL_CA_BUNDLE=\"$${SSL_CERT_FILE:-/usr/local/lib/bayt/http200/ca.pem}\"; status=$$(\"$$@\"); [ \"$$status\" = 200 ] || { printf 'HTTP status %s, expected 200\\n' \"$$status\" >&2; exit 1; }",
+        "http200",
+        "/usr/local/lib/bayt/http200/curl",
+        "--disable",
+        "--silent",
+        "--show-error",
+        "--head",
+        "--request",
+        "GET",
+        "--location",
+        "--max-redirs",
+        "9",
+        "--max-time",
+        "5",
+        "--proto",
+        "=http,https",
+        "--proto-redir",
+        "=http,https",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "http://127.0.0.1:8080/health"
+      ],
+      "interval": "5s",
+      "timeout": "5s",
+      "retries": 30,
+      "start_period": "10s",
+      "start_interval": "500ms"
+    },
+    "develop": {
+      "watch": [
+        {
+          "action": "sync+restart",
+          "path": "../.pronto/docker/Caddyfile",
+          "target": "/etc/caddy/Caddyfile"
+        },
+        {
+          "action": "sync+restart",
+          "path": "../.certs",
+          "target": "/certs"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/index.html",
+          "target": "/srv/shell/index.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/shell.css",
+          "target": "/srv/shell/shell.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/boot.js",
+          "target": "/srv/shell/boot.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../offline-first-sw.js",
+          "target": "/srv/offline-first-sw.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/index.json",
+          "target": "/srv/.pronto/shell/index.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/apexrun_challenge_command.json",
+          "target": "/srv/.pronto/shell/schema/apexrun_challenge_command.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/apexrun_challenge_open.json",
+          "target": "/srv/.pronto/shell/schema/apexrun_challenge_open.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/apexrun_challenge_seat.json",
+          "target": "/srv/.pronto/shell/schema/apexrun_challenge_seat.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/apexrun_duel_command.json",
+          "target": "/srv/.pronto/shell/schema/apexrun_duel_command.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/apexrun_duel_open.json",
+          "target": "/srv/.pronto/shell/schema/apexrun_duel_open.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/apexrun_duel_seat.json",
+          "target": "/srv/.pronto/shell/schema/apexrun_duel_seat.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/apexrun_presence_command.json",
+          "target": "/srv/.pronto/shell/schema/apexrun_presence_command.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/apexrun_presence_lease.json",
+          "target": "/srv/.pronto/shell/schema/apexrun_presence_lease.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/apexrun_presence_public.json",
+          "target": "/srv/.pronto/shell/schema/apexrun_presence_public.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/apexrun_presence_seat.json",
+          "target": "/srv/.pronto/shell/schema/apexrun_presence_seat.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/high_score.json",
+          "target": "/srv/.pronto/shell/schema/high_score.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/lobby_tab.json",
+          "target": "/srv/.pronto/shell/schema/lobby_tab.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/run.json",
+          "target": "/srv/.pronto/shell/schema/run.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/run_input.json",
+          "target": "/srv/.pronto/shell/schema/run_input.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/run_milestone.json",
+          "target": "/srv/.pronto/shell/schema/run_milestone.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/run_signal.json",
+          "target": "/srv/.pronto/shell/schema/run_signal.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/arena.json",
+          "target": "/srv/.pronto/shell/routes/arena.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/design.css",
+          "target": "/srv/shell/design.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/arena.html",
+          "target": "/srv/shell/screens/arena.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/arena.css",
+          "target": "/srv/shell/screens/arena.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/lease.js",
+          "target": "/srv/shell/handlers/lease.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/lobby.js",
+          "target": "/srv/shell/handlers/lobby.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/run.js",
+          "target": "/srv/shell/handlers/run.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/renderers/ending.js",
+          "target": "/srv/shell/renderers/ending.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/renderers/run_time.js",
+          "target": "/srv/shell/renderers/run_time.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/renderers/stage.js",
+          "target": "/srv/shell/renderers/stage.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/engines/apexrun.json",
+          "target": "/srv/shell/engines/apexrun.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/engines/sound.json",
+          "target": "/srv/shell/engines/sound.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../brief.md",
+          "target": "/srv/docs/brief.md"
+        },
+        {
+          "action": "rebuild",
+          "path": "../brief.html",
+          "target": "/srv/docs/brief.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal.html",
+          "target": "/srv/docs/journal.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../ir.html",
+          "target": "/srv/docs/ir.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/card.css",
+          "target": "/srv/docs/.pronto/ir/card.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/cards.js",
+          "target": "/srv/docs/.pronto/ir/cards.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/cards.json",
+          "target": "/srv/docs/.pronto/ir/cards.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../acceptance.md",
+          "target": "/srv/docs/acceptance.md"
+        },
+        {
+          "action": "rebuild",
+          "path": "../DESIGN.md",
+          "target": "/srv/docs/DESIGN.md"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-app.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-app.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-arena.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-arena.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-16-stitch-hud-telemetry.png",
+          "target": "/srv/docs/journal/2026-10-16-stitch-hud-telemetry.png"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-16-stitch-outrun-vision.png",
+          "target": "/srv/docs/journal/2026-10-16-stitch-outrun-vision.png"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-23-t40-challenged.jpg",
+          "target": "/srv/docs/journal/2026-10-23-t40-challenged.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-23-t40-lobby.jpg",
+          "target": "/srv/docs/journal/2026-10-23-t40-lobby.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-23-t40-racing-a.jpg",
+          "target": "/srv/docs/journal/2026-10-23-t40-racing-a.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-23-t40-racing-b.jpg",
+          "target": "/srv/docs/journal/2026-10-23-t40-racing-b.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-23-t40-result-a.jpg",
+          "target": "/srv/docs/journal/2026-10-23-t40-result-a.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-23-t40-result-b.jpg",
+          "target": "/srv/docs/journal/2026-10-23-t40-result-b.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-24-t41-aerodrome-arrival.jpg",
+          "target": "/srv/docs/journal/2026-10-24-t41-aerodrome-arrival.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-24-t41-castle-arrival.jpg",
+          "target": "/srv/docs/journal/2026-10-24-t41-castle-arrival.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-24-t41-goal.jpg",
+          "target": "/srv/docs/journal/2026-10-24-t41-goal.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-24-t41-oasis-arrival.jpg",
+          "target": "/srv/docs/journal/2026-10-24-t41-oasis-arrival.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-24-t41-trip-helicopter.jpg",
+          "target": "/srv/docs/journal/2026-10-24-t41-trip-helicopter.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-24-t41-trip-pull.jpg",
+          "target": "/srv/docs/journal/2026-10-24-t41-trip-pull.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-24-t41-trip-roadside.jpg",
+          "target": "/srv/docs/journal/2026-10-24-t41-trip-roadside.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-25-t42-phone-initials.jpg",
+          "target": "/srv/docs/journal/2026-10-25-t42-phone-initials.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-25-t42-phone-race.jpg",
+          "target": "/srv/docs/journal/2026-10-25-t42-phone-race.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-25-t42-phone-title.jpg",
+          "target": "/srv/docs/journal/2026-10-25-t42-phone-title.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-25-t42-portrait-race.jpg",
+          "target": "/srv/docs/journal/2026-10-25-t42-portrait-race.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-25-t42-tablet-duel.jpg",
+          "target": "/srv/docs/journal/2026-10-25-t42-tablet-duel.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-25-t42-tablet-paused.jpg",
+          "target": "/srv/docs/journal/2026-10-25-t42-tablet-paused.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-10-25-t42-tablet-race.jpg",
+          "target": "/srv/docs/journal/2026-10-25-t42-tablet-race.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-05-t43-car-hero-cockpit.jpg",
+          "target": "/srv/docs/journal/2026-11-05-t43-car-hero-cockpit.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-05-t43-horizon-fix.jpg",
+          "target": "/srv/docs/journal/2026-11-05-t43-horizon-fix.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-05-t43-landmarks-gouache.jpg",
+          "target": "/srv/docs/journal/2026-11-05-t43-landmarks-gouache.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-05-t43-prop-mega-atlas.jpg",
+          "target": "/srv/docs/journal/2026-11-05-t43-prop-mega-atlas.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-05-t43-riders-flagman.jpg",
+          "target": "/srv/docs/journal/2026-11-05-t43-riders-flagman.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-05-t43-sky-backdrop-gouache.jpg",
+          "target": "/srv/docs/journal/2026-11-05-t43-sky-backdrop-gouache.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-05-t44-coconut-beach-fork.jpg",
+          "target": "/srv/docs/journal/2026-11-05-t44-coconut-beach-fork.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-05-t44-coconut-beach-hood.jpg",
+          "target": "/srv/docs/journal/2026-11-05-t44-coconut-beach-hood.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-05-t44-coconut-beach-nitro.jpg",
+          "target": "/srv/docs/journal/2026-11-05-t44-coconut-beach-nitro.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-05-t44-gateway-pass-hill.jpg",
+          "target": "/srv/docs/journal/2026-11-05-t44-gateway-pass-hill.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-05-t44-metropolis-night.jpg",
+          "target": "/srv/docs/journal/2026-11-05-t44-metropolis-night.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-05-t44-start-grounded-swoop.jpg",
+          "target": "/srv/docs/journal/2026-11-05-t44-start-grounded-swoop.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-05-t44-tulip-gardens.jpg",
+          "target": "/srv/docs/journal/2026-11-05-t44-tulip-gardens.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-28-t45-alpine-peaks.jpg",
+          "target": "/srv/docs/journal/2026-11-28-t45-alpine-peaks.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-28-t45-coconut-beach-fork.jpg",
+          "target": "/srv/docs/journal/2026-11-28-t45-coconut-beach-fork.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-28-t45-coconut-beach-nitro.jpg",
+          "target": "/srv/docs/journal/2026-11-28-t45-coconut-beach-nitro.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-28-t45-coconut-beach.jpg",
+          "target": "/srv/docs/journal/2026-11-28-t45-coconut-beach.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-28-t45-desert-canyons.jpg",
+          "target": "/srv/docs/journal/2026-11-28-t45-desert-canyons.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-28-t45-gateway-pass.jpg",
+          "target": "/srv/docs/journal/2026-11-28-t45-gateway-pass.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-28-t45-metropolis-night.jpg",
+          "target": "/srv/docs/journal/2026-11-28-t45-metropolis-night.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-28-t45-start-swoop.jpg",
+          "target": "/srv/docs/journal/2026-11-28-t45-start-swoop.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal/2026-11-28-t45-tulip-gardens.jpg",
+          "target": "/srv/docs/journal/2026-11-28-t45-tulip-gardens.jpg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../robots.txt",
+          "target": "/srv/robots.txt"
+        },
+        {
+          "action": "rebuild",
+          "path": "../sitemap.xml",
+          "target": "/srv/sitemap.xml"
+        }
+      ]
+    }
+  },
+  "process-compose": {
+    "activate": "mise x --"
+  },
+  "healthcheck": {
+    "template": "http200",
+    "scheme": "http",
+    "host": "127.0.0.1",
+    "port": 8080,
+    "path": "/health",
+    "url": "http://127.0.0.1:8080/health",
+    "headers": {},
+    "interval": "5s",
+    "start_interval": "500ms",
+    "timeout": "5s",
+    "retries": 30,
+    "start_period": "10s"
+  },
+  "entrypoint": {
+    "name": "entrypoint",
+    "do": "let origin = ($env.ORIGIN? | default \"\"); let h = ($origin | str replace -r '^https?://' ''); if ($h == $origin) or ($h | is-empty) or ($h !~ '^[A-Za-z0-9.:-]+$') { print -e $\"ORIGIN '($origin)' is no origin: set it to the scheme and host readers reach the door at, as https://app.example\"; exit 1 }; let p = (if ($h | str contains \":\") { $h | split row \":\" | last } else { \"8443\" }); let tls_port = (if (($env.CADDY_TLS_HOST_PORT? | default \"\") != \"\") { $env.CADDY_TLS_HOST_PORT } else { $p }); let work = ($env.BAYT_LOCAL_WORK_DIR? | default $nu.temp-dir); let cdir = ($work | path join $\"caddy-($nu.pid)-(random int 1000..9999)\"); mkdir ($cdir | path join \"data\") ($cdir | path join \"config\"); let env_file = ($cdir | path join \"env\"); let certs = (($env.CADDY_CERT_DIR? | default \".certs\") | path expand | str replace -a (char -u 5c) '/'); let served_dir = ($env.BAYT_LOCAL_SERVED_DIR? | default \"\"); let is_local = (($served_dir != \"\") and (($served_dir | path join \"srv\") | path exists)); let cfg_src = (if $is_local { '.pronto/docker/Caddyfile' } else { ($env.CADDY_CONFIG_FILE? | default (if ('.pronto/docker/Caddyfile' | path exists) { '.pronto/docker/Caddyfile' } else { \"/etc/caddy/Caddyfile\" })) }); mut env_lines = [$\"CADDY_TLS_HOST_PORT=($tls_port)\"]; mut extra_env = { XDG_DATA_HOME: ($env.CADDY_DATA_HOME? | default ($cdir | path join \"data\")), XDG_CONFIG_HOME: ($cdir | path join \"config\"), CADDY_TLS_HOST_PORT: $tls_port }; if $is_local { let served_fwd = ($served_dir | path expand | str replace -a (char -u 5c) '/'); let srv_root = $\"($served_fwd)/srv\"; let omni_root = $\"($served_fwd)/omnishell\"; $env_lines = ($env_lines | append [$\"CADDY_DOOR_PORT=($tls_port)\" $\"PRONTO_SRV_ROOT=($srv_root)\" $\"PRONTO_OMNISHELL_ROOT=($omni_root)\"]); $extra_env = ($extra_env | merge { CADDY_DOOR_PORT: $tls_port, PRONTO_SRV_ROOT: $srv_root, PRONTO_OMNISHELL_ROOT: $omni_root }) }; if (($certs | path join \"localhost.pem\") | path exists) { let tv = $\"($certs)/localhost.pem ($certs)/localhost-key.pem\"; $env_lines = ($env_lines | append $\"CADDY_TLS=($tv)\"); $extra_env = ($extra_env | merge { CADDY_TLS: $tv }) }; let sfile = ($env.CADDY_SCRIPTS_FILE? | default (if (($env.BAYT_LOCAL_SERVED_DIR? | default \"\") != \"\") { ($env.BAYT_LOCAL_SERVED_DIR | path join \"caddy/release-scripts\") } else { \"/etc/caddy/release-scripts\" })); let rel = (if ($sfile | path exists) { open --raw $sfile | str trim } else { \"\" }); $env_lines = ($env_lines | append $\"PRONTO_RELEASE_SCRIPTS=($rel)\"); $extra_env = ($extra_env | merge { PRONTO_RELEASE_SCRIPTS: $rel }); ($env_lines | str join (char nl)) + (char nl) | save -f $env_file; def roots [v: any] { match ($v | describe | str replace -r '<.*' '') { \"record\" => { $v | items {|k, x| if $k == \"root\" and ($x | describe) == \"string\" { [$x] } else { roots $x } } | flatten }, \"list\" | \"table\" => { $v | each {|x| roots $x } | flatten }, _ => [] } }; with-env $extra_env { let adapted = (^caddy adapt --envfile $env_file --config $cfg_src --adapter caddyfile); for r in (roots ($adapted | from json | get -o apps.http) | uniq) { if ($r | path exists) { do { cd $r; glob \"**/*\" --no-dir } | where ($it | path type) == \"file\" and (not ($it | str ends-with \".etag\")) | each {|f| let etag = $\"($f).etag\"; if (not ($etag | path exists)) { let d = (open --raw $f | hash sha256); ((char dquote) + $d + (char dquote)) | save --raw -f $etag } } | ignore } }; exec caddy run --envfile $env_file --config $cfg_src --adapter caddyfile }",
+    "priority": 0,
+    "shell": "nu",
+    "stop": false,
+    "srcs": {
+      "globs": [],
+      "defaultGlobs": null,
+      "exclude": [],
+      "defaultExclude": null
+    },
+    "env": {
+      "ELECTRIC_SECRET": "${ELECTRIC_SECRET:-dev-electric-secret}",
+      "ORIGIN": [
+        "${ORIGIN:-https://",
+        {
+          "port": "door",
+          "part": "addr",
+          "host": "localhost",
+          "prefix": "",
+          "suffix": ""
+        },
+        "}"
+      ],
+      "PRONTO_UPSTREAM_ASSETS": {
+        "peer": "assets",
+        "port": "http",
+        "part": "addr",
+        "prefix": "",
+        "suffix": ""
+      },
+      "PRONTO_UPSTREAM_AUTH": {
+        "peer": "auth",
+        "port": "http",
+        "part": "addr",
+        "prefix": "",
+        "suffix": ""
+      },
+      "PRONTO_UPSTREAM_CRUD": {
+        "peer": "crud",
+        "port": "http",
+        "part": "addr",
+        "prefix": "",
+        "suffix": ""
+      },
+      "PRONTO_UPSTREAM_ELECTRIC": {
+        "peer": "electric",
+        "port": "http",
+        "part": "addr",
+        "prefix": "",
+        "suffix": ""
+      },
+      "PRONTO_UPSTREAM_RENDER": {
+        "peer": "render",
+        "port": "http",
+        "part": "addr",
+        "prefix": "",
+        "suffix": ""
+      },
+      "PRONTO_UPSTREAM_TICKER": {
+        "peer": "ticker",
+        "port": "http",
+        "part": "addr",
+        "prefix": "",
+        "suffix": ""
+      }
+    },
+    "after": {
+      "crud": "healthy"
+    },
+    "host": true,
+    "dockerfile": {
+      "do": "case \"${ORIGIN#http://}\" in \"$ORIGIN\") h=${ORIGIN#https://};; *) h=${ORIGIN#http://};; esac; case \"$h\" in \"$ORIGIN\"|\"\"|*[!A-Za-z0-9.:-]*) echo \"ORIGIN '$ORIGIN' is no origin: set it to the scheme and host readers reach the door at, as https://app.example\" >&2; exit 1;; esac; : > /etc/caddy/env; case \"$h\" in *:*) _p=${h##*:};; *) _p=8443;; esac; export CADDY_TLS_HOST_PORT=\"${CADDY_TLS_HOST_PORT:-$_p}\"; printf 'CADDY_TLS_HOST_PORT=%s\\n' \"$CADDY_TLS_HOST_PORT\" >> /etc/caddy/env; if [ -f /certs/localhost.pem ]; then export CADDY_TLS='/certs/localhost.pem /certs/localhost-key.pem'; printf 'CADDY_TLS=%s\\n' \"$CADDY_TLS\" >> /etc/caddy/env; fi; PRONTO_RELEASE_SCRIPTS=$(cat /etc/caddy/release-scripts); export PRONTO_RELEASE_SCRIPTS; printf 'PRONTO_RELEASE_SCRIPTS=%s\\n' \"$PRONTO_RELEASE_SCRIPTS\" >> /etc/caddy/env; set -e -o pipefail; roots=$(caddy adapt --envfile /etc/caddy/env --config /etc/caddy/Caddyfile --adapter caddyfile | awk '{ while (match($0, /\"root\":\"[^\"]*\"/)) { print substr($0, RSTART + 8, RLENGTH - 9); $0 = substr($0, RSTART + RLENGTH) } }' | sort -u); if [ -n \"$roots\" ]; then find $roots -type f ! -name '*.etag' -exec sh -c 'set -e; q=$1; shift; for f do h=$(sha256sum < \"$f\"); printf \"$q%s$q\" \"${h%% *}\" > \"$f.etag\"; done' sh '\"' {} +; fi; exec caddy run --envfile /etc/caddy/env --config /etc/caddy/Caddyfile --adapter caddyfile",
+      "shell": "sh"
+    }
+  },
+  "expose": {
+    "http": {
+      "port": 8080,
+      "env": "PORT"
+    },
+    "door": {
+      "port": 8443,
+      "udp": true,
+      "publish": {
+        "environment": "CADDY_TLS_HOST_PORT"
+      }
+    }
+  },
+  "cmds": [],
+  "cache": {
+    "full": false,
+    "similar": false
+  }
+}

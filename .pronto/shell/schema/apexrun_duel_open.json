@@ -1,0 +1,58 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 128
+      },
+      "name": "id",
+      "pk": true,
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "instance_id",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "actor",
+      "subject": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "enum": [
+        "create",
+        "join"
+      ],
+      "name": "kind",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "input",
+      "type": "json",
+      "required": true
+    },
+    {
+      "enum": [
+        "",
+        "accepted",
+        "rejected"
+      ],
+      "name": "outcome",
+      "type": "text",
+      "required": false
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "reason",
+      "type": "text",
+      "required": false
+    }
+  ]
+}

@@ -23,7 +23,7 @@ services:
     develop:
       watch:
       - action: sync+restart
-        path: ../docker/Caddyfile
+        path: ../.pronto/docker/Caddyfile
         target: /etc/caddy/Caddyfile
       - action: sync+restart
         path: ../.certs
@@ -41,11 +41,59 @@ services:
         path: ../offline-first-sw.js
         target: /srv/offline-first-sw.js
       - action: rebuild
-        path: ../shell/shell.yaml
-        target: /srv/shell/shell.yaml
+        path: ../.pronto/shell/index.json
+        target: /srv/.pronto/shell/index.json
       - action: rebuild
-        path: ../shell/shell.json
-        target: /srv/shell/shell.json
+        path: ../.pronto/shell/schema/apexrun_challenge_command.json
+        target: /srv/.pronto/shell/schema/apexrun_challenge_command.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/apexrun_challenge_open.json
+        target: /srv/.pronto/shell/schema/apexrun_challenge_open.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/apexrun_challenge_seat.json
+        target: /srv/.pronto/shell/schema/apexrun_challenge_seat.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/apexrun_duel_command.json
+        target: /srv/.pronto/shell/schema/apexrun_duel_command.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/apexrun_duel_open.json
+        target: /srv/.pronto/shell/schema/apexrun_duel_open.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/apexrun_duel_seat.json
+        target: /srv/.pronto/shell/schema/apexrun_duel_seat.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/apexrun_presence_command.json
+        target: /srv/.pronto/shell/schema/apexrun_presence_command.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/apexrun_presence_lease.json
+        target: /srv/.pronto/shell/schema/apexrun_presence_lease.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/apexrun_presence_public.json
+        target: /srv/.pronto/shell/schema/apexrun_presence_public.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/apexrun_presence_seat.json
+        target: /srv/.pronto/shell/schema/apexrun_presence_seat.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/high_score.json
+        target: /srv/.pronto/shell/schema/high_score.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/lobby_tab.json
+        target: /srv/.pronto/shell/schema/lobby_tab.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/run.json
+        target: /srv/.pronto/shell/schema/run.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/run_input.json
+        target: /srv/.pronto/shell/schema/run_input.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/run_milestone.json
+        target: /srv/.pronto/shell/schema/run_milestone.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/run_signal.json
+        target: /srv/.pronto/shell/schema/run_signal.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/arena.json
+        target: /srv/.pronto/shell/routes/arena.json
       - action: rebuild
         path: ../shell/design.css
         target: /srv/shell/design.css
@@ -92,8 +140,14 @@ services:
         path: ../ir.html
         target: /srv/docs/ir.html
       - action: rebuild
-        path: ../ir/card.css
-        target: /srv/docs/ir/card.css
+        path: ../.pronto/ir/card.css
+        target: /srv/docs/.pronto/ir/card.css
+      - action: rebuild
+        path: ../.pronto/ir/cards.js
+        target: /srv/docs/.pronto/ir/cards.js
+      - action: rebuild
+        path: ../.pronto/ir/cards.json
+        target: /srv/docs/.pronto/ir/cards.json
       - action: rebuild
         path: ../acceptance.md
         target: /srv/docs/acceptance.md
@@ -101,11 +155,11 @@ services:
         path: ../DESIGN.md
         target: /srv/docs/DESIGN.md
       - action: rebuild
-        path: ../ir/neighbourhood-app.svg
-        target: /srv/docs/ir/neighbourhood-app.svg
+        path: ../.pronto/ir/neighbourhood-app.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-app.svg
       - action: rebuild
-        path: ../ir/neighbourhood-arena.svg
-        target: /srv/docs/ir/neighbourhood-arena.svg
+        path: ../.pronto/ir/neighbourhood-arena.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-arena.svg
       - action: rebuild
         path: ../journal/2026-10-16-stitch-hud-telemetry.png
         target: /srv/docs/journal/2026-10-16-stitch-hud-telemetry.png

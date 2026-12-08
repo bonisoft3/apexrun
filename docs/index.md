@@ -5,6 +5,7 @@
 - [[../journal.html|Delivery journal]]
 - [[../ir.html|Application contract]]
 - [[../assets/README|Art pack and offline generation pipeline]]
+- [[machine-testing|Test batteries and Mecha machine coverage]]
 
 ## Archive
 

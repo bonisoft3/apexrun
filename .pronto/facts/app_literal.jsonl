@@ -1,0 +1,968 @@
+{"path":"shell/screens/arena.css","line":5,"decl":1,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":6,"decl":2,"prop":"padding","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":36,"decl":12,"prop":"background","value":"#000000","dimension":"color","norm":"#000000"}
+{"path":"shell/screens/arena.css","line":37,"decl":13,"prop":"color","value":"#FFFFFF","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":43,"decl":16,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":52,"decl":19,"prop":"transition","value":"0.35s","dimension":"motion","norm":"ms:350"}
+{"path":"shell/screens/arena.css","line":65,"decl":23,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":66,"decl":24,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":69,"decl":27,"prop":"font","value":"700 clamp(18px, 3vw, 28px) 'Russo One', system-ui, sans-serif","dimension":"shorthand","norm":"shorthand"}
+{"path":"shell/screens/arena.css","line":71,"decl":29,"prop":"color","value":"#ffb347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":78,"decl":32,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":79,"decl":33,"prop":"background","value":"#000000","dimension":"color","norm":"#000000"}
+{"path":"shell/screens/arena.css","line":92,"decl":38,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":99,"decl":42,"prop":"z-index","value":"150","dimension":"layer","norm":"int:150"}
+{"path":"shell/screens/arena.css","line":105,"decl":44,"prop":"top","value":"14px","dimension":"space","norm":"px:14"}
+{"path":"shell/screens/arena.css","line":106,"decl":45,"prop":"right","value":"80px","dimension":"space","norm":"px:80"}
+{"path":"shell/screens/arena.css","line":107,"decl":46,"prop":"z-index","value":"100","dimension":"layer","norm":"int:100"}
+{"path":"shell/screens/arena.css","line":108,"decl":47,"prop":"background","value":"rgba(13, 71, 161, 0.85)","dimension":"color","norm":"rgba(13,71,161,0.85)"}
+{"path":"shell/screens/arena.css","line":109,"decl":48,"prop":"border","value":"#4FC3F7","dimension":"color","norm":"#4fc3f7"}
+{"path":"shell/screens/arena.css","line":109,"decl":48,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":110,"decl":49,"prop":"border-radius","value":"6px","dimension":"radius","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":111,"decl":50,"prop":"color","value":"#E1F5FE","dimension":"color","norm":"#e1f5fe"}
+{"path":"shell/screens/arena.css","line":112,"decl":51,"prop":"padding","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":112,"decl":51,"prop":"padding","value":"14px","dimension":"space","norm":"px:14"}
+{"path":"shell/screens/arena.css","line":114,"decl":53,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":118,"decl":57,"prop":"box-shadow","value":"rgba(0, 0, 0, 0.6)","dimension":"shadow-color","norm":"rgba(0,0,0,0.6)"}
+{"path":"shell/screens/arena.css","line":120,"decl":59,"prop":"transition","value":"0.15s","dimension":"motion","norm":"ms:150"}
+{"path":"shell/screens/arena.css","line":125,"decl":61,"prop":"background","value":"#0288D1","dimension":"color","norm":"#0288d1"}
+{"path":"shell/screens/arena.css","line":126,"decl":62,"prop":"color","value":"#FFFFFF","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":127,"decl":63,"prop":"border-color","value":"#B3E5FC","dimension":"color","norm":"#b3e5fc"}
+{"path":"shell/screens/arena.css","line":128,"decl":64,"prop":"transform","value":"-1px","dimension":"space","norm":"px:-1"}
+{"path":"shell/screens/arena.css","line":134,"decl":66,"prop":"top","value":"60px","dimension":"space","norm":"px:60"}
+{"path":"shell/screens/arena.css","line":135,"decl":67,"prop":"right","value":"20px","dimension":"space","norm":"px:20"}
+{"path":"shell/screens/arena.css","line":139,"decl":71,"prop":"z-index","value":"150","dimension":"layer","norm":"int:150"}
+{"path":"shell/screens/arena.css","line":140,"decl":72,"prop":"background","value":"rgba(10, 25, 47, 0.94)","dimension":"color","norm":"rgba(10,25,47,0.94)"}
+{"path":"shell/screens/arena.css","line":141,"decl":73,"prop":"border","value":"#0288D1","dimension":"color","norm":"#0288d1"}
+{"path":"shell/screens/arena.css","line":141,"decl":73,"prop":"border","value":"2px","dimension":"rule","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":142,"decl":74,"prop":"border-radius","value":"12px","dimension":"radius","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":143,"decl":75,"prop":"padding","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":144,"decl":76,"prop":"box-shadow","value":"rgba(0, 0, 0, 0.8)","dimension":"shadow-color","norm":"rgba(0,0,0,0.8)"}
+{"path":"shell/screens/arena.css","line":144,"decl":76,"prop":"box-shadow","value":"rgba(2, 136, 209, 0.4)","dimension":"shadow-color","norm":"rgba(2,136,209,0.4)"}
+{"path":"shell/screens/arena.css","line":147,"decl":79,"prop":"transition","value":"0.2s","dimension":"motion","norm":"ms:200"}
+{"path":"shell/screens/arena.css","line":147,"decl":79,"prop":"transition","value":"0.2s","dimension":"motion","norm":"ms:200"}
+{"path":"shell/screens/arena.css","line":153,"decl":82,"prop":"transform","value":"-8px","dimension":"space","norm":"px:-8"}
+{"path":"shell/screens/arena.css","line":160,"decl":86,"prop":"border-bottom","value":"#1E88E5","dimension":"color","norm":"#1e88e5"}
+{"path":"shell/screens/arena.css","line":160,"decl":86,"prop":"border-bottom","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":161,"decl":87,"prop":"padding-bottom","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":162,"decl":88,"prop":"margin-bottom","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":166,"decl":89,"prop":"font-size","value":"14px","dimension":"text","norm":"rem:875"}
+{"path":"shell/screens/arena.css","line":168,"decl":91,"prop":"color","value":"#FFD54F","dimension":"color","norm":"#ffd54f"}
+{"path":"shell/screens/arena.css","line":174,"decl":94,"prop":"border","value":"#455A64","dimension":"color","norm":"#455a64"}
+{"path":"shell/screens/arena.css","line":174,"decl":94,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":175,"decl":95,"prop":"color","value":"#90A4AE","dimension":"color","norm":"#90a4ae"}
+{"path":"shell/screens/arena.css","line":176,"decl":96,"prop":"font-size","value":"14px","dimension":"text","norm":"rem:875"}
+{"path":"shell/screens/arena.css","line":177,"decl":97,"prop":"padding","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":177,"decl":97,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":178,"decl":98,"prop":"border-radius","value":"4px","dimension":"radius","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":183,"decl":100,"prop":"color","value":"#FFFFFF","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":184,"decl":101,"prop":"border-color","value":"#ECEFF1","dimension":"color","norm":"#eceff1"}
+{"path":"shell/screens/arena.css","line":191,"decl":104,"prop":"gap","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":192,"decl":105,"prop":"padding","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":193,"decl":106,"prop":"background","value":"rgba(0, 0, 0, 0.4)","dimension":"color","norm":"rgba(0,0,0,0.4)"}
+{"path":"shell/screens/arena.css","line":194,"decl":107,"prop":"border","value":"#1E88E5","dimension":"color","norm":"#1e88e5"}
+{"path":"shell/screens/arena.css","line":194,"decl":107,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":195,"decl":108,"prop":"border-radius","value":"8px","dimension":"radius","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":203,"decl":111,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":204,"decl":112,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":205,"decl":113,"prop":"color","value":"#81D4FA","dimension":"color","norm":"#81d4fa"}
+{"path":"shell/screens/arena.css","line":210,"decl":115,"prop":"accent-color","value":"#0288D1","dimension":"color","norm":"#0288d1"}
+{"path":"shell/screens/arena.css","line":215,"decl":117,"prop":"background","value":"#1565C0","dimension":"color","norm":"#1565c0"}
+{"path":"shell/screens/arena.css","line":217,"decl":119,"prop":"color","value":"#FFFFFF","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":219,"decl":121,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":221,"decl":123,"prop":"padding","value":"5px","dimension":"space","norm":"px:5"}
+{"path":"shell/screens/arena.css","line":221,"decl":123,"prop":"padding","value":"9px","dimension":"space","norm":"px:9"}
+{"path":"shell/screens/arena.css","line":222,"decl":124,"prop":"border-radius","value":"4px","dimension":"radius","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":227,"decl":126,"prop":"background","value":"#1E88E5","dimension":"color","norm":"#1e88e5"}
+{"path":"shell/screens/arena.css","line":231,"decl":127,"prop":"color","value":"#FFCA28","dimension":"color","norm":"#ffca28"}
+{"path":"shell/screens/arena.css","line":237,"decl":129,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":239,"decl":131,"prop":"z-index","value":"50","dimension":"layer","norm":"int:50"}
+{"path":"shell/screens/arena.css","line":244,"decl":132,"prop":"--outrun-orange","value":"#ff5e00","dimension":"color","norm":"#ff5e00"}
+{"path":"shell/screens/arena.css","line":245,"decl":133,"prop":"--outrun-cyan","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":246,"decl":134,"prop":"--outrun-gold","value":"#ffd700","dimension":"color","norm":"#ffd700"}
+{"path":"shell/screens/arena.css","line":247,"decl":135,"prop":"--outrun-magenta","value":"#ff0077","dimension":"color","norm":"#ff0077"}
+{"path":"shell/screens/arena.css","line":248,"decl":136,"prop":"--outrun-redline","value":"#ff1e42","dimension":"color","norm":"#ff1e42"}
+{"path":"shell/screens/arena.css","line":252,"decl":137,"prop":"text-shadow","value":"rgba(0, 240, 255, 0.75)","dimension":"shadow-color","norm":"rgba(0,240,255,0.75)"}
+{"path":"shell/screens/arena.css","line":252,"decl":137,"prop":"text-shadow","value":"rgba(0, 240, 255, 0.4)","dimension":"shadow-color","norm":"rgba(0,240,255,0.4)"}
+{"path":"shell/screens/arena.css","line":255,"decl":138,"prop":"text-shadow","value":"rgba(255, 94, 0, 0.8)","dimension":"shadow-color","norm":"rgba(255,94,0,0.8)"}
+{"path":"shell/screens/arena.css","line":255,"decl":138,"prop":"text-shadow","value":"rgba(255, 94, 0, 0.4)","dimension":"shadow-color","norm":"rgba(255,94,0,0.4)"}
+{"path":"shell/screens/arena.css","line":258,"decl":139,"prop":"text-shadow","value":"rgba(255, 215, 0, 0.8)","dimension":"shadow-color","norm":"rgba(255,215,0,0.8)"}
+{"path":"shell/screens/arena.css","line":258,"decl":139,"prop":"text-shadow","value":"rgba(255, 215, 0, 0.4)","dimension":"shadow-color","norm":"rgba(255,215,0,0.4)"}
+{"path":"shell/screens/arena.css","line":264,"decl":140,"prop":"background","value":"rgba(13, 17, 30, 0.42)","dimension":"color","norm":"rgba(13,17,30,0.42)"}
+{"path":"shell/screens/arena.css","line":264,"decl":140,"prop":"background","value":"rgba(6, 9, 18, 0.5)","dimension":"color","norm":"rgba(6,9,18,0.5)"}
+{"path":"shell/screens/arena.css","line":267,"decl":143,"prop":"border","value":"rgba(255, 255, 255, 0.1)","dimension":"color","norm":"rgba(255,255,255,0.1)"}
+{"path":"shell/screens/arena.css","line":267,"decl":143,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":268,"decl":144,"prop":"box-shadow","value":"rgba(0, 0, 0, 0.3)","dimension":"shadow-color","norm":"rgba(0,0,0,0.3)"}
+{"path":"shell/screens/arena.css","line":268,"decl":144,"prop":"box-shadow","value":"rgba(255, 255, 255, 0.1)","dimension":"shadow-color","norm":"rgba(255,255,255,0.1)"}
+{"path":"shell/screens/arena.css","line":269,"decl":145,"prop":"border-radius","value":"10px","dimension":"radius","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":272,"decl":146,"prop":"border-color","value":"rgba(255, 94, 0, 0.4)","dimension":"color","norm":"rgba(255,94,0,0.4)"}
+{"path":"shell/screens/arena.css","line":273,"decl":147,"prop":"box-shadow","value":"rgba(0, 0, 0, 0.7)","dimension":"shadow-color","norm":"rgba(0,0,0,0.7)"}
+{"path":"shell/screens/arena.css","line":273,"decl":147,"prop":"box-shadow","value":"rgba(255, 94, 0, 0.15)","dimension":"shadow-color","norm":"rgba(255,94,0,0.15)"}
+{"path":"shell/screens/arena.css","line":285,"decl":152,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":287,"decl":154,"prop":"z-index","value":"50","dimension":"layer","norm":"int:50"}
+{"path":"shell/screens/arena.css","line":291,"decl":158,"prop":"padding","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":291,"decl":158,"prop":"padding","value":"20px","dimension":"space","norm":"px:20"}
+{"path":"shell/screens/arena.css","line":293,"decl":160,"prop":"color","value":"#FFFFFF","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":301,"decl":165,"prop":"gap","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":309,"decl":170,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":316,"decl":174,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":320,"decl":175,"prop":"padding","value":"3px","dimension":"space","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":320,"decl":175,"prop":"padding","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":321,"decl":176,"prop":"background","value":"#ff5e00","dimension":"color","norm":"#ff5e00"}
+{"path":"shell/screens/arena.css","line":321,"decl":176,"prop":"background","value":"#ff1e42","dimension":"color","norm":"#ff1e42"}
+{"path":"shell/screens/arena.css","line":322,"decl":177,"prop":"border","value":"rgba(255, 215, 0, 0.5)","dimension":"color","norm":"rgba(255,215,0,0.5)"}
+{"path":"shell/screens/arena.css","line":322,"decl":177,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":323,"decl":178,"prop":"border-radius","value":"3px","dimension":"radius","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":324,"decl":179,"prop":"box-shadow","value":"rgba(255, 94, 0, 0.5)","dimension":"shadow-color","norm":"rgba(255,94,0,0.5)"}
+{"path":"shell/screens/arena.css","line":326,"decl":181,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":328,"decl":183,"prop":"color","value":"#000","dimension":"color","norm":"#000000"}
+{"path":"shell/screens/arena.css","line":333,"decl":185,"prop":"padding","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":333,"decl":185,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":334,"decl":186,"prop":"background","value":"rgba(0, 0, 0, 0.8)","dimension":"color","norm":"rgba(0,0,0,0.8)"}
+{"path":"shell/screens/arena.css","line":335,"decl":187,"prop":"border","value":"rgba(0, 240, 255, 0.6)","dimension":"color","norm":"rgba(0,240,255,0.6)"}
+{"path":"shell/screens/arena.css","line":335,"decl":187,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":336,"decl":188,"prop":"border-radius","value":"3px","dimension":"radius","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":338,"decl":190,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":340,"decl":192,"prop":"color","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":346,"decl":195,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":348,"decl":197,"prop":"color","value":"#B0BEC5","dimension":"color","norm":"#b0bec5"}
+{"path":"shell/screens/arena.css","line":352,"decl":198,"prop":"padding","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":352,"decl":198,"prop":"padding","value":"14px","dimension":"space","norm":"px:14"}
+{"path":"shell/screens/arena.css","line":353,"decl":199,"prop":"border-left","value":"#ff5e00","dimension":"color","norm":"#ff5e00"}
+{"path":"shell/screens/arena.css","line":353,"decl":199,"prop":"border-left","value":"4px","dimension":"rule","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":360,"decl":203,"prop":"margin-bottom","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":365,"decl":205,"prop":"font-size","value":"18px","dimension":"text","norm":"rem:1125"}
+{"path":"shell/screens/arena.css","line":369,"decl":209,"prop":"background","value":"#ffffff","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":369,"decl":209,"prop":"background","value":"#ffd54f","dimension":"color","norm":"#ffd54f"}
+{"path":"shell/screens/arena.css","line":369,"decl":209,"prop":"background","value":"#ffb300","dimension":"color","norm":"#ffb300"}
+{"path":"shell/screens/arena.css","line":372,"decl":212,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":377,"decl":214,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":379,"decl":216,"prop":"color","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":385,"decl":219,"prop":"background","value":"rgba(10, 15, 25, 0.9)","dimension":"color","norm":"rgba(10,15,25,0.9)"}
+{"path":"shell/screens/arena.css","line":386,"decl":220,"prop":"border","value":"rgba(255, 255, 255, 0.15)","dimension":"color","norm":"rgba(255,255,255,0.15)"}
+{"path":"shell/screens/arena.css","line":386,"decl":220,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":387,"decl":221,"prop":"border-radius","value":"3px","dimension":"radius","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":389,"decl":223,"prop":"margin","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":389,"decl":223,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":389,"decl":223,"prop":"margin","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":389,"decl":223,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":394,"decl":225,"prop":"background","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":394,"decl":225,"prop":"background","value":"#ffd700","dimension":"color","norm":"#ffd700"}
+{"path":"shell/screens/arena.css","line":394,"decl":225,"prop":"background","value":"#ff5e00","dimension":"color","norm":"#ff5e00"}
+{"path":"shell/screens/arena.css","line":395,"decl":226,"prop":"border-radius","value":"3px","dimension":"radius","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":396,"decl":227,"prop":"box-shadow","value":"#ff5e00","dimension":"shadow-color","norm":"#ff5e00"}
+{"path":"shell/screens/arena.css","line":397,"decl":228,"prop":"transition","value":"0.1s","dimension":"motion","norm":"ms:100"}
+{"path":"shell/screens/arena.css","line":404,"decl":232,"prop":"padding-top","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":405,"decl":233,"prop":"border-top","value":"rgba(255, 255, 255, 0.1)","dimension":"color","norm":"rgba(255,255,255,0.1)"}
+{"path":"shell/screens/arena.css","line":405,"decl":233,"prop":"border-top","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":410,"decl":235,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":411,"decl":236,"prop":"color","value":"#90A4AE","dimension":"color","norm":"#90a4ae"}
+{"path":"shell/screens/arena.css","line":417,"decl":239,"prop":"font-size","value":"16px","dimension":"text","norm":"rem:1000"}
+{"path":"shell/screens/arena.css","line":419,"decl":241,"prop":"color","value":"#ffffff","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":424,"decl":243,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":425,"decl":244,"prop":"color","value":"#ffd700","dimension":"color","norm":"#ffd700"}
+{"path":"shell/screens/arena.css","line":436,"decl":248,"prop":"padding","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":436,"decl":248,"prop":"padding","value":"24px","dimension":"space","norm":"px:24"}
+{"path":"shell/screens/arena.css","line":445,"decl":254,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":447,"decl":256,"prop":"color","value":"#90A4AE","dimension":"color","norm":"#90a4ae"}
+{"path":"shell/screens/arena.css","line":449,"decl":258,"prop":"margin-top","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":455,"decl":261,"prop":"gap","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":461,"decl":264,"prop":"font-size","value":"48px","dimension":"text","norm":"rem:3000"}
+{"path":"shell/screens/arena.css","line":462,"decl":265,"prop":"color","value":"#ffd700","dimension":"color","norm":"#ffd700"}
+{"path":"shell/screens/arena.css","line":463,"decl":266,"prop":"line-height","value":"1","dimension":"leading","norm":"num:1000"}
+{"path":"shell/screens/arena.css","line":467,"decl":267,"prop":"font-size","value":"28px","dimension":"text","norm":"rem:1750"}
+{"path":"shell/screens/arena.css","line":468,"decl":268,"prop":"color","value":"#ffd700","dimension":"color","norm":"#ffd700"}
+{"path":"shell/screens/arena.css","line":473,"decl":270,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":475,"decl":272,"prop":"color","value":"rgba(255, 215, 0, 0.7)","dimension":"color","norm":"rgba(255,215,0,0.7)"}
+{"path":"shell/screens/arena.css","line":476,"decl":273,"prop":"margin-left","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":482,"decl":276,"prop":"gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":483,"decl":277,"prop":"margin-top","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":490,"decl":281,"prop":"background","value":"#10b981","dimension":"color","norm":"#10b981"}
+{"path":"shell/screens/arena.css","line":491,"decl":282,"prop":"box-shadow","value":"#10b981","dimension":"shadow-color","norm":"#10b981"}
+{"path":"shell/screens/arena.css","line":496,"decl":284,"prop":"font-size","value":"9px","dimension":"text","norm":"rem:563"}
+{"path":"shell/screens/arena.css","line":497,"decl":285,"prop":"color","value":"#10b981","dimension":"color","norm":"#10b981"}
+{"path":"shell/screens/arena.css","line":507,"decl":291,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":511,"decl":292,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":511,"decl":292,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":519,"decl":297,"prop":"padding-bottom","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":520,"decl":298,"prop":"margin-bottom","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":521,"decl":299,"prop":"border-bottom","value":"rgba(255, 255, 255, 0.1)","dimension":"color","norm":"rgba(255,255,255,0.1)"}
+{"path":"shell/screens/arena.css","line":521,"decl":299,"prop":"border-bottom","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":527,"decl":302,"prop":"gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":534,"decl":306,"prop":"background","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":535,"decl":307,"prop":"box-shadow","value":"#00f0ff","dimension":"shadow-color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":540,"decl":309,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":542,"decl":311,"prop":"color","value":"#E2E8F0","dimension":"color","norm":"#e2e8f0"}
+{"path":"shell/screens/arena.css","line":548,"decl":314,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":550,"decl":316,"prop":"color","value":"#ff5e00","dimension":"color","norm":"#ff5e00"}
+{"path":"shell/screens/arena.css","line":564,"decl":324,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":566,"decl":326,"prop":"margin-bottom","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":570,"decl":327,"prop":"color","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":574,"decl":328,"prop":"color","value":"#ff5e00","dimension":"color","norm":"#ff5e00"}
+{"path":"shell/screens/arena.css","line":578,"decl":329,"prop":"font-size","value":"8px","dimension":"text","norm":"rem:500"}
+{"path":"shell/screens/arena.css","line":579,"decl":330,"prop":"padding","value":"1px","dimension":"space","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":579,"decl":330,"prop":"padding","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":580,"decl":331,"prop":"background","value":"rgba(0, 100, 150, 0.6)","dimension":"color","norm":"rgba(0,100,150,0.6)"}
+{"path":"shell/screens/arena.css","line":581,"decl":332,"prop":"border-radius","value":"2px","dimension":"radius","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":582,"decl":333,"prop":"color","value":"#80d8ff","dimension":"color","norm":"#80d8ff"}
+{"path":"shell/screens/arena.css","line":586,"decl":334,"prop":"font-size","value":"8px","dimension":"text","norm":"rem:500"}
+{"path":"shell/screens/arena.css","line":587,"decl":335,"prop":"padding","value":"1px","dimension":"space","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":587,"decl":335,"prop":"padding","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":588,"decl":336,"prop":"background","value":"rgba(150, 50, 0, 0.6)","dimension":"color","norm":"rgba(150,50,0,0.6)"}
+{"path":"shell/screens/arena.css","line":589,"decl":337,"prop":"border-radius","value":"2px","dimension":"radius","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":590,"decl":338,"prop":"color","value":"#ffcc80","dimension":"color","norm":"#ffcc80"}
+{"path":"shell/screens/arena.css","line":600,"decl":341,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":600,"decl":341,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":604,"decl":345,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":609,"decl":347,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":615,"decl":350,"prop":"font-size","value":"12px","dimension":"text","norm":"rem:750"}
+{"path":"shell/screens/arena.css","line":619,"decl":351,"prop":"background","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":620,"decl":352,"prop":"color","value":"#141A24","dimension":"color","norm":"#141a24"}
+{"path":"shell/screens/arena.css","line":625,"decl":354,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":626,"decl":355,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":632,"decl":358,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":638,"decl":361,"prop":"gap","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":640,"decl":363,"prop":"background","value":"rgba(0, 0, 0, 0.5)","dimension":"color","norm":"rgba(0,0,0,0.5)"}
+{"path":"shell/screens/arena.css","line":641,"decl":364,"prop":"padding","value":"1px","dimension":"space","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":641,"decl":364,"prop":"padding","value":"3px","dimension":"space","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":642,"decl":365,"prop":"border-radius","value":"3px","dimension":"radius","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":643,"decl":366,"prop":"border","value":"rgba(255, 255, 255, 0.1)","dimension":"color","norm":"rgba(255,255,255,0.1)"}
+{"path":"shell/screens/arena.css","line":643,"decl":366,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":649,"decl":369,"prop":"border-radius","value":"1px","dimension":"radius","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":649,"decl":369,"prop":"border-radius","value":"1px","dimension":"radius","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":649,"decl":369,"prop":"border-radius","value":"0","dimension":"radius","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":649,"decl":369,"prop":"border-radius","value":"0","dimension":"radius","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":650,"decl":370,"prop":"background","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":653,"decl":371,"prop":"background","value":"#FF7A59","dimension":"color","norm":"#ff7a59"}
+{"path":"shell/screens/arena.css","line":654,"decl":372,"prop":"background","value":"#FF4F8B","dimension":"color","norm":"#ff4f8b"}
+{"path":"shell/screens/arena.css","line":663,"decl":376,"prop":"font-size","value":"9px","dimension":"text","norm":"rem:563"}
+{"path":"shell/screens/arena.css","line":664,"decl":377,"prop":"color","value":"#90A4AE","dimension":"color","norm":"#90a4ae"}
+{"path":"shell/screens/arena.css","line":668,"decl":378,"prop":"padding","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":668,"decl":378,"prop":"padding","value":"3px","dimension":"space","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":669,"decl":379,"prop":"background","value":"rgba(255, 255, 255, 0.15)","dimension":"color","norm":"rgba(255,255,255,0.15)"}
+{"path":"shell/screens/arena.css","line":670,"decl":380,"prop":"border-radius","value":"2px","dimension":"radius","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":671,"decl":381,"prop":"color","value":"#ffffff","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":677,"decl":384,"prop":"font-size","value":"15px","dimension":"text","norm":"rem:938"}
+{"path":"shell/screens/arena.css","line":679,"decl":386,"prop":"color","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":688,"decl":392,"prop":"background","value":"rgba(255, 255, 255, 0.08)","dimension":"color","norm":"rgba(255,255,255,0.08)"}
+{"path":"shell/screens/arena.css","line":689,"decl":393,"prop":"border","value":"rgba(255, 255, 255, 0.2)","dimension":"color","norm":"rgba(255,255,255,0.2)"}
+{"path":"shell/screens/arena.css","line":689,"decl":393,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":690,"decl":394,"prop":"border-radius","value":"3px","dimension":"radius","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":691,"decl":395,"prop":"padding","value":"3px","dimension":"space","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":691,"decl":395,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":693,"decl":397,"prop":"font-size","value":"9px","dimension":"text","norm":"rem:563"}
+{"path":"shell/screens/arena.css","line":695,"decl":399,"prop":"color","value":"#E2E8F0","dimension":"color","norm":"#e2e8f0"}
+{"path":"shell/screens/arena.css","line":697,"decl":401,"prop":"transition","value":"0.15s","dimension":"motion","norm":"ms:150"}
+{"path":"shell/screens/arena.css","line":701,"decl":402,"prop":"background","value":"rgba(255, 255, 255, 0.2)","dimension":"color","norm":"rgba(255,255,255,0.2)"}
+{"path":"shell/screens/arena.css","line":707,"decl":404,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":718,"decl":412,"prop":"transform","value":"-24px","dimension":"space","norm":"px:-24"}
+{"path":"shell/screens/arena.css","line":725,"decl":416,"prop":"background","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":731,"decl":419,"prop":"border","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":731,"decl":419,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":733,"decl":421,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":733,"decl":421,"prop":"margin","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":741,"decl":425,"prop":"gap","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":750,"decl":430,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":755,"decl":432,"prop":"padding","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":755,"decl":432,"prop":"padding","value":"14px","dimension":"space","norm":"px:14"}
+{"path":"shell/screens/arena.css","line":756,"decl":433,"prop":"border-left","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":756,"decl":433,"prop":"border-left","value":"4px","dimension":"rule","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":763,"decl":437,"prop":"padding-bottom","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":764,"decl":438,"prop":"margin-bottom","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":765,"decl":439,"prop":"border-bottom","value":"rgba(255, 255, 255, 0.1)","dimension":"color","norm":"rgba(255,255,255,0.1)"}
+{"path":"shell/screens/arena.css","line":765,"decl":439,"prop":"border-bottom","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":770,"decl":441,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":772,"decl":443,"prop":"color","value":"#CFD8DC","dimension":"color","norm":"#cfd8dc"}
+{"path":"shell/screens/arena.css","line":778,"decl":446,"prop":"font-size","value":"9px","dimension":"text","norm":"rem:563"}
+{"path":"shell/screens/arena.css","line":780,"decl":448,"prop":"color","value":"#10b981","dimension":"color","norm":"#10b981"}
+{"path":"shell/screens/arena.css","line":781,"decl":449,"prop":"background","value":"rgba(6, 78, 59, 0.6)","dimension":"color","norm":"rgba(6,78,59,0.6)"}
+{"path":"shell/screens/arena.css","line":782,"decl":450,"prop":"border","value":"rgba(16, 185, 129, 0.4)","dimension":"color","norm":"rgba(16,185,129,0.4)"}
+{"path":"shell/screens/arena.css","line":782,"decl":450,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":783,"decl":451,"prop":"padding","value":"1px","dimension":"space","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":783,"decl":451,"prop":"padding","value":"5px","dimension":"space","norm":"px:5"}
+{"path":"shell/screens/arena.css","line":784,"decl":452,"prop":"border-radius","value":"3px","dimension":"radius","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":790,"decl":455,"prop":"gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":796,"decl":458,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":801,"decl":460,"prop":"color","value":"#90A4AE","dimension":"color","norm":"#90a4ae"}
+{"path":"shell/screens/arena.css","line":804,"decl":463,"prop":"gap","value":"5px","dimension":"space","norm":"px:5"}
+{"path":"shell/screens/arena.css","line":811,"decl":467,"prop":"background","value":"#ff1e42","dimension":"color","norm":"#ff1e42"}
+{"path":"shell/screens/arena.css","line":812,"decl":468,"prop":"box-shadow","value":"#ff1e42","dimension":"shadow-color","norm":"#ff1e42"}
+{"path":"shell/screens/arena.css","line":818,"decl":471,"prop":"color","value":"#ffd700","dimension":"color","norm":"#ffd700"}
+{"path":"shell/screens/arena.css","line":823,"decl":473,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":825,"decl":475,"prop":"color","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":831,"decl":478,"prop":"gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":832,"decl":479,"prop":"margin-top","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":836,"decl":480,"prop":"background","value":"rgba(0, 0, 0, 0.45)","dimension":"color","norm":"rgba(0,0,0,0.45)"}
+{"path":"shell/screens/arena.css","line":837,"decl":481,"prop":"border","value":"rgba(255, 255, 255, 0.08)","dimension":"color","norm":"rgba(255,255,255,0.08)"}
+{"path":"shell/screens/arena.css","line":837,"decl":481,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":838,"decl":482,"prop":"border-radius","value":"4px","dimension":"radius","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":839,"decl":483,"prop":"padding","value":"5px","dimension":"space","norm":"px:5"}
+{"path":"shell/screens/arena.css","line":839,"decl":483,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":844,"decl":485,"prop":"font-size","value":"8px","dimension":"text","norm":"rem:500"}
+{"path":"shell/screens/arena.css","line":845,"decl":486,"prop":"color","value":"#90A4AE","dimension":"color","norm":"#90a4ae"}
+{"path":"shell/screens/arena.css","line":851,"decl":489,"prop":"font-size","value":"12px","dimension":"text","norm":"rem:750"}
+{"path":"shell/screens/arena.css","line":853,"decl":491,"prop":"color","value":"#ffffff","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":856,"decl":492,"prop":"color","value":"#ff5e00","dimension":"color","norm":"#ff5e00"}
+{"path":"shell/screens/arena.css","line":856,"decl":493,"prop":"font-size","value":"9px","dimension":"text","norm":"rem:563"}
+{"path":"shell/screens/arena.css","line":857,"decl":494,"prop":"color","value":"#ffffff","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":857,"decl":495,"prop":"font-size","value":"9px","dimension":"text","norm":"rem:563"}
+{"path":"shell/screens/arena.css","line":863,"decl":499,"prop":"padding-top","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":864,"decl":500,"prop":"border-top","value":"rgba(255, 255, 255, 0.1)","dimension":"color","norm":"rgba(255,255,255,0.1)"}
+{"path":"shell/screens/arena.css","line":864,"decl":500,"prop":"border-top","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":869,"decl":502,"prop":"font-size","value":"9px","dimension":"text","norm":"rem:563"}
+{"path":"shell/screens/arena.css","line":871,"decl":504,"prop":"color","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":878,"decl":508,"prop":"gap","value":"3px","dimension":"space","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":884,"decl":511,"prop":"background","value":"rgba(0, 240, 255, 0.2)","dimension":"color","norm":"rgba(0,240,255,0.2)"}
+{"path":"shell/screens/arena.css","line":885,"decl":512,"prop":"border-radius","value":"1px","dimension":"radius","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":889,"decl":513,"prop":"background","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":890,"decl":514,"prop":"box-shadow","value":"#00f0ff","dimension":"shadow-color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":895,"decl":516,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":899,"decl":517,"prop":"background","value":"rgba(0, 0, 0, 0.75)","dimension":"color","norm":"rgba(0,0,0,0.75)"}
+{"path":"shell/screens/arena.css","line":900,"decl":518,"prop":"border","value":"rgba(255, 255, 255, 0.25)","dimension":"color","norm":"rgba(255,255,255,0.25)"}
+{"path":"shell/screens/arena.css","line":900,"decl":518,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":901,"decl":519,"prop":"border-radius","value":"4px","dimension":"radius","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":902,"decl":520,"prop":"padding","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":902,"decl":520,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":904,"decl":522,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":907,"decl":525,"prop":"color","value":"#CFD8DC","dimension":"color","norm":"#cfd8dc"}
+{"path":"shell/screens/arena.css","line":909,"decl":527,"prop":"transition","value":"0.15s","dimension":"motion","norm":"ms:150"}
+{"path":"shell/screens/arena.css","line":913,"decl":528,"prop":"background","value":"rgba(255, 255, 255, 0.18)","dimension":"color","norm":"rgba(255,255,255,0.18)"}
+{"path":"shell/screens/arena.css","line":914,"decl":529,"prop":"color","value":"#ffffff","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":921,"decl":532,"prop":"padding-bottom","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":925,"decl":533,"prop":"padding","value":"5px","dimension":"space","norm":"px:5"}
+{"path":"shell/screens/arena.css","line":925,"decl":533,"prop":"padding","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":926,"decl":534,"prop":"border-radius","value":"20px","dimension":"radius","norm":"px:20"}
+{"path":"shell/screens/arena.css","line":927,"decl":535,"prop":"background","value":"rgba(0, 0, 0, 0.65)","dimension":"color","norm":"rgba(0,0,0,0.65)"}
+{"path":"shell/screens/arena.css","line":930,"decl":538,"prop":"gap","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":932,"decl":540,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":933,"decl":541,"prop":"color","value":"#90A4AE","dimension":"color","norm":"#90a4ae"}
+{"path":"shell/screens/arena.css","line":940,"decl":545,"prop":"background","value":"#607D8B","dimension":"color","norm":"#607d8b"}
+{"path":"shell/screens/arena.css","line":943,"decl":546,"prop":"color","value":"#ffffff","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":944,"decl":547,"prop":"color","value":"#34d399","dimension":"color","norm":"#34d399"}
+{"path":"shell/screens/arena.css","line":945,"decl":548,"prop":"color","value":"#fbbf24","dimension":"color","norm":"#fbbf24"}
+{"path":"shell/screens/arena.css","line":955,"decl":552,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":955,"decl":552,"prop":"padding","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":959,"decl":556,"prop":"gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":966,"decl":560,"prop":"padding-bottom","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":967,"decl":561,"prop":"border-bottom","value":"rgba(255, 255, 255, 0.1)","dimension":"color","norm":"rgba(255,255,255,0.1)"}
+{"path":"shell/screens/arena.css","line":967,"decl":561,"prop":"border-bottom","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":972,"decl":563,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":974,"decl":565,"prop":"color","value":"#B0BEC5","dimension":"color","norm":"#b0bec5"}
+{"path":"shell/screens/arena.css","line":981,"decl":569,"prop":"background","value":"rgba(0, 0, 0, 0.7)","dimension":"color","norm":"rgba(0,0,0,0.7)"}
+{"path":"shell/screens/arena.css","line":982,"decl":570,"prop":"border","value":"rgba(255, 255, 255, 0.15)","dimension":"color","norm":"rgba(255,255,255,0.15)"}
+{"path":"shell/screens/arena.css","line":982,"decl":570,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":983,"decl":571,"prop":"border-radius","value":"4px","dimension":"radius","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":984,"decl":572,"prop":"padding","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":985,"decl":573,"prop":"gap","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":989,"decl":574,"prop":"padding","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":989,"decl":574,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":990,"decl":575,"prop":"border-radius","value":"3px","dimension":"radius","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":992,"decl":577,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":994,"decl":579,"prop":"color","value":"#78909C","dimension":"color","norm":"#78909c"}
+{"path":"shell/screens/arena.css","line":998,"decl":580,"prop":"background","value":"#ff5e00","dimension":"color","norm":"#ff5e00"}
+{"path":"shell/screens/arena.css","line":998,"decl":580,"prop":"background","value":"#ff1e42","dimension":"color","norm":"#ff1e42"}
+{"path":"shell/screens/arena.css","line":999,"decl":581,"prop":"color","value":"#ffffff","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":1001,"decl":583,"prop":"box-shadow","value":"rgba(255, 94, 0, 0.6)","dimension":"shadow-color","norm":"rgba(255,94,0,0.6)"}
+{"path":"shell/screens/arena.css","line":1007,"decl":586,"prop":"gap","value":"3px","dimension":"space","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":1014,"decl":590,"prop":"font-size","value":"9px","dimension":"text","norm":"rem:563"}
+{"path":"shell/screens/arena.css","line":1015,"decl":591,"prop":"color","value":"#90A4AE","dimension":"color","norm":"#90a4ae"}
+{"path":"shell/screens/arena.css","line":1020,"decl":593,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":1022,"decl":595,"prop":"color","value":"#ff5e00","dimension":"color","norm":"#ff5e00"}
+{"path":"shell/screens/arena.css","line":1028,"decl":598,"prop":"gap","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":1030,"decl":600,"prop":"background","value":"rgba(0, 0, 0, 0.6)","dimension":"color","norm":"rgba(0,0,0,0.6)"}
+{"path":"shell/screens/arena.css","line":1031,"decl":601,"prop":"padding","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":1032,"decl":602,"prop":"border-radius","value":"4px","dimension":"radius","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":1033,"decl":603,"prop":"border","value":"rgba(255, 255, 255, 0.1)","dimension":"color","norm":"rgba(255,255,255,0.1)"}
+{"path":"shell/screens/arena.css","line":1033,"decl":603,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1038,"decl":605,"prop":"border-radius","value":"1px","dimension":"radius","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1040,"decl":607,"prop":"transition","value":"0.05s","dimension":"motion","norm":"ms:50"}
+{"path":"shell/screens/arena.css","line":1043,"decl":608,"prop":"background","value":"#10b981","dimension":"color","norm":"#10b981"}
+{"path":"shell/screens/arena.css","line":1044,"decl":609,"prop":"background","value":"#fbbf24","dimension":"color","norm":"#fbbf24"}
+{"path":"shell/screens/arena.css","line":1045,"decl":610,"prop":"background","value":"#ff5e00","dimension":"color","norm":"#ff5e00"}
+{"path":"shell/screens/arena.css","line":1046,"decl":611,"prop":"background","value":"#ff1e42","dimension":"color","norm":"#ff1e42"}
+{"path":"shell/screens/arena.css","line":1051,"decl":613,"prop":"box-shadow","value":"#10b981","dimension":"shadow-color","norm":"#10b981"}
+{"path":"shell/screens/arena.css","line":1052,"decl":614,"prop":"box-shadow","value":"#fbbf24","dimension":"shadow-color","norm":"#fbbf24"}
+{"path":"shell/screens/arena.css","line":1053,"decl":615,"prop":"box-shadow","value":"#ff5e00","dimension":"shadow-color","norm":"#ff5e00"}
+{"path":"shell/screens/arena.css","line":1054,"decl":616,"prop":"box-shadow","value":"#ff1e42","dimension":"shadow-color","norm":"#ff1e42"}
+{"path":"shell/screens/arena.css","line":1060,"decl":620,"prop":"margin-top","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":1070,"decl":624,"prop":"font-size","value":"9px","dimension":"text","norm":"rem:563"}
+{"path":"shell/screens/arena.css","line":1071,"decl":625,"prop":"color","value":"#90A4AE","dimension":"color","norm":"#90a4ae"}
+{"path":"shell/screens/arena.css","line":1078,"decl":629,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":1080,"decl":631,"prop":"color","value":"#10b981","dimension":"color","norm":"#10b981"}
+{"path":"shell/screens/arena.css","line":1090,"decl":635,"prop":"font-size","value":"48px","dimension":"text","norm":"rem:3000"}
+{"path":"shell/screens/arena.css","line":1093,"decl":638,"prop":"color","value":"#ffffff","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":1094,"decl":639,"prop":"line-height","value":"1","dimension":"leading","norm":"num:1000"}
+{"path":"shell/screens/arena.css","line":1099,"decl":641,"prop":"font-size","value":"13px","dimension":"text","norm":"rem:813"}
+{"path":"shell/screens/arena.css","line":1101,"decl":643,"prop":"color","value":"#ffd700","dimension":"color","norm":"#ffd700"}
+{"path":"shell/screens/arena.css","line":1102,"decl":644,"prop":"margin-left","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":1109,"decl":648,"prop":"padding-top","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1110,"decl":649,"prop":"border-top","value":"rgba(255, 255, 255, 0.1)","dimension":"color","norm":"rgba(255,255,255,0.1)"}
+{"path":"shell/screens/arena.css","line":1110,"decl":649,"prop":"border-top","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1112,"decl":651,"prop":"font-size","value":"9px","dimension":"text","norm":"rem:563"}
+{"path":"shell/screens/arena.css","line":1113,"decl":652,"prop":"color","value":"#90A4AE","dimension":"color","norm":"#90a4ae"}
+{"path":"shell/screens/arena.css","line":1114,"decl":653,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1119,"decl":655,"prop":"--nitro","value":"#ffd700","dimension":"color","norm":"#ffd700"}
+{"path":"shell/screens/arena.css","line":1120,"decl":656,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":1125,"decl":661,"prop":"gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1127,"decl":662,"prop":"--nitro","value":"#4de8ff","dimension":"color","norm":"#4de8ff"}
+{"path":"shell/screens/arena.css","line":1128,"decl":663,"prop":"--nitro","value":"#78909c","dimension":"color","norm":"#78909c"}
+{"path":"shell/screens/arena.css","line":1134,"decl":667,"prop":"border-radius","value":"3px","dimension":"radius","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":1135,"decl":668,"prop":"background","value":"rgba(255, 255, 255, 0.12)","dimension":"color","norm":"rgba(255,255,255,0.12)"}
+{"path":"shell/screens/arena.css","line":1140,"decl":671,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1140,"decl":671,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1140,"decl":671,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1147,"decl":675,"prop":"top","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1148,"decl":676,"prop":"bottom","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1150,"decl":678,"prop":"background","value":"rgba(0, 0, 0, 0.7)","dimension":"color","norm":"rgba(0,0,0,0.7)"}
+{"path":"shell/screens/arena.css","line":1157,"decl":682,"prop":"left","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1158,"decl":683,"prop":"right","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1164,"decl":689,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1164,"decl":689,"prop":"padding","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":1165,"decl":690,"prop":"border-radius","value":"6px","dimension":"radius","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1166,"decl":691,"prop":"background","value":"rgba(12, 16, 24, 0.75)","dimension":"color","norm":"rgba(12,16,24,0.75)"}
+{"path":"shell/screens/arena.css","line":1167,"decl":692,"prop":"color","value":"#FFFFFF","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":1168,"decl":693,"prop":"font","value":"700 16px/1.2 system-ui, sans-serif","dimension":"shorthand","norm":"shorthand"}
+{"path":"shell/screens/arena.css","line":1171,"decl":696,"prop":"animation","value":"1.1s","dimension":"motion","norm":"ms:1100"}
+{"path":"shell/screens/arena.css","line":1180,"decl":701,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1181,"decl":702,"prop":"background","value":"rgba(4, 10, 20, 0.85)","dimension":"color","norm":"rgba(4,10,20,0.85)"}
+{"path":"shell/screens/arena.css","line":1182,"decl":703,"prop":"z-index","value":"200","dimension":"layer","norm":"int:200"}
+{"path":"shell/screens/arena.css","line":1190,"decl":708,"prop":"background","value":"rgba(10, 25, 47, 0.96)","dimension":"color","norm":"rgba(10,25,47,0.96)"}
+{"path":"shell/screens/arena.css","line":1191,"decl":709,"prop":"border","value":"#0288D1","dimension":"color","norm":"#0288d1"}
+{"path":"shell/screens/arena.css","line":1191,"decl":709,"prop":"border","value":"2px","dimension":"rule","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":1192,"decl":710,"prop":"border-radius","value":"14px","dimension":"radius","norm":"px:14"}
+{"path":"shell/screens/arena.css","line":1193,"decl":711,"prop":"padding","value":"28px","dimension":"space","norm":"px:28"}
+{"path":"shell/screens/arena.css","line":1193,"decl":711,"prop":"padding","value":"36px","dimension":"space","norm":"px:36"}
+{"path":"shell/screens/arena.css","line":1197,"decl":715,"prop":"gap","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":1201,"decl":719,"prop":"box-shadow","value":"rgba(0, 0, 0, 0.9)","dimension":"shadow-color","norm":"rgba(0,0,0,0.9)"}
+{"path":"shell/screens/arena.css","line":1205,"decl":720,"prop":"font-size","value":"28px","dimension":"text","norm":"rem:1750"}
+{"path":"shell/screens/arena.css","line":1208,"decl":723,"prop":"color","value":"#0288D1","dimension":"color","norm":"#0288d1"}
+{"path":"shell/screens/arena.css","line":1209,"decl":724,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1214,"decl":726,"prop":"background","value":"#0288D1","dimension":"color","norm":"#0288d1"}
+{"path":"shell/screens/arena.css","line":1216,"decl":728,"prop":"border-radius","value":"6px","dimension":"radius","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1217,"decl":729,"prop":"color","value":"#FFFFFF","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":1218,"decl":730,"prop":"padding","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":1218,"decl":730,"prop":"padding","value":"20px","dimension":"space","norm":"px:20"}
+{"path":"shell/screens/arena.css","line":1219,"decl":731,"prop":"font-size","value":"13px","dimension":"text","norm":"rem:813"}
+{"path":"shell/screens/arena.css","line":1222,"decl":734,"prop":"transition","value":"0.15s","dimension":"motion","norm":"ms:150"}
+{"path":"shell/screens/arena.css","line":1227,"decl":736,"prop":"background","value":"#03A9F4","dimension":"color","norm":"#03a9f4"}
+{"path":"shell/screens/arena.css","line":1228,"decl":737,"prop":"transform","value":"-1px","dimension":"space","norm":"px:-1"}
+{"path":"shell/screens/arena.css","line":1229,"decl":738,"prop":"box-shadow","value":"rgba(3, 169, 244, 0.6)","dimension":"shadow-color","norm":"rgba(3,169,244,0.6)"}
+{"path":"shell/screens/arena.css","line":1234,"decl":739,"prop":"font-size","value":"20px","dimension":"text","norm":"rem:1250"}
+{"path":"shell/screens/arena.css","line":1237,"decl":742,"prop":"color","value":"#00E5FF","dimension":"color","norm":"#00e5ff"}
+{"path":"shell/screens/arena.css","line":1238,"decl":743,"prop":"background","value":"rgba(0, 229, 255, 0.15)","dimension":"color","norm":"rgba(0,229,255,0.15)"}
+{"path":"shell/screens/arena.css","line":1239,"decl":744,"prop":"border","value":"#00E5FF","dimension":"color","norm":"#00e5ff"}
+{"path":"shell/screens/arena.css","line":1239,"decl":744,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1240,"decl":745,"prop":"border-radius","value":"6px","dimension":"radius","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1241,"decl":746,"prop":"padding","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":1241,"decl":746,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1242,"decl":747,"prop":"margin-right","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1247,"decl":749,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1250,"decl":752,"prop":"margin-top","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":1254,"decl":753,"prop":"background","value":"rgba(255, 255, 255, 0.08)","dimension":"color","norm":"rgba(255,255,255,0.08)"}
+{"path":"shell/screens/arena.css","line":1255,"decl":754,"prop":"border","value":"rgba(255, 255, 255, 0.25)","dimension":"color","norm":"rgba(255,255,255,0.25)"}
+{"path":"shell/screens/arena.css","line":1255,"decl":754,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1256,"decl":755,"prop":"border-radius","value":"6px","dimension":"radius","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1257,"decl":756,"prop":"color","value":"#CFD8DC","dimension":"color","norm":"#cfd8dc"}
+{"path":"shell/screens/arena.css","line":1258,"decl":757,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":1259,"decl":758,"prop":"padding","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1259,"decl":758,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":1261,"decl":760,"prop":"transition","value":"0.15s","dimension":"motion","norm":"ms:150"}
+{"path":"shell/screens/arena.css","line":1266,"decl":765,"prop":"gap","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":1273,"decl":769,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":1281,"decl":774,"prop":"gap","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":1283,"decl":776,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":1284,"decl":777,"prop":"color","value":"#81D4FA","dimension":"color","norm":"#81d4fa"}
+{"path":"shell/screens/arena.css","line":1289,"decl":779,"prop":"accent-color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1293,"decl":780,"prop":"border-color","value":"#4FC3F7","dimension":"color","norm":"#4fc3f7"}
+{"path":"shell/screens/arena.css","line":1299,"decl":781,"prop":"outline","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1299,"decl":781,"prop":"outline","value":"2px","dimension":"rule","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":1300,"decl":782,"prop":"outline-offset","value":"2px","dimension":"rule","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":1304,"decl":783,"prop":"margin-top","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1306,"decl":785,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1306,"decl":785,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":1309,"decl":788,"prop":"gap","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":1310,"decl":789,"prop":"border-color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1317,"decl":793,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":1319,"decl":795,"prop":"color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1323,"decl":796,"prop":"font-size","value":"15px","dimension":"text","norm":"rem:938"}
+{"path":"shell/screens/arena.css","line":1325,"decl":798,"prop":"color","value":"#F5F7FA","dimension":"color","norm":"#f5f7fa"}
+{"path":"shell/screens/arena.css","line":1330,"decl":800,"prop":"background","value":"#1E2633","dimension":"color","norm":"#1e2633"}
+{"path":"shell/screens/arena.css","line":1331,"decl":801,"prop":"border-radius","value":"3px","dimension":"radius","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":1337,"decl":804,"prop":"background","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1338,"decl":805,"prop":"border-radius","value":"3px","dimension":"radius","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":1344,"decl":808,"prop":"font-size","value":"13px","dimension":"text","norm":"rem:813"}
+{"path":"shell/screens/arena.css","line":1346,"decl":810,"prop":"color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1349,"decl":811,"prop":"color","value":"#FFD54F","dimension":"color","norm":"#ffd54f"}
+{"path":"shell/screens/arena.css","line":1350,"decl":813,"prop":"color","value":"#FF4D4D","dimension":"color","norm":"#ff4d4d"}
+{"path":"shell/screens/arena.css","line":1355,"decl":816,"prop":"row-gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1356,"decl":817,"prop":"column-gap","value":"24px","dimension":"space","norm":"px:24"}
+{"path":"shell/screens/arena.css","line":1358,"decl":819,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1359,"decl":820,"prop":"font-size","value":"15px","dimension":"text","norm":"rem:938"}
+{"path":"shell/screens/arena.css","line":1362,"decl":821,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":1366,"decl":825,"prop":"padding-top","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1367,"decl":826,"prop":"border-top","value":"#3A4658","dimension":"color","norm":"#3a4658"}
+{"path":"shell/screens/arena.css","line":1367,"decl":826,"prop":"border-top","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1369,"decl":828,"prop":"color","value":"#F5F7FA","dimension":"color","norm":"#f5f7fa"}
+{"path":"shell/screens/arena.css","line":1372,"decl":829,"prop":"font-size","value":"20px","dimension":"text","norm":"rem:1250"}
+{"path":"shell/screens/arena.css","line":1372,"decl":830,"prop":"color","value":"#FFD54F","dimension":"color","norm":"#ffd54f"}
+{"path":"shell/screens/arena.css","line":1377,"decl":832,"prop":"top","value":"132px","dimension":"space","norm":"px:132"}
+{"path":"shell/screens/arena.css","line":1378,"decl":833,"prop":"right","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":1379,"decl":834,"prop":"z-index","value":"210","dimension":"layer","norm":"int:210"}
+{"path":"shell/screens/arena.css","line":1384,"decl":839,"prop":"padding","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":1387,"decl":842,"prop":"gap","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":1388,"decl":843,"prop":"background","value":"rgba(20, 26, 36, 0.94)","dimension":"color","norm":"rgba(20,26,36,0.94)"}
+{"path":"shell/screens/arena.css","line":1389,"decl":844,"prop":"border","value":"#3A4658","dimension":"color","norm":"#3a4658"}
+{"path":"shell/screens/arena.css","line":1389,"decl":844,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1390,"decl":845,"prop":"border-radius","value":"12px","dimension":"radius","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":1391,"decl":846,"prop":"color","value":"#F5F7FA","dimension":"color","norm":"#f5f7fa"}
+{"path":"shell/screens/arena.css","line":1399,"decl":848,"prop":"right","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1400,"decl":849,"prop":"bottom","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1401,"decl":850,"prop":"left","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1404,"decl":853,"prop":"border-radius","value":"12px","dimension":"radius","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":1404,"decl":853,"prop":"border-radius","value":"12px","dimension":"radius","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":1404,"decl":853,"prop":"border-radius","value":"0","dimension":"radius","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1404,"decl":853,"prop":"border-radius","value":"0","dimension":"radius","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1411,"decl":856,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1428,"decl":858,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1429,"decl":859,"prop":"font-size","value":"13px","dimension":"text","norm":"rem:813"}
+{"path":"shell/screens/arena.css","line":1432,"decl":860,"prop":"color","value":"#FF8A80","dimension":"color","norm":"#ff8a80"}
+{"path":"shell/screens/arena.css","line":1433,"decl":861,"prop":"color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1437,"decl":864,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1438,"decl":865,"prop":"font-size","value":"12px","dimension":"text","norm":"rem:750"}
+{"path":"shell/screens/arena.css","line":1440,"decl":867,"prop":"color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1447,"decl":871,"prop":"padding","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1447,"decl":871,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":1448,"decl":872,"prop":"font","value":"700 40px/1.1 ui-monospace, Menlo, monospace","dimension":"shorthand","norm":"shorthand"}
+{"path":"shell/screens/arena.css","line":1449,"decl":873,"prop":"color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1450,"decl":874,"prop":"background","value":"#1E2633","dimension":"color","norm":"#1e2633"}
+{"path":"shell/screens/arena.css","line":1451,"decl":875,"prop":"border","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1451,"decl":875,"prop":"border","value":"2px","dimension":"rule","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":1452,"decl":876,"prop":"border-radius","value":"8px","dimension":"radius","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1456,"decl":877,"prop":"padding","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1463,"decl":878,"prop":"color","value":"#141A24","dimension":"color","norm":"#141a24"}
+{"path":"shell/screens/arena.css","line":1464,"decl":879,"prop":"background","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1468,"decl":880,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1469,"decl":881,"prop":"font-size","value":"12px","dimension":"text","norm":"rem:750"}
+{"path":"shell/screens/arena.css","line":1470,"decl":882,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":1476,"decl":885,"prop":"border-radius","value":"8px","dimension":"radius","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1477,"decl":886,"prop":"background","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1478,"decl":887,"prop":"color","value":"#141A24","dimension":"color","norm":"#141a24"}
+{"path":"shell/screens/arena.css","line":1485,"decl":891,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1486,"decl":892,"prop":"padding","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1490,"decl":896,"prop":"gap","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":1498,"decl":901,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1499,"decl":902,"prop":"padding","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1499,"decl":902,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1500,"decl":903,"prop":"border-radius","value":"6px","dimension":"radius","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1501,"decl":904,"prop":"font-size","value":"14px","dimension":"text","norm":"rem:875"}
+{"path":"shell/screens/arena.css","line":1508,"decl":908,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":1512,"decl":909,"prop":"background","value":"#3A2A10","dimension":"color","norm":"#3a2a10"}
+{"path":"shell/screens/arena.css","line":1513,"decl":910,"prop":"outline","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1513,"decl":910,"prop":"outline","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1514,"decl":911,"prop":"color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1518,"decl":914,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":1519,"decl":917,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":1522,"decl":920,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":1522,"decl":921,"prop":"font-size","value":"13px","dimension":"text","norm":"rem:813"}
+{"path":"shell/screens/arena.css","line":1528,"decl":923,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1528,"decl":923,"prop":"padding","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":1562,"decl":936,"prop":"padding","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1586,"decl":940,"prop":"z-index","value":"150","dimension":"layer","norm":"int:150"}
+{"path":"shell/screens/arena.css","line":1590,"decl":941,"prop":"background","value":"rgba(10, 14, 24, 0.88)","dimension":"color","norm":"rgba(10,14,24,0.88)"}
+{"path":"shell/screens/arena.css","line":1591,"decl":942,"prop":"border","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1592,"decl":943,"prop":"color","value":"#FFD54F","dimension":"color","norm":"#ffd54f"}
+{"path":"shell/screens/arena.css","line":1593,"decl":944,"prop":"box-shadow","value":"rgba(255, 179, 71, 0.4)","dimension":"shadow-color","norm":"rgba(255,179,71,0.4)"}
+{"path":"shell/screens/arena.css","line":1593,"decl":944,"prop":"box-shadow","value":"rgba(255, 179, 71, 0.15)","dimension":"shadow-color","norm":"rgba(255,179,71,0.15)"}
+{"path":"shell/screens/arena.css","line":1594,"decl":945,"prop":"border-radius","value":"8px","dimension":"radius","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1595,"decl":946,"prop":"padding","value":"14px","dimension":"space","norm":"px:14"}
+{"path":"shell/screens/arena.css","line":1595,"decl":946,"prop":"padding","value":"28px","dimension":"space","norm":"px:28"}
+{"path":"shell/screens/arena.css","line":1602,"decl":947,"prop":"transition","value":"0.6s","dimension":"motion","norm":"ms:600"}
+{"path":"shell/screens/arena.css","line":1628,"decl":953,"prop":"background","value":"#01679A","dimension":"color","norm":"#01679a"}
+{"path":"shell/screens/arena.css","line":1629,"decl":954,"prop":"border-color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1630,"decl":955,"prop":"color","value":"#FFFFFF","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":1636,"decl":957,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1637,"decl":958,"prop":"font-size","value":"13px","dimension":"text","norm":"rem:813"}
+{"path":"shell/screens/arena.css","line":1638,"decl":959,"prop":"color","value":"#81D4FA","dimension":"color","norm":"#81d4fa"}
+{"path":"shell/screens/arena.css","line":1643,"decl":961,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":1643,"decl":961,"prop":"padding","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":1644,"decl":962,"prop":"font-size","value":"12px","dimension":"text","norm":"rem:750"}
+{"path":"shell/screens/arena.css","line":1645,"decl":963,"prop":"line-height","value":"1.8","dimension":"leading","norm":"num:1800"}
+{"path":"shell/screens/arena.css","line":1647,"decl":965,"prop":"color","value":"#E1F5FE","dimension":"color","norm":"#e1f5fe"}
+{"path":"shell/screens/arena.css","line":1648,"decl":966,"prop":"background","value":"rgba(2, 136, 209, 0.15)","dimension":"color","norm":"rgba(2,136,209,0.15)"}
+{"path":"shell/screens/arena.css","line":1649,"decl":967,"prop":"border","value":"rgba(2, 136, 209, 0.4)","dimension":"color","norm":"rgba(2,136,209,0.4)"}
+{"path":"shell/screens/arena.css","line":1649,"decl":967,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1650,"decl":968,"prop":"border-radius","value":"8px","dimension":"radius","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1654,"decl":969,"prop":"margin-top","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":1655,"decl":970,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":1656,"decl":971,"prop":"color","value":"#81D4FA","dimension":"color","norm":"#81d4fa"}
+{"path":"shell/screens/arena.css","line":1662,"decl":974,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1668,"decl":977,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":1668,"decl":977,"prop":"padding","value":"20px","dimension":"space","norm":"px:20"}
+{"path":"shell/screens/arena.css","line":1669,"decl":978,"prop":"font-size","value":"15px","dimension":"text","norm":"rem:938"}
+{"path":"shell/screens/arena.css","line":1671,"decl":980,"prop":"color","value":"#003300","dimension":"color","norm":"#003300"}
+{"path":"shell/screens/arena.css","line":1672,"decl":981,"prop":"background","value":"#00E676","dimension":"color","norm":"#00e676"}
+{"path":"shell/screens/arena.css","line":1673,"decl":982,"prop":"box-shadow","value":"rgba(0, 230, 118, 0.4)","dimension":"shadow-color","norm":"rgba(0,230,118,0.4)"}
+{"path":"shell/screens/arena.css","line":1677,"decl":983,"prop":"color","value":"#FF9800","dimension":"color","norm":"#ff9800"}
+{"path":"shell/screens/arena.css","line":1682,"decl":984,"prop":"fill","value":"#1e293b","dimension":"color","norm":"#1e293b"}
+{"path":"shell/screens/arena.css","line":1699,"decl":985,"prop":"fill","value":"#00f0ff","dimension":"color","norm":"#00f0ff"}
+{"path":"shell/screens/arena.css","line":1716,"decl":986,"prop":"fill","value":"#ffd700","dimension":"color","norm":"#ffd700"}
+{"path":"shell/screens/arena.css","line":1723,"decl":988,"prop":"background","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1724,"decl":989,"prop":"color","value":"#1E1A17","dimension":"color","norm":"#1e1a17"}
+{"path":"shell/screens/arena.css","line":1726,"decl":990,"prop":"background","value":"#FFC877","dimension":"color","norm":"#ffc877"}
+{"path":"shell/screens/arena.css","line":1726,"decl":991,"prop":"box-shadow","value":"rgba(255, 179, 71, 0.6)","dimension":"shadow-color","norm":"rgba(255,179,71,0.6)"}
+{"path":"shell/screens/arena.css","line":1741,"decl":996,"prop":"padding","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1742,"decl":997,"prop":"background","value":"rgba(16, 22, 34, 0.98)","dimension":"color","norm":"rgba(16,22,34,0.98)"}
+{"path":"shell/screens/arena.css","line":1742,"decl":997,"prop":"background","value":"rgba(10, 14, 22, 0.99)","dimension":"color","norm":"rgba(10,14,22,0.99)"}
+{"path":"shell/screens/arena.css","line":1743,"decl":998,"prop":"border","value":"rgba(255, 179, 71, 0.35)","dimension":"color","norm":"rgba(255,179,71,0.35)"}
+{"path":"shell/screens/arena.css","line":1743,"decl":998,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1744,"decl":999,"prop":"box-shadow","value":"rgba(0, 0, 0, 0.9)","dimension":"shadow-color","norm":"rgba(0,0,0,0.9)"}
+{"path":"shell/screens/arena.css","line":1744,"decl":999,"prop":"box-shadow","value":"rgba(255, 160, 0, 0.15)","dimension":"shadow-color","norm":"rgba(255,160,0,0.15)"}
+{"path":"shell/screens/arena.css","line":1744,"decl":999,"prop":"box-shadow","value":"rgba(255, 255, 255, 0.12)","dimension":"shadow-color","norm":"rgba(255,255,255,0.12)"}
+{"path":"shell/screens/arena.css","line":1745,"decl":1000,"prop":"border-radius","value":"16px","dimension":"radius","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":1749,"decl":1004,"prop":"gap","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1755,"decl":1008,"prop":"top","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1756,"decl":1009,"prop":"left","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1757,"decl":1010,"prop":"right","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1759,"decl":1012,"prop":"background","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1761,"decl":1014,"prop":"z-index","value":"10","dimension":"layer","norm":"int:10"}
+{"path":"shell/screens/arena.css","line":1767,"decl":1018,"prop":"padding","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":1767,"decl":1018,"prop":"padding","value":"22px","dimension":"space","norm":"px:22"}
+{"path":"shell/screens/arena.css","line":1767,"decl":1018,"prop":"padding","value":"14px","dimension":"space","norm":"px:14"}
+{"path":"shell/screens/arena.css","line":1768,"decl":1019,"prop":"border-bottom","value":"rgba(58, 70, 88, 0.4)","dimension":"color","norm":"rgba(58,70,88,0.4)"}
+{"path":"shell/screens/arena.css","line":1768,"decl":1019,"prop":"border-bottom","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1769,"decl":1020,"prop":"background","value":"rgba(30, 38, 51, 0.4)","dimension":"color","norm":"rgba(30,38,51,0.4)"}
+{"path":"shell/screens/arena.css","line":1771,"decl":1022,"prop":"gap","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":1777,"decl":1026,"prop":"gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1781,"decl":1028,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1782,"decl":1029,"prop":"font-size","value":"22px","dimension":"text","norm":"rem:1375"}
+{"path":"shell/screens/arena.css","line":1784,"decl":1031,"prop":"color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1785,"decl":1032,"prop":"text-shadow","value":"rgba(255, 160, 0, 0.4)","dimension":"shadow-color","norm":"rgba(255,160,0,0.4)"}
+{"path":"shell/screens/arena.css","line":1791,"decl":1036,"prop":"gap","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":1797,"decl":1040,"prop":"gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1798,"decl":1041,"prop":"padding","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":1798,"decl":1041,"prop":"padding","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":1799,"decl":1042,"prop":"background","value":"rgba(14, 20, 30, 0.85)","dimension":"color","norm":"rgba(14,20,30,0.85)"}
+{"path":"shell/screens/arena.css","line":1800,"decl":1043,"prop":"border","value":"rgba(255, 179, 71, 0.3)","dimension":"color","norm":"rgba(255,179,71,0.3)"}
+{"path":"shell/screens/arena.css","line":1800,"decl":1043,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1801,"decl":1044,"prop":"border-radius","value":"6px","dimension":"radius","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1802,"decl":1045,"prop":"font","value":"700 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace","dimension":"shorthand","norm":"shorthand"}
+{"path":"shell/screens/arena.css","line":1804,"decl":1047,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":1807,"decl":1048,"prop":"color","value":"#FFD54F","dimension":"color","norm":"#ffd54f"}
+{"path":"shell/screens/arena.css","line":1813,"decl":1052,"prop":"gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1814,"decl":1053,"prop":"padding","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":1814,"decl":1053,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":1815,"decl":1054,"prop":"font","value":"700 11px/1.2 inherit","dimension":"shorthand","norm":"shorthand"}
+{"path":"shell/screens/arena.css","line":1817,"decl":1056,"prop":"border-radius","value":"9999px","dimension":"radius","norm":"px:9999"}
+{"path":"shell/screens/arena.css","line":1819,"decl":1058,"prop":"transition","value":"0.15s","dimension":"motion","norm":"ms:150"}
+{"path":"shell/screens/arena.css","line":1824,"decl":1061,"prop":"color","value":"#2BD9A8","dimension":"color","norm":"#2bd9a8"}
+{"path":"shell/screens/arena.css","line":1825,"decl":1062,"prop":"font-size","value":"10px","dimension":"text","norm":"rem:625"}
+{"path":"shell/screens/arena.css","line":1826,"decl":1063,"prop":"line-height","value":"1","dimension":"leading","norm":"num:1000"}
+{"path":"shell/screens/arena.css","line":1829,"decl":1064,"prop":"animation","value":"1.5s","dimension":"motion","norm":"ms:1500"}
+{"path":"shell/screens/arena.css","line":1836,"decl":1069,"prop":"background","value":"rgba(15, 122, 95, 0.35)","dimension":"color","norm":"rgba(15,122,95,0.35)"}
+{"path":"shell/screens/arena.css","line":1837,"decl":1070,"prop":"color","value":"#2BD9A8","dimension":"color","norm":"#2bd9a8"}
+{"path":"shell/screens/arena.css","line":1838,"decl":1071,"prop":"border","value":"rgba(43, 217, 168, 0.6)","dimension":"color","norm":"rgba(43,217,168,0.6)"}
+{"path":"shell/screens/arena.css","line":1838,"decl":1071,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1839,"decl":1072,"prop":"box-shadow","value":"rgba(43, 217, 168, 0.25)","dimension":"shadow-color","norm":"rgba(43,217,168,0.25)"}
+{"path":"shell/screens/arena.css","line":1842,"decl":1073,"prop":"background","value":"rgba(30, 38, 51, 0.6)","dimension":"color","norm":"rgba(30,38,51,0.6)"}
+{"path":"shell/screens/arena.css","line":1843,"decl":1074,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":1844,"decl":1075,"prop":"border","value":"#3A4658","dimension":"color","norm":"#3a4658"}
+{"path":"shell/screens/arena.css","line":1844,"decl":1075,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1847,"decl":1076,"prop":"padding","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1847,"decl":1076,"prop":"padding","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":1849,"decl":1078,"prop":"border-radius","value":"8px","dimension":"radius","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1850,"decl":1079,"prop":"background","value":"rgba(20, 26, 36, 0.8)","dimension":"color","norm":"rgba(20,26,36,0.8)"}
+{"path":"shell/screens/arena.css","line":1851,"decl":1080,"prop":"border","value":"rgba(58, 70, 88, 0.5)","dimension":"color","norm":"rgba(58,70,88,0.5)"}
+{"path":"shell/screens/arena.css","line":1851,"decl":1080,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1852,"decl":1081,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":1853,"decl":1082,"prop":"font-size","value":"14px","dimension":"text","norm":"rem:875"}
+{"path":"shell/screens/arena.css","line":1856,"decl":1085,"prop":"transition","value":"0.15s","dimension":"motion","norm":"ms:150"}
+{"path":"shell/screens/arena.css","line":1859,"decl":1086,"prop":"color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1860,"decl":1087,"prop":"border-color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1861,"decl":1088,"prop":"background","value":"rgba(255, 179, 71, 0.15)","dimension":"color","norm":"rgba(255,179,71,0.15)"}
+{"path":"shell/screens/arena.css","line":1866,"decl":1091,"prop":"gap","value":"14px","dimension":"space","norm":"px:14"}
+{"path":"shell/screens/arena.css","line":1867,"decl":1092,"prop":"padding","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":1867,"decl":1092,"prop":"padding","value":"22px","dimension":"space","norm":"px:22"}
+{"path":"shell/screens/arena.css","line":1876,"decl":1097,"prop":"background","value":"rgba(11, 14, 20, 0.6)","dimension":"color","norm":"rgba(11,14,20,0.6)"}
+{"path":"shell/screens/arena.css","line":1879,"decl":1098,"prop":"background","value":"#3A4658","dimension":"color","norm":"#3a4658"}
+{"path":"shell/screens/arena.css","line":1880,"decl":1099,"prop":"border-radius","value":"4px","dimension":"radius","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":1883,"decl":1100,"prop":"background","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1888,"decl":1103,"prop":"gap","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":1889,"decl":1104,"prop":"background","value":"rgba(14, 20, 32, 0.6)","dimension":"color","norm":"rgba(14,20,32,0.6)"}
+{"path":"shell/screens/arena.css","line":1890,"decl":1105,"prop":"border","value":"rgba(58, 70, 88, 0.45)","dimension":"color","norm":"rgba(58,70,88,0.45)"}
+{"path":"shell/screens/arena.css","line":1890,"decl":1105,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1891,"decl":1106,"prop":"border-radius","value":"12px","dimension":"radius","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":1892,"decl":1107,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":1892,"decl":1107,"prop":"padding","value":"14px","dimension":"space","norm":"px:14"}
+{"path":"shell/screens/arena.css","line":1899,"decl":1112,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1902,"decl":1113,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":1903,"decl":1114,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":1905,"decl":1116,"prop":"color","value":"#81D4FA","dimension":"color","norm":"#81d4fa"}
+{"path":"shell/screens/arena.css","line":1909,"decl":1118,"prop":"font","value":"700 9px/1 ui-monospace, monospace","dimension":"shorthand","norm":"shorthand"}
+{"path":"shell/screens/arena.css","line":1911,"decl":1120,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":1917,"decl":1124,"prop":"gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1927,"decl":1128,"prop":"padding","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":1927,"decl":1128,"prop":"padding","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":1928,"decl":1129,"prop":"font","value":"700 10px/1.2 inherit","dimension":"shorthand","norm":"shorthand"}
+{"path":"shell/screens/arena.css","line":1930,"decl":1131,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":1931,"decl":1132,"prop":"background","value":"rgba(20, 26, 38, 0.7)","dimension":"color","norm":"rgba(20,26,38,0.7)"}
+{"path":"shell/screens/arena.css","line":1932,"decl":1133,"prop":"border","value":"rgba(58, 70, 88, 0.5)","dimension":"color","norm":"rgba(58,70,88,0.5)"}
+{"path":"shell/screens/arena.css","line":1932,"decl":1133,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1933,"decl":1134,"prop":"border-radius","value":"8px","dimension":"radius","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1935,"decl":1136,"prop":"transition","value":"0.15s","dimension":"motion","norm":"ms:150"}
+{"path":"shell/screens/arena.css","line":1942,"decl":1141,"prop":"background","value":"rgba(2, 136, 209, 0.2)","dimension":"color","norm":"rgba(2,136,209,0.2)"}
+{"path":"shell/screens/arena.css","line":1943,"decl":1142,"prop":"border-color","value":"rgba(2, 136, 209, 0.6)","dimension":"color","norm":"rgba(2,136,209,0.6)"}
+{"path":"shell/screens/arena.css","line":1944,"decl":1143,"prop":"color","value":"#E1F5FE","dimension":"color","norm":"#e1f5fe"}
+{"path":"shell/screens/arena.css","line":1956,"decl":1144,"prop":"background","value":"rgba(255, 179, 71, 0.22)","dimension":"color","norm":"rgba(255,179,71,0.22)"}
+{"path":"shell/screens/arena.css","line":1956,"decl":1144,"prop":"background","value":"rgba(2, 136, 209, 0.3)","dimension":"color","norm":"rgba(2,136,209,0.3)"}
+{"path":"shell/screens/arena.css","line":1957,"decl":1145,"prop":"border","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1958,"decl":1146,"prop":"color","value":"#FFFFFF","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":1959,"decl":1147,"prop":"box-shadow","value":"rgba(255, 179, 71, 0.35)","dimension":"shadow-color","norm":"rgba(255,179,71,0.35)"}
+{"path":"shell/screens/arena.css","line":1965,"decl":1151,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1971,"decl":1155,"prop":"background","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":1971,"decl":1155,"prop":"background","value":"#FF9800","dimension":"color","norm":"#ff9800"}
+{"path":"shell/screens/arena.css","line":1972,"decl":1156,"prop":"color","value":"#10131A","dimension":"color","norm":"#10131a"}
+{"path":"shell/screens/arena.css","line":1973,"decl":1157,"prop":"box-shadow","value":"rgba(255, 160, 0, 0.35)","dimension":"shadow-color","norm":"rgba(255,160,0,0.35)"}
+{"path":"shell/screens/arena.css","line":1979,"decl":1161,"prop":"box-shadow","value":"rgba(255, 160, 0, 0.5)","dimension":"shadow-color","norm":"rgba(255,160,0,0.5)"}
+{"path":"shell/screens/arena.css","line":1985,"decl":1165,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1991,"decl":1169,"prop":"background","value":"rgba(11, 14, 20, 0.95)","dimension":"color","norm":"rgba(11,14,20,0.95)"}
+{"path":"shell/screens/arena.css","line":1992,"decl":1170,"prop":"border","value":"#3A4658","dimension":"color","norm":"#3a4658"}
+{"path":"shell/screens/arena.css","line":1992,"decl":1170,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":1993,"decl":1171,"prop":"border-radius","value":"8px","dimension":"radius","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1994,"decl":1172,"prop":"padding","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":1994,"decl":1172,"prop":"padding","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":1994,"decl":1172,"prop":"padding","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":1994,"decl":1172,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":1995,"decl":1173,"prop":"transition","value":"0.15s","dimension":"motion","norm":"ms:150"}
+{"path":"shell/screens/arena.css","line":1995,"decl":1173,"prop":"transition","value":"0.15s","dimension":"motion","norm":"ms:150"}
+{"path":"shell/screens/arena.css","line":1998,"decl":1174,"prop":"border-color","value":"#0288D1","dimension":"color","norm":"#0288d1"}
+{"path":"shell/screens/arena.css","line":1999,"decl":1175,"prop":"box-shadow","value":"rgba(2, 136, 209, 0.35)","dimension":"shadow-color","norm":"rgba(2,136,209,0.35)"}
+{"path":"shell/screens/arena.css","line":2005,"decl":1179,"prop":"padding","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":2005,"decl":1179,"prop":"padding","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":2006,"decl":1180,"prop":"font","value":"600 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace","dimension":"shorthand","norm":"shorthand"}
+{"path":"shell/screens/arena.css","line":2007,"decl":1181,"prop":"color","value":"#F5F7FA","dimension":"color","norm":"#f5f7fa"}
+{"path":"shell/screens/arena.css","line":2013,"decl":1185,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":2014,"decl":1186,"prop":"color","value":"#FF4D4D","dimension":"color","norm":"#ff4d4d"}
+{"path":"shell/screens/arena.css","line":2018,"decl":1188,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":2020,"decl":1190,"prop":"padding","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":2020,"decl":1190,"prop":"padding","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":2025,"decl":1193,"prop":"background","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":2026,"decl":1194,"prop":"color","value":"#1E1A17","dimension":"color","norm":"#1e1a17"}
+{"path":"shell/screens/arena.css","line":2029,"decl":1195,"prop":"background","value":"#FFC877","dimension":"color","norm":"#ffc877"}
+{"path":"shell/screens/arena.css","line":2030,"decl":1196,"prop":"box-shadow","value":"rgba(255, 179, 71, 0.5)","dimension":"shadow-color","norm":"rgba(255,179,71,0.5)"}
+{"path":"shell/screens/arena.css","line":2033,"decl":1197,"prop":"background","value":"#0F7A5F","dimension":"color","norm":"#0f7a5f"}
+{"path":"shell/screens/arena.css","line":2034,"decl":1198,"prop":"color","value":"#FFFFFF","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":2035,"decl":1199,"prop":"border-color","value":"#2BD9A8","dimension":"color","norm":"#2bd9a8"}
+{"path":"shell/screens/arena.css","line":2036,"decl":1200,"prop":"box-shadow","value":"rgba(43, 217, 168, 0.5)","dimension":"shadow-color","norm":"rgba(43,217,168,0.5)"}
+{"path":"shell/screens/arena.css","line":2039,"decl":1201,"prop":"background","value":"rgba(255, 179, 71, 0.18)","dimension":"color","norm":"rgba(255,179,71,0.18)"}
+{"path":"shell/screens/arena.css","line":2040,"decl":1202,"prop":"color","value":"#FFD54F","dimension":"color","norm":"#ffd54f"}
+{"path":"shell/screens/arena.css","line":2041,"decl":1203,"prop":"border","value":"rgba(255, 179, 71, 0.4)","dimension":"color","norm":"rgba(255,179,71,0.4)"}
+{"path":"shell/screens/arena.css","line":2041,"decl":1203,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":2042,"decl":1204,"prop":"border-radius","value":"6px","dimension":"radius","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":2045,"decl":1205,"prop":"background","value":"rgba(255, 179, 71, 0.32)","dimension":"color","norm":"rgba(255,179,71,0.32)"}
+{"path":"shell/screens/arena.css","line":2046,"decl":1206,"prop":"color","value":"#FFFFFF","dimension":"color","norm":"#ffffff"}
+{"path":"shell/screens/arena.css","line":2051,"decl":1209,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2052,"decl":1210,"prop":"padding","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":2052,"decl":1210,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":2053,"decl":1211,"prop":"background","value":"rgba(255, 179, 71, 0.08)","dimension":"color","norm":"rgba(255,179,71,0.08)"}
+{"path":"shell/screens/arena.css","line":2054,"decl":1212,"prop":"border","value":"rgba(255, 179, 71, 0.45)","dimension":"color","norm":"rgba(255,179,71,0.45)"}
+{"path":"shell/screens/arena.css","line":2054,"decl":1212,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":2055,"decl":1213,"prop":"border-radius","value":"10px","dimension":"radius","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":2056,"decl":1214,"prop":"box-shadow","value":"rgba(0, 0, 0, 0.4)","dimension":"shadow-color","norm":"rgba(0,0,0,0.4)"}
+{"path":"shell/screens/arena.css","line":2056,"decl":1214,"prop":"box-shadow","value":"rgba(255, 255, 255, 0.05)","dimension":"shadow-color","norm":"rgba(255,255,255,0.05)"}
+{"path":"shell/screens/arena.css","line":2061,"decl":1217,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2062,"decl":1218,"prop":"font-size","value":"12px","dimension":"text","norm":"rem:750"}
+{"path":"shell/screens/arena.css","line":2064,"decl":1220,"prop":"color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":2071,"decl":1225,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2077,"decl":1229,"prop":"padding","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":2077,"decl":1229,"prop":"padding","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":2078,"decl":1230,"prop":"font","value":"600 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace","dimension":"shorthand","norm":"shorthand"}
+{"path":"shell/screens/arena.css","line":2079,"decl":1231,"prop":"color","value":"#FFD54F","dimension":"color","norm":"#ffd54f"}
+{"path":"shell/screens/arena.css","line":2080,"decl":1232,"prop":"background","value":"rgba(11, 14, 20, 0.85)","dimension":"color","norm":"rgba(11,14,20,0.85)"}
+{"path":"shell/screens/arena.css","line":2081,"decl":1233,"prop":"border","value":"rgba(255, 179, 71, 0.25)","dimension":"color","norm":"rgba(255,179,71,0.25)"}
+{"path":"shell/screens/arena.css","line":2081,"decl":1233,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":2082,"decl":1234,"prop":"border-radius","value":"6px","dimension":"radius","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":2090,"decl":1240,"prop":"background","value":"rgba(255, 179, 71, 0.2)","dimension":"color","norm":"rgba(255,179,71,0.2)"}
+{"path":"shell/screens/arena.css","line":2091,"decl":1241,"prop":"border-color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":2096,"decl":1244,"prop":"gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":2098,"decl":1246,"prop":"font-size","value":"13px","dimension":"text","norm":"rem:813"}
+{"path":"shell/screens/arena.css","line":2099,"decl":1247,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":2104,"decl":1250,"prop":"gap","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":2105,"decl":1251,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2105,"decl":1251,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":2106,"decl":1252,"prop":"background","value":"rgba(18, 24, 36, 0.8)","dimension":"color","norm":"rgba(18,24,36,0.8)"}
+{"path":"shell/screens/arena.css","line":2107,"decl":1253,"prop":"border","value":"rgba(58, 70, 88, 0.4)","dimension":"color","norm":"rgba(58,70,88,0.4)"}
+{"path":"shell/screens/arena.css","line":2107,"decl":1253,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":2108,"decl":1254,"prop":"border-radius","value":"8px","dimension":"radius","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2109,"decl":1255,"prop":"transition","value":"0.15s","dimension":"motion","norm":"ms:150"}
+{"path":"shell/screens/arena.css","line":2109,"decl":1255,"prop":"transition","value":"0.15s","dimension":"motion","norm":"ms:150"}
+{"path":"shell/screens/arena.css","line":2110,"decl":1256,"prop":"color","value":"#F5F7FA","dimension":"color","norm":"#f5f7fa"}
+{"path":"shell/screens/arena.css","line":2113,"decl":1257,"prop":"background","value":"rgba(24, 32, 48, 0.9)","dimension":"color","norm":"rgba(24,32,48,0.9)"}
+{"path":"shell/screens/arena.css","line":2114,"decl":1258,"prop":"border-color","value":"rgba(2, 136, 209, 0.45)","dimension":"color","norm":"rgba(2,136,209,0.45)"}
+{"path":"shell/screens/arena.css","line":2117,"decl":1259,"prop":"font-size","value":"14px","dimension":"text","norm":"rem:875"}
+{"path":"shell/screens/arena.css","line":2125,"decl":1263,"prop":"font","value":"700 10px/1 ui-monospace, monospace","dimension":"shorthand","norm":"shorthand"}
+{"path":"shell/screens/arena.css","line":2127,"decl":1265,"prop":"color","value":"#2BD9A8","dimension":"color","norm":"#2bd9a8"}
+{"path":"shell/screens/arena.css","line":2128,"decl":1266,"prop":"padding","value":"3px","dimension":"space","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":2128,"decl":1266,"prop":"padding","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":2129,"decl":1267,"prop":"background","value":"rgba(43, 217, 168, 0.12)","dimension":"color","norm":"rgba(43,217,168,0.12)"}
+{"path":"shell/screens/arena.css","line":2130,"decl":1268,"prop":"border-radius","value":"4px","dimension":"radius","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":2133,"decl":1269,"prop":"padding","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":2133,"decl":1269,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":2134,"decl":1270,"prop":"font-size","value":"11px","dimension":"text","norm":"rem:688"}
+{"path":"shell/screens/arena.css","line":2136,"decl":1272,"prop":"background","value":"rgba(255, 179, 71, 0.18)","dimension":"color","norm":"rgba(255,179,71,0.18)"}
+{"path":"shell/screens/arena.css","line":2137,"decl":1273,"prop":"color","value":"#FFD54F","dimension":"color","norm":"#ffd54f"}
+{"path":"shell/screens/arena.css","line":2138,"decl":1274,"prop":"border","value":"rgba(255, 179, 71, 0.4)","dimension":"color","norm":"rgba(255,179,71,0.4)"}
+{"path":"shell/screens/arena.css","line":2138,"decl":1274,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":2139,"decl":1275,"prop":"border-radius","value":"6px","dimension":"radius","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":2142,"decl":1276,"prop":"background","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":2143,"decl":1277,"prop":"color","value":"#10131A","dimension":"color","norm":"#10131a"}
+{"path":"shell/screens/arena.css","line":2144,"decl":1278,"prop":"box-shadow","value":"rgba(255, 179, 71, 0.4)","dimension":"shadow-color","norm":"rgba(255,179,71,0.4)"}
+{"path":"shell/screens/arena.css","line":2147,"decl":1279,"prop":"border-color","value":"#2BD9A8","dimension":"color","norm":"#2bd9a8"}
+{"path":"shell/screens/arena.css","line":2148,"decl":1280,"prop":"background","value":"rgba(43, 217, 168, 0.15)","dimension":"color","norm":"rgba(43,217,168,0.15)"}
+{"path":"shell/screens/arena.css","line":2148,"decl":1280,"prop":"background","value":"rgba(16, 22, 34, 0.9)","dimension":"color","norm":"rgba(16,22,34,0.9)"}
+{"path":"shell/screens/arena.css","line":2149,"decl":1281,"prop":"box-shadow","value":"rgba(43, 217, 168, 0.25)","dimension":"shadow-color","norm":"rgba(43,217,168,0.25)"}
+{"path":"shell/screens/arena.css","line":2153,"decl":1285,"prop":"gap","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":2154,"decl":1286,"prop":"padding","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":2154,"decl":1286,"prop":"padding","value":"14px","dimension":"space","norm":"px:14"}
+{"path":"shell/screens/arena.css","line":2155,"decl":1287,"prop":"border-radius","value":"8px","dimension":"radius","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2156,"decl":1288,"prop":"color","value":"#F5F7FA","dimension":"color","norm":"#f5f7fa"}
+{"path":"shell/screens/arena.css","line":2161,"decl":1291,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2165,"decl":1293,"prop":"color","value":"#FFD54F","dimension":"color","norm":"#ffd54f"}
+{"path":"shell/screens/arena.css","line":2168,"decl":1294,"prop":"font-size","value":"16px","dimension":"text","norm":"rem:1000"}
+{"path":"shell/screens/arena.css","line":2173,"decl":1297,"prop":"gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":2179,"decl":1301,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2180,"decl":1302,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2180,"decl":1302,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":2181,"decl":1303,"prop":"background","value":"rgba(20, 26, 36, 0.9)","dimension":"color","norm":"rgba(20,26,36,0.9)"}
+{"path":"shell/screens/arena.css","line":2182,"decl":1304,"prop":"border","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":2182,"decl":1304,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":2183,"decl":1305,"prop":"border-radius","value":"8px","dimension":"radius","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2184,"decl":1306,"prop":"color","value":"#F5F7FA","dimension":"color","norm":"#f5f7fa"}
+{"path":"shell/screens/arena.css","line":2187,"decl":1307,"prop":"color","value":"#FFD54F","dimension":"color","norm":"#ffd54f"}
+{"path":"shell/screens/arena.css","line":2193,"decl":1311,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":2193,"decl":1311,"prop":"padding","value":"22px","dimension":"space","norm":"px:22"}
+{"path":"shell/screens/arena.css","line":2194,"decl":1312,"prop":"background","value":"rgba(14, 20, 32, 0.85)","dimension":"color","norm":"rgba(14,20,32,0.85)"}
+{"path":"shell/screens/arena.css","line":2195,"decl":1313,"prop":"border-top","value":"rgba(58, 70, 88, 0.4)","dimension":"color","norm":"rgba(58,70,88,0.4)"}
+{"path":"shell/screens/arena.css","line":2195,"decl":1313,"prop":"border-top","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":2202,"decl":1318,"prop":"font-size","value":"12px","dimension":"text","norm":"rem:750"}
+{"path":"shell/screens/arena.css","line":2203,"decl":1319,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2203,"decl":1319,"prop":"padding","value":"18px","dimension":"space","norm":"px:18"}
+{"path":"shell/screens/arena.css","line":2204,"decl":1320,"prop":"background","value":"rgba(30, 38, 51, 0.8)","dimension":"color","norm":"rgba(30,38,51,0.8)"}
+{"path":"shell/screens/arena.css","line":2205,"decl":1321,"prop":"border","value":"#3A4658","dimension":"color","norm":"#3a4658"}
+{"path":"shell/screens/arena.css","line":2205,"decl":1321,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":2206,"decl":1322,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":2207,"decl":1323,"prop":"border-radius","value":"6px","dimension":"radius","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":2210,"decl":1324,"prop":"color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":2211,"decl":1325,"prop":"border-color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":2214,"decl":1326,"prop":"font","value":"600 11px/1 ui-monospace, monospace","dimension":"shorthand","norm":"shorthand"}
+{"path":"shell/screens/arena.css","line":2216,"decl":1328,"prop":"color","value":"#5A697D","dimension":"color","norm":"#5a697d"}
+{"path":"shell/screens/arena.css","line":2219,"decl":1329,"prop":"background","value":"rgba(20, 26, 38, 0.9)","dimension":"color","norm":"rgba(20,26,38,0.9)"}
+{"path":"shell/screens/arena.css","line":2220,"decl":1330,"prop":"border","value":"#3A4658","dimension":"color","norm":"#3a4658"}
+{"path":"shell/screens/arena.css","line":2220,"decl":1330,"prop":"border","value":"1px","dimension":"rule","norm":"px:1"}
+{"path":"shell/screens/arena.css","line":2221,"decl":1331,"prop":"padding","value":"2px","dimension":"space","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":2221,"decl":1331,"prop":"padding","value":"5px","dimension":"space","norm":"px:5"}
+{"path":"shell/screens/arena.css","line":2222,"decl":1332,"prop":"border-radius","value":"3px","dimension":"radius","norm":"px:3"}
+{"path":"shell/screens/arena.css","line":2223,"decl":1333,"prop":"color","value":"#9AA6B8","dimension":"color","norm":"#9aa6b8"}
+{"path":"shell/screens/arena.css","line":2225,"decl":1334,"prop":"font-size","value":"12px","dimension":"text","norm":"rem:750"}
+{"path":"shell/screens/arena.css","line":2225,"decl":1335,"prop":"color","value":"#FF4D4D","dimension":"color","norm":"#ff4d4d"}
+{"path":"shell/screens/arena.css","line":2225,"decl":1338,"prop":"padding","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":2225,"decl":1338,"prop":"padding","value":"22px","dimension":"space","norm":"px:22"}
+{"path":"shell/screens/arena.css","line":2228,"decl":1339,"prop":"font-size","value":"12px","dimension":"text","norm":"rem:750"}
+{"path":"shell/screens/arena.css","line":2228,"decl":1341,"prop":"color","value":"#81D4FA","dimension":"color","norm":"#81d4fa"}
+{"path":"shell/screens/arena.css","line":2237,"decl":1344,"prop":"color","value":"#2BD9A8","dimension":"color","norm":"#2bd9a8"}
+{"path":"shell/screens/arena.css","line":2238,"decl":1345,"prop":"color","value":"#FF4D4D","dimension":"color","norm":"#ff4d4d"}
+{"path":"shell/screens/arena.css","line":2251,"decl":1348,"prop":"--touch-glass","value":"rgba(10, 14, 24, 0.55)","dimension":"color","norm":"rgba(10,14,24,0.55)"}
+{"path":"shell/screens/arena.css","line":2252,"decl":1349,"prop":"--touch-rim","value":"rgba(255, 255, 255, 0.3)","dimension":"color","norm":"rgba(255,255,255,0.3)"}
+{"path":"shell/screens/arena.css","line":2253,"decl":1350,"prop":"--touch-gold","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":2254,"decl":1351,"prop":"--touch-nitro","value":"#FF5E00","dimension":"color","norm":"#ff5e00"}
+{"path":"shell/screens/arena.css","line":2255,"decl":1352,"prop":"--touch-brake","value":"#FF4D4D","dimension":"color","norm":"#ff4d4d"}
+{"path":"shell/screens/arena.css","line":2256,"decl":1353,"prop":"--touch-gut-l","value":"16px","dimension":"token","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":2257,"decl":1354,"prop":"--touch-gut-r","value":"16px","dimension":"token","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":2258,"decl":1355,"prop":"--touch-gut-b","value":"14px","dimension":"token","norm":"px:14"}
+{"path":"shell/screens/arena.css","line":2261,"decl":1357,"prop":"--touch-pad-w","value":"300px","dimension":"token","norm":"px:300"}
+{"path":"shell/screens/arena.css","line":2262,"decl":1358,"prop":"--touch-pad-h","value":"112px","dimension":"token","norm":"px:112"}
+{"path":"shell/screens/arena.css","line":2263,"decl":1359,"prop":"--touch-brake-size","value":"116px","dimension":"token","norm":"px:116"}
+{"path":"shell/screens/arena.css","line":2264,"decl":1360,"prop":"--touch-nitro-size","value":"92px","dimension":"token","norm":"px:92"}
+{"path":"shell/screens/arena.css","line":2265,"decl":1361,"prop":"--touch-gap","value":"18px","dimension":"token","norm":"px:18"}
+{"path":"shell/screens/arena.css","line":2272,"decl":1363,"prop":"--touch-pad-w","value":"250px","dimension":"token","norm":"px:250"}
+{"path":"shell/screens/arena.css","line":2273,"decl":1364,"prop":"--touch-pad-h","value":"86px","dimension":"token","norm":"px:86"}
+{"path":"shell/screens/arena.css","line":2274,"decl":1365,"prop":"--touch-brake-size","value":"88px","dimension":"token","norm":"px:88"}
+{"path":"shell/screens/arena.css","line":2275,"decl":1366,"prop":"--touch-nitro-size","value":"70px","dimension":"token","norm":"px:70"}
+{"path":"shell/screens/arena.css","line":2276,"decl":1367,"prop":"--touch-gap","value":"12px","dimension":"token","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":2287,"decl":1370,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":2288,"decl":1371,"prop":"z-index","value":"60","dimension":"layer","norm":"int:60"}
+{"path":"shell/screens/arena.css","line":2290,"decl":1373,"prop":"font","value":"700 13px/1 'Rajdhani', system-ui, sans-serif","dimension":"shorthand","norm":"shorthand"}
+{"path":"shell/screens/arena.css","line":2292,"decl":1375,"prop":"color","value":"#F5F7FA","dimension":"color","norm":"#f5f7fa"}
+{"path":"shell/screens/arena.css","line":2307,"decl":1379,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":2321,"decl":1388,"prop":"border-radius","value":"999px","dimension":"radius","norm":"px:999"}
+{"path":"shell/screens/arena.css","line":2324,"decl":1391,"prop":"box-shadow","value":"rgba(0, 0, 0, 0.35)","dimension":"shadow-color","norm":"rgba(0,0,0,0.35)"}
+{"path":"shell/screens/arena.css","line":2325,"decl":1392,"prop":"transition","value":"0.12s","dimension":"motion","norm":"ms:120"}
+{"path":"shell/screens/arena.css","line":2325,"decl":1392,"prop":"transition","value":"0.12s","dimension":"motion","norm":"ms:120"}
+{"path":"shell/screens/arena.css","line":2333,"decl":1397,"prop":"color","value":"rgba(255, 179, 71, 0.85)","dimension":"color","norm":"rgba(255,179,71,0.85)"}
+{"path":"shell/screens/arena.css","line":2334,"decl":1398,"prop":"transition","value":"0.08s","dimension":"motion","norm":"ms:80"}
+{"path":"shell/screens/arena.css","line":2334,"decl":1398,"prop":"transition","value":"0.08s","dimension":"motion","norm":"ms:80"}
+{"path":"shell/screens/arena.css","line":2337,"decl":1399,"prop":"border-radius","value":"999px","dimension":"radius","norm":"px:999"}
+{"path":"shell/screens/arena.css","line":2337,"decl":1399,"prop":"border-radius","value":"0","dimension":"radius","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":2337,"decl":1399,"prop":"border-radius","value":"0","dimension":"radius","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":2337,"decl":1399,"prop":"border-radius","value":"999px","dimension":"radius","norm":"px:999"}
+{"path":"shell/screens/arena.css","line":2338,"decl":1400,"prop":"border-radius","value":"0","dimension":"radius","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":2338,"decl":1400,"prop":"border-radius","value":"999px","dimension":"radius","norm":"px:999"}
+{"path":"shell/screens/arena.css","line":2338,"decl":1400,"prop":"border-radius","value":"999px","dimension":"radius","norm":"px:999"}
+{"path":"shell/screens/arena.css","line":2338,"decl":1400,"prop":"border-radius","value":"0","dimension":"radius","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":2344,"decl":1403,"prop":"inset","value":"-14px","dimension":"space","norm":"px:-14"}
+{"path":"shell/screens/arena.css","line":2344,"decl":1403,"prop":"inset","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":2346,"decl":1404,"prop":"left","value":"-14px","dimension":"space","norm":"px:-14"}
+{"path":"shell/screens/arena.css","line":2347,"decl":1405,"prop":"right","value":"-14px","dimension":"space","norm":"px:-14"}
+{"path":"shell/screens/arena.css","line":2351,"decl":1406,"prop":"background","value":"rgba(255, 255, 255, 0.28)","dimension":"color","norm":"rgba(255,255,255,0.28)"}
+{"path":"shell/screens/arena.css","line":2351,"decl":1406,"prop":"background","value":"rgba(255, 255, 255, 0.28)","dimension":"color","norm":"rgba(255,255,255,0.28)"}
+{"path":"shell/screens/arena.css","line":2369,"decl":1417,"prop":"box-shadow","value":"rgba(0, 0, 0, 0.35)","dimension":"shadow-color","norm":"rgba(0,0,0,0.35)"}
+{"path":"shell/screens/arena.css","line":2370,"decl":1418,"prop":"transition","value":"0.08s","dimension":"motion","norm":"ms:80"}
+{"path":"shell/screens/arena.css","line":2370,"decl":1418,"prop":"transition","value":"0.08s","dimension":"motion","norm":"ms:80"}
+{"path":"shell/screens/arena.css","line":2376,"decl":1421,"prop":"border-radius","value":"20px","dimension":"radius","norm":"px:20"}
+{"path":"shell/screens/arena.css","line":2377,"decl":1422,"prop":"border","value":"2px","dimension":"rule","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":2378,"decl":1423,"prop":"color","value":"#FFD2D2","dimension":"color","norm":"#ffd2d2"}
+{"path":"shell/screens/arena.css","line":2387,"decl":1428,"prop":"border","value":"2px","dimension":"rule","norm":"px:2"}
+{"path":"shell/screens/arena.css","line":2388,"decl":1429,"prop":"color","value":"#FFD9B8","dimension":"color","norm":"#ffd9b8"}
+{"path":"shell/screens/arena.css","line":2389,"decl":1430,"prop":"font-size","value":"12px","dimension":"text","norm":"rem:750"}
+{"path":"shell/screens/arena.css","line":2395,"decl":1433,"prop":"bottom","value":"22px","dimension":"space","norm":"px:22"}
+{"path":"shell/screens/arena.css","line":2399,"decl":1437,"prop":"background","value":"#F5F7FA","dimension":"color","norm":"#f5f7fa"}
+{"path":"shell/screens/arena.css","line":2399,"decl":1437,"prop":"background","value":"#F5F7FA","dimension":"color","norm":"#f5f7fa"}
+{"path":"shell/screens/arena.css","line":2399,"decl":1437,"prop":"background","value":"#F5F7FA","dimension":"color","norm":"#f5f7fa"}
+{"path":"shell/screens/arena.css","line":2399,"decl":1437,"prop":"background","value":"#F5F7FA","dimension":"color","norm":"#f5f7fa"}
+{"path":"shell/screens/arena.css","line":2408,"decl":1441,"prop":"bottom","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2409,"decl":1442,"prop":"padding","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":2409,"decl":1442,"prop":"padding","value":"26px","dimension":"space","norm":"px:26"}
+{"path":"shell/screens/arena.css","line":2410,"decl":1443,"prop":"border-radius","value":"999px","dimension":"radius","norm":"px:999"}
+{"path":"shell/screens/arena.css","line":2414,"decl":1447,"prop":"font-size","value":"16px","dimension":"text","norm":"rem:1000"}
+{"path":"shell/screens/arena.css","line":2431,"decl":1451,"prop":"box-shadow","value":"rgba(255, 179, 71, 0.45)","dimension":"shadow-color","norm":"rgba(255,179,71,0.45)"}
+{"path":"shell/screens/arena.css","line":2435,"decl":1452,"prop":"background","value":"rgba(255, 179, 71, 0.5)","dimension":"color","norm":"rgba(255,179,71,0.5)"}
+{"path":"shell/screens/arena.css","line":2436,"decl":1453,"prop":"color","value":"#141A24","dimension":"color","norm":"#141a24"}
+{"path":"shell/screens/arena.css","line":2439,"decl":1454,"prop":"background","value":"rgba(255, 77, 77, 0.6)","dimension":"color","norm":"rgba(255,77,77,0.6)"}
+{"path":"shell/screens/arena.css","line":2443,"decl":1456,"prop":"background","value":"rgba(255, 94, 0, 0.7)","dimension":"color","norm":"rgba(255,94,0,0.7)"}
+{"path":"shell/screens/arena.css","line":2452,"decl":1458,"prop":"background-color","value":"rgba(255, 179, 71, 0.55)","dimension":"color","norm":"rgba(255,179,71,0.55)"}
+{"path":"shell/screens/arena.css","line":2461,"decl":1463,"prop":"gap","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2463,"decl":1465,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":2473,"decl":1476,"prop":"border-radius","value":"10px","dimension":"radius","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":2474,"decl":1477,"prop":"background","value":"#1E2633","dimension":"color","norm":"#1e2633"}
+{"path":"shell/screens/arena.css","line":2475,"decl":1478,"prop":"border","value":"#3A4658","dimension":"color","norm":"#3a4658"}
+{"path":"shell/screens/arena.css","line":2476,"decl":1479,"prop":"color","value":"#FFB347","dimension":"color","norm":"#ffb347"}
+{"path":"shell/screens/arena.css","line":2477,"decl":1480,"prop":"font-size","value":"20px","dimension":"text","norm":"rem:1250"}
+{"path":"shell/screens/arena.css","line":2492,"decl":1483,"prop":"top","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2493,"decl":1484,"prop":"right","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":2501,"decl":1486,"prop":"top","value":"250px","dimension":"space","norm":"px:250"}
+{"path":"shell/screens/arena.css","line":2510,"decl":1489,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2510,"decl":1489,"prop":"padding","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":2514,"decl":1491,"prop":"padding","value":"16px","dimension":"space","norm":"px:16"}
+{"path":"shell/screens/arena.css","line":2514,"decl":1491,"prop":"padding","value":"22px","dimension":"space","norm":"px:22"}
+{"path":"shell/screens/arena.css","line":2515,"decl":1492,"prop":"gap","value":"10px","dimension":"space","norm":"px:10"}
+{"path":"shell/screens/arena.css","line":2522,"decl":1494,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2522,"decl":1494,"prop":"padding","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":2523,"decl":1495,"prop":"line-height","value":"1.5","dimension":"leading","norm":"num:1500"}
+{"path":"shell/screens/arena.css","line":2532,"decl":1497,"prop":"padding-left","value":"12px","dimension":"space","norm":"px:12"}
+{"path":"shell/screens/arena.css","line":2535,"decl":1498,"prop":"margin","value":"0","dimension":"space","norm":"px:0"}
+{"path":"shell/screens/arena.css","line":2540,"decl":1501,"prop":"top","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2541,"decl":1502,"prop":"right","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2542,"decl":1503,"prop":"bottom","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2551,"decl":1508,"prop":"gap","value":"6px","dimension":"space","norm":"px:6"}
+{"path":"shell/screens/arena.css","line":2558,"decl":1511,"prop":"padding","value":"4px","dimension":"space","norm":"px:4"}
+{"path":"shell/screens/arena.css","line":2558,"decl":1511,"prop":"padding","value":"8px","dimension":"space","norm":"px:8"}
+{"path":"shell/screens/arena.css","line":2559,"decl":1512,"prop":"font-size","value":"30px","dimension":"text","norm":"rem:1875"}

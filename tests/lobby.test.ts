@@ -2,7 +2,10 @@
 // shell/handlers/lobby.js) over a store of its own tables: the lease drawn
 // once, the switch, a challenge on the picked stage keyed by its draws, and
 // the answers, each a row the machines' surface takes.
-import { assert, assertEquals } from "jsr:@std/assert@1";
+import { suite } from "./battery.ts";
+const testCase = suite({ id: "lobby", host: "reducer", origin: "authored" });
+
+import { assert, assertEquals } from "@std/assert";
 import { evaluateHandler } from "./platform.ts";
 
 // The assertions below state a leaf's world and its event side by side; the
@@ -53,14 +56,14 @@ const seat = (phase = "hidden", revision = 3) => ({ id: "p/owner", instance_id: 
 
 // The subjectless renderer ran this fold and put a lease it could not own:
 // the private shape refused it (401) and the render worker died.
-Deno.test("lobby: a document rendered on the server leases nothing", () => {
+testCase("lobby: a document rendered on the server leases nothing", () => {
   const l = lobbyOf({ apexrun_presence_seat: [seat()] }, true);
   l.raise({ type: "mutation" });
   assertEquals(l.store.apexrun_presence_lease, []);
   assertEquals(l.store.apexrun_presence_command, []);
 });
 
-Deno.test("lobby: a tab draws one lease, and is known by a callsign from it", () => {
+testCase("lobby: a tab draws one lease, and is known by a callsign from it", () => {
   const l = lobbyOf({ apexrun_presence_seat: [seat()] });
   l.raise({ type: "mutation" });
   const lease = l.tab.lease as string;
@@ -72,7 +75,7 @@ Deno.test("lobby: a tab draws one lease, and is known by a callsign from it", ()
   assertEquals(l.tab.me, "me-0000", "the racer the list leaves out");
 });
 
-Deno.test("lobby: the switch shows the racer under its callsign, and a stale one is sent again at the seat's revision", () => {
+testCase("lobby: the switch shows the racer under its callsign, and a stale one is sent again at the seat's revision", () => {
   const l = lobbyOf({ apexrun_presence_seat: [seat()] });
   l.raise({ type: "mutation" });
   l.raise({ type: "click", from: "btn-toggle-online" });
@@ -88,7 +91,7 @@ Deno.test("lobby: the switch shows the racer under its callsign, and a stale one
   assertEquals(l.store.apexrun_presence_command.map((c) => c.id), ["me-0000/3/owner/show", "me-0000/4/owner/show"]);
 });
 
-Deno.test("lobby: clicking online duel opens the lobby and goes online directly, with opt-out toggle", () => {
+testCase("lobby: clicking online duel opens the lobby and goes online directly, with opt-out toggle", () => {
   const l = lobbyOf({ apexrun_presence_seat: [seat("hidden", 3)] });
   l.raise({ type: "mutation" });
   assertEquals(l.tab.open, "no");
@@ -111,7 +114,7 @@ Deno.test("lobby: clicking online duel opens the lobby and goes online directly,
   assertEquals(((hidden.request as Row).event as Row).kind, "hide");
 });
 
-Deno.test("lobby: a challenge is opened on the picked stage under drawn keys, and its refusal is said", () => {
+testCase("lobby: a challenge is opened on the picked stage under drawn keys, and its refusal is said", () => {
   const l = lobbyOf({ apexrun_presence_seat: [seat("visible")] });
   l.raise({ type: "mutation" });
   l.raise({ type: "click", from: "stage-metropolis-night" });
@@ -130,7 +133,7 @@ Deno.test("lobby: a challenge is opened on the picked stage under drawn keys, an
   assertEquals([l.tab.offer, l.tab.note], ["", "racer_unavailable"]);
 });
 
-Deno.test("lobby: challenging while offline transitions the racer to online and opens the challenge", () => {
+testCase("lobby: challenging while offline transitions the racer to online and opens the challenge", () => {
   const l = lobbyOf({ apexrun_presence_seat: [seat("hidden")] });
   l.raise({ type: "mutation" });
   l.raise({ type: "click", from: "challenge-x", id: "target-0000" });
@@ -141,7 +144,7 @@ Deno.test("lobby: challenging while offline transitions the racer to online and 
   assertEquals(open.kind, "create");
 });
 
-Deno.test("lobby: a challenge's answer is a command at the revision its seat holds", () => {
+testCase("lobby: a challenge's answer is a command at the revision its seat holds", () => {
   const offer = { id: "c1/target", instance_id: "c1", seat: "target", revision: 1, phase: "offered" };
   const l = lobbyOf({ apexrun_presence_seat: [seat("visible")], apexrun_challenge_seat: [offer] });
   l.raise({ type: "mutation" });
@@ -149,7 +152,7 @@ Deno.test("lobby: a challenge's answer is a command at the revision its seat hol
   assertEquals(l.store.apexrun_challenge_command.map((c) => [c.id, (c.request as Row).event]), [["c1/1/target/accept", { kind: "accept", payload: {} }]]);
 });
 
-Deno.test("lobby: a challenge link opens a waiting duel on the picked stage, can be cancelled, and can be joined from a pasted link", () => {
+testCase("lobby: a challenge link opens a waiting duel on the picked stage, can be cancelled, and can be joined from a pasted link", () => {
   const l = lobbyOf({ apexrun_presence_seat: [seat("hidden")] });
   l.raise({ type: "mutation" });
   l.raise({ type: "click", from: "stage-sunset-highway" });
@@ -192,7 +195,7 @@ const duelling = (phase: string, revision: number, view: Row = {}) => ({
 const milestone = (frame: number, kind: string, detail: Row = {}) =>
   ({ id: `4242:${frame}:${kind}`, race: 4242, frame, kind, checksum: `${frame}77`, from: 0, width: 2, inputs: "AAAA", detail_value: { winner: detail.winner === null ? -1 : detail.winner, goal_a: (detail.goal as (number | null)[] | undefined)?.[0] ?? -1, goal_b: (detail.goal as (number | null)[] | undefined)?.[1] ?? -1 } });
 
-Deno.test("lobby: the race's description goes to its duel once, at the seat's revision", () => {
+testCase("lobby: the race's description goes to its duel once, at the seat's revision", () => {
   const l = lobbyOf({ apexrun_presence_seat: [seat("visible")], run: [{ id: "run", duel: "d1", race: 4242, mode: "online" }], apexrun_duel_seat: [duelling("signalling", 2)] });
   l.raise({ type: "mutation" });
   assertEquals(l.tab.open, "no", "entering signalling closes the lobby modal");
@@ -203,7 +206,7 @@ Deno.test("lobby: the race's description goes to its duel once, at the seat's re
   assertEquals(l.store.apexrun_duel_command.map((c) => [c.id, (c.request as Row).event]), [["d1/2/b/describe", { kind: "describe", payload: { description: '{"type":"answer"}' } }]]);
 });
 
-Deno.test("lobby: returning to the title cancels the previous duel without lifting title milestones", () => {
+testCase("lobby: returning to the title cancels the previous duel without lifting title milestones", () => {
   const l = lobbyOf({
     apexrun_presence_seat: [seat("visible")],
     run: [{ id: "run", duel: "d1", race: 99, phase: "title" }],
@@ -227,7 +230,7 @@ Deno.test("lobby: returning to the title cancels the previous duel without lifti
   assertEquals(l.tab.open, "yes", "the abandoned duel no longer closes the lobby");
 });
 
-Deno.test("lobby: the race's milestones go to its duel oldest first, one a revision, a stale one again at the next", () => {
+testCase("lobby: the race's milestones go to its duel oldest first, one a revision, a stale one again at the next", () => {
   const l = lobbyOf({
     apexrun_presence_seat: [seat("visible")], run: [{ id: "run", duel: "d1", race: 4242, mode: "online" }], apexrun_duel_seat: [duelling("racing.open", 5, { described: true })],
     run_milestone: [milestone(4100, "duel-finish", { winner: 1, goal: [null, 3790] }), milestone(1, "grid"), { ...milestone(9, "start"), race: 99 }],
@@ -246,7 +249,7 @@ Deno.test("lobby: the race's milestones go to its duel oldest first, one a revis
   assertEquals(sent().at(-1), ["d1/7/b/lift", { frame: 4100, kind: "duel-finish", checksum: "410077", inputs: "AAAA", winner: "b", goal_a: -1, goal_b: 3790 }]);
 });
 
-Deno.test("lobby: cold challenge admission waits for this run's grid before starting the peer deadline", () => {
+testCase("lobby: cold challenge admission waits for this run's grid before starting the peer deadline", () => {
   const l = lobbyOf({ run: [{ id: "run", race: 7 }] });
   l.raise({ type: "mutation" });
   const challenge = "00000000-0000-4000-8000-000000000099";
@@ -268,7 +271,7 @@ Deno.test("lobby: cold challenge admission waits for this run's grid before star
 
 // Regression: the 4-step lease chain could read tab.open="yes" before a close
 // gesture patched open="no", then overwrite open back to "yes" via a full put.
-Deno.test("lobby: a lease landing on an existing tab patches lease and name without clobbering open", () => {
+testCase("lobby: a lease landing on an existing tab patches lease and name without clobbering open", () => {
   const stale = { ...empty, open: "yes", shown: "show" };
   const result = lobby(
     { items: [stale], rows: { lobby_tab: [stale] } },

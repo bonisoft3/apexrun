@@ -1,0 +1,12 @@
+{"path":"shell/engine/engine.js","completion":"exports","role":"engine"}
+{"path":"shell/engine/prng.js","completion":"exports","role":"engine"}
+{"path":"shell/engine/prng.js","completion":"exports","role":"engine"}
+{"path":"shell/engine/simulation.js","completion":"exports","role":"engine"}
+{"path":"shell/engine/sound.js","completion":"exports","role":"engine"}
+{"path":"shell/engine/stage_look.js","completion":"exports","role":"engine"}
+{"path":"shell/handlers/lease.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/lobby.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/run.js","completion":"arrow","role":"handler"}
+{"path":"shell/renderers/ending.js","completion":"arrow","role":"renderer"}
+{"path":"shell/renderers/run_time.js","completion":"arrow","role":"renderer"}
+{"path":"shell/renderers/stage.js","completion":"arrow","role":"renderer"}

@@ -3,15 +3,17 @@ FROM libraries_mecha-database-image AS migrate
 ARG BAYT_DIR
 WORKDIR /monorepo
 WORKDIR ./${BAYT_DIR}
-COPY services/database/pgroll/017_xstate_engines.json /pgroll/017_xstate_engines.json
-COPY services/database/pgroll/018_mecha_engines.json /pgroll/018_mecha_engines.json
-COPY services/database/pgroll/019_rule_argument_engines.json /pgroll/019_rule_argument_engines.json
-COPY services/database/pgroll/020_transition_engines.json /pgroll/020_transition_engines.json
-COPY services/database/pgroll/021_after_timers.json /pgroll/021_after_timers.json
-COPY services/database/pgroll/022_strict_engines.json /pgroll/022_strict_engines.json
-COPY services/database/pgroll/023_ses_engines.json /pgroll/023_ses_engines.json
-COPY services/database/pgroll/024_cached_engines.json /pgroll/024_cached_engines.json
-COPY --parents services/database/pgroll/017_xstate_engines.json services/database/pgroll/018_mecha_engines.json services/database/pgroll/019_rule_argument_engines.json services/database/pgroll/020_transition_engines.json services/database/pgroll/021_after_timers.json services/database/pgroll/022_strict_engines.json services/database/pgroll/023_ses_engines.json services/database/pgroll/024_cached_engines.json ./
+COPY .pronto/database/pgroll/017_xstate_engines.json /pgroll/017_xstate_engines.json
+COPY .pronto/database/pgroll/018_mecha_engines.json /pgroll/018_mecha_engines.json
+COPY .pronto/database/pgroll/019_rule_argument_engines.json /pgroll/019_rule_argument_engines.json
+COPY .pronto/database/pgroll/020_transition_engines.json /pgroll/020_transition_engines.json
+COPY .pronto/database/pgroll/021_after_timers.json /pgroll/021_after_timers.json
+COPY .pronto/database/pgroll/022_strict_engines.json /pgroll/022_strict_engines.json
+COPY .pronto/database/pgroll/023_ses_engines.json /pgroll/023_ses_engines.json
+COPY .pronto/database/pgroll/20261202_anon_public_select.json /pgroll/20261202_anon_public_select.json
+COPY .pronto/database/pgroll/024_cached_engines.json /pgroll/024_cached_engines.json
+COPY .pronto/database/pgroll/engines.sql /pgroll/engines.sql
+COPY --parents .pronto/database/pgroll/017_xstate_engines.json .pronto/database/pgroll/018_mecha_engines.json .pronto/database/pgroll/019_rule_argument_engines.json .pronto/database/pgroll/020_transition_engines.json .pronto/database/pgroll/021_after_timers.json .pronto/database/pgroll/022_strict_engines.json .pronto/database/pgroll/023_ses_engines.json .pronto/database/pgroll/20261202_anon_public_select.json .pronto/database/pgroll/024_cached_engines.json .pronto/database/pgroll/engines.sql ./
 COPY .bayt/Taskfile.yml .bayt/Taskfile.bayt.yml .bayt/bayt.migrate.json ./.bayt/
 ENTRYPOINT ["/migrate.sh"]
 CMD ["/pgroll", "00_initdb"]
@@ -495,7 +497,7 @@ FROM busybox:musl@sha256:03db190ed4c1ceb1c55d179a0940e2d71d42130636a780272629735
 ARG BAYT_DIR
 WORKDIR /monorepo
 WORKDIR ./${BAYT_DIR}
-COPY --parents services/database/pgroll/017_xstate_engines.json services/database/pgroll/018_mecha_engines.json services/database/pgroll/019_rule_argument_engines.json services/database/pgroll/020_transition_engines.json services/database/pgroll/021_after_timers.json services/database/pgroll/022_strict_engines.json services/database/pgroll/023_ses_engines.json services/database/pgroll/024_cached_engines.json ./
+COPY --parents .pronto/database/pgroll/017_xstate_engines.json .pronto/database/pgroll/018_mecha_engines.json .pronto/database/pgroll/019_rule_argument_engines.json .pronto/database/pgroll/020_transition_engines.json .pronto/database/pgroll/021_after_timers.json .pronto/database/pgroll/022_strict_engines.json .pronto/database/pgroll/023_ses_engines.json .pronto/database/pgroll/20261202_anon_public_select.json .pronto/database/pgroll/024_cached_engines.json .pronto/database/pgroll/engines.sql ./
 ARG SOURCE_DATE_EPOCH
 ARG BAYT_CLAMP=1
 RUN if [ "${BAYT_CLAMP:-1}" != 0 ]; then { w=$(pwd); mkdir -p /.bayt-clamp && find "$w" -exec getfattr -dh {} + > /.bayt-clamp/x && if [ ! -s /.bayt-clamp/x ]; then cd / && cp -a "$w" /.bayt-clamp/w && rm -rf "$w" && mv /.bayt-clamp/w "$w"; fi && rm -rf /.bayt-clamp; } && find /monorepo/${BAYT_DIR} -exec touch -hd @${SOURCE_DATE_EPOCH:-0} {} + && { d=$(dirname /monorepo/${BAYT_DIR}); while [ "$d" != / ]; do touch -hd @${SOURCE_DATE_EPOCH:-0} "$d" || exit; d=$(dirname "$d"); done; }; fi

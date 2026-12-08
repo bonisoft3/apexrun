@@ -1,0 +1,8 @@
+{"id":"arena-warmup","kind":"state","inside":"arena","inside_kind":"screen"}
+{"id":"arena-racing","kind":"state","inside":"arena","inside_kind":"screen"}
+{"id":"arena-finished","kind":"state","inside":"arena","inside_kind":"screen"}
+{"id":"arena-form-submit","kind":"state","inside":"arena","inside_kind":"screen"}
+{"id":"arena-success","kind":"state","inside":"arena","inside_kind":"screen"}
+{"id":"arena-validation-error","kind":"state","inside":"arena","inside_kind":"screen"}
+{"id":"arena-paused","kind":"state","inside":"arena","inside_kind":"screen"}
+{"id":"arena-paths","kind":"paths","inside":"arena","inside_kind":"screen"}

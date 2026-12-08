@@ -1,11 +1,19 @@
+import { suite } from "./battery.ts";
+const testCase = suite({ id: "retained-edge", host: "pglite", origin: "authored" });
+
 import assert from "node:assert/strict";
-import { PGlite } from "npm:@electric-sql/pglite@0.5.17";
+import { PGlite } from "@electric-sql/pglite";
 import { browserTier } from "@bonisoft3/mecha/packages/mecha-browser/fence.ts";
 import { applyScripts, ChangedScript, digest, recordScripts } from "@bonisoft3/mecha/packages/pglite-workerd/scripts.ts";
 
-Deno.test("a retained edge directory carries its baseline and actors through the engine upgrade", async () => {
-  const dir = new URL("../services/database/migrations/", import.meta.url);
-  const baseline = await Promise.all(["003_rls.sql", "004_types.sql", "016_mecha_actors.sql"].map(async (name) => ({ name, sql: await Deno.readTextFile(new URL(name, dir)) })));
+testCase("a retained edge directory carries its baseline and actors through the engine upgrade", async () => {
+  const { migrations } = JSON.parse(await Deno.readTextFile(new URL("../.pronto/shell/index.json", import.meta.url))) as { migrations: string[] };
+  const root = new URL("../", import.meta.url);
+  const scripts = migrations
+    .map((rel) => ({ name: rel.split("/").pop()!, url: new URL(rel, root) }))
+    .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+  const byName = new Map(scripts.map((s) => [s.name, s.url]));
+  const baseline = await Promise.all(["003_rls.sql", "004_types.sql", "016_mecha_actors.sql"].map(async (name) => ({ name, sql: await Deno.readTextFile(byName.get(name)!) })));
   assert.equal(await digest(baseline[1].sql), "264ee1fabf9b00574b7ed8b475b2d6cf86e184a38de62ae110663f02e16f9697", "even a comment rename in 004_types.sql invalidates retained directories before forward migrations run");
   const upgrade = { name: "017_xstate_engines", sql: await Deno.readTextFile(new URL("../services/database/sql/017_xstate_engines.sql", import.meta.url)) };
   const mecha = { name: "018_mecha_engines", sql: await Deno.readTextFile(new URL("../services/database/sql/018_mecha_engines.sql", import.meta.url)) };
@@ -17,9 +25,7 @@ Deno.test("a retained edge directory carries its baseline and actors through the
   const current = { name: "024_cached_engines", sql: await Deno.readTextFile(new URL("../services/database/sql/024_cached_engines.sql", import.meta.url)) };
   const db = await PGlite.create();
   try {
-    const names: string[] = [];
-    for await (const file of Deno.readDir(dir)) if (file.isFile && file.name.endsWith(".sql")) names.push(file.name);
-    for (const name of names.sort()) await db.exec(browserTier(await Deno.readTextFile(new URL(name, dir))));
+    for (const s of scripts) await db.exec(browserTier(await Deno.readTextFile(s.url)));
     const id = "00000000-0000-0000-0000-000000000096";
     await db.query("INSERT INTO hybrid_apexrun_presence.instance (id, version, revision, state) VALUES ($1, 1, 4, $2::jsonb)", [id, JSON.stringify({phase: "visible", name: "RACER", leases: [], until: 0})]);
     await db.query("INSERT INTO hybrid_apexrun_presence.member (instance_id, actor, seat) VALUES ($1, $1, 'owner')", [id]);
