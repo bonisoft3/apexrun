@@ -1,6 +1,7 @@
 {
   "path": "/",
   "screen": "arena",
+  "offlineReads": "replicated",
   "nav": {
     "label": "Arena",
     "strip": false
