@@ -3,15 +3,7 @@ FROM libraries_mecha-database-image AS migrate
 ARG BAYT_DIR
 WORKDIR /monorepo
 WORKDIR ./${BAYT_DIR}
-COPY .pronto/database/pgroll/017_xstate_engines.json /pgroll/017_xstate_engines.json
-COPY .pronto/database/pgroll/018_mecha_engines.json /pgroll/018_mecha_engines.json
-COPY .pronto/database/pgroll/019_rule_argument_engines.json /pgroll/019_rule_argument_engines.json
-COPY .pronto/database/pgroll/020_transition_engines.json /pgroll/020_transition_engines.json
-COPY .pronto/database/pgroll/021_after_timers.json /pgroll/021_after_timers.json
-COPY .pronto/database/pgroll/022_strict_engines.json /pgroll/022_strict_engines.json
-COPY .pronto/database/pgroll/023_ses_engines.json /pgroll/023_ses_engines.json
-COPY .pronto/database/pgroll/20261202_anon_public_select.json /pgroll/20261202_anon_public_select.json
-COPY .pronto/database/pgroll/024_cached_engines.json /pgroll/024_cached_engines.json
+COPY .pronto/database/pgroll/017_xstate_engines.json .pronto/database/pgroll/018_mecha_engines.json .pronto/database/pgroll/019_rule_argument_engines.json .pronto/database/pgroll/020_transition_engines.json .pronto/database/pgroll/021_after_timers.json .pronto/database/pgroll/022_strict_engines.json .pronto/database/pgroll/023_ses_engines.json .pronto/database/pgroll/20261202_anon_public_select.json .pronto/database/pgroll/024_cached_engines.json /pgroll/
 COPY .pronto/database/pgroll/engines.sql /pgroll/engines.sql
 COPY --parents .pronto/database/pgroll/017_xstate_engines.json .pronto/database/pgroll/018_mecha_engines.json .pronto/database/pgroll/019_rule_argument_engines.json .pronto/database/pgroll/020_transition_engines.json .pronto/database/pgroll/021_after_timers.json .pronto/database/pgroll/022_strict_engines.json .pronto/database/pgroll/023_ses_engines.json .pronto/database/pgroll/20261202_anon_public_select.json .pronto/database/pgroll/024_cached_engines.json .pronto/database/pgroll/engines.sql ./
 COPY .bayt/Taskfile.yml .bayt/Taskfile.bayt.yml .bayt/bayt.migrate.json ./.bayt/

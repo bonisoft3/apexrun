@@ -44,6 +44,8 @@ include:
   required: false
 - path: .././.bayt/compose.check-leaderboard-access.yaml
   required: false
+- path: .././.bayt/compose.check-mecha-native.yaml
+  required: false
 - path: .././.bayt/compose.check-online.yaml
   required: false
 - path: .././.bayt/compose.check-touch.yaml

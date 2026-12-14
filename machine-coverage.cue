@@ -28,7 +28,6 @@ loop: surface: checks: "mechaSqlCoverage": {
 	priority: -1
 	cmds: [
 		"\(pronto.#Platforms.rule); with-env {BATTERY_REPORT_DIR: '.pronto/development/batteries', MECHA_SQL_REPORT: '.pronto/development/mecha-sql-coverage.json'} { deno test \(_platformFlags) --allow-write=.pronto/development --allow-read --allow-env --allow-run=docker tests/mecha-coverage.integration.test.ts }",
-		_,
 	]
-	note: "migrated PGlite proof checks Apex Run reducers under SQL policies and timers, then native PostgreSQL/PLV8 replays minimal arrow and rejection witnesses"
+	note: "migrated PGlite proof checks Apex Run reducers under SQL policies and timers"
 }

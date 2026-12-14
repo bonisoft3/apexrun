@@ -97,9 +97,11 @@
   }
 
   // The fold. The run row is the stored one, or the slot's empty row before
-  // it is stored; a wake that sees neither waits for the slot's.
+  // it is stored; a wake that sees neither waits for the slot's. The other
+  // regions this folds over hold rows of their own, a duel seat's with a
+  // phase too, and only the slot's is keyed `run`.
   const stored = (rows.run ?? [])[0];
-  const empty = context.items?.[0]?.phase === undefined ? undefined : context.items[0];
+  const empty = context.items?.[0]?.id === 'run' ? context.items[0] : undefined;
   const before = stored ?? empty;
   if (before === undefined) return {};
   let run = { ...before };

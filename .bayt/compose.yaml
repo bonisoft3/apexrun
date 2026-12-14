@@ -67,6 +67,13 @@ services:
     profiles:
     - check-leaderboard-access
     scale: 1
+  check-mecha-native:
+    extends:
+      file: ./compose.check-mecha-native.yaml
+      service: apexrun-check-mecha-native
+    profiles:
+    - check-mecha-native
+    scale: 1
   check-online:
     extends:
       file: ./compose.check-online.yaml
@@ -122,6 +129,13 @@ services:
       service: apexrun-ci-leaderboard-access
     profiles:
     - ci-leaderboard-access
+    scale: 1
+  ci-mecha-native:
+    extends:
+      file: ./compose.ci-mecha-native.yaml
+      service: apexrun-ci-mecha-native
+    profiles:
+    - ci-mecha-native
     scale: 1
   ci-online:
     extends:

@@ -8,7 +8,7 @@
       "name": "builtin",
       "priority": 0,
       "shell": "sh",
-      "do": "set -eu\nexport DOCKER_HOST_TCP=\"$DOCKER_HOST\"\nexport DEPOT_DISABLE_OTEL=1\ndocker compose --profile '*' config -o /tmp/ci-compose.yaml\ndocker buildx bake --allow=fs.read=/ -f /tmp/ci-compose.yaml --print ci-desktop ci-android ci-visual ci-replay ci-boot ci-duel ci-finish ci-leaderboard-access ci-online ci-touch > /tmp/ci-bake.json\nfor target in ci-desktop ci-android ci-visual ci-replay ci-boot ci-duel ci-finish ci-leaderboard-access ci-online ci-touch; do\n docker buildx bake -f /tmp/ci-bake.json --progress plain --set '*.output=type=cacheonly' ${SAYT_NO_CACHE:+--no-cache --set \"*.cache-from=\" --set \"*.cache-to=\"} ${SAYT_NO_CACHE_FROM:+--set \"*.cache-from=\"} ${SAYT_NO_CACHE_TO:+--set \"*.cache-to=\"} \"$target\"\ndone",
+      "do": "set -eu\nexport DOCKER_HOST_TCP=\"$DOCKER_HOST\"\nexport DEPOT_DISABLE_OTEL=1\ndocker compose --profile '*' config -o /tmp/ci-compose.yaml\ndocker buildx bake --allow=fs.read=/ -f /tmp/ci-compose.yaml --print ci-desktop ci-android ci-visual ci-replay ci-boot ci-duel ci-finish ci-leaderboard-access ci-mecha-native ci-online ci-touch > /tmp/ci-bake.json\nfor target in ci-desktop ci-android ci-visual ci-replay ci-boot ci-duel ci-finish ci-leaderboard-access ci-mecha-native ci-online ci-touch; do\n docker buildx bake -f /tmp/ci-bake.json --progress plain --set '*.output=type=cacheonly' ${SAYT_NO_CACHE:+--no-cache --set \"*.cache-from=\" --set \"*.cache-to=\"} ${SAYT_NO_CACHE_FROM:+--set \"*.cache-from=\"} ${SAYT_NO_CACHE_TO:+--set \"*.cache-to=\"} \"$target\"\ndone",
       "stop": false,
       "srcs": {
         "globs": [],
@@ -216,6 +216,8 @@
     ":ci-finish:bayt",
     ":ci-leaderboard-access:srcs",
     ":ci-leaderboard-access:bayt",
+    ":ci-mecha-native:srcs",
+    ":ci-mecha-native:bayt",
     ":ci-online:srcs",
     ":ci-online:bayt",
     ":ci-touch:srcs",
@@ -724,7 +726,7 @@
   "cmds": [
     {
       "name": "builtin",
-      "do": "set -eu\nexport DOCKER_HOST_TCP=\"$DOCKER_HOST\"\nexport DEPOT_DISABLE_OTEL=1\ndocker compose --profile '*' config -o /tmp/ci-compose.yaml\ndocker buildx bake --allow=fs.read=/ -f /tmp/ci-compose.yaml --print ci-desktop ci-android ci-visual ci-replay ci-boot ci-duel ci-finish ci-leaderboard-access ci-online ci-touch > /tmp/ci-bake.json\nfor target in ci-desktop ci-android ci-visual ci-replay ci-boot ci-duel ci-finish ci-leaderboard-access ci-online ci-touch; do\n docker buildx bake -f /tmp/ci-bake.json --progress plain --set '*.output=type=cacheonly' ${SAYT_NO_CACHE:+--no-cache --set \"*.cache-from=\" --set \"*.cache-to=\"} ${SAYT_NO_CACHE_FROM:+--set \"*.cache-from=\"} ${SAYT_NO_CACHE_TO:+--set \"*.cache-to=\"} \"$target\"\ndone",
+      "do": "set -eu\nexport DOCKER_HOST_TCP=\"$DOCKER_HOST\"\nexport DEPOT_DISABLE_OTEL=1\ndocker compose --profile '*' config -o /tmp/ci-compose.yaml\ndocker buildx bake --allow=fs.read=/ -f /tmp/ci-compose.yaml --print ci-desktop ci-android ci-visual ci-replay ci-boot ci-duel ci-finish ci-leaderboard-access ci-mecha-native ci-online ci-touch > /tmp/ci-bake.json\nfor target in ci-desktop ci-android ci-visual ci-replay ci-boot ci-duel ci-finish ci-leaderboard-access ci-mecha-native ci-online ci-touch; do\n docker buildx bake -f /tmp/ci-bake.json --progress plain --set '*.output=type=cacheonly' ${SAYT_NO_CACHE:+--no-cache --set \"*.cache-from=\" --set \"*.cache-to=\"} ${SAYT_NO_CACHE_FROM:+--set \"*.cache-from=\"} ${SAYT_NO_CACHE_TO:+--set \"*.cache-to=\"} \"$target\"\ndone",
       "shell": "sh",
       "dockerfile": {
         "inject": {

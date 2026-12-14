@@ -18,6 +18,8 @@ include:
   required: false
 - path: ./compose.check-leaderboard-access.yaml
   required: false
+- path: ./compose.check-mecha-native.yaml
+  required: false
 - path: ./compose.check-online.yaml
   required: false
 - path: ./compose.check-touch.yaml
@@ -33,6 +35,8 @@ include:
 - path: ./compose.ci-finish.yaml
   required: false
 - path: ./compose.ci-leaderboard-access.yaml
+  required: false
+- path: ./compose.ci-mecha-native.yaml
   required: false
 - path: ./compose.ci-online.yaml
   required: false

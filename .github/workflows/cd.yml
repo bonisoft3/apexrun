@@ -40,9 +40,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # The released sayt at the version the toolchain pins, its mise cached.
-      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.51.1
+      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.52.1
         with:
-          version: v0.51.1
+          version: v0.52.1
       - run: sayt setup
         working-directory: .
       - name: Check deployment credentials
@@ -65,9 +65,9 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
-      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.51.1
+      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.52.1
         with:
-          version: v0.51.1
+          version: v0.52.1
       - run: sayt setup
         working-directory: .
       - uses: dtolnay/rust-toolchain@stable
@@ -87,9 +87,9 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
-      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.51.1
+      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.52.1
         with:
-          version: v0.51.1
+          version: v0.52.1
       - run: sayt setup
         working-directory: .
       - uses: dtolnay/rust-toolchain@stable
@@ -120,7 +120,7 @@ jobs:
       - name: Setup sayt and toolchain (Windows)
         shell: pwsh
         env:
-          SAYT_VERSION: v0.51.1
+          SAYT_VERSION: v0.52.1
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $wsDrive = [IO.Path]::GetPathRoot($env:GITHUB_WORKSPACE)
@@ -143,7 +143,7 @@ jobs:
             ./saytw.ps1 setup
           } else {
             $tmp = Join-Path $env:RUNNER_TEMP "saytw.ps1"
-            Invoke-WebRequest -Uri "https://raw.githubusercontent.com/bonisoft3/sayt/v0.51.1/saytw.ps1" -OutFile $tmp
+            Invoke-WebRequest -Uri "https://raw.githubusercontent.com/bonisoft3/sayt/v0.52.1/saytw.ps1" -OutFile $tmp
             & $tmp setup
           }
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -198,9 +198,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.51.1
+      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.52.1
         with:
-          version: v0.51.1
+          version: v0.52.1
       - run: sayt setup
         working-directory: .
       - uses: dtolnay/rust-toolchain@stable
@@ -243,9 +243,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.51.1
+      - uses: bonisoft3/sayt/.github/actions/sayt/install@v0.52.1
         with:
-          version: v0.51.1
+          version: v0.52.1
       - run: sayt setup
         working-directory: .
       - name: Build Android dev-mode APK
