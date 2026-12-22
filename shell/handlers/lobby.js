@@ -201,16 +201,16 @@ const app = // lobby — the title card's online lobby: your presence among the 
   const inDuel = (rows.apexrun_duel_seat ?? []).some(d => ["signalling", "racing"].includes(top(d.phase)));
   const made = (rows.apexrun_challenge_open ?? []).find(o => o.id === txt(tab.offer ?? "") && o.outcome);
   const linked = (rows.apexrun_duel_open ?? []).find(o => o.id === txt(tab.link ?? "") && o.outcome);
+  const presenceCmd = unmet ? [command("apexrun_presence", presence.instance_id, presence.revision, presence.seat, last.kind, last.kind === "show" ? {name: tab.name} : {})]
+    : needsShow ? [command("apexrun_presence", presence.instance_id, presence.revision, presence.seat, "show", {name: tab.name})] : [];
+  const serverOut = toDuel.length ? toDuel : relist.length ? relist : presenceCmd;
   return {updates: [
-    ...toDuel,
-    ...relist,
     ...(inDuel && tab?.open === "yes" ? [{op: "patch", entity: "lobby_tab", id: "the", row: {open: "no"}}] : []),
     ...(made === undefined ? [] : [{op: "patch", entity: "lobby_tab", id: "the", row: {offer: "", note: made.outcome === "rejected" ? made.reason : ""}}]),
     ...(linked === undefined ? [] : [{op: "patch", entity: "lobby_tab", id: "the", row: {link: "", note: linked.outcome === "rejected" ? linked.reason : ""}}]),
     ...(txt(tab.me ?? "") === me ? [] : [{op: "patch", entity: "lobby_tab", id: "the", row: {me}}]),
     ...(txt(tab.shown ?? "") === shown ? [] : [{op: "patch", entity: "lobby_tab", id: "the", row: {shown}}]),
-    ...(unmet ? [command("apexrun_presence", presence.instance_id, presence.revision, presence.seat, last.kind, last.kind === "show" ? {name: tab.name} : {})]
-      : needsShow ? [command("apexrun_presence", presence.instance_id, presence.revision, presence.seat, "show", {name: tab.name})] : []),
+    ...serverOut,
   ]};
 };
 const spec = {"name":"apexrun_presence","version":1,"fuel":10000,"entropy":0,"initial":"hidden","initialize":{"reduce":"initial","input":{"type":"object","fields":{}}},"state":{"type":"object","fields":{"phase":{"type":"string","maxLength":7,"values":["hidden","visible"]},"name":{"type":"string","maxLength":16},"leases":{"type":"array","maxItems":16,"items":{"type":"object","fields":{"id":{"type":"string","maxLength":36},"until":{"type":"integer","min":0,"max":9007199254740991}}}}}},"view":{"type":"object","fields":{"name":{"type":"string","maxLength":16},"leases":{"type":"array","maxItems":16,"items":{"type":"object","fields":{"id":{"type":"string","maxLength":36},"until":{"type":"integer","min":0,"max":9007199254740991}}}},"phase":{"type":"string","maxLength":7,"values":["hidden","visible"]}}},"public":{"type":"object","fields":{"name":{"type":"string","maxLength":16}}},"contracts":{"show":{"reads":["name"],"writes":["name"]},"touch":{"reads":["_time","session"],"writes":["leases"]},"leave":{"reads":["_time","session"],"writes":["leases"]},"expire":{"reads":["_time"],"writes":["leases"]},"named":{"reads":["name"],"reason":"name_required"},"connected":{"reads":["_time"],"reason":"disconnected"},"hasCapacity":{"reads":["_time","session"],"reason":"too_many_tabs"}},"events":{"show":{"tier":"omnishell","payload":{"type":"object","fields":{"name":{"type":"string","maxLength":16}}}},"hide":{"tier":"omnishell","payload":{"type":"object","fields":{}}},"touch":{"tier":"mecha","payload":{"type":"object","fields":{"session":{"type":"string","maxLength":36}}}},"leave":{"tier":"mecha","payload":{"type":"object","fields":{"session":{"type":"string","maxLength":36}}}}},"states":{"hidden":{"final":false,"on":{"touch":{"guard":["hasCapacity"],"reduce":"touch"},"show":{"target":"visible","guard":["named","connected"],"reduce":"show"},"hide":{"target":"hidden"},"leave":{"reduce":"leave"}}},"visible":{"final":false,"after":{"30000":[{"reduce":"expire"}]},"on":{"touch":{"target":"visible","reenter":true,"guard":["hasCapacity"],"reduce":"touch"},"show":{"target":"visible","guard":["named","connected"],"reduce":"show"},"hide":{"target":"hidden"},"leave":{"reduce":"leave"}}}}};

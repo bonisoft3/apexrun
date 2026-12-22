@@ -200,15 +200,15 @@
   const inDuel = (rows.apexrun_duel_seat ?? []).some(d => ["signalling", "racing"].includes(top(d.phase)));
   const made = (rows.apexrun_challenge_open ?? []).find(o => o.id === txt(tab.offer ?? "") && o.outcome);
   const linked = (rows.apexrun_duel_open ?? []).find(o => o.id === txt(tab.link ?? "") && o.outcome);
+  const presenceCmd = unmet ? [command("apexrun_presence", presence.instance_id, presence.revision, presence.seat, last.kind, last.kind === "show" ? {name: tab.name} : {})]
+    : needsShow ? [command("apexrun_presence", presence.instance_id, presence.revision, presence.seat, "show", {name: tab.name})] : [];
+  const serverOut = toDuel.length ? toDuel : relist.length ? relist : presenceCmd;
   return {updates: [
-    ...toDuel,
-    ...relist,
     ...(inDuel && tab?.open === "yes" ? [{op: "patch", entity: "lobby_tab", id: "the", row: {open: "no"}}] : []),
     ...(made === undefined ? [] : [{op: "patch", entity: "lobby_tab", id: "the", row: {offer: "", note: made.outcome === "rejected" ? made.reason : ""}}]),
     ...(linked === undefined ? [] : [{op: "patch", entity: "lobby_tab", id: "the", row: {link: "", note: linked.outcome === "rejected" ? linked.reason : ""}}]),
     ...(txt(tab.me ?? "") === me ? [] : [{op: "patch", entity: "lobby_tab", id: "the", row: {me}}]),
     ...(txt(tab.shown ?? "") === shown ? [] : [{op: "patch", entity: "lobby_tab", id: "the", row: {shown}}]),
-    ...(unmet ? [command("apexrun_presence", presence.instance_id, presence.revision, presence.seat, last.kind, last.kind === "show" ? {name: tab.name} : {})]
-      : needsShow ? [command("apexrun_presence", presence.instance_id, presence.revision, presence.seat, "show", {name: tab.name})] : []),
+    ...serverOut,
   ]};
 }

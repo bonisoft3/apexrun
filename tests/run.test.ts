@@ -4,7 +4,10 @@
 // child as the terminal wires it (omnishell's kinetic-mount.js, the bindings
 // shell.json carries), the initials a key, a gamepad and the touch keypad
 // edit while nothing reaches the car.
-import { assert, assertEquals } from "jsr:@std/assert@1";
+import { suite } from "./battery.ts";
+const test = suite({ id: "run", host: "reducer", origin: "authored" });
+
+import { assert, assertEquals } from "@std/assert";
 import { kineticChild, attachTouch, createKineticInput, canonical, checksum, evaluateEngine, evaluateHandler } from "./platform.ts";
 import { ARCH_LEAD, OUTRUN_STAGES } from "../shell/engine/simulation.js";
 
@@ -89,7 +92,7 @@ const finish = (score: number) => ({
   lines: { distance: 123_450, closePasses: 150, rivals: 2000, timeBonus: 41_000 },
 });
 
-Deno.test("run: the title starts a race on a drawn seed, which the car then drives", () => {
+test("run: the title starts a race on a drawn seed, which the car then drives", () => {
   const a = arena();
   a.settle();
   assertEquals(a.row.phase, "title");
@@ -100,7 +103,7 @@ Deno.test("run: the title starts a race on a drawn seed, which the car then driv
   assert(a.row.seed !== 0 && a.row.seed === a.row.race, "a new seed is a new race");
 });
 
-Deno.test("run: the stage the page shows changes at the checkpoint milestone", () => {
+test("run: the stage the page shows changes at the checkpoint milestone", () => {
   const a = arena();
   a.settle();
   a.press("confirm");
@@ -116,7 +119,7 @@ Deno.test("run: the stage the page shows changes at the checkpoint milestone", (
   assertEquals(a.row.stage_name, "GATEWAY PASS", "another race's milestone is not this run's");
 });
 
-Deno.test("run: a finish ranks into initials, which a key edits and Enter saves; a denied word stays open", () => {
+test("run: a finish ranks into initials, which a key edits and Enter saves; a denied word stays open", () => {
   const a = arena();
   a.settle();
   a.press("confirm");
@@ -139,7 +142,7 @@ Deno.test("run: a finish ranks into initials, which a key edits and Enter saves;
   assertEquals(a.row.saved, "refused");
 });
 
-Deno.test("run: a run the board does not rank gets the board alone", () => {
+test("run: a run the board does not rank gets the board alone", () => {
   const full = Array.from({ length: 10 }, (_, i) => ({ score: 1_000_000 - i }));
   const a = arena(full);
   a.settle();
@@ -156,7 +159,7 @@ const duelSeat = (seat: string, phase: string, view: Row = {}) => ({
   view: { stage: "alpine-peaks", seed: 4242, peer: "", described: false, lifted: [], winner: "", goal_a: -1, goal_b: -1, dispute: "", silent: [], phase, ...view },
 });
 
-Deno.test("run: a duel the lobby opened is the race, from its seed on its stage, seen from this racer's seat", () => {
+test("run: a duel the lobby opened is the race, from its seed on its stage, seen from this racer's seat", () => {
   const a = arena();
   a.settle();
   a.tables.apexrun_duel_seat.push(duelSeat("b", "signalling"));
@@ -182,7 +185,7 @@ Deno.test("run: a duel the lobby opened is the race, from its seed on its stage,
   assertEquals([a.row.phase, a.row.mode, a.row.verdict, a.row.duel], ["title", "", "", "d1"]);
 });
 
-Deno.test("run: a duel its machine abandoned ends the race with no contest", () => {
+test("run: a duel its machine abandoned ends the race with no contest", () => {
   const a = arena();
   a.settle();
   a.tables.apexrun_duel_seat.push(duelSeat("a", "signalling"));
@@ -192,7 +195,7 @@ Deno.test("run: a duel its machine abandoned ends the race with no contest", () 
   assertEquals([a.row.phase, a.row.res_title, a.row.verdict, a.row.input], ["result", "NO CONTEST", "abandoned", "menu"]);
 });
 
-Deno.test("run: pause holds the race and gives the keys to the menu; the radio cycles to off and back", () => {
+test("run: pause holds the race and gives the keys to the menu; the radio cycles to off and back", () => {
   const a = arena();
   a.settle();
   a.press("confirm", "pause");
@@ -207,7 +210,7 @@ Deno.test("run: pause holds the race and gives the keys to the menu; the radio c
   assertEquals(stations, [1, 2, -1, 0]);
 });
 
-Deno.test("run: the board refuses the words program.cue denies", async () => {
+test("run: the board refuses the words program.cue denies", async () => {
   const cel = /_initialsCel: "(.*)"/.exec(program)![1];
   const denied = [...cel.matchAll(/this != '([A-Z]{3})'/g)].map((m) => m[1]);
   const fold = await read("../shell/handlers/run.js");
@@ -216,7 +219,7 @@ Deno.test("run: the board refuses the words program.cue denies", async () => {
 
 // Regression: the car and the initials read one keyboard. The race once kept
 // reading the keys after it ended, so a press meant for a letter steered.
-Deno.test("run: after the race a gamepad axis, a key and the touch keypad edit the letters, and nothing reaches the car", () => {
+test("run: after the race a gamepad axis, a key and the touch keypad edit the letters, and nothing reaches the car", () => {
   const a = arena();
   a.settle();
   const frames: ((t: number) => void)[] = [];
@@ -326,7 +329,7 @@ function screen() {
 
 // DESIGN.md "Touch": shell.json's bindings make the pad and pedals the car's
 // command bits, as the keys are.
-Deno.test("run: the pad and pedals drive the car through its bindings", () => {
+test("run: the pad and pedals drive the car through its bindings", () => {
   const fingers = screen();
   const el = {
     dataset: { kinetic: "race" } as Record<string, string>,
@@ -400,7 +403,7 @@ function child(a: ReturnType<typeof arena>, presenter: any) {
 // race lifted, played through the kinetic child back to the presenter and
 // then the results. Each window is the forward run's own frames, checksum for
 // checksum; the renderer gets each with the window it is cut from.
-Deno.test("run: a goal's road trip replays a window a stage from the lifted rows, the forward run's frames, then the results", async () => {
+test("run: a goal's road trip replays a window a stage from the lifted rows, the forward run's frames, then the results", async () => {
   const recorded = JSON.parse(await read("runs/ruins-oasis-ending.json"));
   const a = arena();
   a.settle();
@@ -449,7 +452,25 @@ Deno.test("run: a goal's road trip replays a window a stage from the lifted rows
   mounted.destroy();
 });
 
-Deno.test("run: Enter skips the road trip to the results", async () => {
+test("run: holding throttle on stage 1 expires the 75 s clock into time-over and initials", () => {
+  const a = arena();
+  a.settle();
+  const { mounted, props } = child(a, { frame() {} });
+  mounted.update(props());
+  a.press("confirm");
+  mounted.update(props());
+  mounted.host.reset(a.row.seed, { stageState: "racing", stageId: "coconut-beach" });
+  for (let t = 0; t < 4600 && a.row.phase === "race"; t++) {
+    mounted.host.stepTick({ up: true });
+  }
+  assertEquals(a.row.phase, "ended");
+  assertEquals(a.row.res_title, "TIME OVER");
+  a.step({ type: "settled" });
+  assertEquals(a.row.phase, "initials");
+  mounted.destroy();
+});
+
+test("run: Enter skips the road trip to the results", async () => {
   const recorded = JSON.parse(await read("runs/castle-ending.json"));
   const a = arena();
   a.settle();

@@ -1,14 +1,13 @@
-// The high-score table's access and admission (ir decision-leaderboard-writes),
-// against the stack's own Postgres and through its door.
+// The high-score table's HTTP surface through PostgREST (ir decision-leaderboard-writes).
+// Pure SQL policy and constraint checks live in tests/sql-access.test.ts on PGlite.
 
 import { assert, assertEquals } from "jsr:@std/assert@1.0.19";
 import { SignJWT } from "npm:jose@6.0.11";
-import { query, refusal } from "./db.ts";
+import { query } from "./db.ts";
 
 const base = Deno.env.get("APP_URL");
 if (base === undefined) throw new Error("APP_URL is unset: the check runs beside the stack, which sets it");
 
-const INSUFFICIENT_PRIVILEGE = "42501";
 const CHECK_VIOLATION = "23514";
 
 /** A guest, as the auth service mints one: an app_user row and nothing else. */
@@ -37,64 +36,12 @@ async function token(sub: string): Promise<string> {
     .sign(new TextEncoder().encode(secret));
 }
 
-Deno.test("a guest inserts a row of their own, on the server's clock", async () => {
-  const me = await guest();
-  const stamped = await query(`BEGIN; ${as(me)}
-    ${row({ created_at: "2000-01-01T00:00:00Z" })} RETURNING player_id = '${me}', created_at = now();
-    ROLLBACK;`);
-  assertEquals(stamped, "t|t");
-});
-
-Deno.test("a row naming another player is refused", async () => {
-  const [me, other] = [await guest(), await guest()];
-  assertEquals(await refusal(`BEGIN; ${as(me)} ${row({ player_id: other })}; ROLLBACK;`), INSUFFICIENT_PRIVILEGE);
-});
-
-Deno.test("a score is never edited or removed, even by its player", async () => {
-  const me = await guest();
-  const id = crypto.randomUUID();
-  await query(`BEGIN; ${as(me)} ${row({ id })}; COMMIT;`);
-  assertEquals(await refusal(`BEGIN; ${as(me)} UPDATE high_score SET score = 999999 WHERE id = '${id}'; ROLLBACK;`), INSUFFICIENT_PRIVILEGE);
-  assertEquals(await refusal(`BEGIN; ${as(me)} DELETE FROM high_score WHERE id = '${id}'; ROLLBACK;`), INSUFFICIENT_PRIVILEGE);
-  assertEquals(await query(`SELECT score FROM high_score WHERE id = '${id}'`), "1000");
-});
-
-Deno.test("a reader with no session cannot insert", async () => {
-  const me = await guest();
-  assertEquals(await refusal(`BEGIN; RESET ROLE; SET LOCAL app.scopes='public:'; SET LOCAL ROLE anon; ${row({ player_id: me })}; ROLLBACK;`), INSUFFICIENT_PRIVILEGE);
-});
-
-Deno.test("rows no run produces are refused", async () => {
-  const me = await guest();
-  const impossible: Record<string, Record<string, string | number>> = {
-    "lowercase initials": { initials: "ace" },
-    "four initials": { initials: "ACES" },
-    "denied initials": { initials: "ASS" },
-    "a score past the ceiling": { score: 7422147 },
-    "a negative score": { score: -1 },
-    "an unknown outcome": { outcome: "F" },
-    "a goal before the final stage": { outcome: "B", stage: 4 },
-    "a goal on an empty clock": { outcome: "C", run_ms: 255000 },
-    "a time over off its stage's budget": { outcome: "time_over", stage: 2, run_ms: 119000 },
-    "a time over at a later stage's budget": { outcome: "time_over", stage: 1, run_ms: 120000 },
-  };
-  for (const [what, fields] of Object.entries(impossible)) {
-    assertEquals(await refusal(`BEGIN; ${as(me)} ${row(fields)}; ROLLBACK;`), CHECK_VIOLATION, what);
-  }
-  const possible = await query(`BEGIN; ${as(me)} ${row({ outcome: "time_over", stage: 3, run_ms: 165000 })} RETURNING stage; ROLLBACK;`);
-  assertEquals(possible, "3");
-});
-
-// No run ends inside 75 s, so a second row inside that window is not a second
-// run; the window closes, or a player could keep only one score ever.
-Deno.test("a second row inside 75 s is refused, and admitted after", async () => {
-  const me = await guest();
-  assertEquals(await refusal(`BEGIN; ${as(me)} ${row()}; ${row({ score: 2000 })}; ROLLBACK;`), CHECK_VIOLATION);
-  const later = await query(`BEGIN; ${as(me)} ${row()};
-    RESET ROLE; UPDATE high_score SET created_at = now() - interval '76 seconds' WHERE player_id = '${me}';
-    ${as(me)} ${row({ score: 2000 })} RETURNING score; ROLLBACK;`);
-  assertEquals(later, "2000");
-});
+/** A run's outcome and stage the clock admits for its run_ms. */
+function clockOutcome(run_ms: number): [string, number] {
+  const budgets = [75000, 120000, 165000, 210000, 255000];
+  const stage = budgets.indexOf(run_ms) + 1;
+  return stage > 0 ? ["time_over", stage] : ["D", 5];
+}
 
 Deno.test("another player reads the top ten score down, then time up, then id", async () => {
   const runs: [number, number][] = [
@@ -118,13 +65,6 @@ Deno.test("another player reads the top ten score down, then time up, then id", 
   assert(res.ok, `${res.status} ${text}`);
   assertEquals(JSON.parse(text).map((r: { id: string }) => r.id), expected);
 });
-
-/** A run's outcome and stage the clock admits for its run_ms. */
-function clockOutcome(run_ms: number): [string, number] {
-  const budgets = [75000, 120000, 165000, 210000, 255000];
-  const stage = budgets.indexOf(run_ms) + 1;
-  return stage > 0 ? ["time_over", stage] : ["D", 5];
-}
 
 // The outbox redelivers a create until it sees it confirmed, so the same POST
 // can arrive twice inside the cadence window; it must land once and not be

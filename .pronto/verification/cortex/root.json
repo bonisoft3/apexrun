@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "kind": "cortex",
+  "name": "root",
+  "config": {
+    "id": "root",
+    "initial": "arena",
+    "states": {
+      "arena": {
+        "meta": {
+          "screen": "arena"
+        },
+        "invoke": [
+          {
+            "src": "race"
+          },
+          {
+            "src": "lobby"
+          }
+        ]
+      }
+    }
+  },
+  "setup": {
+    "actors": {
+      "lobby": {
+        "machine": "apexrun_presence",
+        "handler": "machines/lobby.js",
+        "via": "session"
+      },
+      "race": {
+        "via": "kinetic",
+        "handler": "shell/handlers/run.js",
+        "engine": "apexrun",
+        "sound": "sound",
+        "presenter": "renderer",
+        "bindings": {
+          "up": [
+            "KeyW",
+            "ArrowUp",
+            "gamepad:axis:1:-",
+            "touch:drive"
+          ],
+          "down": [
+            "KeyS",
+            "ArrowDown",
+            "gamepad:axis:1:+",
+            "touch:brake"
+          ],
+          "left": [
+            "KeyA",
+            "ArrowLeft",
+            "KeyH",
+            "gamepad:axis:0:-",
+            "touch:left"
+          ],
+          "right": [
+            "KeyD",
+            "ArrowRight",
+            "KeyL",
+            "gamepad:axis:0:+",
+            "touch:right"
+          ],
+          "drift": [
+            "ShiftLeft",
+            "ShiftRight",
+            "KeyZ",
+            "gamepad:button:4",
+            "gamepad:button:5"
+          ],
+          "nitro": [
+            "Space",
+            "KeyX",
+            "gamepad:button:7",
+            "touch:nitro"
+          ],
+          "enter": [
+            "Enter",
+            "NumpadEnter",
+            "gamepad:button:9"
+          ],
+          "gear": [
+            "KeyG",
+            "gamepad:button:3"
+          ]
+        },
+        "menu": {
+          "up": [
+            "ArrowUp",
+            "gamepad:axis:1:-",
+            "gamepad:button:12",
+            "touch:menu-up"
+          ],
+          "down": [
+            "ArrowDown",
+            "gamepad:axis:1:+",
+            "gamepad:button:13",
+            "touch:menu-down"
+          ],
+          "left": [
+            "ArrowLeft",
+            "gamepad:axis:0:-",
+            "gamepad:button:14",
+            "touch:menu-left"
+          ],
+          "right": [
+            "ArrowRight",
+            "gamepad:axis:0:+",
+            "gamepad:button:15",
+            "touch:menu-right"
+          ],
+          "back": [
+            "Backspace"
+          ],
+          "confirm": [
+            "Enter",
+            "NumpadEnter",
+            "gamepad:button:0",
+            "gamepad:button:9",
+            "touch:skip"
+          ],
+          "letter_a": [
+            "KeyA"
+          ],
+          "letter_b": [
+            "KeyB"
+          ],
+          "letter_c": [
+            "KeyC"
+          ],
+          "letter_d": [
+            "KeyD"
+          ],
+          "letter_e": [
+            "KeyE"
+          ],
+          "letter_f": [
+            "KeyF"
+          ],
+          "letter_g": [
+            "KeyG"
+          ],
+          "letter_h": [
+            "KeyH"
+          ],
+          "letter_i": [
+            "KeyI"
+          ],
+          "letter_j": [
+            "KeyJ"
+          ],
+          "letter_k": [
+            "KeyK"
+          ],
+          "letter_l": [
+            "KeyL"
+          ],
+          "letter_m": [
+            "KeyM"
+          ],
+          "letter_n": [
+            "KeyN"
+          ],
+          "letter_o": [
+            "KeyO"
+          ],
+          "letter_p": [
+            "KeyP"
+          ],
+          "letter_q": [
+            "KeyQ"
+          ],
+          "letter_r": [
+            "KeyR"
+          ],
+          "letter_s": [
+            "KeyS"
+          ],
+          "letter_t": [
+            "KeyT"
+          ],
+          "letter_u": [
+            "KeyU"
+          ],
+          "letter_v": [
+            "KeyV"
+          ],
+          "letter_w": [
+            "KeyW"
+          ],
+          "letter_x": [
+            "KeyX"
+          ],
+          "letter_y": [
+            "KeyY"
+          ],
+          "letter_z": [
+            "KeyZ"
+          ]
+        },
+        "pause": [
+          "Escape",
+          "KeyP",
+          "gamepad:button:8",
+          "touch:pause"
+        ]
+      }
+    },
+    "guards": {},
+    "actions": {}
+  }
+}

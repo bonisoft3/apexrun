@@ -74,13 +74,6 @@ services:
     profiles:
     - check-mecha-native
     scale: 1
-  check-online:
-    extends:
-      file: ./compose.check-online.yaml
-      service: apexrun-check-online
-    profiles:
-    - check-online
-    scale: 1
   check-touch:
     extends:
       file: ./compose.check-touch.yaml
@@ -136,13 +129,6 @@ services:
       service: apexrun-ci-mecha-native
     profiles:
     - ci-mecha-native
-    scale: 1
-  ci-online:
-    extends:
-      file: ./compose.ci-online.yaml
-      service: apexrun-ci-online
-    profiles:
-    - ci-online
     scale: 1
   ci-replay:
     extends:

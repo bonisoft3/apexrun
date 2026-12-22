@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "kind": "reducer",
+      "name": "apexrun_presence",
+      "path": ".pronto/verification/reducer/apexrun_presence.json"
+    },
+    {
+      "kind": "reducer",
+      "name": "apexrun_challenge",
+      "path": ".pronto/verification/reducer/apexrun_challenge.json"
+    },
+    {
+      "kind": "reducer",
+      "name": "apexrun_duel",
+      "path": ".pronto/verification/reducer/apexrun_duel.json"
+    },
+    {
+      "kind": "cortex",
+      "name": "root",
+      "path": ".pronto/verification/cortex/root.json"
+    },
+    {
+      "kind": "screen",
+      "name": "arena",
+      "path": ".pronto/shell/routes/arena.json"
+    }
+  ]
+}

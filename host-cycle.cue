@@ -6,7 +6,6 @@ build: hostIntegration: suites: [
 	"check-duel",
 	"check-finish",
 	"check-leaderboard-access",
-	"check-online",
 	"check-touch",
 	"visual",
 	// Last: it copies a database per case on the stack's own server, and no

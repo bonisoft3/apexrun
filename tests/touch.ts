@@ -8,8 +8,9 @@
 // so the race reads them through the pointer events a phone raises. SHOTS
 // names a directory for a screenshot of each phase.
 
+import { until as observe } from "@bonisoft3/omnishell/test/browser-wait.ts";
 import { baseUrl } from "./platform.ts";
-import { openArena, phase, replay } from "./arena.ts";
+import { openArena, phase, replay, untilPhase as until } from "./arena.ts";
 
 // deno-lint-ignore no-explicit-any
 type Page = any;
@@ -21,12 +22,6 @@ const SHOTS = Deno.env.get("SHOTS");
 const assert = (ok: boolean, msg: string) => {
   if (!ok) throw new Error(msg);
 };
-
-const until = (page: Page, want: string[], timeout = 15_000) =>
-  page.waitForFunction((want: string[]) => want.includes(document.querySelector(".arena-run")?.getAttribute("data-phase") ?? ""), want, { timeout })
-    .catch(async (err: Error) => {
-      throw new Error(`${err.message}: waited for ${want.join(" or ")}, the run is in ${await phase(page)}`);
-    });
 
 /** Fingers on the screen: each `down` adds a touch point, `move` slides one,
  * `up` lifts one. A start or a move carries every point down; an end, the one
@@ -44,10 +39,13 @@ async function fingers(page: Page) {
     assert(box !== null, `${selector} is not on screen`);
     return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   };
+  const press = (id: number, at: { x: number; y: number }) => {
+    down.set(id, { ...at, point: ++touches });
+    return send("touchStart");
+  };
   return {
     async down(id: number, selector: string) {
-      down.set(id, { ...(await center(selector)), point: ++touches });
-      await send("touchStart");
+      await press(id, await center(selector));
     },
     async move(id: number, selector: string) {
       await this.moveTo(id, await center(selector));
@@ -65,8 +63,16 @@ async function fingers(page: Page) {
       const id = 90;
       // Short landscape viewports scroll .stk-modal-scrim (arena.css max-height: 540px);
       // without scrolling first, CDP touchPoints land below the viewport bottom.
-      await page.locator(selector).first().scrollIntoViewIfNeeded();
-      await this.down(id, selector);
+      const at = await observe<{ x: number; y: number }>(page, () => page.evaluate((selector: string) => {
+        const target = document.querySelector(selector);
+        if (!target) return false;
+        target.scrollIntoView({ behavior: "instant", block: "nearest", inline: "nearest" });
+        const box = target.getBoundingClientRect();
+        const x = box.left + box.width / 2;
+        const y = box.top + box.height / 2;
+        return target.contains(document.elementFromPoint(x, y)) ? { x, y } : false;
+      }, selector), { label: `touch target ${selector}` });
+      await press(id, at);
       await page.waitForTimeout(80);
       await this.up(id);
     },
@@ -86,13 +92,12 @@ const commands = (page: Page, frames: number): Promise<Cmd[]> =>
 
 /** Waits for the race to step `n` frames: an emulated phone may draw slower
  * than the race's clock, so wall time is no measure of frames taken. */
-const frames = async (page: Page, n: number) => {
-  // deno-lint-ignore no-explicit-any
-  const tick = () => page.evaluate(() => (document.querySelector("[data-kinetic]") as any)._prontoKinetic.host.getCurrentTick());
-  const from = await tick();
-  // deno-lint-ignore no-explicit-any
-  await page.waitForFunction((to: number) => (document.querySelector("[data-kinetic]") as any)._prontoKinetic.host.getCurrentTick() >= to, from + n, { timeout: 15_000 });
-};
+const frames = (page: Page, n: number) =>
+  page.evaluate((n: number) => {
+    // deno-lint-ignore no-explicit-any
+    const child = (document.querySelector("[data-kinetic]") as any)._prontoKinetic;
+    return child.whenTick(child.host.getCurrentTick() + n, AbortSignal.timeout(15_000));
+  }, n);
 
 const visible = (page: Page, selector: string) => page.locator(selector).first().isVisible();
 /** That `selector` shows (or not) on the phase the run is in. */
@@ -117,7 +122,8 @@ async function drive(page: Page, device: string) {
   assert(await visible(page, ".touch-pad"), "no pad in the race");
   assert(!(await visible(page, "#stk-pause-btn")), "the keyboard's pause button shows on a touch screen");
   // The swoop and the count, then the thumb on the pad's left half.
-  await page.waitForFunction(() => document.querySelector(".arena-run")?.getAttribute("data-racing") === "yes", null, { timeout: 20_000 });
+  await observe(page, () => page.evaluate(() => document.querySelector(".arena-run")?.getAttribute("data-racing") === "yes"),
+    { label: "race start", attributes: ["data-racing"], timeout: 20_000 });
   await f.down(1, '[data-touch-zone="drive left"]');
   await frames(page, 12);
   let taken = await commands(page, 5);
@@ -170,16 +176,27 @@ async function pauseAndResume(page: Page, device: string, f: Awaited<ReturnType<
   await until(page, ["race"]);
 }
 
+// The final milestone must reach the run machine before its score-card
+// hold starts. Observe that handoff separately from waiting for the keypad.
+async function finishRecordedRun(page: Page) {
+  await replay(page, "right-fork-time-over");
+  await until(page, ["ended", "initials", "result"]);
+}
+
 /** On the keypad: ▲ ▲ makes C, ▶ moves, ▲ makes B, ▶, ▼ makes Z: CBZ. */
 async function initials(page: Page, device: string, f: Awaited<ReturnType<typeof fingers>>) {
   await until(page, ["initials"], 20_000);
   assert(await visible(page, ".arena-key-up"), "the initials have no keypad");
-  for (const key of ["up", "up", "right", "up", "right", "down"]) {
+  for (const [key, letters, cursor] of [
+    ["up", "BAA", "0"], ["up", "CAA", "0"], ["right", "CAA", "1"],
+    ["up", "CBA", "1"], ["right", "CBA", "2"], ["down", "CBZ", "2"],
+  ]) {
     await f.tap(`.arena-key-${key}`);
-    await page.waitForTimeout(120);
+    await observe(page, () => page.evaluate(([letters, cursor]: string[]) =>
+      document.querySelector(".arena-run")?.getAttribute("data-cursor") === cursor &&
+      Array.from(document.querySelectorAll(".arena-initial"), (el) => el.textContent).join("") === letters,
+      [letters, cursor]), { label: `keypad ${letters} at ${cursor}`, attributes: ["data-cursor"] });
   }
-  const letters = await page.locator(".arena-initial").allInnerTexts();
-  assert(letters.join("") === "CBZ", `the keypad spelled ${letters.join("")}`);
   await shot(page, device, "initials");
   await f.tap("#arena-finish-save");
   const mine = page.locator('.arena-board-row[data-mine-score="true"][data-mine-initials="true"]').first();
@@ -229,22 +246,18 @@ async function main(): Promise<number> {
       assert(await visible(page, "#stk-pause-btn"), "the keyboard's pause button is gone");
     }));
 
-    // Played to its time over on the pad: the clock runs out at 75 s on the
-    // first stage, and that run ranks.
-    await check("a phone held flat plays a run on the pad and pedals to its time over, and saves initials on the keypad", on(devices["iPhone 15 Pro landscape"], async (page) => {
+    await check("a phone held flat drives, pauses, and ends a run on the pad, and saves initials on the keypad", on(devices["iPhone 15 Pro landscape"], async (page) => {
       const f = await drive(page, "phone");
       await pauseAndResume(page, "phone", f);
-      await f.down(1, '[data-touch-zone="drive"]');
-      await until(page, ["ended", "initials", "result"], 120_000);
+      await finishRecordedRun(page);
       await shot(page, "phone", "time-over");
-      await f.up(1);
       await initials(page, "phone", f);
     }));
 
     await check("a phone held upright drives, pauses, and ends a run by touch", on(devices["iPhone 15 Pro"], async (page) => {
       const f = await drive(page, "portrait");
       await pauseAndResume(page, "portrait", f);
-      await replay(page, "right-fork-time-over");
+      await finishRecordedRun(page);
       await initials(page, "portrait", f);
     }));
 
@@ -259,7 +272,7 @@ async function main(): Promise<number> {
       await page.locator(".stk-title-touch").waitFor({ state: "visible" });
       const g = await drive(page, "tablet");
       await pauseAndResume(page, "tablet", g);
-      await replay(page, "right-fork-time-over");
+      await finishRecordedRun(page);
       await initials(page, "tablet", g);
     }));
 

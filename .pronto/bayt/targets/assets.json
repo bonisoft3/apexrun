@@ -97,6 +97,20 @@
       "start_period": "60s"
     }
   },
+  "bake": {
+    "platforms": [],
+    "tags": [],
+    "args": {},
+    "cache": {
+      "from": [
+        "type=registry,ref=registry.depot.dev/${DEPOT_PROJECT_ID:-f5k5087x1b}:apexrun-bake-cache-v1-${CACHE_SCOPE:-unscoped}-assets",
+        "type=registry,ref=registry.depot.dev/${DEPOT_PROJECT_ID:-f5k5087x1b}:apexrun-bake-cache-v1-${CACHE_SCOPE_FALLBACK:-unscoped}-assets"
+      ],
+      "to": [
+        "type=registry,ref=registry.depot.dev/${DEPOT_PROJECT_ID:-f5k5087x1b}:apexrun-bake-cache-v1-${CACHE_SCOPE:-unscoped}-assets,mode=min,image-manifest=true,oci-mediatypes=true,compression=zstd,compression-level=3"
+      ]
+    }
+  },
   "process-compose": {
     "activate": "mise x --"
   },

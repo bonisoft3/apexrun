@@ -20,8 +20,6 @@ include:
   required: false
 - path: ./compose.check-mecha-native.yaml
   required: false
-- path: ./compose.check-online.yaml
-  required: false
 - path: ./compose.check-touch.yaml
   required: false
 - path: ./compose.ci-android.yaml
@@ -37,8 +35,6 @@ include:
 - path: ./compose.ci-leaderboard-access.yaml
   required: false
 - path: ./compose.ci-mecha-native.yaml
-  required: false
-- path: ./compose.ci-online.yaml
   required: false
 - path: ./compose.ci-replay.yaml
   required: false

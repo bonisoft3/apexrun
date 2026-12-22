@@ -1,13 +1,10 @@
+import { verification } from "@bonisoft3/pronto/verification-files.ts";
 // Apex Run's Mecha machines as pronto emitted them, stepped in the executor
 // PLV8 runs, as Truco's online tests step its own.
 import { executeMecha, type Machine } from "./platform.ts";
 
 const APP = new URL("../", import.meta.url);
-const emitted = async <T>(path: string) => JSON.parse(await Deno.readTextFile(new URL(path, APP))) as T;
-// Each machine's chart as the compilers read it, and its step compiled as
-// PostgreSQL runs it.
-const reducers = emitted<Record<string, Machine>>(".pronto/check-inputs.json").then((inputs) => (inputs as unknown as { reducers: Record<string, Machine> }).reducers);
-const compiled = emitted<Record<string, { source: string; engine: { sha256: string } }>>(".pronto/mecha-reducers.json");
+const files = verification(APP);
 
 export const uuid = (n: number) => `00000000-0000-0000-0000-${String(n).padStart(12, "0")}`;
 
@@ -15,9 +12,7 @@ export type Answer<T> = { kind: string; reason?: string; state: T; views: { view
 
 /** `apexrun_<name>`'s step: `state` taking `kind` from `actor` at `now`, or its first state from `input`. */
 export async function machine<T>(name: string, viewers: string[]) {
-  const spec = (await reducers)[`apexrun_${name}`];
-  const source = (await compiled)[`apexrun_${name}`]?.source;
-  if (!spec || !source) throw new Error(`unknown mecha machine apexrun_${name}`);
+  const { declaration: spec, compiled: { source } } = await (await files).reducer<Machine>(`apexrun_${name}`);
   // A timer's event, `xstate.after.<delay>.<state>`, is the machine's own.
   const tier = (kind: string) => spec.events[kind]?.tier ?? "mecha";
   return {

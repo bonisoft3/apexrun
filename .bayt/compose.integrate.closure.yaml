@@ -46,8 +46,6 @@ include:
   required: false
 - path: .././.bayt/compose.check-mecha-native.yaml
   required: false
-- path: .././.bayt/compose.check-online.yaml
-  required: false
 - path: .././.bayt/compose.check-touch.yaml
   required: false
 - path: .././.bayt/compose.ci-android.yaml

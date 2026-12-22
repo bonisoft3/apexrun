@@ -51,6 +51,7 @@
     "service": "/auth",
     "mode": "passkey"
   },
+  "batchLive": true,
   "floors": {
     "touch": 24
   },

@@ -1010,7 +1010,7 @@ loop: (pronto.#DefaultLoop & {"code": code, "cluster": cluster, "terminal": term
 loop: surface: checks: "simulation": {
 	verb: "test"
 	cmds: [
-		"\(pronto.#Harness.rule); deno test \(pronto.#Harness.flags) --unstable-raw-imports --allow-read --allow-env tests/simulation.test.ts tests/kinetic_engine.test.ts tests/sync.test.ts tests/milestones.test.ts",
+		"\(pronto.#ScreenBattery.rule); deno test \(pronto.#ScreenBattery.flags) --unstable-raw-imports --allow-read --allow-env tests/simulation.test.ts tests/kinetic_engine.test.ts tests/sync.test.ts tests/milestones.test.ts",
 	]
 	note: "the deterministic 60Hz highway step (drifting, nitro, traffic, forks, the clock), the rollback host's save, load, replay and rewind, its sync test over recorded runs, and the milestones a run lifts and loads back to"
 }
@@ -1069,6 +1069,7 @@ cluster: surface: targets: {
 
 loop: surface: checks: "assets": {
 	verb: "test"
+	unit: {files: ["tests/assets.test.ts", "tests/art.test.ts"], seeded: false}
 	cmds: [
 		"deno test --config tests/deno.json --lock tests/deno.lock --frozen --unstable-raw-imports --allow-read tests/assets.test.ts tests/art.test.ts",
 	]
@@ -1077,8 +1078,9 @@ loop: surface: checks: "assets": {
 
 loop: surface: checks: "scenery": {
 	verb: "test"
+	unit: {files: ["tests/scenery.test.ts", "tests/scatter.test.ts", "tests/stage_gltf.test.ts"], seeded: false}
 	cmds: [
-		"\(pronto.#Harness.rule); deno test \(pronto.#Harness.flags) --unstable-raw-imports --allow-read --allow-env tests/scenery.test.ts tests/scatter.test.ts tests/stage_gltf.test.ts",
+		"\(pronto.#ScreenBattery.rule); deno test \(pronto.#ScreenBattery.flags) --unstable-raw-imports --allow-read --allow-env tests/scenery.test.ts tests/scatter.test.ts tests/stage_gltf.test.ts",
 	]
 	note: "the generated scenery: noise, ridge shapes per stage, frond cut-outs, wave normals, ground detail, verge scatter, and the deterministic stage .glb and C-ABI pose buffer"
 }
@@ -1093,42 +1095,47 @@ loop: surface: checks: "native": {
 
 loop: surface: checks: "renderer": {
 	verb: "test"
+	unit: {files: ["tests/renderer.test.ts"], seeded: false}
 	cmds: [
-		"\(pronto.#Harness.rule); deno test \(pronto.#Harness.flags) --unstable-raw-imports --allow-read --allow-env tests/renderer.test.ts",
+		"\(pronto.#ScreenBattery.rule); deno test \(pronto.#ScreenBattery.flags) --unstable-raw-imports --allow-read --allow-env tests/renderer.test.ts",
 	]
 	note: "adaptive resolution scaling, hardware scaling levels, and Babylon.js 3D rendering pipeline"
 }
 
 loop: surface: checks: "run": {
 	verb: "test"
+	unit: {files: ["tests/run.test.ts"], seeded: false}
 	cmds: [
-		"\(pronto.#Harness.rule); deno test \(pronto.#Harness.flags) --unstable-raw-imports --allow-read --allow-env tests/run.test.ts",
+		"\(_battery.rule); \(pronto.#DenoGate) test test \(_battery.flags) --unstable-raw-imports tests/run.test.ts",
 	]
 	note: "the run machine: its phases from the title to the saved score, the race's milestones as its rows, the initials a key, a gamepad and the touch keypad edit while nothing reaches the car, and the pad and pedals as the car's bits"
 }
 
 loop: surface: checks: "online_machine": {
 	verb: "test"
+	unit: {files: ["tests/online-machine.test.ts", "tests/lobby.test.ts", "tests/retained-edge.test.ts"], seeded: false}
 	cmds: [
-		"\(pronto.#Platforms.rule); deno test \(_platformFlags) --unstable-raw-imports --allow-read --allow-env tests/online-machine.test.ts tests/lobby.test.ts",
-		"\(pronto.#Platforms.rule); deno test \(_platformFlags) --allow-read --allow-env tests/retained-edge.test.ts",
+		"\(_battery.rule); deno test \(_battery.flags) --unstable-raw-imports --allow-read --allow-env tests/online-machine.test.ts tests/lobby.test.ts",
+		"\(_battery.rule); deno test \(_battery.flags) --allow-read --allow-env tests/retained-edge.test.ts",
+		"\(_battery.rule); \(pronto.#DenoGate) test test --node-config \(_battery.flags) --unstable-raw-imports --allow-sys=homedir tests/sql-access.test.ts",
 	]
-	note: "the lobby's presence and challenges and the duel machine through their rules: admissions, answers, timers, the desync dispute and the result; the lobby's fold over its rows"
+	note: "the lobby's presence and challenges, the duel machine, and high-score/lobby/duel SQL surface policies and timers in PGlite"
 }
 
 loop: surface: checks: "retained_native": {
 	verb:     "integrate"
 	priority: -1
 	cmds: [
-		"\(pronto.#Platforms.rule); with-env {BATTERY_REPORT_DIR: '.pronto/development/batteries'} { deno test \(_platformFlags) --unstable-raw-imports --allow-read --allow-env --allow-run=docker --allow-write=.pronto/development/batteries tests/retained-native.integration.test.ts }",
+		"\(_battery.rule); with-env {BATTERY_REPORT_DIR: '.pronto/development/batteries'} { deno test \(_battery.flags) --unstable-raw-imports --allow-read --allow-env --allow-run=docker --allow-write=.pronto/development/batteries tests/retained-native.integration.test.ts }",
 	]
 	note: "retained actors, timers and machine behavior survive the engine upgrade"
 }
 
 loop: surface: checks: "audio": {
 	verb: "test"
+	unit: {files: ["tests/audio.test.ts"], seeded: false}
 	cmds: [
-		"\(pronto.#Harness.rule); deno test \(pronto.#Harness.flags) --unstable-raw-imports --allow-read --allow-env tests/audio.test.ts",
+		"\(pronto.#ScreenBattery.rule); deno test \(pronto.#ScreenBattery.flags) --unstable-raw-imports --allow-read --allow-env tests/audio.test.ts",
 	]
 	note: "station sequencer, engine voice and the WebAudio mix built against a recording context, in the terminal's cage"
 }
@@ -1206,42 +1213,46 @@ build: project: targets: {
 }
 
 build: checks: "finish": {
+	srcs:     ["tests/arena.ts", "tests/finish.ts", "tests/platform.ts", "tests/runs/**"]
+	seeded:   false
 	browser:  true
 	database: true
-	cmds: ["\(pronto.#Harness.check); deno run \(pronto.#Harness.flags) --unstable-raw-imports --allow-all --unsafely-ignore-certificate-errors=caddy tests/finish.ts ."]
+	cmds: ["\(pronto.#ScreenBattery.check); deno run \(pronto.#ScreenBattery.flags) --unstable-raw-imports --allow-all --unsafely-ignore-certificate-errors=caddy tests/finish.ts ."]
 	note: "end of a run in the browser: a goal plays its set piece and Enter skips its road trip, run-ended fills the form, the save reaches a second player's live board, a refused save and denied initials are said on the form"
 }
 
 out: pronto.#emit & {"code": code, "cluster": cluster, "terminal": terminal, "loop": loop, "build": build}
 
 build: checks: "boot": {
+	srcs:    ["tests/arena.ts", "tests/boot.ts", "tests/platform.ts", "tests/runs/**"]
+	seeded:  false
 	browser: true
-	cmds: ["\(pronto.#Harness.check); deno run \(pronto.#Harness.flags) --unstable-raw-imports --allow-all --unsafely-ignore-certificate-errors=caddy tests/boot.ts ."]
+	cmds: ["\(pronto.#ScreenBattery.check); deno run \(pronto.#ScreenBattery.flags) --unstable-raw-imports --allow-all --unsafely-ignore-certificate-errors=caddy tests/boot.ts ."]
 	note: "the game boots in the browser: the engine module loads, the scene builds and draws frames, no page error"
 }
 
-build: checks: "online": {
-	database: true
-	cmds: ["deno test --config tests/deno.json --lock tests/deno.lock --frozen --unstable-raw-imports --allow-env --allow-net --allow-read tests/online-access.ts"]
-	note: "the lobby and the duel through their surface rows in the stack's Postgres: leases, challenge races and expiry, the duel's signalling, joined milestones, the desync dispute, the result and the disconnect timeout"
-}
-
 build: checks: "duel": {
+	srcs:     ["tests/arena.ts", "tests/duel.ts", "tests/platform.ts", "tests/runs/**"]
+	seeded:   false
 	browser:  true
 	database: true
-	cmds: ["\(pronto.#Harness.check); deno run \(pronto.#Harness.flags) --unstable-raw-imports --allow-all --unsafely-ignore-certificate-errors=caddy tests/duel.ts ."]
+	cmds: ["\(pronto.#ScreenBattery.check); deno run \(pronto.#ScreenBattery.flags) --unstable-raw-imports --allow-all --unsafely-ignore-certificate-errors=caddy tests/duel.ts ."]
 	note: "two racers in the lobby, a challenge accepted, the duel raced over a real data channel the duel machine signalled, to an end card both read from its result, with the same milestones and checksums"
 }
 
 build: checks: "touch": {
+	srcs:     ["tests/arena.ts", "tests/platform.ts", "tests/runs/**", "tests/touch.ts"]
+	seeded:   false
 	browser:  true
 	database: true
-	cmds: ["\(pronto.#Harness.check); deno run \(pronto.#Harness.flags) --unstable-raw-imports --allow-all --unsafely-ignore-certificate-errors=caddy tests/touch.ts ."]
+	cmds: ["\(pronto.#ScreenBattery.check); deno run \(pronto.#ScreenBattery.flags) --unstable-raw-imports --allow-all --unsafely-ignore-certificate-errors=caddy tests/touch.ts ."]
 	note: "Apex Run by touch alone on an emulated phone held flat and upright and a tablet: a run driven on the pad and pedals, paused and resumed, ended, its initials edited on the keypad and saved to the board; a desktop shows none of it"
 }
 
 build: checks: "leaderboard-access": {
+	srcs:     ["tests/db.ts", "tests/deno.json", "tests/deno.lock", "tests/leaderboard-access.ts", "tests/online-concurrency.ts"]
+	seeded:   false
 	database: true
-	cmds: ["deno test --config tests/deno.json --lock tests/deno.lock --frozen --unstable-raw-imports --allow-env --allow-net --allow-read --unsafely-ignore-certificate-errors=caddy tests/leaderboard-access.ts"]
-	note: "high scores: a player inserts only their own, once per run, never edits; checks refuse what no run produces; a redelivered POST is one row"
+	cmds: ["deno test --config tests/deno.json --lock tests/deno.lock --frozen --unstable-raw-imports --allow-env --allow-net --allow-read --unsafely-ignore-certificate-errors=caddy tests/leaderboard-access.ts tests/online-concurrency.ts"]
+	note: "high scores through /crud/high_score and concurrent PostgreSQL challenge/duel session races"
 }
